@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 左：氧化前 -->
+      <g>
+        <rect x="90" y="120" width="260" height="90" fill="#eef2f7" stroke="#b9c3d0"/>
+        <text x="220" y="172" font-size="13" fill="#4a5563" text-anchor="middle">硅</text>
+        <line x1="90" y1="120" x2="350" y2="120" stroke="#1f4e8c" stroke-width="3"/>
+        <text x="220" y="102" font-size="12" fill="#1f4e8c" text-anchor="middle">原始表面</text>
+        <text x="220" y="244" font-size="12" fill="#7a8797" text-anchor="middle">氧化前</text>
+      </g>
+
+      <!-- 右：氧化后 -->
+      <g>
+        <!-- 氧化层：48 高，原始表面在中间 -->
+        <rect x="560" y="96" width="260" height="48" fill="#dbe8f8" stroke="#2e5aac" stroke-width="1.6"/>
+        <rect x="560" y="120" width="260" height="90" fill="#eef2f7" stroke="#b9c3d0"/>
+        <!-- 原始表面 -->
+        <line x1="530" y1="120" x2="870" y2="120" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <text x="524" y="124" font-size="11" fill="#b3261e" text-anchor="end">原始表面</text>
+
+        <!-- 消耗的硅（120–144） -->
+        <path d="M560,120 L560,144 L820,144 L820,120" fill="rgba(179,38,30,0.10)" stroke="none"/>
+
+        <!-- 标注在框外 -->
+        <text x="690" y="80" font-size="12" fill="#2e5aac" text-anchor="middle">SiO₂（46% 在表面之上）</text>
+        <text x="690" y="174" font-size="12" fill="#4a5563" text-anchor="middle">硅</text>
+
+        <!-- 消耗标注：右侧引线 -->
+        <line x1="820" y1="132" x2="852" y2="132" stroke="#b3261e" stroke-width="1"/>
+        <text x="690" y="226" font-size="11.5" fill="#b3261e" text-anchor="middle">54% 陷入硅中（消耗 0.44 × 厚度）</text>
+
+        <text x="690" y="250" font-size="12" fill="#7a8797" text-anchor="middle">氧化后：体积膨胀 2.27 倍</text>
+      </g>
+
+      <text x="454" y="46" font-size="13" fill="#4a5563" text-anchor="middle">热氧化是"长"出来的，不是"铺"上去的</text>
+      <text x="454" y="274" font-size="11.5" fill="#7a8797" text-anchor="middle">同一个原始表面：左边没有氧化层，右边长出 48 nm，其中 22 nm 在表面之上、26 nm 在表面之下</text>
+    </svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 四步 -->
+    <g transform="translate(40,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 长栅氧</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="0.8"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#1a4a5c">1.5 nm</text>
+    </g>
+
+    <g transform="translate(250,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">② 沉积栅极</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8"/>
+      <rect x="10" y="10" width="160" height="20" fill="#ffd98a" stroke="#c47a18"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#9a6a00">多晶硅 50–100 nm</text>
+    </g>
+
+    <g transform="translate(460,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6a00">③ 光刻</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8"/>
+      <rect x="10" y="10" width="160" height="20" fill="#ffd98a"/>
+      <!-- 光刻胶（已显影） -->
+      <rect x="60" y="-4" width="60" height="14" fill="#e8b04a" opacity="0.9"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#7a8797">胶留中间一段</text>
+    </g>
+
+    <g transform="translate(670,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">④ 刻蚀</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <!-- 只剩中间栅氧 -->
+      <rect x="60" y="30" width="60" height="10" fill="#a8d8e8"/>
+      <rect x="60" y="10" width="60" height="20" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 两侧已清空 -->
+      <text x="30" y="120" text-anchor="middle" font-size="10" fill="#b3261e">刻穿就废</text>
+    </g>
+  </g>
+</svg>

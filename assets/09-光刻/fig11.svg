@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f11-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f11-si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f9"/><stop offset="55%" stop-color="#c9d6e6"/>
+      <stop offset="100%" stop-color="#93a5ba"/>
+    </linearGradient>
+    <linearGradient id="f11-siTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3ecf6"/><stop offset="50%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#cfdcea"/>
+    </linearGradient>
+    <linearGradient id="f11-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e4ff"/><stop offset="45%" stop-color="#c9a0f0"/>
+      <stop offset="100%" stop-color="#8a5cc4"/>
+    </linearGradient>
+    <linearGradient id="f11-aSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a678e0"/><stop offset="100%" stop-color="#6b3fb0"/>
+    </linearGradient>
+    <linearGradient id="f11-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0c8"/><stop offset="45%" stop-color="#f0c060"/>
+      <stop offset="100%" stop-color="#b8862a"/>
+    </linearGradient>
+    <linearGradient id="f11-bSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9a23c"/><stop offset="100%" stop-color="#96691a"/>
+    </linearGradient>
+    <linearGradient id="f11-s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3f6f6"/><stop offset="45%" stop-color="#8fd0d0"/>
+      <stop offset="100%" stop-color="#3f8a94"/>
+    </linearGradient>
+    <linearGradient id="f11-sSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5faab4"/><stop offset="100%" stop-color="#2f6f7a"/>
+    </linearGradient>
+    <filter id="f11-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="f11-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <marker id="f11-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f11-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">多重曝光：把一次画不出的间距，拆成两次</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">LELE 靠「画两次错开」，SADP 靠「侧墙自对准」——都是为了把 43 nm 周期做出来</text>
+
+  <!-- ============ 上：LELE ============ -->
+  <g>
+    <text x="40" y="128" font-size="17" font-weight="800" fill="#2f3b4d">① LELE　光刻—刻蚀—光刻—刻蚀</text>
+    <text x="40" y="150" font-size="12.5" fill="#7a8797">每次画一半的线，两次错开半个周期 —— 简单，但套刻误差直接变成间距误差</text>
+
+    <!-- 三张卡 -->
+    <g filter="url(#f11-sh)">
+      <rect x="40" y="170" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="500" y="170" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="960" y="170" width="460" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+
+    <!-- 第一步：一次光刻，三根线，立体 -->
+    <text x="60" y="198" font-size="12" fill="#8a97a8">第一次光刻 · 周期 86 nm</text>
+    <g>
+      <rect x="60" y="212" width="390" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="100" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="100" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="230" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="230" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="360" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="360" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+      </g>
+    </g>
+    <text x="60" y="356" font-size="11.5" fill="#5b6b80">三根线，间距 86 nm（中心到中心）</text>
+
+    <!-- 第二步 -->
+    <text x="520" y="198" font-size="12" fill="#8a97a8">第二次光刻 · 错开半周期</text>
+    <g>
+      <rect x="520" y="212" width="390" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="560" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="560" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="690" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="690" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="820" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="820" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <!-- 第二次（黄） -->
+        <rect x="625" y="212" width="44" height="120" fill="url(#f11-b)" stroke="#96691a" stroke-width="1.2"/>
+        <rect x="625" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="755" y="212" width="44" height="120" fill="url(#f11-b)" stroke="#96691a" stroke-width="1.2"/>
+        <rect x="755" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+      </g>
+    </g>
+    <text x="520" y="356" font-size="11.5" fill="#a85c55">两层套刻偏 5 nm → 间距就差 5 nm</text>
+
+    <!-- 合成 -->
+    <text x="980" y="198" font-size="12" fill="#8a97a8">合成结果 · 周期 43 nm</text>
+    <g>
+      <rect x="980" y="212" width="420" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="985" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1050" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1115" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1180" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1245" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1310" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1375" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+      </g>
+    </g>
+    <text x="980" y="356" font-size="11.5" fill="#4f8f62">间距减半，但掩模 ×2、周期 ×2</text>
+
+    <!-- 箭头 -->
+    <g stroke="#8a97a8" stroke-width="2.6" fill="none" marker-end="url(#f11-ar)">
+      <path d="M474,290 L496,290"/><path d="M934,290 L956,290"/>
+    </g>
+  </g>
+
+  <!-- 分隔 -->
+  <line x1="40" y1="446" x2="1420" y2="446" stroke="#d7e2ee"/>
+
+  <!-- ============ 下：SADP ============ -->
+  <g>
+    <text x="40" y="492" font-size="17" font-weight="800" fill="#2f3b4d">② SADP　自对准双重成形</text>
+    <text x="40" y="514" font-size="12.5" fill="#7a8797">一次光刻做心轴，沉积侧墙、回刻、去掉心轴 —— 间距由膜厚决定，可做到 20 nm</text>
+
+    <g filter="url(#f11-sh)">
+      <rect x="40" y="534" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="500" y="534" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="960" y="534" width="460" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+
+    <!-- ① 心轴 -->
+    <text x="60" y="562" font-size="12" fill="#8a97a8">① 做心轴（mandrel）</text>
+    <g>
+      <rect x="60" y="576" width="390" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <path d="M110,576 L170,576 L170,700 L110,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M262,576 L322,576 L322,700 L262,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M350,576 L370,570 L370,694 L350,700 Z" fill="url(#f11-aSide)" opacity=".6"/>
+    </g>
+    <text x="60" y="744" font-size="11.5" fill="#5b6b80">两根心轴，间距 86 nm</text>
+
+    <!-- ② 侧墙 -->
+    <text x="520" y="562" font-size="12" fill="#8a97a8">② 沉积保形层 + 回刻</text>
+    <g>
+      <rect x="520" y="576" width="390" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <path d="M570,576 L630,576 L630,700 L570,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M722,576 L782,576 L782,700 L722,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <!-- 侧墙（青） -->
+      <rect x="556" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="630" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="708" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="782" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+    </g>
+    <text x="520" y="744" font-size="11.5" fill="#5b6b80">侧墙厚度决定最终线宽</text>
+
+    <!-- ③ 去心轴 -->
+    <text x="980" y="562" font-size="12" fill="#8a97a8">③ 去掉心轴，只剩侧墙</text>
+    <g>
+      <rect x="980" y="576" width="420" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <rect x="1016" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1090" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1168" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1242" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1320" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1394" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+    </g>
+    <text x="980" y="744" font-size="11.5" fill="#4f8f62">间距由膜厚决定，可到 20 nm</text>
+
+    <g stroke="#8a97a8" stroke-width="2.6" fill="none" marker-end="url(#f11-ar)">
+      <path d="M474,654 L496,654"/><path d="M934,654 L956,654"/>
+    </g>
+  </g>
+
+  <!-- ============ 底部对比条 ============ -->
+  <g filter="url(#f11-sh)">
+    <rect x="40" y="794" width="1380" height="86" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <g font-size="13" fill="#3d4b5e">
+    <text x="64" y="826"><tspan font-weight="800" fill="#6b3fb8">LELE</tspan>　两次光刻，什么图形都能拆；但套刻误差直接写进间距，掩模 ×2</text>
+    <text x="64" y="856"><tspan font-weight="800" fill="#2f6f7a">SADP</tspan>　一次光刻 + 侧墙，精度高；但只能做规则重复的线/孔阵列</text>
+  </g>
+  <g font-size="12.5" fill="#7a8797">
+    <text x="1396" y="826" text-anchor="end">193 浸没单次 43 nm → SADP ≈ 21 nm → SAQP ≈ 11 nm</text>
+    <text x="1396" y="856" text-anchor="end">再往下只能上 EUV：8–13 nm 一次曝光，省掉整个堆叠</text>
+  </g>
+</svg>

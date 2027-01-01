@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 色散 -->
+      <g transform="translate(90,40)">
+        <g stroke="#c9d3e0" stroke-width="1">
+          <line x1="0" y1="220" x2="300" y2="220"/>
+          <line x1="0" y1="220" x2="0" y2="10"/>
+        </g>
+        <g font-size="11" fill="#7a8797">
+          <text x="-8" y="224" text-anchor="end">0</text>
+          <text x="-8" y="120" text-anchor="end">ω</text>
+          <text x="150" y="242" text-anchor="middle">0</text>
+          <text x="300" y="242" text-anchor="middle">π/a</text>
+          <text x="0" y="242" text-anchor="middle">−π/a</text>
+          <text x="150" y="262" fill="#4a5563" text-anchor="middle">波矢 k</text>
+        </g>
+        <!-- 声学支 -->
+        <path d="M0,220 Q75,150 150,120 Q225,150 300,220" fill="none" stroke="#2e5aac" stroke-width="2.6"/>
+        <!-- 光学支 -->
+        <path d="M0,60 Q75,40 150,34 Q225,40 300,60" fill="none" stroke="#b3261e" stroke-width="2.6"/>
+        <!-- 禁带 -->
+        <rect x="0" y="34" width="300" height="86" fill="rgba(154,106,0,.07)"/>
+        <text x="300" y="82" font-size="11.5" fill="#9a6a00" text-anchor="end">频隙（无振动模式）</text>
+        <text x="60" y="200" font-size="12" fill="#2e5aac">声学支</text>
+        <text x="60" y="60" font-size="12" fill="#b3261e">光学支</text>
+      </g>
+      <g transform="translate(450,50)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">三维晶体里一共有 3N 支</text>
+        <text x="0" y="28">3 支声学（1 纵 LA + 2 横 TA）</text>
+        <text x="0" y="52">3(n−1) 支光学（n 为原胞原子数）</text>
+        <text x="0" y="52" fill="none"> </text>
+        <text x="0" y="88" font-size="13.5" font-weight="bold" fill="#1f4e8c">硅的关键数字</text>
+        <text x="0" y="116">Raman 峰：520 cm⁻¹（≈64 meV）</text>
+        <text x="0" y="140">德拜温度 Θ<sub>D</sub> ≈ 645 K</text>
+        <text x="0" y="164">室温热导率 148 W/(m·K)</text>
+        <text x="0" y="196" font-size="13.5" font-weight="bold" fill="#1f4e8c">三个直接后果</text>
+        <text x="0" y="224">① 热导：声子传热，界面/缺陷散射它</text>
+        <text x="0" y="248">② 热膨胀：非谐效应，晶格常数随 T 变</text>
+        <text x="0" y="272">③ 间接复合：Si 是间接带隙，复合要靠声子"补动量"</text>
+      </g>
+      <text x="450" y="322" font-size="11.5" fill="#7a8797" text-anchor="middle">左图为双原子链的示意色散，真实硅的色散更复杂，但"声学支 + 光学支 + 频隙"的骨架相同。</text>
+    </svg>

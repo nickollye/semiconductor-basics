@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 时间轴 -->
+      
+      <g font-size="11" fill="#4a5563">
+        <!-- FEOL -->
+        <rect x="60" y="128" width="420" height="56" fill="rgba(78,168,255,0.14)" stroke="#4ea8ff"/>
+        <text x="270" y="162" fill="#1f4e8c" text-anchor="middle">FEOL：器件（≤ 1000 ℃）</text>
+        <!-- BEOL -->
+        <rect x="480" y="128" width="370" height="56" fill="rgba(201,138,75,0.16)" stroke="#c98a4b"/>
+        <text x="665" y="162" fill="#8a5a20" text-anchor="middle">BEOL：互连（≤ 450 ℃）</text>
+      </g>
+
+      <!-- 阶段标记 -->
+      <g font-size="10.5" fill="#7a8797" text-anchor="middle">
+        <text x="100" y="106">阱/隔离</text>
+        <text x="200" y="106">栅氧/栅极</text>
+        <text x="310" y="106">LDD/Spacer</text>
+        <text x="410" y="106">源漏/退火</text>
+        <text x="540" y="208">接触/钨塞</text>
+        <text x="680" y="208">M1–M15</text>
+        <text x="810" y="208">钝化/测试</text>
+      </g>
+
+      <!-- 竖线 -->
+      <g stroke="#dfe4ea" stroke-width="1" stroke-dasharray="3 3">
+        <line x1="150" y1="108" x2="150" y2="128"/>
+        <line x1="255" y1="108" x2="255" y2="128"/>
+        <line x1="365" y1="108" x2="365" y2="128"/>
+        <line x1="480" y1="108" x2="480" y2="205"/>
+        <line x1="610" y1="184" x2="610" y2="205"/>
+        <line x1="760" y1="184" x2="760" y2="205"/>
+      </g>
+
+      <text x="454" y="36" font-size="13" fill="#4a5563" text-anchor="middle">FEOL 与 BEOL 的分界，本质是"温度不能再高"</text>
+      <text x="454" y="222" font-size="11.5" fill="#7a8797" text-anchor="middle">互连层数越多，BEOL 占总工序的比例越大——先进节点已超过一半</text>
+    </svg>

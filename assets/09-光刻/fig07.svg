@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f7-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f7-barrel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d6d82"/><stop offset="12%" stop-color="#c9d6e5"/>
+      <stop offset="32%" stop-color="#ffffff"/><stop offset="48%" stop-color="#e3ecf6"/>
+      <stop offset="68%" stop-color="#a9b9cc"/><stop offset="86%" stop-color="#e6eef7"/>
+      <stop offset="100%" stop-color="#5d6d82"/>
+    </linearGradient>
+    <linearGradient id="f7-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#d6ecfb"/>
+      <stop offset="62%" stop-color="#8fc3e6"/><stop offset="100%" stop-color="#4f8fb8"/>
+    </linearGradient>
+    <linearGradient id="f7-glass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf6ff"/><stop offset="55%" stop-color="#9ccbe8"/>
+      <stop offset="100%" stop-color="#5a94bb"/>
+    </linearGradient>
+    <linearGradient id="f7-flange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f7c8e"/><stop offset="20%" stop-color="#eef3f9"/>
+      <stop offset="48%" stop-color="#b9c6d5"/><stop offset="74%" stop-color="#f6f9fc"/>
+      <stop offset="100%" stop-color="#667387"/>
+    </linearGradient>
+    <linearGradient id="f7-cav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f141c"/><stop offset="30%" stop-color="#242d3c"/>
+      <stop offset="62%" stop-color="#1a2230"/><stop offset="100%" stop-color="#0b0f16"/>
+    </linearGradient>
+    <linearGradient id="f7-cavEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b3444"/><stop offset="50%" stop-color="#56657c"/>
+      <stop offset="100%" stop-color="#2b3444"/>
+    </linearGradient>
+    <linearGradient id="f7-mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#cfdcec"/>
+      <stop offset="52%" stop-color="#f6f9fd"/><stop offset="76%" stop-color="#93a7bd"/>
+      <stop offset="100%" stop-color="#dbe6f2"/>
+    </linearGradient>
+    <linearGradient id="f7-ray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="45%" stop-color="#c9a0f0"/>
+      <stop offset="100%" stop-color="#7a4fc4"/>
+    </linearGradient>
+    <linearGradient id="f7-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f5fc"/><stop offset="100%" stop-color="#9fd0ec"/>
+    </linearGradient>
+    <radialGradient id="f7-focus" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#e6d4ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f7-sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b2434" flood-opacity=".24"/>
+    </filter>
+    <filter id="f7-sh2" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b2434" flood-opacity=".18"/>
+    </filter>
+    <filter id="f7-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f7-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">两种物镜：一个「透」，一个「反」</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">DUV 靠 20–30 片透镜堆出 NA；EUV 靠 6 面非球面镜，每面都要原子级平整</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="380" cy="820" rx="280" ry="22" fill="#1b2434" opacity=".16" filter="url(#f7-blur)"/>
+  <ellipse cx="1040" cy="820" rx="330" ry="24" fill="#1b2434" opacity=".22" filter="url(#f7-blur)"/>
+
+  <!-- ================= 左：DUV 折射镜筒 ================= -->
+  <g filter="url(#f7-sh)">
+    <!-- 掩模台（顶） -->
+    <rect x="270" y="106" width="220" height="16" rx="3" fill="url(#f7-flange)" stroke="#4a586b"/>
+    <rect x="310" y="118" width="140" height="10" fill="#dfe9f3" stroke="#5b8fc0"/>
+    <path d="M528,118 L452,130" stroke="#5b8fc0" stroke-width="1.2" fill="none"/>
+  <text x="534" y="116" font-size="12.5" font-weight="700" fill="#3b6ea5">掩模（透射）</text>
+
+    <!-- 镜筒（圆柱透视：4 段） -->
+    <path d="M240,130 L520,130 L490,560 L270,560 Z" fill="url(#f7-barrel)" stroke="#4a586b" stroke-width="2"/>
+    <!-- 镜筒上下环 -->
+    <rect x="232" y="124" width="296" height="14" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+    <rect x="262" y="554" width="236" height="14" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+    <!-- 中段抱箍 -->
+    <rect x="246" y="324" width="268" height="18" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+  </g>
+  <!-- 螺栓 -->
+  <g fill="#f4f8fc" stroke="#4a586b">
+    <circle cx="248" cy="133" r="3"/><circle cx="288" cy="133" r="3"/><circle cx="328" cy="133" r="3"/>
+    <circle cx="368" cy="133" r="3"/><circle cx="408" cy="133" r="3"/><circle cx="448" cy="133" r="3"/>
+    <circle cx="488" cy="133" r="3"/><circle cx="512" cy="133" r="3"/>
+  </g>
+
+  <!-- 透镜组（双凸，带高光） -->
+  <g>
+    <path d="M258,176 Q380,152 502,176 Q380,200 258,176 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M264,224 Q380,202 496,224 Q380,248 264,224 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M272,272 Q380,251 488,272 Q380,294 272,272 Z" fill="url(#f7-glass2)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M280,320 Q380,301 480,320 Q380,340 280,320 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M286,380 Q380,361 474,380 Q380,399 286,380 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M292,428 Q380,410 468,428 Q380,446 292,428 Z" fill="url(#f7-glass2)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M298,476 Q380,460 462,476 Q380,492 298,476 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M304,522 Q380,508 456,522 Q380,536 304,522 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+  </g>
+  <!-- 镜片高光 -->
+  <g fill="#ffffff" opacity=".65">
+    <ellipse cx="326" cy="172" rx="22" ry="4"/><ellipse cx="330" cy="220" rx="20" ry="4"/>
+    <ellipse cx="336" cy="268" rx="18" ry="3.6"/><ellipse cx="342" cy="316" rx="17" ry="3.4"/>
+    <ellipse cx="346" cy="376" rx="16" ry="3.2"/><ellipse cx="350" cy="424" rx="15" ry="3"/>
+  </g>
+  <!-- 光圈 -->
+  <g stroke="#2f3b4d" stroke-width="5" stroke-linecap="round">
+    <line x1="300" y1="356" x2="336" y2="356"/><line x1="424" y1="356" x2="460" y2="356"/>
+  </g>
+  <text x="480" y="360" font-size="11" fill="#3d4b5e">光圈</text>
+
+  <!-- 水层 + 硅片 -->
+  <g filter="url(#f7-sh2)">
+    <rect x="288" y="568" width="184" height="10" fill="url(#f7-water)" opacity=".92"/>
+    <rect x="262" y="578" width="236" height="22" rx="4" fill="#b9c8d9" stroke="#5d7188"/>
+    <ellipse cx="380" cy="578" rx="118" ry="12" fill="#aebdd0" stroke="#5d7188"/>
+    <ellipse cx="380" cy="576" rx="100" ry="9" fill="#dbe5f0" opacity=".65"/>
+  </g>
+  <text x="380" y="624" text-anchor="middle" font-size="12.5" fill="#4a5a70">硅片</text>
+  <text x="380" y="646" text-anchor="middle" font-size="11" fill="#3b6ea5">末片到硅片约 1 mm（浸没水）</text>
+
+  <!-- 左侧指标 -->
+  <g>
+    <rect x="52" y="190" width="152" height="212" rx="10" fill="#ffffff" stroke="#dbe6f0" filter="url(#f7-sh2)"/>
+    <text x="68" y="216" font-size="12" font-weight="800" fill="#2d3a4d">DUV 指标</text>
+    <g font-size="11.5" fill="#5b6b80">
+      <text x="68" y="244">NA</text><text x="68" y="260" font-weight="800" fill="#3b6ea5">1.35</text>
+      <text x="68" y="288">波前 RMS</text><text x="68" y="304" font-weight="800">&lt; 1 nm</text>
+      <text x="68" y="332">透过率</text><text x="68" y="348" font-weight="800">~30%</text>
+      <text x="68" y="376">畸变</text><text x="68" y="392" font-weight="800">&lt; 1 nm</text>
+    </g>
+  </g>
+  <text x="380" y="672" text-anchor="middle" font-size="11" fill="#9aa6b6">示意图 · 实际 20–30 片</text>
+
+  <!-- ================= 右：EUV 反射腔 ================= -->
+  <g filter="url(#f7-sh)">
+    <rect x="760" y="110" width="660" height="540" rx="16" fill="url(#f7-cavEdge)" stroke="#1b212b" stroke-width="2.5"/>
+    <rect x="776" y="126" width="628" height="508" rx="8" fill="url(#f7-cav)" stroke="#05070b" stroke-width="2"/>
+  </g>
+  <!-- 真空标注 -->
+  <text x="1408" y="142" text-anchor="end" font-size="11" fill="#7a8797">真空</text>
+
+  <!-- 掩模（斜置反射式） -->
+  <g transform="rotate(-7 1080 190)">
+    <rect x="980" y="184" width="200" height="14" fill="#2b3340" stroke="#e2b04a" stroke-width="2"/>
+    <g fill="#f0c860">
+      <rect x="1002" y="187" width="16" height="8"/><rect x="1036" y="187" width="22" height="8"/>
+      <rect x="1076" y="187" width="16" height="8"/><rect x="1110" y="187" width="22" height="8"/>
+      <rect x="1150" y="187" width="14" height="8"/>
+    </g>
+  </g>
+  <text x="1080" y="170" text-anchor="middle" font-size="12" fill="#e6d4ff">反射式掩模（6° 斜入射）</text>
+
+  <!-- 六面镜：弯月形（照真实 POB：镜面是曲率很大的凹面块） -->
+  <g filter="url(#f7-sh2)">
+    <!-- 镜面本体（凹面朝光路） -->
+    <g stroke="#c9d6e5" stroke-width="1.6">
+      <path d="M878,262 Q932,300 962,352 L986,338 Q958,288 902,248 Z" fill="url(#f7-mirror)"/>
+      <path d="M1128,242 Q1186,246 1236,296 L1224,320 Q1178,274 1122,266 Z" fill="url(#f7-mirror)"/>
+      <path d="M1238,366 Q1290,420 1284,496 L1256,492 Q1258,430 1216,384 Z" fill="url(#f7-mirror)"/>
+      <path d="M1246,560 Q1200,618 1132,632 L1128,604 Q1186,592 1222,548 Z" fill="url(#f7-mirror)"/>
+      <path d="M1052,604 Q992,596 946,548 L966,528 Q1008,570 1058,578 Z" fill="url(#f7-mirror)"/>
+      <path d="M884,500 Q866,440 892,380 L918,390 Q896,442 912,490 Z" fill="url(#f7-mirror)"/>
+    </g>
+    <!-- 镜面高光（沿弯曲方向） -->
+    <g stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".85">
+      <path d="M898,270 Q944,304 970,346"/>
+      <path d="M1140,252 Q1192,258 1232,298"/>
+      <path d="M1248,382 Q1284,430 1278,486"/>
+      <path d="M1240,566 Q1196,610 1140,622"/>
+      <path d="M1040,596 Q994,588 954,550"/>
+      <path d="M892,492 Q878,442 896,392"/>
+    </g>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#c9b6e4">
+    <text x="872" y="256">M1</text><text x="1246" y="284">M2</text>
+    <text x="1292" y="372">M3</text><text x="1246" y="640">M4</text>
+    <text x="1040" y="622">M5</text><text x="862" y="392">M6</text>
+  </g>
+
+  <!-- 光路：掩模 → M1 → M2 → M3 → M4 → M5 → M6 → 硅片 -->
+  <path d="M1092,200 L946,304 L1170,288 L1258,432 L1158,596 L982,552 L902,432 L1240,730"
+        fill="none" stroke="url(#f7-ray)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1092,200 L946,304 L1170,288 L1258,432 L1158,596 L982,552 L902,432 L1240,730"
+        fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".55"/>
+
+  <!-- 关键数字 -->
+  <text x="792" y="214" font-size="13" font-weight="800" fill="#f0a080">单镜 70%　→　0.7¹¹ ≈ 2%</text>
+
+  <!-- 硅片（腔外底部，接出射光） -->
+  <g filter="url(#f7-sh2)">
+    <ellipse cx="1240" cy="742" rx="110" ry="15" fill="#b9c8d9" stroke="#5d7188"/>
+    <ellipse cx="1240" cy="738" rx="96" ry="12" fill="#dbe5f0"/>
+  </g>
+  <circle cx="1240" cy="736" r="30" fill="url(#f7-focus)"/>
+  <text x="1420" y="800" text-anchor="end" font-size="12.5" fill="#4a5a70">硅片（接出射光）</text>
+
+  <!-- 图例 -->
+  <g font-size="11.5" fill="#4a5a70">
+    <line x1="760" y1="700" x2="798" y2="700" stroke="#93a7bd" stroke-width="10" stroke-linecap="round"/>
+    <text x="808" y="704">镜面（Mo/Si 多层膜）</text>
+    <line x1="760" y1="728" x2="798" y2="728" stroke="#5fb0c0" stroke-width="3" stroke-linecap="round"/>
+    <text x="808" y="732">镜背主动冷却</text>
+  </g>
+
+  <!-- 关键数字 -->
+  <g>
+    
+  </g>
+  <text x="792" y="212" font-size="13" font-weight="800" fill="#f0a080">单镜 70%　→　0.7¹¹ ≈ 2%</text>
+
+  <!-- 底部对比条 -->
+  <g filter="url(#f7-sh2)">
+    <rect x="40" y="828" width="1380" height="52" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="858" font-size="12.5" fill="#4a5262">DUV：光穿玻璃逐片折射 → 堆透镜做大 NA，镜筒恒温 ±0.01 ℃；　　EUV：每面只折几度 → 必须非球面，镜背通冷却液，整机 mK 级温控。</text>
+</svg>

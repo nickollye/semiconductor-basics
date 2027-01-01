@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 磨前 -->
+    <g transform="translate(60,40)">
+      <text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">CMP 前</text>
+      <text x="140" y="20" text-anchor="middle" font-size="11" fill="#b3261e">起伏 200 nm，超出焦深</text>
+      <rect x="20" y="150" width="240" height="60" fill="#8a8a9e"/>
+      <!-- 起伏的铜 -->
+      <path d="M20,150 L50,150 L50,120 L110,120 L110,150 L150,150 L150,130 L210,130 L210,150 L260,150 L260,150 L20,150 Z"
+        fill="#d4823a"/>
+      <!-- 焦平面 -->
+      <line x1="10" y1="130" x2="270" y2="130" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="140" y="112" text-anchor="middle" font-size="10" fill="#b3261e">焦平面</text>
+      <text x="140" y="234" text-anchor="middle" font-size="11" fill="#b3261e">有的清楚有的糊</text>
+    </g>
+
+    <!-- 磨头 -->
+    <g transform="translate(390,40)">
+      <ellipse cx="50" cy="70" rx="38" ry="14" fill="#4a5563"/>
+      <rect x="12" y="70" width="76" height="30" fill="#4a5563"/>
+      <text x="50" y="90" text-anchor="middle" font-size="11" fill="#fff">磨头</text>
+      <path d="M50,34 L50,56" stroke="#1f4e8c" stroke-width="2.6"/>
+      <path d="M50,56 L44,46 L56,46 Z" fill="#1f4e8c"/>
+      <text x="50" y="130" text-anchor="middle" font-size="10" fill="#4a5563">浆料：</text>
+      <text x="50" y="148" text-anchor="middle" font-size="10" fill="#7a8797">纳米磨粒</text>
+      <text x="50" y="166" text-anchor="middle" font-size="10" fill="#7a8797">+ 化学腐蚀</text>
+    </g>
+
+    <!-- 磨后 -->
+    <g transform="translate(560,40)">
+      <text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">CMP 后</text>
+      <text x="140" y="20" text-anchor="middle" font-size="11" fill="#0f766e">起伏 &lt; 30 nm，重新对焦</text>
+      <rect x="20" y="150" width="240" height="60" fill="#8a8a9e"/>
+      <rect x="20" y="120" width="240" height="30" fill="#d4823a"/>
+      <line x1="10" y1="120" x2="270" y2="120" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="140" y="112" text-anchor="middle" font-size="10" fill="#0f766e">新焦平面</text>
+      <text x="140" y="234" text-anchor="middle" font-size="11" fill="#0f766e">全片清晰</text>
+    </g>
+  </g>
+</svg>

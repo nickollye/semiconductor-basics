@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 坐标轴 -->
+    <line x1="90" y1="310" x2="640" y2="310" stroke="#7a8797" stroke-width="2"/>
+    <line x1="90" y1="310" x2="90" y2="40" stroke="#7a8797" stroke-width="2"/>
+    <text x="650" y="316" font-size="13" fill="#4a5563">V_CE</text>
+    <text x="80" y="34" text-anchor="end" font-size="13" fill="#4a5563">I_C</text>
+
+    <!-- 四条 I_B 曲线 -->
+    <g fill="none" stroke="#1f4e8c" stroke-width="2.4">
+      <path d="M90,280 Q130,250 200,244 L600,238"/>
+      <path d="M90,240 Q130,205 200,198 L600,190"/>
+      <path d="M90,196 Q130,158 200,150 L600,140"/>
+      <path d="M90,148 Q130,108 200,100 L600,88"/>
+      <path d="M90,96 Q130,54 200,46 L600,34"/>
+    </g>
+
+    <!-- 饱和区阴影 -->
+    <rect x="90" y="40" width="70" height="270" fill="#b3261e" opacity="0.07"/>
+    <text x="125" y="330" text-anchor="middle" font-size="12" fill="#b3261e">饱和区</text>
+
+    <!-- 放大区标注 -->
+    <text x="380" y="330" text-anchor="middle" font-size="12" fill="#0f766e">放大区（曲线近似水平）</text>
+
+    <!-- I_B 标注 -->
+    <text x="616" y="242" font-size="11" fill="#1f4e8c">I_B1</text>
+    <text x="616" y="194" font-size="11" fill="#1f4e8c">I_B2</text>
+    <text x="616" y="144" font-size="11" fill="#1f4e8c">I_B3</text>
+    <text x="616" y="92" font-size="11" fill="#1f4e8c">I_B4</text>
+
+    <!-- 上翘说明 -->
+    <path d="M420,140 L560,134" stroke="#9a6a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="480" y="126" text-anchor="middle" font-size="11" fill="#9a6a00">微微上翘 = 厄利效应</text>
+
+    <!-- 截止 -->
+    <text x="380" y="352" text-anchor="middle" font-size="11" fill="#7a8797">
+      最下面那条：V_BE &lt; 0.6 V，只有漏电流
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 四个小图 -->
+    <g transform="translate(40,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 刻孔</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#f4f6f9"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#7a8797">停在硅化物上</text>
+    </g>
+
+    <g transform="translate(240,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">② 铺阻挡层</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#f4f6f9"/>
+      <path d="M60,30 L60,100 M84,30 L84,100 M60,100 L84,100"
+        stroke="#7a4a00" stroke-width="2.4" fill="none"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#7a4a00">Ti/TiN 5nm</text>
+    </g>
+
+    <g transform="translate(440,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6a00">③ 填钨</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#9aa5b8"/>
+      <!-- 溢出 -->
+      <rect x="10" y="24" width="150" height="8" fill="#9aa5b8" opacity="0.9"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#4a5563">CVD 钨，溢出孔口</text>
+    </g>
+
+    <g transform="translate(640,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">④ CMP</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#9aa5b8"/>
+      <line x1="6" y1="30" x2="164" y2="30" stroke="#0f766e" stroke-width="2.4"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#0f766e">磨平，只留孔里</text>
+    </g>
+  </g>
+</svg>

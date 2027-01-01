@@ -1,0 +1,3752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光刻：把图形印进硅里</title>
+<style>
+  :root{
+    --ink:#1a1f26; --ink2:#4a5262; --ink3:#7a8797;
+    --bg:#fbfcfe; --card:#fff; --line:#e3e9f2;
+    --acc:#b8752c; --acc2:#d8a060; --acc3:#f0c080;
+    --teal:#0f766e; --teal2:#5f9aa5; --teal3:#8fc4cc;
+    --si:#5a6478; --o:#3b6ea5; --uv:#6b5b95; --uv2:#9b8ac4;
+    --bad:#a85c55; --ok:#5f8f6a; --warn:#c08a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#f7f5fc 100%)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--uv);
+    text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.22;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:19px;color:var(--ink2);max-width:780px;margin:0}
+  .meta{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  nav.toc{margin:56px 0;padding:28px 32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px}
+  nav.toc h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  nav.toc li{margin:7px 0;font-size:15px}
+  nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  section{margin:76px 0}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800;
+    display:flex;align-items:baseline;gap:14px}
+  h2 .no{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:.1em;
+    padding:3px 10px;border:1.5px solid var(--acc2);border-radius:999px;flex:none}
+  .sub{color:var(--ink2);font-size:17px;margin:0 0 30px;max-width:830px}
+
+  h3{font-size:21px;margin:40px 0 14px;font-weight:700}
+  h3 .en{font-size:14px;color:var(--ink3);font-weight:400;margin-left:8px;font-family:Consolas,monospace}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:980px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  figure{margin:38px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:24px 24px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:14px;font-size:14px;color:var(--ink3);line-height:1.7}
+  figcaption b{color:var(--acc);font-weight:700}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 26px;margin:26px 0}
+  .box.key{border-left:3px solid var(--acc2);background:linear-gradient(90deg,#fffdf8,#fff)}
+  .box.warn{border-left:3px solid var(--warn);background:#fffdf6}
+  .box.bad{border-left:3px solid var(--bad);background:#fdf7f6}
+  .box h4{margin:0 0 10px;font-size:17px;font-weight:700}
+  .box p:last-child{margin-bottom:0}
+
+  .formula{background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:20px 24px;margin:22px 0;font-family:"Cambria Math",Georgia,serif;
+    font-size:19px;text-align:center;line-height:2.1}
+  .formula .note{display:block;font-family:inherit;font-size:14px;
+    color:var(--ink3);margin-top:10px;text-align:left}
+
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f9fd;font-weight:700;color:var(--ink2);font-size:14px}
+  td b{color:var(--acc);font-weight:700}
+  tbody tr:hover{background:#fafcfe}
+  .tbl-sm{font-size:14px}
+
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:5px;
+    background:#f0f4f9;color:var(--ink2);margin-right:6px;font-family:Consolas,monospace}
+  .tag.g{background:#eef7f1;color:var(--ok)}
+  .tag.r{background:#fbf0ef;color:var(--bad)}
+
+  ul{padding-left:22px}
+  li{margin:7px 0}
+
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;overflow:hidden;margin:24px 0}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{padding:15px 22px;cursor:pointer;font-weight:600;font-size:15px;
+    list-style:none;position:relative;padding-right:44px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:after{content:"+";position:absolute;right:22px;top:14px;
+    color:var(--acc);font-size:19px;font-weight:400}
+  .qa details[open] summary:after{content:"−"}
+  .qa details[open] summary{background:#fafcfe}
+  .qa .ans{padding:0 22px 18px;color:var(--ink2);font-size:15px}
+
+  .shots{counter-reset:s}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:16px 20px;margin:12px 0;display:grid;
+    grid-template-columns:56px 1fr;gap:16px;align-items:start}
+  .shot .n{font-family:Consolas,monospace;font-size:13px;color:var(--acc);
+    font-weight:700;padding-top:2px}
+  .shot .t{font-weight:700;margin-bottom:4px}
+  .shot .d{font-size:14px;color:var(--ink2);line-height:1.7}
+  .shot .d em{font-style:normal;color:var(--teal);font-size:13px}
+
+  footer{margin-top:100px;padding:48px 0 64px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--ink3)}
+  footer a{color:var(--ink2)}
+  section a{color:var(--uv);text-decoration:none;border-bottom:1px solid #cbbfe0}
+  section a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  @media(max-width:720px){
+    .wrap{padding:0 22px} h1{font-size:36px} h2{font-size:25px}
+    header{padding:56px 0 40px} nav.toc ol{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">半导体基础 · 第 10 章</div>
+    <h1>光刻：把图形<br><em>印进硅里</em></h1>
+    <p class="lede">
+      前面九章都在讲材料怎么长、怎么改。这一章开始「画图」。
+      所有「几纳米工艺」的说法，本质都是同一句话：<b>光刻能画多细</b>。
+      而这一步的机器，是人类造过最精密的量产设备——一台里塞着光源、镜子、
+      水、真空和一整套纳米级定位系统。
+    </p>
+    <div class="meta">
+      <span><b>上一章</b> 09 氧化</span>
+      <span><b>下一章</b> 11 刻蚀</span>
+      <span><b>核心公式</b> HP = k₁·λ / NA</span>
+      <span><b>编号说明</b> 即 07 章分章表里的 7.2</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">为什么光刻决定一切</a></li>
+    <li><a href="#s2">五步循环：只有一步叫光刻</a></li>
+    <li><a href="#s3">机理：瑞利判据的三根杠杆</a></li>
+    <li><a href="#eq">设备总览：Track 与 Scanner 是一条线</a></li>
+    <li><a href="#src">光源：从汞灯到锡等离子体</a></li>
+    <li><a href="#mask">照明与掩模：光的形状是被设计的</a></li>
+    <li><a href="#lens">投影物镜：29 片透镜与 11 面镜子</a></li>
+    <li><a href="#stage">浸没与工件台：水里对到 0.25 纳米</a></li>
+    <li><a href="#par">参数：四个旋钮，一个窗口</a></li>
+    <li><a href="#res">分辨率增强：不换机器也能画更细</a></li>
+    <li><a href="#pr">光刻胶：化学放大与随机效应</a></li>
+    <li><a href="#def">缺陷：光刻坏在哪一步</a></li>
+    <li><a href="#met">量测：怎么知道印对了</a></li>
+    <li><a href="#s8">速记与自测</a></li>
+    <li><a href="#s9">视频分镜</a></li>
+    <li><a href="#lib">素材库：图与动画</a></li>
+    <li><a href="#s10">参考资料</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="no">01</span>为什么光刻决定一切</h2>
+  <p class="sub">芯片上所有的「几纳米」，都是光刻画出来的。画不出来，后面的刻蚀、注入、沉积全都没有意义。</p>
+
+  <p>09 章结束时，硅片上有一层玻璃（SiO₂）。这层玻璃现在是<b>整片完整的</b>，
+  没有任何图形。要变成电路，必须先在上面「画出」图形——这就是光刻。</p>
+
+  <p>光刻做的事只有一件：<b>把掩模上的图形，缩小 4 倍，投影到光刻胶上</b>。
+  胶被光照到的地方性质变了，显影时溶掉（或留下），于是玻璃上面出现了一层
+  「胶做的模子」。接下来刻蚀（11 章）照着这个模子往下挖，图形才真正进入材料。</p>
+
+  <div class="box key">
+    <h4>一句话定位</h4>
+    <p>光刻是<b>图形的来源</b>，刻蚀和注入是<b>图形的执行</b>。
+    光刻决定「能画多细」，刻蚀决定「能挖多直」——两个上限相乘，才是工艺节点的真实能力。</p>
+  </div>
+
+  <h3>它凭什么排在成本第一位</h3>
+
+  <p>一条 12 英寸产线，设备投资里光刻机占 <b>25–35%</b>；先进逻辑厂更高。
+  一台 EUV 机台 1.8 亿美元起步，High-NA 超过 3.5 亿欧元。
+  而它贵的原因不是「精密」，是<b>它同时把三件事做到了极限</b>：</p>
+
+  <div class="grid g3">
+    <div class="box">
+      <h4>① 光学极限</h4>
+      <p>要在硅片上分辨 13 nm 的线，靠 13.5 nm 波长的光。
+      镜面粗糙度不能超过 0.3 nm——差不多是「一个足球场高低差不超过一根头发」。</p>
+    </div>
+    <div class="box">
+      <h4>② 定位极限</h4>
+      <p>晶圆台以 0.5 m/s 扫描，同时要把位置控到 <b>0.25 nm</b>（四分之一个纳米），
+      每秒检查校正 2 万次，传感器精度约 <b>60 pm</b>（比一个硅原子还小）。</p>
+    </div>
+    <div class="box">
+      <h4>③ 能量极限</h4>
+      <p>EUV 光路 11 次反射，每次只剩 70%，最后到硅片约 <b>2%</b>。
+      为了让剩下的 2% 够用，光源端要打出 500 W 的等离子体。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1200 624" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g1-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g1-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g1-hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf6ff"/><stop offset="100%" stop-color="#e3d5f7"/>
+    </linearGradient>
+    <linearGradient id="g1-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a6fb0" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#8a6fb0" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="g1-sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="g1-sh2" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#4a2f86" flood-opacity=".28"/>
+    </filter>
+    <marker id="g1-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa6b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="620" fill="url(#g1-bg)"/>
+
+  <text x="40" y="50" font-size="26" font-weight="800" fill="#1f2937">前道五步循环 —— 光刻是每一次循环的起点</text>
+  <text x="40" y="76" font-size="13" fill="#6b7a8d">单晶硅进线，一层层往上长：氧化 → 光刻 → 刻蚀 → 掺杂 → 退火</text>
+
+  <!-- 五张卡（等距厚度） -->
+  <!-- 氧化 -->
+  <g filter="url(#g1-sh)">
+    <path d="M52,140 L212,140 L212,252 L52,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M52,252 L212,252 L212,262 L52,262 Z" fill="#c9d6e5"/>
+    <path d="M212,140 L222,132 L222,244 L212,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="132" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">氧化</text>
+  <text x="132" y="206" text-anchor="middle" font-size="11" fill="#7a8797">生长 SiO₂</text>
+  <text x="132" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">09 章</text>
+
+  <!-- 光刻（高亮） -->
+  <g filter="url(#g1-sh2)">
+    <path d="M256,128 L428,128 L428,258 L256,258 Z" fill="url(#g1-hi)" stroke="#6b5b95" stroke-width="2.4"/>
+    <path d="M256,258 L428,258 L428,270 L256,270 Z" fill="#b9a6dd" stroke="#6b5b95"/>
+    <path d="M428,128 L440,118 L440,248 L428,258 Z" fill="#9b86c8" stroke="#6b5b95"/>
+  </g>
+  <text x="342" y="178" text-anchor="middle" font-size="24" font-weight="800" fill="#3f2f73">光刻</text>
+  <text x="342" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3f9a">画图 · 本章</text>
+  <text x="342" y="226" text-anchor="middle" font-size="10" fill="#7b6a9b">决定能画多细</text>
+  <path d="M342,238 l-6,9 l12,0 z" fill="#6b5b95"/>
+
+  <!-- 刻蚀 -->
+  <g filter="url(#g1-sh)">
+    <path d="M472,140 L632,140 L632,252 L472,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M472,252 L632,252 L632,262 L472,262 Z" fill="#c9d6e5"/>
+    <path d="M632,140 L642,132 L642,244 L632,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="552" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">刻蚀</text>
+  <text x="552" y="206" text-anchor="middle" font-size="11" fill="#7a8797">挖掉不要的</text>
+  <text x="552" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">11 章</text>
+
+  <!-- 掺杂 -->
+  <g filter="url(#g1-sh)">
+    <path d="M666,140 L826,140 L826,252 L666,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M666,252 L826,252 L826,262 L666,262 Z" fill="#c9d6e5"/>
+    <path d="M826,140 L836,132 L836,244 L826,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="746" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">掺杂</text>
+  <text x="746" y="206" text-anchor="middle" font-size="11" fill="#7a8797">加料改导电</text>
+  <text x="746" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">12 章</text>
+
+  <!-- 退火 -->
+  <g filter="url(#g1-sh)">
+    <path d="M860,140 L1020,140 L1020,252 L860,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M860,252 L1020,252 L1020,262 L860,262 Z" fill="#c9d6e5"/>
+    <path d="M1020,140 L1030,132 L1030,244 L1020,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="940" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">退火</text>
+  <text x="940" y="206" text-anchor="middle" font-size="11" fill="#7a8797">激活/修复</text>
+  <text x="940" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">13 章</text>
+
+  <!-- 箭头 -->
+  <g stroke="#9aa6b8" stroke-width="2.4" marker-end="url(#g1-ar)" fill="none">
+    <path d="M216,196 L250,196"/><path d="M436,196 L468,196"/>
+    <path d="M642,196 L662,196"/><path d="M836,196 L856,196"/>
+  </g>
+
+  <!-- 回环 -->
+  <g fill="none" stroke="#b8752c" stroke-width="2.6" stroke-dasharray="9 6" opacity=".9">
+    <path d="M1020,290 L1020,356 L132,356 L132,290" marker-end="url(#g1-ar)"/>
+  </g>
+  <rect x="386" y="338" width="336" height="36" rx="18" fill="#fffdf8" stroke="#e6cfae"/>
+  <text x="554" y="361" text-anchor="middle" font-size="13" fill="#b8752c">一层做完 → 回到氧化 → 再来一遍</text>
+
+  <!-- 底部数据卡 -->
+  <g filter="url(#g1-sh)">
+    <rect x="40" y="408" width="560" height="184" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="620" y="408" width="540" height="184" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="66" y="444" font-size="14" font-weight="800" fill="#2d3a4d">一层 = 一次循环</text>
+  <g font-size="12.5" fill="#3d4b5e">
+    <text x="66" y="474">先进逻辑芯片：金属层 + 接触层约 <tspan font-weight="800" fill="#b8752c">15 层</tspan></text>
+    <text x="66" y="500">每层至少一次光刻；多重曝光拆分后</text>
+    <text x="66" y="526">全片光刻次数 <tspan font-weight="800" fill="#b8752c">80 次以上</tspan></text>
+    <text x="66" y="556" fill="#7a8797">所以光刻是产线上最贵、最慢、最卡脖子的一步</text>
+  </g>
+
+  <!-- 右侧阶梯 -->
+  <text x="648" y="444" font-size="14" font-weight="800" fill="#2d3a4d">每一层都长这样</text>
+  <g>
+    <!-- 层叠图 -->
+    <g transform="translate(660,470) scale(0.94)">
+      <path d="M0,40 L150,20 L300,40 L150,60 Z" fill="#cdd9e8" stroke="#8b9bb0"/>
+      <path d="M0,40 L150,60 L150,74 L0,54 Z" fill="#a9b8ca"/>
+      <path d="M150,60 L300,40 L300,54 L150,74 Z" fill="#8f9fb4"/>
+      <path d="M0,22 L150,2 L300,22 L150,42 Z" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <path d="M0,22 L150,42 L150,50 L0,30 Z" fill="#b7c5d6"/>
+      <path d="M150,42 L300,22 L300,30 L150,50 Z" fill="#9fb0c5"/>
+      <!-- 高亮层 -->
+      <path d="M0,4 L150,-16 L300,4 L150,24 Z" fill="#e3d5f7" stroke="#6b5b95" stroke-width="1.6"/>
+      <path d="M0,4 L150,24 L150,30 L0,10 Z" fill="#b9a6dd"/>
+      <path d="M150,24 L300,4 L300,10 L150,30 Z" fill="#9b86c8"/>
+      <text x="362" y="4" font-size="11" fill="#5a3f9a" font-weight="700">← 这一层（光刻）</text>
+    </g>
+  </g>
+  <g font-size="11" fill="#7a8797">
+    <text x="660" y="556">· 上面的每层都要重新对准、重新曝光</text>
+    <text x="660" y="576">· 层数越多，累计套刻误差越难控</text>
+  </g>
+</svg>
+    <figcaption><b>图 1</b> 前道五步循环。光刻不是一道工序，是<b>每一层都要重来一遍</b>的环节；
+    先进芯片全片要光刻 80 次以上。它的能力上限，就是整个节点的能力上限。</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <h4>口径提醒：「7 nm 工艺」不是「线宽 7 nm」</h4>
+    <p>节点名（7 nm / 5 nm / 3 nm）是<b>营销口径</b>，不等于任何一根线的实际宽度。
+    真正能查的是三个数：<b>栅长</b>（约 20–54 nm）、<b>金属间距</b>（7 nm 节点约 40 nm）、
+    <b>接触孔直径</b>。本章所有「分辨率」都指<b>半间距 HP</b>（相邻两条线的中心距的一半），
+    这是光刻界唯一通用的尺子。</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="no">02</span>五步循环：只有一步叫光刻</h2>
+  <p class="sub">涂胶、前烘、曝光、后烘、显影。五步里真正属于「光刻」的，只有第三步。</p>
+
+  <p>「光刻」这个词容易误解成「把图案刻上去」。它其实一个字都不刻——它只做一件事：
+  <b>让光穿过掩模，在胶上留下一个看不见的图形</b>。这个图形叫<b>潜像</b>（latent image）。
+  真正动材料的是刻蚀（11 章）。</p>
+
+  <p>五步里，只有第③步在写这个潜像。另外四步干两件事：<b>把胶备成一张能写字的「纸」，再把写下的「字」显出来</b>。</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>①②：备纸</h4>
+      <p>涂胶把胶铺成均匀薄膜；前烘把溶剂赶走，让膜定形、贴牢。
+      膜厚决定「纸有多厚」——厚了写不细，薄了挡不住刻蚀。</p>
+    </div>
+    <div class="box">
+      <h4>④⑤：显字</h4>
+      <p>后烘让曝光产生的化学变化走完；显影把「照过」和「没照过」的部分分开，图形才出现。
+      <b>显影之前，图形在片子上是看不见的。</b></p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g2-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#e3eaf3"/>
+      <stop offset="70%" stop-color="#b9c6d6"/><stop offset="100%" stop-color="#8d9cb0"/>
+    </linearGradient>
+    <linearGradient id="g2-steelSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aab7c8"/><stop offset="100%" stop-color="#6f7f93"/>
+    </linearGradient>
+    <linearGradient id="g2-disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/><stop offset="45%" stop-color="#cfdbe9"/>
+      <stop offset="60%" stop-color="#aab9cd"/><stop offset="100%" stop-color="#dbe5f0"/>
+    </linearGradient>
+    <linearGradient id="g2-wafer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8eef6"/><stop offset="35%" stop-color="#aebdd0"/>
+      <stop offset="55%" stop-color="#d9e3ef"/><stop offset="100%" stop-color="#7f8fa4"/>
+    </linearGradient>
+    <linearGradient id="g2-resist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="45%" stop-color="#eabf63"/>
+      <stop offset="100%" stop-color="#c69335"/>
+    </linearGradient>
+    <linearGradient id="g2-resistSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8a94a"/><stop offset="100%" stop-color="#a97c28"/>
+    </linearGradient>
+    <linearGradient id="g2-hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ff8a4a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g2-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d9ff" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#a678e8" stop-opacity=".72"/>
+      <stop offset="100%" stop-color="#7b4fc4" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="g2-dev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f5fc"/><stop offset="100%" stop-color="#8fc7e6"/>
+    </linearGradient>
+    <linearGradient id="g2-mask" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f9fc"/><stop offset="100%" stop-color="#b9cade"/>
+    </linearGradient>
+    <filter id="g2-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="g2-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="g2-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="url(#g2-bg)"/>
+
+  <text x="40" y="50" font-size="26" font-weight="800" fill="#1f2937">一遍光刻，五步——只有第 ③ 步叫「光刻」</text>
+  <text x="40" y="76" font-size="13" fill="#6b7a8d">涂胶 · 前烘 · 曝光 · 后烘 · 显影：备纸 → 写 → 显字</text>
+
+  <!-- ================= ① 涂胶 ================= -->
+  <g>
+    <rect x="24" y="100" width="246" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="52" cy="128" r="15" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="52" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">1</text>
+    <text x="76" y="134" font-size="15.5" font-weight="700" fill="#2d3a4d">涂胶</text>
+    <text x="76" y="150" font-size="9" fill="#9aa6b6">SPIN COAT</text>
+
+    <!-- 旋涂台 -->
+    <g filter="url(#g2-sh2)">
+      <ellipse cx="147" cy="262" rx="78" ry="30" fill="#c0cddd" stroke="#7f8fa4"/>
+      <ellipse cx="147" cy="248" rx="78" ry="30" fill="url(#g2-disc)" stroke="#8b9bb0"/>
+    </g>
+    <ellipse cx="147" cy="246" rx="54" ry="21" fill="url(#g2-resist)" stroke="#b8893a"/>
+    <ellipse cx="147" cy="241" rx="36" ry="12" fill="#fff3d0" opacity=".7"/>
+    <!-- 胶滴 -->
+    <path d="M147,178 q18,28 0,46 q-18,-18 0,-46 z" fill="#f8cc48" stroke="#b8891f" stroke-width="1.4"/>
+    <ellipse cx="141" cy="198" rx="4.5" ry="8" fill="#fff8dc" opacity=".9"/>
+    <!-- 柱 + 座 -->
+    <rect x="139" y="278" width="16" height="30" fill="url(#g2-steelSide)"/>
+    <ellipse cx="147" cy="310" rx="30" ry="10" fill="#7f8fa4"/>
+    <!-- 旋转箭头 -->
+    <path d="M206,294 q30,12 26,-28" fill="none" stroke="#7fa8d4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M232,258 l-9,7 l11,6 z" fill="#7fa8d4"/>
+
+    <text x="147" y="346" text-anchor="middle" font-size="10.5" fill="#5b6b80">旋转涂胶 · 胶液铺满甩匀</text>
+
+    <!-- 小剖面 -->
+    <g transform="translate(56,362)">
+      <text x="158" y="2" text-anchor="end" font-size="9" fill="#8a97a8">膜厚 30–100 nm</text>
+      <rect x="0" y="26" width="158" height="16" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <rect x="0" y="16" width="158" height="10" rx="2" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <line x1="118" y1="6" x2="118" y2="18" stroke="#a85c55" stroke-width="1.4"/>
+      <path d="M114,8 l4,-5 l4,5 z" fill="#a85c55"/>
+      <line x1="0" y1="26" x2="158" y2="26" stroke="#7f8fa4"/>
+    </g>
+  </g>
+
+  <!-- ================= ② 前烘 ================= -->
+  <g>
+    <rect x="282" y="100" width="246" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="310" cy="128" r="15" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="310" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">2</text>
+    <text x="334" y="134" font-size="15.5" font-weight="700" fill="#2d3a4d">前烘</text>
+    <text x="334" y="150" font-size="9" fill="#9aa6b6">SOFT BAKE · 95 ℃</text>
+
+    <!-- 热板 -->
+    <g filter="url(#g2-sh2)">
+      <path d="M308,318 L308,292 L500,292 L500,318 Z" fill="#a9b6c7" stroke="#7f8fa4"/>
+      <ellipse cx="404" cy="292" rx="84" ry="30" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <ellipse cx="404" cy="286" rx="84" ry="30" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <!-- 晶圆 -->
+    <ellipse cx="404" cy="284" rx="58" ry="20" fill="url(#g2-wafer)" stroke="#8b9bb0"/>
+    <ellipse cx="404" cy="282" rx="58" ry="20" fill="url(#g2-resist)" stroke="#b8893a" opacity=".92"/>
+    <ellipse cx="390" cy="276" rx="22" ry="7" fill="#fff3d0" opacity=".55"/>
+    <!-- 热浪 -->
+    <g stroke="#ff9a5c" stroke-width="2.4" fill="none" opacity=".85" stroke-linecap="round">
+      <path d="M352,250 q-7,-10 0,-20 q7,-9 0,-19"/>
+      <path d="M404,242 q-7,-10 0,-20 q7,-9 0,-19"/>
+      <path d="M456,250 q-7,-10 0,-20 q7,-9 0,-19"/>
+    </g>
+    <g fill="#f4a261" opacity=".65">
+      <circle cx="372" cy="198" r="3"/><circle cx="430" cy="192" r="3.4"/><circle cx="470" cy="214" r="2.6"/>
+    </g>
+
+    <text x="404" y="340" text-anchor="middle" font-size="10.5" fill="#5b6b80">热板加热 · 去溶剂、贴牢</text>
+
+    <g transform="translate(314,358)">
+      <text x="158" y="2" text-anchor="end" font-size="9" fill="#8a97a8">溶剂逸出 5–10%</text>
+      <rect x="0" y="26" width="158" height="16" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <rect x="0" y="16" width="158" height="10" rx="2" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <g stroke="#f09a5c" stroke-width="1.6" fill="none">
+        <path d="M18,14 q4,-6 9,-3"/><path d="M44,14 q4,-6 9,-3"/>
+        <path d="M70,14 q4,-6 9,-3"/><path d="M96,14 q4,-6 9,-3"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= ③ 曝光（大卡片） ================= -->
+  <g>
+    <rect x="540" y="88" width="392" height="440" rx="16" fill="#ffffff" stroke="#8a6fb0" stroke-width="1.8" filter="url(#g2-sh)"/>
+    <circle cx="570" cy="118" r="16" fill="#efe4fb" stroke="#8a6fb0"/>
+    <text x="570" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3f9a">3</text>
+    <text x="597" y="124" font-size="17" font-weight="800" fill="#3f2f73">曝光</text>
+    <text x="597" y="140" font-size="9.5" fill="#8a7aa8">EXPOSE · 光刻的本体</text>
+
+    <!-- 掩模（等距） -->
+    <g filter="url(#g2-sh2)">
+      <path d="M590,214 L690,184 L794,214 L694,244 Z" fill="url(#g2-mask)" stroke="#5b7fa6" stroke-width="1.4"/>
+      <path d="M590,214 L694,244 L694,255 L590,225 Z" fill="#9fb6cf" stroke="#5b7fa6"/>
+      <path d="M694,244 L794,214 L794,225 L694,255 Z" fill="#7f9cbf" stroke="#5b7fa6"/>
+    </g>
+    <!-- 掩模图案（开口） -->
+    <g fill="#3b6ea5" opacity=".5">
+      <path d="M626,210 L648,203 L648,218 L626,225 Z"/>
+      <path d="M672,196 L698,189 L698,204 L672,211 Z"/>
+      <path d="M716,210 L742,203 L742,218 L716,225 Z"/>
+    </g>
+    <text x="560" y="176" font-size="10.5" fill="#5b6b80">掩模（图形 4×）</text>
+    <path d="M604,170 Q600,188 598,204" fill="none" stroke="#9aa6b6" stroke-width="1"/>
+    <circle cx="598" cy="206" r="2.4" fill="#9aa6b6"/>
+
+    <!-- 光柱 -->
+    <g>
+      <path d="M626,225 L648,218 L648,302 L626,309 Z" fill="url(#g2-beam)"/>
+      <path d="M672,211 L698,204 L698,298 L672,305 Z" fill="url(#g2-beam)"/>
+      <path d="M716,225 L742,218 L742,302 L716,309 Z" fill="url(#g2-beam)"/>
+    </g>
+    <g stroke="#b893f0" stroke-width="2" opacity=".85">
+      <line x1="637" y1="222" x2="637" y2="306"/><line x1="685" y1="208" x2="685" y2="302"/>
+      <line x1="729" y1="222" x2="729" y2="306"/>
+    </g>
+
+    <!-- 硅片 + 胶（等距斜板） -->
+    <g filter="url(#g2-sh2)">
+      <path d="M580,316 L690,284 L800,316 L690,348 Z" fill="url(#g2-steel)" stroke="#7f8fa4"/>
+      <path d="M580,316 L690,348 L690,376 L580,344 Z" fill="#9fb0c6" stroke="#7f8fa4"/>
+      <path d="M690,348 L800,316 L800,344 L690,376 Z" fill="#7f92aa" stroke="#7f8fa4"/>
+      <path d="M586,312 L690,280 L794,312 L690,344 Z" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <path d="M586,312 L690,344 L690,352 L586,320 Z" fill="url(#g2-resistSide)"/>
+      <path d="M690,344 L794,312 L794,320 L690,352 Z" fill="#a97c28"/>
+    </g>
+    <!-- 潜像虚线 -->
+    <g fill="none" stroke="#5a2fb0" stroke-width="2.4" stroke-dasharray="6 4">
+      <path d="M628,306 L646,301 L646,318 L628,323 Z"/>
+      <path d="M674,305 L696,299 L696,316 L674,322 Z"/>
+      <path d="M718,306 L736,301 L736,318 L718,323 Z"/>
+    </g>
+
+    <text x="690" y="398" text-anchor="middle" font-size="10.5" fill="#5b6b80">硅片 + 光刻胶</text>
+    <text x="690" y="420" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5a3f9a">潜像：虚线圈处化学性质变了，形状没变</text>
+
+    <!-- 说明 -->
+    <rect x="560" y="438" width="352" height="72" rx="9" fill="#faf7ff" stroke="#d9c9f0"/>
+    <text x="576" y="460" font-size="10.5" fill="#4a3a6a">光照处 → 溶解度改变；但图形还看不见</text>
+    <text x="576" y="480" font-size="10.5" fill="#4a3a6a">必须等显影，潜像才变成实体图形</text>
+    <text x="576" y="500" font-size="9.5" fill="#9a8ab8">曝光只负责「写」，不负责「显」</text>
+  </g>
+
+  <!-- ================= ④ 后烘 ================= -->
+  <g>
+    <rect x="946" y="100" width="112" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="970" cy="128" r="14" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="970" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#3b6ea5">4</text>
+    <text x="966" y="158" font-size="13.5" font-weight="700" fill="#2d3a4d" text-anchor="middle">后烘</text>
+    <text x="1002" y="158" font-size="8.5" fill="#9aa6b6">PEB</text>
+
+    <g filter="url(#g2-sh2)">
+      <ellipse cx="1002" cy="262" rx="42" ry="17" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <ellipse cx="1002" cy="257" rx="42" ry="17" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <ellipse cx="1002" cy="255" rx="30" ry="12" fill="url(#g2-resist)" stroke="#b8893a"/>
+    <ellipse cx="1002" cy="228" rx="40" ry="22" fill="url(#g2-hot)" filter="url(#g2-soft)"/>
+    <g fill="#c96a4a" opacity=".85">
+      <circle cx="990" cy="250" r="2"/><circle cx="1002" cy="245" r="2"/><circle cx="1014" cy="250" r="2"/>
+      <circle cx="996" cy="260" r="2"/><circle cx="1010" cy="260" r="2"/>
+    </g>
+    <text x="1002" y="302" text-anchor="middle" font-size="9.5" fill="#5b6b80">110 ℃</text>
+    <text x="1002" y="320" text-anchor="middle" font-size="9.5" fill="#5b6b80">酸扩散</text>
+    <text x="1002" y="338" text-anchor="middle" font-size="9.5" fill="#8a7aa8">仍不可见</text>
+    <text x="1002" y="370" text-anchor="middle" font-size="9" fill="#9aa6b6">详见第 11 节</text>
+  </g>
+
+  <!-- ================= ⑤ 显影 ================= -->
+  <g>
+    <rect x="1070" y="100" width="108" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="1094" cy="128" r="14" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="1094" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#3b6ea5">5</text>
+    <text x="1124" y="134" font-size="13.5" font-weight="700" fill="#2d3a4d" text-anchor="middle">显影</text>
+    <text x="1124" y="152" font-size="8.5" fill="#9aa6b6" text-anchor="middle">DEVELOP</text>
+
+    <!-- 显影槽 -->
+    <g filter="url(#g2-sh2)">
+      <path d="M1078,226 L1170,226 L1160,296 L1088,296 Z" fill="#eef6fc" stroke="#7fb3d0" stroke-width="1.6"/>
+      <path d="M1083,244 L1165,244 L1156,292 L1092,292 Z" fill="url(#g2-dev)" opacity=".92"/>
+    </g>
+    <ellipse cx="1124" cy="264" rx="30" ry="11" fill="url(#g2-wafer)" stroke="#7fb3d0"/>
+    <g fill="#c99a3f" stroke="#a07a24">
+      <rect x="1106" y="258" width="6" height="10"/><rect x="1120" y="256" width="6" height="10"/>
+      <rect x="1134" y="258" width="6" height="10"/>
+    </g>
+    <g fill="#9fd0ec">
+      <circle cx="1096" cy="236" r="2.6"/><circle cx="1114" cy="232" r="2.2"/><circle cx="1140" cy="236" r="2.6"/>
+    </g>
+    <text x="1124" y="320" text-anchor="middle" font-size="9.5" fill="#5b6b80">该溶的溶掉</text>
+    <text x="1124" y="338" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f7f5a">图形出现</text>
+    <g transform="translate(1082,362)">
+      <rect x="0" y="20" width="88" height="13" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <g fill="url(#g2-resist)" stroke="#b8893a">
+        <rect x="8" y="11" width="10" height="9"/><rect x="30" y="11" width="10" height="9"/>
+        <rect x="52" y="11" width="10" height="9"/><rect x="74" y="11" width="10" height="9"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 底部说明 ================= -->
+  <g>
+    <rect x="24" y="536" width="1154" height="164" rx="14" fill="#ffffff" stroke="#dbe6f0" filter="url(#g2-sh2)"/>
+    <text x="52" y="572" font-size="13.5" font-weight="800" fill="#2d3a4d">五步分工：备纸 → 写 → 显字</text>
+    <g font-size="12.5" fill="#3d4b5e">
+      <text x="52" y="602"><tspan font-weight="800" fill="#3b6ea5">① ② 备纸</tspan>　把胶铺成均匀薄层，去溶剂、贴牢——这张「纸」的质量决定能写多细。</text>
+      <text x="52" y="630"><tspan font-weight="800" fill="#6b3fb8">③ 写</tspan>　光穿过掩模，在胶里写出看不见的潜像。只有这一步属于光刻本体。</text>
+      <text x="52" y="658"><tspan font-weight="800" fill="#5a8f6a">④ ⑤ 显字</tspan>　化学变化走完，显影把「照过 / 没照过」分开——图形才出现。</text>
+    </g>
+    <rect x="740" y="552" width="420" height="132" rx="10" fill="#f7fafd" stroke="#dbe6f0"/>
+    <text x="760" y="576" font-size="11" font-weight="700" fill="#2d3a4d">一句话记法</text>
+    <g font-size="11" fill="#4a5262">
+      <text x="760" y="600">曝光 = 快门　掩模 = 底片　胶 = 相纸</text>
+      <text x="760" y="622">前烘去溶剂　后烘放化学　显影出图形</text>
+      <text x="760" y="644">线宽 → 剂量 / 焦距　　k₁ → 照明形状</text>
+      <text x="760" y="666" fill="#8a7aa8">看图形要等显影：潜像 ≠ 图形</text>
+    </g>
+  </g>
+</svg>
+    <figcaption><b>图 2</b> 一遍光刻的五步，重心在第③步。掩模是底片，胶是相纸，光是快门——
+    <b>曝光只负责「写」，不负责「显」</b>。写下来的是潜像（化学差异），显出来才是图形。</figcaption>
+  </figure>
+
+  <h3>第③步里，三个量各自决定了什么</h3>
+
+  <p>光从掩模透下来（EUV 是反射下来），带着掩模上的图形信息。到胶层被吸收，把能量交给感光组分。
+  这一步是纯光学 + 光化学，也是全流程<b>唯一</b>决定「能画多细」的地方：</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>你想知道</th><th>由什么决定</th><th>在哪一节</th></tr></thead>
+    <tbody>
+      <tr><td><b>能画多细</b></td><td>波长 λ、数值孔径 NA、工艺因子 k₁</td><td>03 节</td></tr>
+      <tr><td><b>画在哪个位置</b></td><td>掩模对准 + 工件台定位（套刻）</td><td>08 节</td></tr>
+      <tr><td><b>画多重（线宽）</b></td><td>剂量、焦距、照明形状</td><td>09 节</td></tr>
+      <tr><td><b>画得准不准</b></td><td>OPC / 相移掩模 / 多重曝光</td><td>10 节</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>一句话</h4>
+    <p>光刻的本体是<b>一次投影</b>：掩模是底片，胶是相纸，光是快门。其余四步都是暗房工作。</p>
+  </div>
+
+  <h3>为什么五步必须在同一台机器里连着做</h3>
+
+  <p>因为中间任何一次「拿出来等一会儿」，都会引入变量：<b>环境里的碱性气体</b>（胺类）
+  会中和胶里的酸，让图形画不出来（这叫 T-top 缺陷）；<b>湿度</b>变化会让胶吸水；
+  <b>时间</b>长了胶里的酸会自己扩散，线宽变粗。</p>
+
+  <p>所以产线上的光刻机都是 <b>Track + Scanner 联机</b>：涂胶显影机通过接口直接对接曝光机，
+  片子从涂胶到显影全程不出洁净环境，两分钟走完。这是下一节的内容。</p>
+
+  <div class="box warn">
+    <h4>本节刻意不展开的东西</h4>
+    <p>胶的配方、光酸产生剂、PEB 的扩散长度、显影液浓度对线宽的影响——这些都在<b>第 11 节</b>。
+    放在这里会把「五步是一条线」这条主线冲散。本节只需要记住分工：<b>备纸 → 写 → 显字</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="no">03</span>机理：瑞利判据的三根杠杆</h2>
+  <p class="sub">整章只有一条公式。所有光刻技术进步，都是在拧这三个旋钮中的某一个。</p>
+
+  <div class="formula">
+    HP = k₁ · λ / NA
+    <span class="note">HP：half pitch，半间距。相邻两条线的中心距叫 pitch，pitch 的一半就是 HP。
+    光刻界说「分辨率 13 nm」指的是 HP = 13 nm，即周期 26 nm。</span>
+  </div>
+
+  <p>三个量各管一件事：</p>
+
+  <table>
+    <thead><tr><th>量</th><th>物理含义</th><th>能压到多小</th><th>代价</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>λ 波长</b></td>
+        <td>光的「笔尖粗细」。两个点靠得比 λ/2 近，衍射斑就重叠，分不开</td>
+        <td>13.5 nm（EUV）</td>
+        <td>所有材料都吸收，只能用反射镜 + 真空；光源效率极低</td>
+      </tr>
+      <tr>
+        <td><b>NA 数值孔径</b></td>
+        <td>镜头能收多大的角度锥：NA = n·sinθ。收得越斜，高频信息越多</td>
+        <td>1.35（浸没）/ 0.55（High-NA EUV）</td>
+        <td>NA 越大，焦深按 <b>1/NA²</b> 掉；镜头尺寸、成本暴涨</td>
+      </tr>
+      <tr>
+        <td><b>k₁ 工艺因子</b></td>
+        <td>不是物理常数，是「这套工艺有多拼」——照明形状、胶、OPC 的综合结果</td>
+        <td>理论下限 <b>0.25</b>，量产 0.27–0.33</td>
+        <td>越接近 0.25，工艺窗口越窄，对剂量/焦距越敏感</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 1200 440" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g3-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g3-arrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9c9f2"/><stop offset="100%" stop-color="#6b5b95"/>
+    </linearGradient>
+    <linearGradient id="g3-box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <filter id="g3-sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="g3-sh2" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#4a2f86" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="440" fill="url(#g3-bg)"/>
+
+  <text x="40" y="48" font-size="26" font-weight="800" fill="#1f2937">分辨率台阶 —— 三十年就拧三根杠杆</text>
+  <text x="40" y="76" font-size="13" fill="#6b7a8d">HP = k₁ · λ / NA：波长、数值孔径、工艺因子，三个数一起往下压</text>
+
+  <!-- 三根杠杆（概念柱） -->
+  <g>
+    <!-- λ -->
+    <g filter="url(#g3-sh)">
+      <rect x="40" y="120" width="330" height="268" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+    <text x="62" y="152" font-size="13" font-weight="800" fill="#2d3a4d">λ 波长（笔尖粗细）</text>
+    <!-- 柱子：365 → 193 → 13.5 -->
+    <g>
+      <rect x="62" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="62" y="172" width="64" height="60" fill="url(#g3-arrow)" opacity=".9"/>
+      <text x="94" y="342" text-anchor="middle" font-size="11" fill="#5b6b80">365 nm</text>
+
+      <rect x="140" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="140" y="172" width="64" height="110" fill="url(#g3-arrow)" opacity=".9"/>
+      <text x="172" y="342" text-anchor="middle" font-size="11" fill="#5b6b80">193 nm</text>
+
+      <rect x="218" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="218" y="172" width="64" height="142" fill="#6b5b95" opacity=".92"/>
+      <text x="250" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#4f3f78">13.5 nm</text>
+
+      <text x="300" y="190" font-size="11" fill="#7a8797">i-line → KrF →</text>
+      <text x="300" y="208" font-size="11" fill="#7a8797">ArF → EUV</text>
+      <text x="300" y="236" font-size="10" fill="#9aa6b6">柱越高 = 波长越短</text>
+    </g>
+    <text x="62" y="372" font-size="10.5" fill="#7a8797">365 → 193 → 13.5 nm：换一次波长，整条链重做</text>
+
+    <!-- NA -->
+    <g filter="url(#g3-sh)">
+      <rect x="392" y="120" width="330" height="268" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+    <text x="414" y="152" font-size="13" font-weight="800" fill="#2d3a4d">NA 数值孔径（收光角度）</text>
+    <g>
+      <rect x="414" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="414" y="172" width="64" height="96" fill="#5f9aa5" opacity=".9"/>
+      <text x="446" y="342" text-anchor="middle" font-size="11" fill="#5b6b80">0.93</text>
+
+      <rect x="492" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="492" y="172" width="64" height="128" fill="#5f9aa5" opacity=".9"/>
+      <text x="524" y="342" text-anchor="middle" font-size="11" fill="#5b6b80">1.35</text>
+
+      <rect x="570" y="172" width="64" height="150" fill="#e6ecf4" stroke="#8b9bb0"/>
+      <rect x="570" y="172" width="64" height="52" fill="#5f9aa5" opacity=".9"/>
+      <text x="602" y="342" text-anchor="middle" font-size="11" fill="#5b6b80">0.55</text>
+      <text x="652" y="190" font-size="11" fill="#7a8797">干式 →</text>
+      <text x="652" y="208" font-size="11" fill="#7a8797">浸没 → High-NA</text>
+    </g>
+    <text x="414" y="372" font-size="10.5" fill="#7a8797">水 n=1.44 把 NA 顶到 1.35；再高只能真空</text>
+
+    <!-- k1 -->
+    <g filter="url(#g3-sh)">
+      <rect x="744" y="120" width="330" height="268" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+    <text x="766" y="152" font-size="13" font-weight="800" fill="#2d3a4d">k₁ 工艺因子（有多拼）</text>
+    <g>
+      <!-- 刻度轴 -->
+      <rect x="780" y="200" width="262" height="22" rx="11" fill="#eef3f9" stroke="#c9d6e5"/>
+      <rect x="780" y="200" width="224" height="22" rx="11" fill="#8a6fb0" opacity=".85"/>
+      <path d="M1004,190 l-9,15 l18,0 z" fill="#6b5b95"/>
+      <text x="1004" y="184" text-anchor="end" font-size="11" font-weight="700" fill="#4f3f78">量产 0.30</text>
+      <line x1="1042" y1="190" x2="1042" y2="232" stroke="#a85c55" stroke-width="2.4" stroke-dasharray="4 3"/>
+      <text x="1050" y="184" text-anchor="start" font-size="11" font-weight="700" fill="#a85c55">下限 0.25</text>
+    </g>
+    <g font-size="11" fill="#5b6b80">
+      <text x="780" y="262">0.6 → 0.3：靠照明形状（离轴）、</text>
+      <text x="780" y="280">相移掩模、OPC 一点点抠</text>
+    </g>
+    <g font-size="10.5" fill="#7a8797">
+      <text x="780" y="322">0.25 是两光束干涉的物理下限</text>
+      <text x="780" y="340">量产不会低于 0.27</text>
+    </g>
+    <text x="766" y="372" font-size="10.5" fill="#7a8797">越接近 0.25，窗口越窄——这才有了 OPC</text>
+  </g>
+
+  <!-- 底部公式条 -->
+  <g filter="url(#g3-sh2)">
+    <rect x="40" y="404" width="1134" height="26" rx="13" fill="#f3eefb" stroke="#d3c2ea"/>
+  </g>
+  <text x="607" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#4f3f78">HP = k₁ · λ / NA　　每压一次，要么换波长、要么换介质、要么把工艺抠到极限</text>
+</svg>
+    <figcaption><b>图 3</b> 三十年的分辨率台阶。注意两个转折：<b>2004 年前后</b>用浸没水把 NA 顶到 1.35，
+    波长没动；<b>2019 年之后</b>波长才降到 13.5 nm，因为 NA 已经物理到顶（水 1.44，sinθ &lt; 1）。
+    每次换体系，代价都是整条产业链重做一遍。</figcaption>
+  </figure>
+
+  <h3>算一遍，验证每个台阶的数字</h3>
+
+  <p>下面这张表全部按 HP = k₁λ/NA 算，k₁ 取量产实际值（不是理论极限）。</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>技术</th><th>λ</th><th>介质 / NA</th><th>k₁</th><th>HP 计算</th><th>量产节点</th></tr></thead>
+    <tbody>
+      <tr><td>i-line</td><td>365 nm</td><td>空气 / 0.57</td><td>0.50</td><td>0.50×365/0.57 = <b>320 nm</b></td><td>0.35 μm</td></tr>
+      <tr><td>KrF</td><td>248 nm</td><td>空气 / 0.80</td><td>0.40</td><td>0.40×248/0.80 = <b>124 nm</b></td><td>0.25–0.13 μm</td></tr>
+      <tr><td>ArF 干式</td><td>193 nm</td><td>空气 / 0.93</td><td>0.31</td><td>0.31×193/0.93 = <b>64 nm</b></td><td>90–65 nm</td></tr>
+      <tr><td>ArF 浸没</td><td>193 nm</td><td>超纯水 1.44 / 1.35</td><td>0.30</td><td>0.30×193/1.35 = <b>43 nm</b></td><td>45–7 nm（多层曝光）</td></tr>
+      <tr><td>EUV 0.33</td><td>13.5 nm</td><td>真空 / 0.33</td><td>0.32</td><td>0.32×13.5/0.33 = <b>13 nm</b></td><td>7–2 nm</td></tr>
+      <tr><td>High-NA</td><td>13.5 nm</td><td>真空 / 0.55</td><td>0.33</td><td>0.33×13.5/0.55 = <b>8 nm</b></td><td>2 nm 及以下</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>反算 k₁：判断一个人懂不懂光刻，问这一句就够</h4>
+    <p>「EUV 单次 13 nm，k₁ 是多少？」——13 × 0.33 / 13.5 = <b>0.32</b>。
+    这个值接近 0.25 的理论下限，说明 EUV 单次曝光已经在「很拼」的区间，
+    工艺窗口窄，所以 EUV 必须配 OPC 和极严格的剂量控制。</p>
+    <p>反过来，193 浸没做到 43 nm 时 k₁ = 0.30；想做到 20 nm（7 nm 节点的金属间距），
+    单次曝光 k₁ 会算成 0.14——<b>低于 0.25，物理上不可能</b>。所以只能多重曝光。</p>
+  </div>
+
+  <h3>焦深：NA 的代价</h3>
+
+  <div class="formula">
+    DOF = k₂ · λ / NA²
+    <span class="note">k₂ 通常取 0.5。注意 NA 是<b>平方</b>在分母——这就是为什么提高 NA 换分辨率，代价是焦深急剧变浅。</span>
+  </div>
+
+  <table class="tbl-sm">
+    <thead><tr><th>系统</th><th>λ / NA</th><th>DOF（k₂=0.5）</th><th>工程含义</th></tr></thead>
+    <tbody>
+      <tr><td>ArF 浸没</td><td>193 / 1.35</td><td>0.5×193/1.35² ≈ <b>53 nm</b></td><td>片子的起伏必须 &lt; 50 nm，所以每层都要 CMP（15 章）</td></tr>
+      <tr><td>EUV 0.33</td><td>13.5 / 0.33</td><td>0.5×13.5/0.33² ≈ <b>62 nm</b></td><td>比 193 浸没略好，胶可以厚一点</td></tr>
+      <tr><td>High-NA</td><td>13.5 / 0.55</td><td>0.5×13.5/0.55² ≈ <b>22 nm</b></td><td>胶厚只能 20–30 nm，且必须绝对平</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>为什么 High-NA 是「全套工艺都要跟着改」</h4>
+    <p>22 nm 焦深意味着：胶厚 30 nm 已经占了 1.5 倍焦深；片子任何 20 nm 的起伏都会失焦。
+    所以 High-NA 不是「换一台机器」，而是<b>光刻胶要重做、CMP 要更严、掩模要拆成两半拼</b>。
+    07 章说「先进节点 CMP 占 20% 工序」，根子就在这里。</p>
+  </div>
+</section>
+
+<!-- ============ 4 设备总览 ============ -->
+<section id="eq">
+  <h2><span class="no">04</span>设备总览：Track 与 Scanner 是一条线</h2>
+  <p class="sub">光刻机不是一台机器，是两台机器焊在一起——一台管化学，一台管光学。</p>
+
+  <p>在产线上你看到的光刻区，是一条<b>长条形</b>的设备组合：</p>
+
+  <ul>
+    <li><b>Track（涂胶显影机）</b>——负责涂胶、烘烤、显影、冲洗。本质是一台「精密涂布 + 精密温控 + 精密化学」的机器。</li>
+    <li><b>Scanner（扫描曝光机）</b>——负责曝光。本质是一台「投影仪 + 纳米定位台」。</li>
+    <li><b>接口（Interface）</b>——两者之间的传递腔，片子从 Track 直接进 Scanner 的片库，不接触外界空气。</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 1460 960" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f4-cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e6edf5"/>
+      <stop offset="100%" stop-color="#c9d5e3"/>
+    </linearGradient>
+    <linearGradient id="f4-cabS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3d0df"/><stop offset="100%" stop-color="#9fb0c3"/>
+    </linearGradient>
+    <linearGradient id="f4-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d4757"/><stop offset="45%" stop-color="#2b3340"/>
+      <stop offset="100%" stop-color="#1b212b"/>
+    </linearGradient>
+    <linearGradient id="f4-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#cfd9e5"/>
+      <stop offset="55%" stop-color="#f2f6fa"/><stop offset="80%" stop-color="#9aa9ba"/>
+      <stop offset="100%" stop-color="#dde5ee"/>
+    </linearGradient>
+    <linearGradient id="f4-chrome2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b9c6d5"/><stop offset="45%" stop-color="#eef3f9"/>
+      <stop offset="100%" stop-color="#8b99ab"/>
+    </linearGradient>
+    <linearGradient id="f4-wafer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f8fc"/><stop offset="40%" stop-color="#bccadb"/>
+      <stop offset="58%" stop-color="#e2eaf3"/><stop offset="100%" stop-color="#7e8fa3"/>
+    </linearGradient>
+    <radialGradient id="f4-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="24%" stop-color="#efe2ff"/>
+      <stop offset="48%" stop-color="#c49af5" stop-opacity=".95"/>
+      <stop offset="75%" stop-color="#7a4fc4" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#3f1f7a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f4-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1e6ff"/><stop offset="35%" stop-color="#c9a0f0" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#7a4fc4" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="f4-sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b2434" flood-opacity=".26"/>
+    </filter>
+    <filter id="f4-sh2" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b2434" flood-opacity=".18"/>
+    </filter>
+    <filter id="f4-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="960" fill="url(#f4-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">光刻机 —— 两台机器焊成一条线</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">左侧 Track 管化学（涂胶 · 烘烤 · 显影），右侧 Scanner 管光学（光源 · 照明 · 掩模 · 物镜 · 工件台）</text>
+
+  <!-- ============ 地面阴影 ============ -->
+  <ellipse cx="700" cy="812" rx="600" ry="30" fill="#1b2434" opacity=".16" filter="url(#f4-blur)"/>
+
+  <!-- ============ Track 柜体（3D 等距：正面 + 顶面 + 右侧面） ============ -->
+  <g filter="url(#f4-sh)">
+    <!-- 正面 -->
+    <rect x="60" y="180" width="380" height="612" rx="6" fill="url(#f4-cab)" stroke="#9fb0c3" stroke-width="2"/>
+    <!-- 顶面 -->
+    <path d="M60,180 L74,168 L454,168 L440,180 Z" fill="#ffffff" stroke="#9fb0c3" stroke-width="1.6"/>
+    <!-- 右侧面 -->
+    <path d="M440,180 L454,168 L454,780 L440,792 Z" fill="url(#f4-cabS)" stroke="#9fb0c3" stroke-width="1.6"/>
+  </g>
+  <!-- 柜门分缝 -->
+  <g stroke="#b9c6d5" stroke-width="2">
+    <line x1="60" y1="300" x2="440" y2="300"/><line x1="60" y1="430" x2="440" y2="430"/>
+    <line x1="60" y1="560" x2="440" y2="560"/><line x1="60" y1="690" x2="440" y2="690"/>
+  </g>
+  <g stroke="#eef3f9" stroke-width="1.4">
+    <line x1="60" y1="302" x2="440" y2="302"/><line x1="60" y1="432" x2="440" y2="432"/>
+    <line x1="60" y1="562" x2="440" y2="562"/><line x1="60" y1="692" x2="440" y2="692"/>
+  </g>
+  <!-- 屏幕 -->
+  <rect x="92" y="212" width="170" height="66" rx="5" fill="#26303f" stroke="#5b6b80" stroke-width="1.6"/>
+  <rect x="98" y="218" width="158" height="54" rx="3" fill="#132033"/>
+  <polyline points="106,252 124,240 142,248 160,230 178,238 196,226 214,240 240,232" fill="none" stroke="#7fd4c8" stroke-width="2"/>
+  <g fill="#7fd4c8"><circle cx="240" cy="232" r="2.6"/></g>
+  <!-- 指示灯 -->
+  <circle cx="392" cy="212" r="6" fill="#7fd4c8"/><circle cx="412" cy="212" r="6" fill="#e2b04a"/>
+  <!-- 把手 -->
+  <rect x="292" y="204" width="8" height="70" rx="4" fill="#b9c6d5" stroke="#8b99ab"/>
+  <!-- 标签 -->
+  <text x="250" y="378" text-anchor="middle" font-size="17" font-weight="800" fill="#3d4b5e">Track 涂胶显影机</text>
+  <text x="250" y="402" text-anchor="middle" font-size="11.5" fill="#7a8797">涂胶 · 前烘 · 后烘 · 显影</text>
+  <g font-size="11" fill="#8b99ab">
+    <text x="88" y="340">SPIN COAT</text>
+    <text x="88" y="470">SOFT BAKE</text>
+    <text x="88" y="600">DEVELOP</text>
+    <text x="88" y="730">FOUP × 25</text>
+  </g>
+  <!-- 小面板 -->
+  <g fill="#eef3f9" stroke="#b9c6d5">
+    <rect x="84" y="620" width="46" height="16" rx="3"/><rect x="84" y="646" width="46" height="16" rx="3"/>
+    <rect x="84" y="736" width="46" height="16" rx="3"/><rect x="84" y="762" width="46" height="16" rx="3"/>
+  </g>
+
+  <!-- ============ 接口 ============ -->
+  <g filter="url(#f4-sh2)">
+    <rect x="446" y="360" width="76" height="158" rx="4" fill="#3d4757" stroke="#2b3340" stroke-width="1.6"/>
+    <g stroke="#1b212b" stroke-width="4" opacity=".85">
+      <line x1="458" y1="372" x2="458" y2="506"/><line x1="470" y1="372" x2="470" y2="506"/>
+      <line x1="482" y1="372" x2="482" y2="506"/><line x1="494" y1="372" x2="494" y2="506"/>
+      <line x1="506" y1="372" x2="506" y2="506"/>
+    </g>
+    <circle cx="484" cy="352" r="5" fill="#7fd4c8"/>
+  </g>
+  <text x="484" y="336" text-anchor="middle" font-size="11.5" fill="#5b6b80">接口</text>
+  <g stroke="#9aa6b8" stroke-width="2.4" stroke-dasharray="7 5" fill="none">
+    <path d="M440,440 L460,440" marker-end="url(#f4-ar)"/><path d="M528,440 L548,440" marker-end="url(#f4-ar)"/>
+  </g>
+  <defs>
+    <marker id="f4-ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#9aa6b8"/>
+    </marker>
+  </defs>
+
+  <!-- ============ Scanner 剖开（3D 机壳） ============ -->
+  <!-- 外框（左后壁 + 顶 + 右） -->
+  <g filter="url(#f4-sh)">
+    <!-- 顶盖 -->
+    <path d="M548,128 L1396,128 L1432,160 L580,160 Z" fill="#f7f9fc" stroke="#8b99ab" stroke-width="2"/>
+    <rect x="548" y="148" width="820" height="22" rx="3" fill="url(#f4-cab)" stroke="#8b99ab"/>
+    <!-- 左壁 -->
+    <path d="M548,148 L548,812 L568,796 L568,164 Z" fill="url(#f4-cabS)" stroke="#8b99ab" stroke-width="1.6"/>
+    <!-- 底板 -->
+    <path d="M568,796 L1388,796 L1388,820 L548,820 Z" fill="#3d4757" stroke="#1b212b"/>
+  </g>
+  <!-- 内部主腔 -->
+  <rect x="568" y="170" width="820" height="626" fill="url(#f4-dark)" stroke="#1b212b" stroke-width="2"/>
+  <!-- 内壁结构线 -->
+  <g stroke="#56637a" stroke-width="1.3" opacity=".45">
+    <line x1="568" y1="260" x2="1388" y2="260"/><line x1="568" y1="380" x2="1388" y2="380"/>
+    <line x1="568" y1="520" x2="1388" y2="520"/>
+  </g>
+  <g stroke="#141920" stroke-width="2" opacity=".7">
+    <line x1="700" y1="170" x2="700" y2="796"/><line x1="900" y1="170" x2="900" y2="796"/>
+    <line x1="1120" y1="170" x2="1120" y2="796"/>
+  </g>
+  <!-- 腔内底部地台 -->
+  <rect x="568" y="742" width="820" height="54" fill="#151a22" stroke="#3d4757"/>
+
+  <!-- ============ 光源腔（左下，金属圆筒） ============ -->
+  <g filter="url(#f4-sh2)">
+    <!-- 底座 -->
+    <rect x="620" y="676" width="190" height="38" rx="6" fill="#5b6b80" stroke="#2b3340"/>
+    <!-- 筒体 -->
+    <rect x="606" y="472" width="218" height="208" rx="22" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.8"/>
+    <!-- 法兰 -->
+    <rect x="596" y="486" width="20" height="180" rx="4" fill="url(#f4-chrome)" stroke="#4a586b" stroke-width="1.4"/>
+    <rect x="814" y="486" width="20" height="180" rx="4" fill="url(#f4-chrome)" stroke="#4a586b" stroke-width="1.4"/>
+    <!-- 螺栓 -->
+    <g fill="#e6edf5" stroke="#4a586b">
+      <circle cx="606" cy="500" r="4"/><circle cx="606" cy="536" r="4"/><circle cx="606" cy="572" r="4"/>
+      <circle cx="606" cy="608" r="4"/><circle cx="606" cy="644" r="4"/>
+      <circle cx="824" cy="500" r="4"/><circle cx="824" cy="536" r="4"/><circle cx="824" cy="572" r="4"/>
+      <circle cx="824" cy="608" r="4"/><circle cx="824" cy="644" r="4"/>
+    </g>
+    <!-- 观察窗辉光 -->
+    <circle cx="715" cy="570" r="62" fill="url(#f4-glow)"/>
+    <circle cx="715" cy="570" r="16" fill="#ffffff" opacity=".95"/>
+    <!-- 高光 -->
+    <rect x="636" y="490" width="168" height="16" rx="8" fill="#ffffff" opacity=".5"/>
+  </g>
+  <text x="715" y="452" text-anchor="middle" font-size="12" font-weight="700" fill="#d9c2f7">光源腔</text>
+
+  <!-- ============ 光束传输管（S 形，从光源腔到照明柱） ============ -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M814,570 C870,570 880,470 950,470" stroke="#3d4757" stroke-width="26"/>
+    <path d="M814,570 C870,570 880,470 950,470" stroke="#8b99ab" stroke-width="16"/>
+    <path d="M814,570 C870,570 880,470 950,470" stroke="#eef3f9" stroke-width="6" opacity=".7"/>
+    <path d="M814,570 C870,570 880,470 950,470" stroke="#c9a0f0" stroke-width="4"/>
+  </g>
+  <!-- 波纹管环 -->
+  <g stroke="#4a586b" stroke-width="2">
+    <line x1="838" y1="548" x2="850" y2="572"/><line x1="860" y1="526" x2="876" y2="548"/>
+    <line x1="886" y1="502" x2="906" y2="520"/>
+  </g>
+
+  <!-- ============ 照明柱 ============ -->
+  <g filter="url(#f4-sh2)">
+    <rect x="966" y="196" width="106" height="310" rx="8" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.8"/>
+    <rect x="978" y="208" width="82" height="286" rx="4" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".55"/>
+    <!-- 内部折转镜 -->
+    <polyline points="992,470 1046,392 992,316 1046,240" fill="none" stroke="#8a54c8" stroke-width="5" stroke-linejoin="round"/>
+    <polyline points="992,470 1046,392 992,316 1046,240" fill="none" stroke="#e6d4ff" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="1019" y="184" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9c2f7">照明系统</text>
+
+  <!-- ============ 掩模台 ============ -->
+  <g filter="url(#f4-sh2)">
+    <rect x="1070" y="168" width="220" height="26" rx="4" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.4"/>
+    <!-- 掩模 -->
+    <rect x="1112" y="182" width="130" height="14" rx="2" fill="#2b3340" stroke="#e2b04a" stroke-width="2"/>
+    <g fill="#f0c860">
+      <rect x="1124" y="185" width="14" height="8"/><rect x="1148" y="185" width="18" height="8"/>
+      <rect x="1176" y="185" width="14" height="8"/><rect x="1200" y="185" width="18" height="8"/>
+    </g>
+    <!-- 直线电机 -->
+    <rect x="1056" y="176" width="18" height="34" rx="3" fill="#8b99ab" stroke="#4a586b"/>
+    <rect x="1286" y="176" width="18" height="34" rx="3" fill="#8b99ab" stroke="#4a586b"/>
+  </g>
+  <text x="1180" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d9c2f7">掩模台</text>
+
+  <!-- ============ 投影物镜（锥形镜筒） ============ -->
+  <g filter="url(#f4-sh2)">
+    <path d="M1104,204 L1256,204 L1214,468 L1146,468 Z" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.8"/>
+    <!-- 镜片环带 -->
+    <g stroke="#4a586b" stroke-width="2" fill="none" opacity=".7">
+      <path d="M1116,250 Q1180,262 1244,250"/>
+      <path d="M1122,300 Q1180,314 1238,300"/>
+      <path d="M1128,350 Q1180,363 1232,350"/>
+      <path d="M1134,400 Q1180,411 1226,400"/>
+      <path d="M1140,440 Q1180,448 1220,440"/>
+    </g>
+    <!-- 法兰 -->
+    <rect x="1094" y="198" width="172" height="12" rx="3" fill="url(#f4-chrome)" stroke="#4a586b"/>
+    <rect x="1136" y="464" width="88" height="12" rx="3" fill="url(#f4-chrome)" stroke="#4a586b"/>
+    <!-- 底部光束 -->
+    <path d="M1146,476 L1214,476 L1234,554 L1126,554 Z" fill="url(#f4-beam)" opacity=".85"/>
+    <path d="M1160,476 L1200,476 L1212,530 L1148,530 Z" fill="#ffffff" opacity=".35"/>
+  </g>
+  <text x="1312" y="316" font-size="12" font-weight="700" fill="#d9c2f7" text-anchor="end">投影物镜</text>
+  <text x="1312" y="332" font-size="10" fill="#9aa6c0" text-anchor="end">4× 缩小</text>
+  
+
+  <!-- ============ 双工件台 + 花岗岩基座 ============ -->
+  <g filter="url(#f4-sh2)">
+    <!-- 花岗岩基座 -->
+    <rect x="880" y="640" width="500" height="44" rx="5" fill="#4a5565" stroke="#20242d"/>
+    <g fill="#7a8496" opacity=".6">
+      <circle cx="916" cy="654" r="2"/><circle cx="956" cy="668" r="2"/><circle cx="1010" cy="652" r="2"/>
+      <circle cx="1066" cy="670" r="2"/><circle cx="1130" cy="656" r="2"/><circle cx="1190" cy="668" r="2"/>
+      <circle cx="1248" cy="654" r="2"/><circle cx="1310" cy="670" r="2"/><circle cx="1352" cy="656" r="2"/>
+    </g>
+  </g>
+  <!-- 台 A（物镜下） -->
+  <g>
+    <rect x="1080" y="584" width="200" height="22" rx="4" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.4"/>
+    <ellipse cx="1180" cy="580" rx="70" ry="23" fill="url(#f4-wafer)" stroke="#8b99ab" stroke-width="1.4"/>
+    <ellipse cx="1180" cy="574" rx="54" ry="17" fill="#eef3f9" opacity=".55"/>
+    <ellipse cx="1154" cy="570" rx="22" ry="8" fill="#c9a0ff" opacity=".55"/>
+    <rect x="1086" y="610" width="188" height="20" rx="3" fill="#7e8fa3" stroke="#4a586b"/>
+    <ellipse cx="1180" cy="600" rx="60" ry="11" fill="#9fb0c4" opacity=".5"/>
+  </g>
+  <!-- 台 B（测量台） -->
+  <g>
+    <rect x="1272" y="584" width="110" height="22" rx="4" fill="url(#f4-chrome2)" stroke="#4a586b" stroke-width="1.4"/>
+    <ellipse cx="1327" cy="580" rx="46" ry="17" fill="url(#f4-wafer)" stroke="#8b99ab" stroke-width="1.4"/>
+    <ellipse cx="1327" cy="575" rx="35" ry="12" fill="#eef3f9" opacity=".5"/>
+    <!-- 对准标记 -->
+    <g fill="#3f9a86">
+      <circle cx="1314" cy="574" r="3"/><circle cx="1327" cy="570" r="3"/><circle cx="1340" cy="574" r="3"/>
+      <circle cx="1319" cy="582" r="3"/><circle cx="1335" cy="582" r="3"/>
+    </g>
+  </g>
+
+  <!-- ============ 线缆 ============ -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M1052,420 C1010,420 1000,360 1030,330" stroke="#3d4757" stroke-width="5"/>
+    <path d="M1052,420 C1010,420 1000,360 1030,330" stroke="#8b99ab" stroke-width="2"/>
+    <path d="M1288,240 C1330,248 1344,300 1332,340" stroke="#c98a5a" stroke-width="4"/>
+    <path d="M1330,300 C1356,360 1350,470 1310,560" stroke="#4a586b" stroke-width="4.5"/>
+    <path d="M1000,640 C960,660 900,660 860,630" stroke="#4a586b" stroke-width="4"/>
+  </g>
+
+  <!-- 腔体螺柱 -->
+  <g fill="#aab8c9" stroke="#4a586b" stroke-width="1">
+    <circle cx="586" cy="210" r="4"/><circle cx="586" cy="300" r="4"/><circle cx="586" cy="420" r="4"/>
+    <circle cx="586" cy="540" r="4"/><circle cx="586" cy="660" r="4"/>
+    <circle cx="1372" cy="210" r="4"/><circle cx="1372" cy="300" r="4"/><circle cx="1372" cy="420" r="4"/>
+    <circle cx="1372" cy="540" r="4"/><circle cx="1372" cy="660" r="4"/>
+  </g>
+  <text x="984" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#4f4a7a">Scanner 扫描曝光机（剖开，内腔可见）</text>
+
+  <!-- ============ 标注引线 ============ -->
+  <g font-size="11" fill="#8fa0b8">
+    <text x="1180" y="736" text-anchor="middle" font-size="12" fill="#c9b6e4">双工件台</text>
+  </g>
+
+  <!-- 尺寸标尺 -->
+  <g stroke="#9aa6b8" stroke-width="1.4" fill="#9aa6b8">
+    <line x1="60" y1="880" x2="1432" y2="880"/>
+    <path d="M60,880 l12,-5 v10 z"/><path d="M1432,880 l-12,-5 v10 z"/>
+  </g>
+  <text x="746" y="902" text-anchor="middle" font-size="12.5" fill="#7a8797">整线（Track + Scanner）占地约十米级；NXE 每台约 180 吨（ASML 官方口径）</text>
+
+  <!-- 底部说明 -->
+  <text x="40" y="928" font-size="12" fill="#5b6b80">节拍锁死：每 16 s 出一片。Track 与 Scanner 之间只隔一个接口，片子全程不出洁净环境。</text>
+</svg>
+    <figcaption><b>图 4</b> 光刻区的完整构成。Track 管化学（涂、烘、显），Scanner 管光学（照、缩、投）。
+    现代机台的 Track 有 4 个涂胶单元 + 6 个烘烤单元 + 2 个显影单元并行工作，
+    目的就是把「16 秒一片」的节拍喂饱 Scanner。</figcaption>
+  </figure>
+
+  <h3>Track 为什么也要这么贵</h3>
+
+  <p>因为它的三个指标跟 Scanner 同级：</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>指标</th><th>要求</th><th>为什么</th><th>做不到会怎样</th></tr></thead>
+    <tbody>
+      <tr><td>膜厚均匀性</td><td>片内 ≤ 1%（3σ）</td><td>厚度直接决定线宽（膜厚差 1 nm，CD 差 1–2 nm）</td><td>同片上的线宽一头粗一头细</td></tr>
+      <tr><td>烘烤温度</td><td>±0.3 ℃，片间 ±0.1 ℃</td><td>PEB 时酸扩散长度对温度是指数敏感</td><td>批内线宽漂移，整批偏一个方向</td></tr>
+      <tr><td>颗粒</td><td>≥ 45 nm 颗粒 &lt; 5 颗/片</td><td>一颗颗粒 = 一个针孔或一条断线</td><td>缺陷密度直接吃掉良率</td></tr>
+      <tr><td>环境</td><td>胺类 &lt; 1 ppb，湿度 ±1%</td><td>碱性气体中和光酸</td><td>T-top（图形顶部粘连）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>设备一节的读法</h4>
+    <p>接下来四节，就是把 Scanner 拆成四块讲：<b>光源（05）→ 照明与掩模（06）→ 物镜（07）→ 浸没与工件台（08）</b>。
+    光路顺序就是这四块的顺序：光生出来、整成想要的形状、穿过掩模、被缩小、落到硅片上。</p>
+  </div>
+</section>
+
+<!-- ============ 5 光源 ============ -->
+<section id="src">
+  <h2><span class="no">05</span>光源：从汞灯到锡等离子体</h2>
+  <p class="sub">光的波长决定了「笔尖」有多细。为了把笔尖做细，人类换了四次光源。</p>
+
+  <h3>四代光源</h3>
+
+  <table>
+    <thead><tr><th>代</th><th>光源</th><th>波长</th><th>怎么发光</th><th>现在还用吗</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>高压汞灯 i-line</td><td>365 nm</td><td>汞蒸气放电，取 365 nm 谱线</td><td>成熟工艺（≥0.35 μm）、封装、MEMS 仍在用</td></tr>
+      <tr><td>②</td><td>KrF 准分子激光</td><td>248 nm</td><td>Kr + F₂ 高压放电形成准分子，受激辐射</td><td>0.25–0.13 μm 主力，仍在跑</td></tr>
+      <tr><td>③</td><td>ArF 准分子激光</td><td>193 nm</td><td>Ar + F₂ 同上；浸没后等效 134 nm</td><td><b>当前绝对主力</b>，占全球光刻层数的大多数</td></tr>
+      <tr><td>④</td><td>EUV 锡等离子体</td><td>13.5 nm</td><td>CO₂ 激光打锡液滴，形成高温等离子体辐射</td><td>7 nm 以下关键层</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>一个容易忽略的事实</h4>
+    <p>EUV 不是「更亮的紫外灯」，它的产生机制完全不同：<b>不是原子/分子的能级跃迁，而是高度电离的锡离子（Sn⁸⁺–Sn¹⁴⁺）的能级跃迁</b>。
+    13.5 nm 不是一个「可选波长」，是锡等离子体在 13–14 nm 有一个宽峰，正好落在这里，业界才把整个体系（镜子、胶、掩模）都设计成 13.5 nm。</p>
+  </div>
+
+  <h3>EUV 光源：每秒五万次「打靶」</h3>
+
+  <p>这是整台机器最暴力也最精密的部件。工作过程：</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f5-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f5-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4352"/><stop offset="8%" stop-color="#77839a"/>
+      <stop offset="22%" stop-color="#cdd7e4"/><stop offset="34%" stop-color="#eef3f9"/>
+      <stop offset="52%" stop-color="#aab7c8"/><stop offset="74%" stop-color="#667387"/>
+      <stop offset="90%" stop-color="#2e3644"/><stop offset="100%" stop-color="#1c222c"/>
+    </linearGradient>
+    <linearGradient id="f5-inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f141c"/><stop offset="30%" stop-color="#232c3a"/>
+      <stop offset="62%" stop-color="#1a2230"/><stop offset="100%" stop-color="#0b0f16"/>
+    </linearGradient>
+    <linearGradient id="f5-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="20%" stop-color="#d6e0ec"/>
+      <stop offset="45%" stop-color="#f4f8fc"/><stop offset="68%" stop-color="#9faec0"/>
+      <stop offset="86%" stop-color="#dde5ee"/><stop offset="100%" stop-color="#7d8da1"/>
+    </linearGradient>
+    <linearGradient id="f5-chrome2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8d9aab"/><stop offset="30%" stop-color="#e8eef5"/>
+      <stop offset="55%" stop-color="#b6c2d1"/><stop offset="100%" stop-color="#59667a"/>
+    </linearGradient>
+    <linearGradient id="f5-flange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f7c8e"/><stop offset="18%" stop-color="#eef3f9"/>
+      <stop offset="45%" stop-color="#b9c6d5"/><stop offset="72%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#667387"/>
+    </linearGradient>
+    <linearGradient id="f5-mirror" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5f6d80"/><stop offset="22%" stop-color="#dbe5f0"/>
+      <stop offset="46%" stop-color="#ffffff"/><stop offset="62%" stop-color="#a9b8c9"/>
+      <stop offset="100%" stop-color="#4c596b"/>
+    </linearGradient>
+    <radialGradient id="f5-plasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="14%" stop-color="#fbf0ff"/>
+      <stop offset="32%" stop-color="#d9b6ff" stop-opacity=".97"/>
+      <stop offset="52%" stop-color="#a678e8" stop-opacity=".8"/>
+      <stop offset="76%" stop-color="#6a3fb0" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#3b1f6e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="f5-if" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#e6d4ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f5-laser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2b04a" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#ffd76a"/><stop offset="100%" stop-color="#f0a030"/>
+    </linearGradient>
+    <filter id="f5-sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0b1020" flood-opacity=".30"/>
+    </filter>
+    <filter id="f5-sh2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0b1020" flood-opacity=".28"/>
+    </filter>
+    <filter id="f5-blur" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="f5-blur2" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f5-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">EUV 光源腔 —— 每秒 5 万次打靶</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">卧式真空圆筒：锡液滴从顶部喷入，CO₂ 激光穿过中心孔打靶，等离子体辐射经椭球收集镜聚到中间焦点</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="740" cy="812" rx="640" ry="26" fill="#1b2434" opacity=".18" filter="url(#f5-blur)"/>
+
+  <!-- ============ 容器 ============ -->
+  <g filter="url(#f5-sh)">
+    <!-- 筒体 -->
+    <rect x="170" y="170" width="1080" height="560" fill="url(#f5-shell)" stroke="#1e2530" stroke-width="2.5"/>
+    <!-- 顶部高光条 -->
+    <rect x="170" y="188" width="1080" height="18" fill="#ffffff" opacity=".28"/>
+    <!-- 左端盖（椭圆，凸出） -->
+    <ellipse cx="170" cy="450" rx="58" ry="280" fill="url(#f5-chrome2)" stroke="#2b3340" stroke-width="2"/>
+    <ellipse cx="150" cy="450" rx="34" ry="190" fill="#c9d4e1" opacity=".55"/>
+    <!-- 左法兰 -->
+    <rect x="196" y="150" width="46" height="600" rx="6" fill="url(#f5-flange)" stroke="#2b3340" stroke-width="2"/>
+    <!-- 右法兰 -->
+    <rect x="1238" y="150" width="46" height="600" rx="6" fill="url(#f5-flange)" stroke="#2b3340" stroke-width="2"/>
+  </g>
+  <!-- 螺栓（左） -->
+  <g fill="url(#f5-chrome)" stroke="#2b3340" stroke-width="1">
+    <circle cx="219" cy="176" r="7"/><circle cx="219" cy="232" r="7"/><circle cx="219" cy="288" r="7"/>
+    <circle cx="219" cy="344" r="7"/><circle cx="219" cy="400" r="7"/><circle cx="219" cy="456" r="7"/>
+    <circle cx="219" cy="512" r="7"/><circle cx="219" cy="568" r="7"/><circle cx="219" cy="624" r="7"/>
+    <circle cx="219" cy="680" r="7"/><circle cx="219" cy="724" r="7"/>
+    <circle cx="1261" cy="176" r="7"/><circle cx="1261" cy="232" r="7"/><circle cx="1261" cy="288" r="7"/>
+    <circle cx="1261" cy="344" r="7"/><circle cx="1261" cy="400" r="7"/><circle cx="1261" cy="456" r="7"/>
+    <circle cx="1261" cy="512" r="7"/><circle cx="1261" cy="568" r="7"/><circle cx="1261" cy="624" r="7"/>
+    <circle cx="1261" cy="680" r="7"/><circle cx="1261" cy="724" r="7"/>
+  </g>
+  <!-- 加强筋 -->
+  <g stroke="#1e2530" stroke-width="3" opacity=".35">
+    <line x1="420" y1="170" x2="420" y2="730"/><line x1="700" y1="170" x2="700" y2="730"/>
+    <line x1="980" y1="170" x2="980" y2="730"/>
+  </g>
+
+  <!-- 内腔（深色开口） -->
+  <rect x="242" y="206" width="996" height="488" rx="10" fill="url(#f5-inside)" stroke="#05070b" stroke-width="2.5"/>
+  <!-- 内壁微光 -->
+  <rect x="242" y="206" width="996" height="46" fill="#ffffff" opacity=".06"/>
+  <rect x="242" y="640" width="996" height="54" fill="#000000" opacity=".25"/>
+
+  <!-- ============ 收集镜（椭球半壳，左侧，凹面朝右，中心有孔） ============ -->
+  <g filter="url(#f5-sh2)">
+    <!-- 上半壳 -->
+    <path d="M470,246 C356,282 300,346 300,410 L368,410 C368,356 400,310 470,282 Z"
+          fill="url(#f5-mirror)" stroke="#3d4a5c" stroke-width="2"/>
+    <!-- 下半壳 -->
+    <path d="M470,614 C356,578 300,514 300,450 L368,450 C368,504 400,550 470,578 Z"
+          fill="url(#f5-mirror)" stroke="#3d4a5c" stroke-width="2"/>
+    <!-- 镜面高光 -->
+    <path d="M450,258 C362,292 322,346 322,410" fill="none" stroke="#ffffff" stroke-width="3.5" opacity=".9"/>
+    <path d="M450,602 C362,568 322,514 322,450" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".5"/>
+    <!-- 内沿 -->
+    <path d="M434,282 C374,308 350,356 350,410" fill="none" stroke="#7f8fa3" stroke-width="2.5" opacity=".7"/>
+  </g>
+  <!-- 中心孔标注 -->
+  <g>
+    <text x="60" y="560" font-size="11.5" fill="#4f3f78">中心孔</text>
+    <path d="M110,554 L196,470" stroke="#9aa6b8" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- ============ 等离子体 ============ -->
+  <circle cx="560" cy="430" r="120" fill="#c9a0ff" opacity=".28" filter="url(#f5-blur)"/>
+  <circle cx="560" cy="430" r="60" fill="url(#f5-plasma)"/>
+  <circle cx="560" cy="430" r="14" fill="#ffffff"/>
+  <!-- 等离子体射线 -->
+  <g stroke="#e6d4ff" stroke-width="2" opacity=".55">
+    <line x1="560" y1="430" x2="480" y2="330"/><line x1="560" y1="430" x2="480" y2="530"/>
+    <line x1="560" y1="430" x2="470" y2="430"/><line x1="560" y1="430" x2="640" y2="350"/>
+    <line x1="560" y1="430" x2="640" y2="510"/>
+  </g>
+  <text x="676" y="316" font-size="14" font-weight="800" fill="#f3e8ff">22 万 ℃</text>
+
+  <!-- ============ 液滴发生器（顶部） ============ -->
+  <g filter="url(#f5-sh2)">
+    <rect x="504" y="150" width="112" height="58" rx="4" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.8"/>
+    <rect x="536" y="208" width="48" height="34" fill="url(#f5-chrome)" stroke="#3d4a5c" stroke-width="1.4"/>
+    <path d="M536,242 L584,242 L574,276 L546,276 Z" fill="url(#f5-chrome)" stroke="#3d4a5c" stroke-width="1.4"/>
+  </g>
+  <!-- 液滴列 -->
+  <g fill="#efe0ff" stroke="#8a54c8" stroke-width="1">
+    <circle cx="560" cy="290" r="4"/><circle cx="560" cy="308" r="4"/><circle cx="560" cy="326" r="4"/>
+    <circle cx="560" cy="344" r="4"/><circle cx="560" cy="362" r="4"/>
+  </g>
+  <text x="700" y="116" font-size="12.5" font-weight="700" fill="#4f3f78" text-anchor="start">液滴发生器</text>
+  <text x="700" y="132" font-size="10.5" fill="#7a8797" text-anchor="start">50,000 滴/秒 · 25–30 μm</text>
+  <path d="M676,122 L620,164" fill="none" stroke="#9aa6b8" stroke-width="1.2"/>
+
+  <!-- ============ 碎屑挡板（Vanes，右侧多层叶片） ============ -->
+  <g filter="url(#f5-sh2)">
+    <g fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.4">
+      <path d="M846,230 L878,230 L878,690 L846,690 Z"/>
+      <path d="M898,230 L936,230 L936,690 L898,690 Z"/>
+      <path d="M956,230 L1000,230 L1000,690 L956,690 Z"/>
+      <path d="M1020,230 L1070,230 L1070,690 L1020,690 Z"/>
+    </g>
+    <!-- 中间通光孔 -->
+    <g fill="#0b0f16">
+      <rect x="846" y="386" width="32" height="88"/><rect x="898" y="372" width="38" height="116"/>
+      <rect x="956" y="360" width="44" height="140"/><rect x="1020" y="348" width="50" height="164"/>
+    </g>
+    <!-- 叶片高光 -->
+    <g fill="#ffffff" opacity=".45">
+      <rect x="848" y="236" width="6" height="146"/><rect x="900" y="236" width="7" height="130"/>
+      <rect x="958" y="236" width="8" height="118"/><rect x="1022" y="236" width="9" height="106"/>
+    </g>
+  </g>
+  <text x="958" y="716" text-anchor="middle" font-size="11.5" fill="#8fa0b8">碎屑挡板（Vanes）</text>
+
+  <!-- ============ EUV 光路 ============ -->
+  <g opacity=".92">
+    <!-- 等离子体 → 镜面 -->
+    <g stroke="#d9b8ff" stroke-width="1.8" fill="none" opacity=".7">
+      <line x1="536" y1="380" x2="440" y2="330"/><line x1="520" y1="410" x2="410" y2="372"/>
+      <line x1="520" y1="450" x2="410" y2="490"/><line x1="536" y1="480" x2="440" y2="530"/>
+    </g>
+    <!-- 镜面 → 中心孔 → 右侧 -->
+    <g stroke="#c9a0ff" stroke-width="2.2" fill="none" opacity=".75">
+      <path d="M440,330 L360,410 L1310,428"/>
+      <path d="M410,372 L360,418 L1306,429"/>
+      <path d="M410,490 L360,442 L1306,431"/>
+      <path d="M440,530 L360,450 L1310,432"/>
+    </g>
+  </g>
+
+  <!-- 中间焦点（右端出口） -->
+  <circle cx="1322" cy="430" r="34" fill="url(#f5-if)"/>
+  <circle cx="1322" cy="430" r="9" fill="#ffffff"/>
+  <text x="1330" y="492" font-size="13" font-weight="700" fill="#4f3f78">中间焦点 IF</text>
+  <text x="1330" y="510" font-size="11" fill="#7a8797">→ 照明系统</text>
+
+  <!-- ============ 锡收集杯（底部） ============ -->
+  <g filter="url(#f5-sh2)">
+    <path d="M520,660 L600,660 L586,700 L534,700 Z" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.6"/>
+  </g>
+  <text x="530" y="720" font-size="11" fill="#8fa0b8">锡收集</text>
+
+  <!-- ============ CO2 激光（从左下穿中心孔） ============ -->
+  <g>
+    <line x1="150" y1="742" x2="330" y2="430" stroke="url(#f5-laser)" stroke-width="6" stroke-dasharray="16 10" opacity=".92"/>
+    <line x1="330" y1="430" x2="560" y2="430" stroke="#f0b040" stroke-width="5" stroke-dasharray="16 10" opacity=".92"/>
+    <g filter="url(#f5-sh2)">
+      <rect x="40" y="712" width="150" height="62" rx="6" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.8"/>
+      <rect x="52" y="724" width="126" height="12" rx="3" fill="#3a4352"/>
+      <rect x="52" y="744" width="88" height="10" rx="3" fill="#667387"/>
+    </g>
+    <text x="40" y="640" font-size="12.5" font-weight="700" fill="#b8752c">CO₂ 激光系统 20 kW</text>
+    <text x="40" y="660" font-size="10.5" fill="#7a8797">近轴入射，穿过中心孔打靶</text>
+  </g>
+
+  <!-- ============ 标注 ============ -->
+  <g>
+    <text x="330" y="116" font-size="13" font-weight="700" fill="#4f3f78">收集镜（椭球面 · Mo/Si 多层膜）</text>
+    <text x="330" y="132" font-size="10.5" fill="#7a8797">口径 0.5 m · 凹面朝向等离子体</text>
+    <path d="M382,138 L392,296" stroke="#9aa6b8" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- 真空标注 -->
+  <text x="1220" y="132" text-anchor="end" font-size="11" fill="#7a8797">真空 &lt; 1 Pa · H₂ 缓冲气</text>
+
+  <!-- 底部说明条 -->
+  <g filter="url(#f5-sh2)">
+    <rect x="40" y="830" width="1380" height="46" rx="10" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="60" y="858" font-size="12" fill="#4a5262">转换效率约 5%：20 kW 进 → 250–500 W 出。收集镜被锡蒸气污染会缓慢掉反射率，需定期更换。</text>
+  <text x="1400" y="858" text-anchor="end" font-size="11" fill="#9aa6b6">真空腔 · 内壁为不锈钢</text>
+</svg>
+    <figcaption><b>图 5</b> EUV 光源（LPP，激光等离子体）。锡液滴被激光打两次形成等离子体，
+    辐射出的 13.5 nm 光由椭球收集镜收拢，聚到「中间焦点」送进照明系统。
+    <b>这条路只通了 5% 的能量</b>，后面还要再被 11 面镜子吃掉 98%——所以 EUV 的功率是按「瓦」抠出来的。</figcaption>
+  </figure>
+
+  <h3>ArF 准分子激光：为什么它这么难</h3>
+
+  <p>ArF 激光的「准分子」是一种<b>只在激发态稳定</b>的分子：ArF 只在被电激发后存在几纳秒，
+  一回到基态立刻解体。这意味着：</p>
+
+  <ul>
+    <li>不能连续工作，只能<b>脉冲</b>——典型 4–6 kHz，每个脉冲 10 mJ 级</li>
+    <li>气体必须持续循环补充（Ar/F₂/Ne 混合气，F₂ 会消耗）</li>
+    <li>F₂ 腐蚀性极强，腔体材料、光学窗口都要专门设计</li>
+    <li>带宽必须压窄（&lt; 0.5 pm），否则透镜色差毁掉成像——这叫「带宽压窄模块」</li>
+  </ul>
+
+  <div class="box warn">
+    <h4>193 nm 遇到的两个物理墙</h4>
+    <p><b>① 空气吸收。</b>193 nm 在空气中会被氧气吸收，所以光路要吹氮气（purge）。</p>
+    <p><b>② 材料吸收。</b>193 nm 下普通玻璃不透明，透镜只能用<b>熔融石英</b>和<b>氟化钙（CaF₂）</b>；
+    CaF₂ 双折射、加工难、成本高，而且尺寸受限。这就是为什么 DUV 物镜要用 20 多片透镜拼——
+    单片做不到那么大的数值孔径，只能堆。</p>
+  </div>
+
+  <h3>EUV 的「光源功率」为什么是核心指标</h3>
+
+  <p>因为产能直接由它决定。算一笔：</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>项</th><th>数值</th><th>来源 / 推导</th></tr></thead>
+    <tbody>
+      <tr><td>一片 300 mm 的曝光场数</td><td>约 80 个（26×33 mm 场）</td><td>π×150² / (26×33) ≈ 82</td></tr>
+      <tr><td>每场需要的能量</td><td>30 mJ/cm² × 8.58 cm² ≈ 0.26 J</td><td>剂量 × 场面积</td></tr>
+      <tr><td>220 片/小时的节拍</td><td>3600/220 ≈ 16.4 s/片 → 0.2 s/场</td><td>NXE:3800E 实测产能</td></tr>
+      <tr><td>反推硅片端有效光功率</td><td>0.26 J / 0.2 s ≈ <b>1.3 W</b></td><td>—</td></tr>
+      <tr><td>光源端理论下限</td><td>1.3 W ÷ 2% ≈ <b>65 W</b></td><td>刚够「曝得动」</td></tr>
+      <tr><td>实机光源</td><td><b>250–500 W</b></td><td>差额用于掩模遮挡、狭缝损失、剂量裕度与产能</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>这组数字说明什么</h4>
+    <p>光源打出 500 W，最后只有 1 W 多在做有用功。<b>剩下 98% 变成了镜子里的热</b>——
+    这就是为什么 EUV 的镜子要主动冷却、为什么「镜面热变形」是机台稳定性的头号敌人
+    （08 章讲到的 overlay 漂移，一半来自热）。</p>
+    <p>也解释了为什么 EUV 产能提升这么慢：每提一档功率，都要重新解决液滴同步、等离子体稳定性、收集镜寿命。</p>
+  </div>
+</section>
+
+<!-- ============ 6 照明与掩模 ============ -->
+<section id="mask">
+  <h2><span class="no">06</span>照明与掩模：光的形状是被设计的</h2>
+  <p class="sub">不是「均匀照亮掩模」这么简单。光的入射角度分布，是光刻工程师每天在调的东西。</p>
+
+  <h3>照明系统：把光整成「想要的角度组合」</h3>
+
+  <p>照明系统（Illuminator）的作用是：让光以<b>特定的角度分布</b>照到掩模上。
+  这个角度分布叫<b>照明光瞳（pupil）</b>，用部分相干因子 σ 描述——σ = 照明光束半径 / 物镜光瞳半径。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 940" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f6-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <radialGradient id="f6-lens" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#dbe7f5"/>
+      <stop offset="72%" stop-color="#a2b9d1"/><stop offset="100%" stop-color="#6c86a3"/>
+    </radialGradient>
+    <radialGradient id="f6-lensDark" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#5a6a80"/><stop offset="45%" stop-color="#38475c"/>
+      <stop offset="100%" stop-color="#1e2938"/>
+    </radialGradient>
+    <radialGradient id="f6-p1" cx="42%" cy="36%" r="70%">
+      <stop offset="0%" stop-color="#c9b6e8"/><stop offset="100%" stop-color="#6b4f9e"/>
+    </radialGradient>
+    <linearGradient id="f6-inc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9c2f5"/><stop offset="100%" stop-color="#7a4fc0"/>
+    </linearGradient>
+    <linearGradient id="f6-slab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c6d4e4"/>
+    </linearGradient>
+    <linearGradient id="f6-sides" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a9b9cc"/><stop offset="100%" stop-color="#7c8fa6"/>
+    </linearGradient>
+    <linearGradient id="f6-wafer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f8fc"/><stop offset="40%" stop-color="#bccadb"/>
+      <stop offset="58%" stop-color="#e2eaf3"/><stop offset="100%" stop-color="#7e8fa3"/>
+    </linearGradient>
+    <linearGradient id="f6-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dd8e"/><stop offset="100%" stop-color="#c99a3f"/>
+    </linearGradient>
+    <filter id="f6-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="f6-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".24"/>
+    </filter>
+    <filter id="f6-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="940" fill="url(#f6-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">照明光瞳：光的形状是被设计的</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">四种照明方式（上）：形状决定哪些衍射级能进入物镜 → 决定 k₁；掩模到硅片（下）：4× 缩小、80 个场</text>
+
+  <!-- ================= 上：四种光瞳（带 3D 圆柱腔） ================= -->
+  <!-- 卡片底板 -->
+  <g filter="url(#f6-sh)">
+    <rect x="24" y="104" width="300" height="330" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="340" y="104" width="300" height="330" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="656" y="104" width="300" height="330" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="972" y="104" width="300" height="330" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+
+  <!-- ① 传统 -->
+  <g>
+    <text x="174" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#2d3a4d">传统照明</text>
+    <text x="174" y="156" text-anchor="middle" font-size="10" fill="#9aa6b6">CONVENTIONAL · σ 0.6–0.9</text>
+    <!-- 柱身 -->
+    <g filter="url(#f6-sh)">
+      <ellipse cx="174" cy="262" rx="96" ry="34" fill="#8d9fb5" stroke="#5d7188"/>
+      <rect x="78" y="222" width="192" height="40" fill="#c6d4e4" stroke="#5d7188"/>
+      <ellipse cx="174" cy="222" rx="96" ry="34" fill="url(#f6-lensDark)" stroke="#5d7188"/>
+    </g>
+    <!-- 光瞳面 -->
+    <ellipse cx="174" cy="222" rx="82" ry="29" fill="url(#f6-lensDark)"/>
+    <ellipse cx="174" cy="222" rx="58" ry="20" fill="url(#f6-p1)" opacity=".95"/>
+    <ellipse cx="174" cy="222" rx="30" ry="10" fill="#ffffff" opacity=".22"/>
+    <text x="174" y="318" text-anchor="middle" font-size="11" fill="#5b6b80">均匀圆孔</text>
+    <text x="174" y="338" text-anchor="middle" font-size="10" fill="#9aa6b6">孤立线、通用图形</text>
+  </g>
+
+  <!-- ② 环形 -->
+  <g>
+    <text x="490" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#2d3a4d">环形 Annular</text>
+    <text x="490" y="156" text-anchor="middle" font-size="10" fill="#9aa6b6">ANNULAR · 中间遮掉</text>
+    <g filter="url(#f6-sh)">
+      <ellipse cx="490" cy="262" rx="96" ry="34" fill="#8d9fb5" stroke="#5d7188"/>
+      <rect x="394" y="222" width="192" height="40" fill="#c6d4e4" stroke="#5d7188"/>
+      <ellipse cx="490" cy="222" rx="96" ry="34" fill="url(#f6-lensDark)" stroke="#5d7188"/>
+    </g>
+    <!-- 环形亮带 -->
+    <ellipse cx="490" cy="222" rx="76" ry="27" fill="none" stroke="url(#f6-inc)" stroke-width="15" opacity=".95"/>
+    <ellipse cx="490" cy="222" rx="76" ry="27" fill="none" stroke="#7a4fc0" stroke-width="1.4" opacity=".5"/>
+    <text x="490" y="318" text-anchor="middle" font-size="11" fill="#5b6b80">外圈亮、中心暗</text>
+    <text x="490" y="338" text-anchor="middle" font-size="10" fill="#9aa6b6">密集线、通用</text>
+  </g>
+
+  <!-- ③ 四极 -->
+  <g>
+    <text x="806" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#2d3a4d">四极 CQuad</text>
+    <text x="806" y="156" text-anchor="middle" font-size="10" fill="#9aa6b6">QUASAR · 四个光斑</text>
+    <g filter="url(#f6-sh)">
+      <ellipse cx="806" cy="262" rx="96" ry="34" fill="#8d9fb5" stroke="#5d7188"/>
+      <rect x="710" y="222" width="192" height="40" fill="#c6d4e4" stroke="#5d7188"/>
+      <ellipse cx="806" cy="222" rx="96" ry="34" fill="url(#f6-lensDark)" stroke="#5d7188"/>
+    </g>
+    <g fill="url(#f6-inc)">
+      <ellipse cx="806" cy="196" rx="22" ry="8"/><ellipse cx="806" cy="248" rx="22" ry="8"/>
+      <ellipse cx="742" cy="222" rx="22" ry="8"/><ellipse cx="870" cy="222" rx="22" ry="8"/>
+    </g>
+    <g fill="#ffffff" opacity=".35">
+      <ellipse cx="804" cy="194" rx="9" ry="3"/><ellipse cx="740" cy="220" rx="9" ry="3"/>
+    </g>
+    <text x="806" y="318" text-anchor="middle" font-size="11" fill="#5b6b80">上下左右四束</text>
+    <text x="806" y="338" text-anchor="middle" font-size="10" fill="#9aa6b6">二维密集孔阵</text>
+  </g>
+
+  <!-- ④ 偶极 -->
+  <g>
+    <text x="1122" y="138" text-anchor="middle" font-size="15" font-weight="800" fill="#2d3a4d">偶极 Dipole</text>
+    <text x="1122" y="156" text-anchor="middle" font-size="10" fill="#9aa6b6">DIPOLE · 只留两束</text>
+    <g filter="url(#f6-sh)">
+      <ellipse cx="1122" cy="262" rx="96" ry="34" fill="#8d9fb5" stroke="#5d7188"/>
+      <rect x="1026" y="222" width="192" height="40" fill="#c6d4e4" stroke="#5d7188"/>
+      <ellipse cx="1122" cy="222" rx="96" ry="34" fill="url(#f6-lensDark)" stroke="#5d7188"/>
+    </g>
+    <g fill="url(#f6-inc)">
+      <ellipse cx="1122" cy="198" rx="40" ry="12"/><ellipse cx="1122" cy="246" rx="40" ry="12"/>
+    </g>
+    <g fill="#ffffff" opacity=".35">
+      <ellipse cx="1110" cy="196" rx="14" ry="4"/><ellipse cx="1110" cy="244" rx="14" ry="4"/>
+    </g>
+    <text x="1122" y="318" text-anchor="middle" font-size="11" fill="#5b6b80">只剩上下两束</text>
+    <text x="1122" y="338" text-anchor="middle" font-size="10" fill="#9aa6b6">一维密集线（最佳）</text>
+  </g>
+
+  <!-- 右侧说明卡 -->
+  <g filter="url(#f6-sh2)">
+    <rect x="1288" y="104" width="150" height="330" rx="14" fill="#fbf8ff" stroke="#cfc2e6"/>
+  </g>
+  <g font-size="12" fill="#4a3a6a">
+    <text x="1306" y="138" font-size="13.5" font-weight="800" fill="#4f3f78">为什么斜着照</text>
+    <text x="1306" y="168">垂直照：</text>
+    <text x="1306" y="186">0 级与 +1 级</text>
+    <text x="1306" y="204">离得太远，</text>
+    <text x="1306" y="222">收不进物镜</text>
+    <text x="1306" y="256">斜着照：</text>
+    <text x="1306" y="274">把 +1 级拉回</text>
+    <text x="1306" y="292">光瞳内，两级</text>
+    <text x="1306" y="310">才能干涉成像</text>
+    <text x="1306" y="344" font-weight="800" fill="#b8752c">k₁ 0.6 → 0.3</text>
+    <text x="1306" y="372" font-size="10.5" fill="#7a6a8a">代价：焦深更浅</text>
+    <text x="1306" y="390" font-size="10.5" fill="#7a6a8a">只适合一个方向</text>
+    <text x="1306" y="416" font-size="10.5" fill="#7a6a8a">EUV 用 EUV 专用</text>
+  </g>
+
+  <!-- 分隔 -->
+  <line x1="24" y1="462" x2="1436" y2="462" stroke="#d7e2ee"/>
+
+  <!-- ================= 下：掩模 → 4× → 场 → 晶圆 ================= -->
+  <text x="40" y="504" font-size="17" font-weight="800" fill="#2f3b4d">从掩模到晶圆：4× 缩小，一片 80 个场</text>
+
+  <!-- 掩模（斜视 3D） -->
+  <g filter="url(#f6-sh2)">
+    <!-- 顶面 -->
+    <path d="M60,600 L300,548 L540,600 L300,652 Z" fill="url(#f6-slab)" stroke="#5b7fa6" stroke-width="1.8"/>
+    <!-- 左前侧 -->
+    <path d="M60,600 L300,652 L300,672 L60,620 Z" fill="#9fb6cf" stroke="#5b7fa6"/>
+    <!-- 右前侧 -->
+    <path d="M300,652 L540,600 L540,620 L300,672 Z" fill="#7f9cbf" stroke="#5b7fa6"/>
+    <!-- 图形区 -->
+    <path d="M112,600 L300,559 L488,600 L300,641 Z" fill="#eaf2fb" stroke="#3b6ea5" stroke-dasharray="6 4"/>
+    <!-- 图形小格子 -->
+    <g fill="#3b6ea5" opacity=".55">
+      <path d="M150,600 L176,594 L176,610 L150,616 Z"/><path d="M196,590 L223,584 L223,600 L196,606 Z"/>
+      <path d="M244,581 L272,575 L272,591 L244,597 Z"/><path d="M300,574 L330,568 L330,584 L300,590 Z"/>
+      <path d="M356,581 L386,575 L386,591 L356,597 Z"/><path d="M408,590 L437,584 L437,600 L408,606 Z"/>
+      <path d="M456,600 L482,594 L482,610 L456,616 Z"/>
+    </g>
+  </g>
+  <!-- 夹块 -->
+  <g fill="#b9c6d5" stroke="#5d7188">
+    <rect x="52" y="588" width="20" height="26" rx="3"/><rect x="528" y="588" width="20" height="26" rx="3"/>
+  </g>
+  <text x="300" y="682" text-anchor="middle" font-size="12.5" fill="#4a5a70">掩模 152 mm 方 · 图形放大 4 倍</text>
+  <text x="300" y="702" text-anchor="middle" font-size="11" fill="#8a97a8">图形区 104 × 132 mm</text>
+
+  <!-- 物镜（梯形块） -->
+  <g filter="url(#f6-sh2)">
+    <path d="M584,560 L644,548 L644,676 L584,664 Z" fill="#dcd0f0" stroke="#6b5b95" stroke-width="1.8"/>
+    <rect x="584" y="560" width="60" height="10" fill="#b9a6dd" opacity=".8"/>
+    <text x="614" y="612" text-anchor="middle" font-size="13" font-weight="800" fill="#4f3f78">物镜</text>
+    <text x="614" y="634" text-anchor="middle" font-size="16" font-weight="800" fill="#6b3fb8">4×</text>
+  </g>
+  <g stroke="#8a6fb0" stroke-width="3" fill="none">
+    <path d="M548,610 L578,610" marker-end="url(#f6-ar)"/><path d="M650,610 L680,610" marker-end="url(#f6-ar)"/>
+  </g>
+  <defs>
+    <marker id="f6-ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#8a6fb0"/>
+    </marker>
+  </defs>
+
+  <!-- 曝光场（斜视小方块） -->
+  <g filter="url(#f6-sh2)">
+    <path d="M700,590 L820,562 L940,590 L820,618 Z" fill="url(#f6-slab)" stroke="#4a86b8" stroke-width="1.8"/>
+    <path d="M700,590 L820,618 L820,634 L700,606 Z" fill="#9fb6cf" stroke="#4a86b8"/>
+    <path d="M820,618 L940,590 L940,606 L820,634 Z" fill="#7f9cbf" stroke="#4a86b8"/>
+    <g fill="#3b6ea5" opacity=".5">
+      <path d="M758,587 L806,575 L825,580 L777,591 Z"/>
+      <path d="M786,593 L834,582 L854,587 L806,598 Z"/>
+      <path d="M815,600 L863,589 L882,593 L834,605 Z"/>
+    </g>
+  </g>
+  <text x="820" y="660" text-anchor="middle" font-size="12.5" fill="#3b6ea5">一个曝光场 26 × 33 mm</text>
+  <text x="820" y="680" text-anchor="middle" font-size="10.5" fill="#8a97a8">High-NA 只有 26 × 16.5</text>
+
+  <!-- 晶圆（薄片透视，带场格） -->
+  <g filter="url(#f6-sh2)">
+    <!-- 厚度侧边 -->
+    <path d="M1000,606 A180 56 0 0 0 1360,606 L1360,616 A180 56 0 0 1 1000,616 Z" fill="#8fa1b6" stroke="#5d7188"/>
+    <!-- 顶面 -->
+    <ellipse cx="1180" cy="606" rx="180" ry="56" fill="url(#f6-wafer)" stroke="#5d7188" stroke-width="1.6"/>
+    <ellipse cx="1180" cy="606" rx="180" ry="56" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".5"/>
+    <ellipse cx="1180" cy="606" rx="154" ry="47" fill="none" stroke="#7f92a8" stroke-width="1.2"/>
+    <ellipse cx="1180" cy="606" rx="118" ry="36" fill="none" stroke="#7f92a8" stroke-width="1"/>
+    <!-- 场格（透视：变成菱形小格） -->
+    <g stroke="#6b5b95" stroke-width="1.2" opacity=".5" fill="none">
+      <line x1="1030" y1="586" x2="1330" y2="586"/><line x1="1000" y1="606" x2="1360" y2="606"/>
+      <line x1="1030" y1="626" x2="1330" y2="626"/>
+      <line x1="1110" y1="552" x2="1110" y2="660"/><line x1="1180" y1="550" x2="1180" y2="662"/>
+      <line x1="1250" y1="552" x2="1250" y2="660"/>
+    </g>
+    <!-- 已曝光的场 -->
+    <g fill="#6b5b95" opacity=".72">
+      <path d="M1110,590 L1150,580 L1150,600 L1110,610 Z"/>
+      <path d="M1160,578 L1200,568 L1200,588 L1160,598 Z"/>
+      <path d="M1210,586 L1250,576 L1250,596 L1210,606 Z"/>
+      <path d="M1110,614 L1150,604 L1150,624 L1110,634 Z"/>
+      <path d="M1160,602 L1200,592 L1200,612 L1160,622 Z"/>
+      <path d="M1210,610 L1250,600 L1250,620 L1210,630 Z"/>
+    </g>
+    <!-- 高光 -->
+    <path d="M1050,580 Q1160,548 1300,576" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+  </g>
+  <text x="1180" y="700" text-anchor="middle" font-size="13" fill="#4a5a70">300 mm 晶圆 · 约 80 个曝光场</text>
+
+  <!-- 底部说明 -->
+  <g filter="url(#f6-sh)">
+    <rect x="24" y="758" width="1412" height="150" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="48" y="792" font-size="14" font-weight="800" fill="#2d3a4d">为什么缩小 4 倍：掩模上的缺陷也被缩小 4 倍</text>
+  <g font-size="12.5" fill="#4a5262">
+    <text x="48" y="820">· 好处：掩模不必做得「绝对完美」；掩模线宽 4× 放大 → 对制作精度要求低</text>
+    <text x="48" y="844">· 代价：一颗 50 nm 颗粒 → 缩小后印成一条细线；而且会复制到每一个场（= repeater）</text>
+    <text x="48" y="868" fill="#a85c55">· 所以掩模要 pellicle 防颗粒 + actinic 检测 + FIB 修复</text>
+  </g>
+  <g font-size="12" fill="#7a8797">
+    <text x="1000" y="796">节拍：</text>
+    <text x="1000" y="820">一场 0.2 秒</text>
+    <text x="1000" y="844">一片约 80 场 → 16 秒</text>
+    <text x="1000" y="868">220 片/小时</text>
+  </g>
+</svg>
+    <figcaption><b>图 6</b> 上：四种照明光瞳。形状决定了哪些衍射级能进入物镜，直接改变 k₁。
+    下：掩模 4× 缩小到曝光场，再看整片约 80 个场。<b>4× 是行业妥协的结果</b>——再大，掩模做不出来；
+    再小，掩模缺陷放大太多。</figcaption>
+  </figure>
+
+  <h3>掩模：DUV 是「透」，EUV 是「反」</h3>
+
+  <table>
+    <thead><tr><th>项</th><th>DUV 掩模（ArF/KrF）</th><th>EUV 掩模</th></tr></thead>
+    <tbody>
+      <tr><td>基底</td><td>熔融石英，152×152×6.35 mm</td><td><b>低热膨胀材料 LTEM</b>（TiO₂-SiO₂ 玻璃，CTE ≈ 0）</td></tr>
+      <tr><td>工作方式</td><td>透射：光穿过图形区</td><td><b>反射</b>：光从表面反射回来</td></tr>
+      <tr><td>图形层</td><td>铬（Cr）吸收层，约 70 nm</td><td>TaBN 吸收层，50–70 nm，下面垫 40–50 对 Mo/Si 多层膜</td></tr>
+      <tr><td>入射角</td><td>垂直</td><td><b>6°</b>斜入射（否则反射光被光源挡住）</td></tr>
+      <tr><td>保护膜</td><td>pellicle（有机薄膜，透射 &gt; 99%）</td><td>EUV pellicle：多晶硅 / 碳纳米管薄膜，单程透射约 90%</td></tr>
+      <tr><td>特有麻烦</td><td>—</td><td><b>3D 效应</b>：6° 斜照让水平线和垂直线印出的宽度不一样（阴影效应），必须靠 OPC 补偿</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>为什么 EUV 只能用反射</h4>
+    <p>13.5 nm 下<b>所有材料的折射率都接近 1</b>，没有「透镜」可用——光在材料里几乎不折射，只会被吸收。
+    唯一能操控它的办法是<b>多层膜布拉格反射</b>：40–50 对 Mo/Si（每层几纳米厚），
+    让每一层的微弱反射同相位叠加。这也是为什么 EUV 的镜子是「镀出来的」，不是「磨出来的」。</p>
+  </div>
+
+  <div class="box warn">
+    <h4>掩模缺陷为什么最贵</h4>
+    <p>掩模上的一颗 50 nm 颗粒，会印在<b>每一个曝光场</b>上——一片 80 个场，一片 80 个重复缺陷，
+    而且整批晶圆都带着它。这叫 <b>repeater</b>，是产线上最容易被漏掉、也最致命的缺陷类型。</p>
+    <p>所以掩模要做「防护 + 检测 + 修复」三件套：pellicle 防颗粒、actinic 检测（用 13.5 nm 光看，
+    因为普通光学看不透多层膜）、聚焦离子束修复。</p>
+  </div>
+</section>
+
+<!-- ============ 7 物镜 ============ -->
+<section id="lens">
+  <h2><span class="no">07</span>投影物镜：29 片透镜与 11 面镜子</h2>
+  <p class="sub">这是整台机器最贵的部件，也是最难造的部分。DUV 靠「堆透镜」，EUV 靠「堆镜子」。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f7-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f7-barrel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d6d82"/><stop offset="12%" stop-color="#c9d6e5"/>
+      <stop offset="32%" stop-color="#ffffff"/><stop offset="48%" stop-color="#e3ecf6"/>
+      <stop offset="68%" stop-color="#a9b9cc"/><stop offset="86%" stop-color="#e6eef7"/>
+      <stop offset="100%" stop-color="#5d6d82"/>
+    </linearGradient>
+    <linearGradient id="f7-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#d6ecfb"/>
+      <stop offset="62%" stop-color="#8fc3e6"/><stop offset="100%" stop-color="#4f8fb8"/>
+    </linearGradient>
+    <linearGradient id="f7-glass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf6ff"/><stop offset="55%" stop-color="#9ccbe8"/>
+      <stop offset="100%" stop-color="#5a94bb"/>
+    </linearGradient>
+    <linearGradient id="f7-flange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f7c8e"/><stop offset="20%" stop-color="#eef3f9"/>
+      <stop offset="48%" stop-color="#b9c6d5"/><stop offset="74%" stop-color="#f6f9fc"/>
+      <stop offset="100%" stop-color="#667387"/>
+    </linearGradient>
+    <linearGradient id="f7-cav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f141c"/><stop offset="30%" stop-color="#242d3c"/>
+      <stop offset="62%" stop-color="#1a2230"/><stop offset="100%" stop-color="#0b0f16"/>
+    </linearGradient>
+    <linearGradient id="f7-cavEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b3444"/><stop offset="50%" stop-color="#56657c"/>
+      <stop offset="100%" stop-color="#2b3444"/>
+    </linearGradient>
+    <linearGradient id="f7-mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="28%" stop-color="#cfdcec"/>
+      <stop offset="52%" stop-color="#f6f9fd"/><stop offset="76%" stop-color="#93a7bd"/>
+      <stop offset="100%" stop-color="#dbe6f2"/>
+    </linearGradient>
+    <linearGradient id="f7-ray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="45%" stop-color="#c9a0f0"/>
+      <stop offset="100%" stop-color="#7a4fc4"/>
+    </linearGradient>
+    <linearGradient id="f7-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f5fc"/><stop offset="100%" stop-color="#9fd0ec"/>
+    </linearGradient>
+    <radialGradient id="f7-focus" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#e6d4ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f7-sh" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b2434" flood-opacity=".24"/>
+    </filter>
+    <filter id="f7-sh2" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b2434" flood-opacity=".18"/>
+    </filter>
+    <filter id="f7-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f7-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">两种物镜：一个「透」，一个「反」</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">DUV 靠 20–30 片透镜堆出 NA；EUV 靠 6 面非球面镜，每面都要原子级平整</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="380" cy="820" rx="280" ry="22" fill="#1b2434" opacity=".16" filter="url(#f7-blur)"/>
+  <ellipse cx="1040" cy="820" rx="330" ry="24" fill="#1b2434" opacity=".22" filter="url(#f7-blur)"/>
+
+  <!-- ================= 左：DUV 折射镜筒 ================= -->
+  <g filter="url(#f7-sh)">
+    <!-- 掩模台（顶） -->
+    <rect x="270" y="106" width="220" height="16" rx="3" fill="url(#f7-flange)" stroke="#4a586b"/>
+    <rect x="310" y="118" width="140" height="10" fill="#dfe9f3" stroke="#5b8fc0"/>
+    <path d="M528,118 L452,130" stroke="#5b8fc0" stroke-width="1.2" fill="none"/>
+  <text x="534" y="116" font-size="12.5" font-weight="700" fill="#3b6ea5">掩模（透射）</text>
+
+    <!-- 镜筒（圆柱透视：4 段） -->
+    <path d="M240,130 L520,130 L490,560 L270,560 Z" fill="url(#f7-barrel)" stroke="#4a586b" stroke-width="2"/>
+    <!-- 镜筒上下环 -->
+    <rect x="232" y="124" width="296" height="14" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+    <rect x="262" y="554" width="236" height="14" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+    <!-- 中段抱箍 -->
+    <rect x="246" y="324" width="268" height="18" rx="4" fill="url(#f7-flange)" stroke="#4a586b" stroke-width="1.4"/>
+  </g>
+  <!-- 螺栓 -->
+  <g fill="#f4f8fc" stroke="#4a586b">
+    <circle cx="248" cy="133" r="3"/><circle cx="288" cy="133" r="3"/><circle cx="328" cy="133" r="3"/>
+    <circle cx="368" cy="133" r="3"/><circle cx="408" cy="133" r="3"/><circle cx="448" cy="133" r="3"/>
+    <circle cx="488" cy="133" r="3"/><circle cx="512" cy="133" r="3"/>
+  </g>
+
+  <!-- 透镜组（双凸，带高光） -->
+  <g>
+    <path d="M258,176 Q380,152 502,176 Q380,200 258,176 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M264,224 Q380,202 496,224 Q380,248 264,224 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M272,272 Q380,251 488,272 Q380,294 272,272 Z" fill="url(#f7-glass2)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M280,320 Q380,301 480,320 Q380,340 280,320 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M286,380 Q380,361 474,380 Q380,399 286,380 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M292,428 Q380,410 468,428 Q380,446 292,428 Z" fill="url(#f7-glass2)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M298,476 Q380,460 462,476 Q380,492 298,476 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+    <path d="M304,522 Q380,508 456,522 Q380,536 304,522 Z" fill="url(#f7-glass)" stroke="#3f7fa8" stroke-width="1.4"/>
+  </g>
+  <!-- 镜片高光 -->
+  <g fill="#ffffff" opacity=".65">
+    <ellipse cx="326" cy="172" rx="22" ry="4"/><ellipse cx="330" cy="220" rx="20" ry="4"/>
+    <ellipse cx="336" cy="268" rx="18" ry="3.6"/><ellipse cx="342" cy="316" rx="17" ry="3.4"/>
+    <ellipse cx="346" cy="376" rx="16" ry="3.2"/><ellipse cx="350" cy="424" rx="15" ry="3"/>
+  </g>
+  <!-- 光圈 -->
+  <g stroke="#2f3b4d" stroke-width="5" stroke-linecap="round">
+    <line x1="300" y1="356" x2="336" y2="356"/><line x1="424" y1="356" x2="460" y2="356"/>
+  </g>
+  <text x="480" y="360" font-size="11" fill="#3d4b5e">光圈</text>
+
+  <!-- 水层 + 硅片 -->
+  <g filter="url(#f7-sh2)">
+    <rect x="288" y="568" width="184" height="10" fill="url(#f7-water)" opacity=".92"/>
+    <rect x="262" y="578" width="236" height="22" rx="4" fill="#b9c8d9" stroke="#5d7188"/>
+    <ellipse cx="380" cy="578" rx="118" ry="12" fill="#aebdd0" stroke="#5d7188"/>
+    <ellipse cx="380" cy="576" rx="100" ry="9" fill="#dbe5f0" opacity=".65"/>
+  </g>
+  <text x="380" y="624" text-anchor="middle" font-size="12.5" fill="#4a5a70">硅片</text>
+  <text x="380" y="646" text-anchor="middle" font-size="11" fill="#3b6ea5">末片到硅片约 1 mm（浸没水）</text>
+
+  <!-- 左侧指标 -->
+  <g>
+    <rect x="52" y="190" width="152" height="212" rx="10" fill="#ffffff" stroke="#dbe6f0" filter="url(#f7-sh2)"/>
+    <text x="68" y="216" font-size="12" font-weight="800" fill="#2d3a4d">DUV 指标</text>
+    <g font-size="11.5" fill="#5b6b80">
+      <text x="68" y="244">NA</text><text x="68" y="260" font-weight="800" fill="#3b6ea5">1.35</text>
+      <text x="68" y="288">波前 RMS</text><text x="68" y="304" font-weight="800">&lt; 1 nm</text>
+      <text x="68" y="332">透过率</text><text x="68" y="348" font-weight="800">~30%</text>
+      <text x="68" y="376">畸变</text><text x="68" y="392" font-weight="800">&lt; 1 nm</text>
+    </g>
+  </g>
+  <text x="380" y="672" text-anchor="middle" font-size="11" fill="#9aa6b6">示意图 · 实际 20–30 片</text>
+
+  <!-- ================= 右：EUV 反射腔 ================= -->
+  <g filter="url(#f7-sh)">
+    <rect x="760" y="110" width="660" height="540" rx="16" fill="url(#f7-cavEdge)" stroke="#1b212b" stroke-width="2.5"/>
+    <rect x="776" y="126" width="628" height="508" rx="8" fill="url(#f7-cav)" stroke="#05070b" stroke-width="2"/>
+  </g>
+  <!-- 真空标注 -->
+  <text x="1408" y="142" text-anchor="end" font-size="11" fill="#7a8797">真空</text>
+
+  <!-- 掩模（斜置反射式） -->
+  <g transform="rotate(-7 1080 190)">
+    <rect x="980" y="184" width="200" height="14" fill="#2b3340" stroke="#e2b04a" stroke-width="2"/>
+    <g fill="#f0c860">
+      <rect x="1002" y="187" width="16" height="8"/><rect x="1036" y="187" width="22" height="8"/>
+      <rect x="1076" y="187" width="16" height="8"/><rect x="1110" y="187" width="22" height="8"/>
+      <rect x="1150" y="187" width="14" height="8"/>
+    </g>
+  </g>
+  <text x="1080" y="170" text-anchor="middle" font-size="12" fill="#e6d4ff">反射式掩模（6° 斜入射）</text>
+
+  <!-- 六面镜：弯月形（照真实 POB：镜面是曲率很大的凹面块） -->
+  <g filter="url(#f7-sh2)">
+    <!-- 镜面本体（凹面朝光路） -->
+    <g stroke="#c9d6e5" stroke-width="1.6">
+      <path d="M878,262 Q932,300 962,352 L986,338 Q958,288 902,248 Z" fill="url(#f7-mirror)"/>
+      <path d="M1128,242 Q1186,246 1236,296 L1224,320 Q1178,274 1122,266 Z" fill="url(#f7-mirror)"/>
+      <path d="M1238,366 Q1290,420 1284,496 L1256,492 Q1258,430 1216,384 Z" fill="url(#f7-mirror)"/>
+      <path d="M1246,560 Q1200,618 1132,632 L1128,604 Q1186,592 1222,548 Z" fill="url(#f7-mirror)"/>
+      <path d="M1052,604 Q992,596 946,548 L966,528 Q1008,570 1058,578 Z" fill="url(#f7-mirror)"/>
+      <path d="M884,500 Q866,440 892,380 L918,390 Q896,442 912,490 Z" fill="url(#f7-mirror)"/>
+    </g>
+    <!-- 镜面高光（沿弯曲方向） -->
+    <g stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".85">
+      <path d="M898,270 Q944,304 970,346"/>
+      <path d="M1140,252 Q1192,258 1232,298"/>
+      <path d="M1248,382 Q1284,430 1278,486"/>
+      <path d="M1240,566 Q1196,610 1140,622"/>
+      <path d="M1040,596 Q994,588 954,550"/>
+      <path d="M892,492 Q878,442 896,392"/>
+    </g>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#c9b6e4">
+    <text x="872" y="256">M1</text><text x="1246" y="284">M2</text>
+    <text x="1292" y="372">M3</text><text x="1246" y="640">M4</text>
+    <text x="1040" y="622">M5</text><text x="862" y="392">M6</text>
+  </g>
+
+  <!-- 光路：掩模 → M1 → M2 → M3 → M4 → M5 → M6 → 硅片 -->
+  <path d="M1092,200 L946,304 L1170,288 L1258,432 L1158,596 L982,552 L902,432 L1240,730"
+        fill="none" stroke="url(#f7-ray)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1092,200 L946,304 L1170,288 L1258,432 L1158,596 L982,552 L902,432 L1240,730"
+        fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".55"/>
+
+  <!-- 关键数字 -->
+  <text x="792" y="214" font-size="13" font-weight="800" fill="#f0a080">单镜 70%　→　0.7¹¹ ≈ 2%</text>
+
+  <!-- 硅片（腔外底部，接出射光） -->
+  <g filter="url(#f7-sh2)">
+    <ellipse cx="1240" cy="742" rx="110" ry="15" fill="#b9c8d9" stroke="#5d7188"/>
+    <ellipse cx="1240" cy="738" rx="96" ry="12" fill="#dbe5f0"/>
+  </g>
+  <circle cx="1240" cy="736" r="30" fill="url(#f7-focus)"/>
+  <text x="1420" y="800" text-anchor="end" font-size="12.5" fill="#4a5a70">硅片（接出射光）</text>
+
+  <!-- 图例 -->
+  <g font-size="11.5" fill="#4a5a70">
+    <line x1="760" y1="700" x2="798" y2="700" stroke="#93a7bd" stroke-width="10" stroke-linecap="round"/>
+    <text x="808" y="704">镜面（Mo/Si 多层膜）</text>
+    <line x1="760" y1="728" x2="798" y2="728" stroke="#5fb0c0" stroke-width="3" stroke-linecap="round"/>
+    <text x="808" y="732">镜背主动冷却</text>
+  </g>
+
+  <!-- 关键数字 -->
+  <g>
+    
+  </g>
+  <text x="792" y="212" font-size="13" font-weight="800" fill="#f0a080">单镜 70%　→　0.7¹¹ ≈ 2%</text>
+
+  <!-- 底部对比条 -->
+  <g filter="url(#f7-sh2)">
+    <rect x="40" y="828" width="1380" height="52" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="858" font-size="12.5" fill="#4a5262">DUV：光穿玻璃逐片折射 → 堆透镜做大 NA，镜筒恒温 ±0.01 ℃；　　EUV：每面只折几度 → 必须非球面，镜背通冷却液，整机 mK 级温控。</text>
+</svg>
+    <figcaption><b>图 7</b> 两种物镜的根本差异。DUV 是「透射折射」，可以堆 20–30 片透镜；
+    EUV 是「反射」，只有 6 面镜却要承担全部像差校正，每面都是纳米级非球面。
+    <b>11 次反射 × 70% = 2%</b>，这是 EUV 所有工程困难的源头。</figcaption>
+  </figure>
+
+  <h3>物镜要控制什么</h3>
+
+  <table>
+    <thead><tr><th>指标</th><th>典型要求</th><th>不达标的后果</th></tr></thead>
+    <tbody>
+      <tr><td><b>波前误差</b></td><td>RMS &lt; 1 nm（λ/200 量级）</td><td>成像模糊、CD 偏差、左右不对称</td></tr>
+      <tr><td><b>畸变</b></td><td>&lt; 1 nm（片内）</td><td>图形位置偏移 → 与上一层套不准</td></tr>
+      <tr><td><b>场曲 / 像散</b></td><td>焦面平整度 &lt; 20 nm</td><td>场边缘失焦 → 边缘线宽偏</td></tr>
+      <tr><td><b>透过率</b></td><td>DUV ~30%，EUV ~2%</td><td>产能掉、剂量不够</td></tr>
+      <tr><td><b>热稳定性</b></td><td>镜体温漂 &lt; mK</td><td>一批片越做越偏（drift）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>尺度换算：0.3 nm 到底有多严</h4>
+    <p>镜面口径 0.5 m、粗糙度 0.3 nm，比例是 <b>6×10⁻¹⁰</b>。
+    按同样比例放大到地球（直径 12 742 km），允许的起伏是 <b>7.6 mm</b>——不到一厘米。</p>
+    <p><b>口径纠正</b>：流传很广的说法是「起伏不超过一根头发」，那等于把要求夸大了约 <b>100 倍</b>
+    （头发 70 μm 反推回去是 0.003 nm）。类比可以震撼，数字不能编。</p>
+  </div>
+
+  <div class="box key">
+    <h4>为什么「像质」要用干涉仪一片片校</h4>
+    <p>物镜装好后不能拆，只能靠<b>可调镜片</b>（可微调位置/倾斜/形变的镜座）在现场校准。
+    校准时用干涉仪测波前，把 30 多项泽尼克系数一项项压到指标内。
+    这也是为什么光刻机装机要几个月——<b>装的是机器，调的是纳米</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 8 浸没与工件台 ============ -->
+<section id="stage">
+  <h2><span class="no">08</span>浸没与工件台：水里对到 0.25 纳米</h2>
+  <p class="sub">这一节讲两件事：怎么让 NA 超过 1，怎么让片子每次都停在同一位置。</p>
+
+  <h3>浸没：用一层水，把 NA 顶到 1.35</h3>
+
+  <div class="formula">
+    NA = n · sinθ
+    <span class="note">n 是最后一片透镜与硅片之间介质的折射率。空气 n≈1，所以 NA 不超过 1。
+    换成 193 nm 下折射率 1.44 的超纯水，NA 可以到 <b>1.35</b>。</span>
+  </div>
+
+  <p>等效效果：<b>193 / 1.44 ≈ 134 nm</b>。等于把波长「免费」缩短了 30%，而光源不用换——
+  这是 2004 年之后 DUV 能一路撑到 7 nm 的根本原因。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 860" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f8-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f8-obj" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#56667b"/><stop offset="12%" stop-color="#c3d1e1"/>
+      <stop offset="30%" stop-color="#ffffff"/><stop offset="46%" stop-color="#e6eef7"/>
+      <stop offset="64%" stop-color="#b3c2d3"/><stop offset="84%" stop-color="#e8eff8"/>
+      <stop offset="100%" stop-color="#526276"/>
+    </linearGradient>
+    <linearGradient id="f8-flange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5d6d82"/><stop offset="18%" stop-color="#eef3f9"/>
+      <stop offset="46%" stop-color="#aebdd0"/><stop offset="72%" stop-color="#f8fbfd"/>
+      <stop offset="100%" stop-color="#5d6d82"/>
+    </linearGradient>
+    <linearGradient id="f8-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4fbff" stop-opacity=".96"/><stop offset="45%" stop-color="#c6e6f8" stop-opacity=".94"/>
+      <stop offset="100%" stop-color="#6fb8de" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="f8-resist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="100%" stop-color="#c99a3f"/>
+    </linearGradient>
+    <linearGradient id="f8-wafer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbfe"/><stop offset="30%" stop-color="#c8d5e4"/>
+      <stop offset="55%" stop-color="#eaf0f7"/><stop offset="78%" stop-color="#97a8bc"/>
+      <stop offset="100%" stop-color="#65778c"/>
+    </linearGradient>
+    <linearGradient id="f8-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e4ff" stop-opacity=".95"/>
+      <stop offset="60%" stop-color="#b07de8" stop-opacity=".72"/>
+      <stop offset="100%" stop-color="#7b4fc4" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="f8-lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#d6ecfb"/>
+      <stop offset="75%" stop-color="#8fc3e6"/><stop offset="100%" stop-color="#4f8fb8"/>
+    </linearGradient>
+    <radialGradient id="f8-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#e6d4ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f8-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#22304a" flood-opacity=".24"/>
+    </filter>
+    <filter id="f8-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="f8-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="f8-blur2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="860" fill="url(#f8-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">浸没：用一层水把 NA 顶到 1.35</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">水只存在于镜头正下方（约 1 mm 厚的水膜），不是「泡在水里」；193 nm 经水 n=1.44 折射，等效 134 nm</text>
+
+  <!-- ============ 物镜（收口锥形，底部是末片） ============ -->
+  <g filter="url(#f8-sh)">
+    <!-- 上筒 -->
+    <path d="M470,120 Q600,96 730,120 L720,250 Q600,232 480,250 Z" fill="url(#f8-obj)" stroke="#46566a" stroke-width="2"/>
+    <ellipse cx="600" cy="120" rx="130" ry="30" fill="url(#f8-flange)" stroke="#46566a" stroke-width="1.6"/>
+    <!-- 环带 -->
+    <path d="M474,172 Q600,150 726,172" fill="none" stroke="#46566a" stroke-width="8" opacity=".5"/>
+    <path d="M474,172 Q600,150 726,172" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".55"/>
+    <!-- 下收口 -->
+    <path d="M480,250 Q600,232 720,250 L690,352 Q600,374 510,352 Z" fill="url(#f8-obj)" stroke="#46566a" stroke-width="2"/>
+  </g>
+  <text x="600" y="196" text-anchor="middle" font-size="15" font-weight="800" fill="#2f4359">投影物镜</text>
+  <text x="600" y="218" text-anchor="middle" font-size="11" fill="#4f6076">最后一片：熔融石英 / CaF₂</text>
+  <!-- 末片透镜弧面 -->
+  <g filter="url(#f8-sh2)">
+    <path d="M516,352 Q600,378 684,352 Q600,418 516,352 Z" fill="url(#f8-lens)" stroke="#3f7fa8" stroke-width="1.8"/>
+    <path d="M540,360 Q600,376 660,360" fill="none" stroke="#ffffff" stroke-width="2.6" opacity=".75"/>
+  </g>
+
+  <!-- ============ 供水 / 回收 喷嘴（细管） ============ -->
+  <g>
+    <path d="M486,356 L410,392 L410,412 L486,382 Z" fill="url(#f8-flange)" stroke="#46566a" stroke-width="1.5"/>
+    <path d="M714,356 L790,392 L790,412 L714,382 Z" fill="url(#f8-flange)" stroke="#46566a" stroke-width="1.5"/>
+  </g>
+  <text x="398" y="398" text-anchor="end" font-size="12" fill="#3b6ea5">供水</text>
+  <text x="802" y="398" font-size="12" fill="#3b6ea5">回收</text>
+
+  <!-- ============ 水膜（真正的薄层：中间厚两边薄） ============ -->
+  <g filter="url(#f8-sh2)">
+    <path d="M452,366 Q600,392 748,366 L748,430 Q600,462 452,430 Z" fill="url(#f8-water)" stroke="#2f86bc" stroke-width="1.8"/>
+    <!-- 弯月面 -->
+    <path d="M452,366 Q600,392 748,366" fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"/>
+    <path d="M452,430 Q600,462 748,430" fill="none" stroke="#2a76a6" stroke-width="1.6" opacity=".55"/>
+    <path d="M470,380 Q600,402 730,380" fill="none" stroke="#ffffff" stroke-width="5" opacity=".55"/>
+  </g>
+  <!-- 气泡 -->
+  <g fill="#ffffff" opacity=".9">
+    <circle cx="492" cy="404" r="4"/><circle cx="530" cy="422" r="2.6"/><circle cx="700" cy="412" r="3.4"/>
+  </g>
+  <!-- 水膜文字移到膜外右侧 -->
+  <g>
+    <line x1="748" y1="392" x2="792" y2="360" stroke="#7a8797" stroke-width="1.2"/>
+    <text x="796" y="330" font-size="13" font-weight="800" fill="#0f3d5c">超纯水 n = 1.44</text>
+    <text x="796" y="348" font-size="11" fill="#2a6285">厚约 1 mm</text>
+  </g>
+
+  <!-- ============ 硅片（圆柱平台，带胶层） ============ -->
+  <g filter="url(#f8-sh2)">
+    <!-- 底座 -->
+    <path d="M370,506 L370,548 Q600,592 830,548 L830,506 Z" fill="#9db0c4" stroke="#5d7188" stroke-width="1.8"/>
+    <ellipse cx="600" cy="506" rx="230" ry="40" fill="#c9d6e4" stroke="#5d7188" stroke-width="1.8"/>
+    <!-- 胶层 -->
+    <ellipse cx="600" cy="500" rx="222" ry="38" fill="url(#f8-resist)" stroke="#b8893a" stroke-width="1.4"/>
+    <ellipse cx="600" cy="496" rx="200" ry="32" fill="#fff0c8" opacity=".45"/>
+    <!-- 高光 -->
+    <path d="M400,512 Q600,556 800,512" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".45"/>
+  </g>
+  <text x="600" y="592" text-anchor="middle" font-size="12.5" fill="#3d4b5e">300 mm 硅片 + 光刻胶 30–100 nm</text>
+
+  <!-- ============ 光路 ============ -->
+  <g stroke="url(#f8-ray)" stroke-width="3.6" fill="none" opacity=".8" stroke-linecap="round">
+    <path d="M600,150 L600,352"/>
+    <path d="M536,232 L560,356"/>
+    <path d="M664,232 L640,356"/>
+    <path d="M506,300 L574,492"/>
+    <path d="M694,300 L626,492"/>
+  </g>
+  <!-- 光斑 -->
+  <ellipse cx="600" cy="492" rx="58" ry="11" fill="url(#f8-glow)" filter="url(#f8-blur2)"/>
+
+  <!-- 斜角标注：从法线量（NA = n·sinθ，θ = asin(1.35/1.44) ≈ 69.6°） -->
+  <g>
+    <line x1="600" y1="488" x2="600" y2="538" stroke="#6b3fb8" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M600,526 A38 38 0 0 0 636,505" fill="none" stroke="#6b3fb8" stroke-width="1.6"/>
+    <path d="M636,505 C650,520 664,534 700,544" fill="none" stroke="#9a86c0" stroke-width="1.1"/>
+    <text x="720" y="616" font-size="12" font-weight="700" fill="#5a2fb0">θ ≈ 70°（从法线量）</text>
+    <text x="720" y="634" font-size="10.5" fill="#7a6a9a">sinθ = 1.35/1.44 = 0.94 → NA 1.35</text>
+  </g>
+
+  <!-- ============ 右侧说明卡 ============ -->
+  <g filter="url(#f8-sh)">
+    <rect x="940" y="120" width="480" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="966" y="160" font-size="16" font-weight="800" fill="#1f2937">为什么必须用水</text>
+  <g font-size="13.5" fill="#3d4b5e">
+    <text x="966" y="196">NA = n · sinθ，且 sinθ ≤ 1</text>
+    <text x="966" y="226">空气 n = 1　→　NA 最多 0.93</text>
+    <text x="966" y="256">水 n = 1.44　→　NA 到 1.35</text>
+    <text x="966" y="288" font-size="14" font-weight="800" fill="#3b6ea5">等效波长 193 / 1.44 ≈ 134 nm</text>
+  </g>
+  <line x1="966" y1="310" x2="1400" y2="310" stroke="#e3e9f2"/>
+  <g font-size="13" fill="#4a5262">
+    <text x="966" y="340" font-weight="800" fill="#a85c55">代价：三种新缺陷</text>
+    <text x="966" y="368">气泡（漏光）／ 水痕（残胶）</text>
+    <text x="966" y="394">胶成分溶出 → 污染镜头</text>
+    <text x="966" y="424" fill="#6b5b95">对策：顶层疏水膜 / 防水配方胶</text>
+  </g>
+
+  <!-- 右下：浸没前后对比小图 -->
+  <g filter="url(#f8-sh)">
+    <rect x="940" y="470" width="480" height="230" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="966" y="506" font-size="15" font-weight="800" fill="#1f2937">等效波长是怎么变短的</text>
+  <!-- 干式 -->
+  <text x="984" y="544" font-size="12" fill="#5b6b80">干式 NA 0.93</text>
+  <g>
+    <path d="M984,556 L1064,556 L1048,610 L1000,610 Z" fill="#dbe5f0" stroke="#8b9bb0"/>
+    <g stroke="#8a6fb0" stroke-width="2.4"><line x1="1004" y1="610" x2="1010" y2="650"/><line x1="1044" y1="610" x2="1038" y2="650"/></g>
+    <rect x="980" y="650" width="88" height="10" fill="#b9c8d9" stroke="#5d7188"/>
+  </g>
+  <!-- 水 -->
+  <text x="1200" y="544" font-size="12" fill="#3b6ea5">浸没 NA 1.35（+ 水）</text>
+  <g>
+    <path d="M1200,556 L1280,556 L1264,610 L1216,610 Z" fill="#bfe3f7" stroke="#3b8fc5"/>
+    <g stroke="#8a6fb0" stroke-width="2.4"><line x1="1224" y1="610" x2="1188" y2="650"/><line x1="1256" y1="610" x2="1292" y2="650"/></g>
+    <rect x="1180" y="650" width="120" height="10" fill="#b9c8d9" stroke="#5d7188"/>
+  </g>
+  <text x="966" y="688" font-size="11.5" fill="#7a8797">同样的镜头，加了水之后光线能收更大的角度 → 分辨率提高四成</text>
+
+  <!-- 底部提示 -->
+  <g filter="url(#f8-sh2)">
+    <rect x="40" y="780" width="1380" height="48" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="810" font-size="12.5" fill="#4a5262">水的折射率随温度变化 ≈ 1×10⁻⁴ /K —— 水温差 0.01 ℃ 成像就会漂。所以浸没水要除气、恒温、持续过滤：它同时是光学元件和化学品。</text>
+</svg>
+    <figcaption><b>图 8</b> 浸没系统。水只存在于镜头正下方一小片（约 1 mm 厚的水膜），
+    由浸没罩供水并回收。<b>它不是一个「水槽」，是一个每秒换几次的流动窗口</b>——
+    水温、含气量、颗粒全都直接影响成像和缺陷。</figcaption>
+  </figure>
+
+  <h3>工件台：两台一起干活</h3>
+
+  <p>曝光是「一片一片扫描」的：掩模和硅片反向同步移动，狭缝里的像扫过整个场。
+  如果每片都要「先测量对准、再曝光」，机台就会有一半时间在空等。</p>
+
+  <p>解法是<b>双工件台</b>：两个台子，一个在物镜下面曝光，另一个在测量位置干三件事——
+  找对准标记、测片面高度、测形变。测完交换位置，曝光接着来。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 780" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f9-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f9-granite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a7484"/><stop offset="30%" stop-color="#525c6c"/>
+      <stop offset="100%" stop-color="#2c3340"/>
+    </linearGradient>
+    <linearGradient id="f9-graniteTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a96a8"/><stop offset="45%" stop-color="#a9b5c6"/>
+      <stop offset="100%" stop-color="#7c8899"/>
+    </linearGradient>
+    <linearGradient id="f9-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#e8eef6"/>
+      <stop offset="60%" stop-color="#c3d0df"/><stop offset="100%" stop-color="#8fa0b4"/>
+    </linearGradient>
+    <linearGradient id="f9-obj" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#56667b"/><stop offset="14%" stop-color="#c3d1e1"/>
+      <stop offset="32%" stop-color="#ffffff"/><stop offset="48%" stop-color="#e6eef7"/>
+      <stop offset="66%" stop-color="#b3c2d3"/><stop offset="86%" stop-color="#e8eff8"/>
+      <stop offset="100%" stop-color="#526276"/>
+    </linearGradient>
+    <radialGradient id="f9-wafer" cx="38%" cy="30%" r="76%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="38%" stop-color="#d3e0ee"/>
+      <stop offset="72%" stop-color="#9fb1c6"/><stop offset="100%" stop-color="#6b7e95"/>
+    </radialGradient>
+    <linearGradient id="f9-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3d1ff" stop-opacity=".92"/>
+      <stop offset="55%" stop-color="#a678e8" stop-opacity=".58"/>
+      <stop offset="100%" stop-color="#7b4fc4" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="f9-code" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="100%" stop-color="#d9a94a"/>
+    </linearGradient>
+    <filter id="f9-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b2434" flood-opacity=".24"/>
+    </filter>
+    <filter id="f9-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b2434" flood-opacity=".18"/>
+    </filter>
+    <filter id="f9-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="f9-blur2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="780" fill="url(#f9-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">双工件台：一台曝光，一台在测</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">两台交替，把「测量时间」藏进「曝光时间」里——这是 TWINSCAN 平台的核心设计</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="730" cy="700" rx="620" ry="24" fill="#1b2434" opacity=".16" filter="url(#f9-blur)"/>
+
+  <!-- ============ 花岗岩基座（3D 长条，带顶面） ============ -->
+  <g filter="url(#f9-sh)">
+    <path d="M90,540 L1330,540 L1390,576 L130,576 Z" fill="url(#f9-graniteTop)" stroke="#2c3340" stroke-width="1.6"/>
+    <rect x="90" y="576" width="1300" height="66" fill="url(#f9-granite)" stroke="#20242d" stroke-width="1.8"/>
+    <rect x="90" y="576" width="1300" height="10" fill="#ffffff" opacity=".08"/>
+    <!-- 花岗岩斑纹 -->
+    <g fill="#8a96a8" opacity=".5">
+      <circle cx="150" cy="620" r="2.2"/><circle cx="230" cy="640" r="2"/><circle cx="310" cy="616" r="2.4"/>
+      <circle cx="420" cy="644" r="2"/><circle cx="520" cy="620" r="2.2"/><circle cx="640" cy="638" r="2"/>
+      <circle cx="760" cy="618" r="2.4"/><circle cx="880" cy="644" r="2"/><circle cx="980" cy="622" r="2.2"/>
+      <circle cx="1100" cy="640" r="2"/><circle cx="1210" cy="618" r="2.4"/><circle cx="1310" cy="642" r="2"/>
+    </g>
+  </g>
+  <text x="110" y="628" font-size="12" fill="#e6edf5">花岗岩基座：隔振 + 热稳定</text>
+
+  <!-- ============ 物镜（圆柱，在左上台正上方） ============ -->
+  <g filter="url(#f9-sh)">
+    <path d="M262,108 Q400,86 538,108 L530,206 Q400,186 270,206 Z" fill="url(#f9-obj)" stroke="#46566a" stroke-width="2"/>
+    <ellipse cx="400" cy="108" rx="138" ry="26" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.6"/>
+    <ellipse cx="400" cy="104" rx="112" ry="18" fill="#ffffff" opacity=".35"/>
+    <path d="M266,150 Q400,128 534,150" fill="none" stroke="#46566a" stroke-width="8" opacity=".45"/>
+    <path d="M266,150 Q400,128 534,150" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".55"/>
+  </g>
+  <text x="400" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#2f4359">投影物镜</text>
+  <text x="400" y="176" text-anchor="middle" font-size="10.5" fill="#4f6076">4× 缩小 · NA 1.35</text>
+
+  <!-- ============ 测量头（右，带光锥） ============ -->
+  <g filter="url(#f9-sh2)">
+    <path d="M1022,120 L1132,120 L1120,206 L1034,206 Z" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.8"/>
+    <rect x="1014" y="112" width="126" height="14" rx="4" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.4"/>
+  </g>
+  <text x="1074" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2f4359">对准 / 调平</text>
+  <!-- 测量光锥（中心 1074，对准测量台 B） -->
+  <path d="M1034,206 L1104,206 L1136,404 L1012,404 Z" fill="#5fb0c0" opacity=".18"/>
+  <path d="M1034,206 L1104,206 L1136,404 L1012,404 Z" fill="none" stroke="#3f9a86" stroke-width="1.4" stroke-dasharray="6 4" opacity=".7"/>
+
+  <!-- ============ 台 A（曝光台：底座 + 晶圆） ============ -->
+  <g filter="url(#f9-sh)">
+    <!-- 下平台 -->
+    <rect x="256" y="452" width="288" height="26" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <!-- 上平台 -->
+    <rect x="276" y="424" width="248" height="30" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <!-- 晶圆（圆盘，带厚度） -->
+    <ellipse cx="400" cy="436" rx="118" ry="30" fill="#7e8fa3" stroke="#5d7188"/>
+    <ellipse cx="400" cy="424" rx="118" ry="30" fill="url(#f9-wafer)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="400" cy="420" rx="92" ry="22" fill="#f2f7fc" opacity=".5"/>
+    <!-- 曝光区（紫） -->
+    <ellipse cx="400" cy="420" rx="52" ry="13" fill="#c9a0ff" opacity=".65"/>
+  </g>
+  <!-- 曝光光束（锥形，从物镜底到晶圆） -->
+  <path d="M286,212 L514,212 L470,414 L330,414 Z" fill="url(#f9-beam)"/>
+  <path d="M320,212 L480,212 L452,400 L348,400 Z" fill="#ffffff" opacity=".18"/>
+  <!-- 扫描狭缝 -->
+  <rect x="292" y="214" width="216" height="10" rx="5" fill="#6b3fb8" opacity=".55"/>
+  <g fill="#2f4359">
+    <path d="M400,214 l-9,14 l18,0 z" opacity=".6"/>
+  </g>
+
+  <!-- ============ 台 B（测量台） ============ -->
+  <g filter="url(#f9-sh)">
+    <rect x="930" y="452" width="288" height="26" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <rect x="950" y="424" width="248" height="30" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="1074" cy="436" rx="118" ry="30" fill="#7e8fa3" stroke="#5d7188"/>
+    <ellipse cx="1074" cy="424" rx="118" ry="30" fill="url(#f9-wafer)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="1074" cy="420" rx="92" ry="22" fill="#f2f7fc" opacity=".5"/>
+    <!-- 对准标记 -->
+    <g fill="#3f9a86">
+      <circle cx="1010" cy="418" r="6"/><circle cx="1042" cy="404" r="6"/><circle cx="1074" cy="396" r="6"/>
+      <circle cx="1106" cy="404" r="6"/><circle cx="1138" cy="418" r="6"/>
+      <circle cx="1026" cy="428" r="6"/><circle cx="1058" cy="436" r="6"/><circle cx="1090" cy="436" r="6"/>
+      <circle cx="1122" cy="428" r="6"/>
+    </g>
+    <ellipse cx="1074" cy="420" rx="70" ry="18" fill="none" stroke="#3f9a86" stroke-width="2" stroke-dasharray="7 5" opacity=".75"/>
+  </g>
+
+  <!-- 台标签 -->
+  <text x="400" y="506" text-anchor="middle" font-size="15" font-weight="800" fill="#4f3a86">曝光台 A</text>
+  <text x="400" y="526" text-anchor="middle" font-size="11" fill="#7a6a9b">正在曝光</text>
+  <text x="1074" y="506" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6f63">测量台 B</text>
+  <text x="1074" y="526" text-anchor="middle" font-size="11" fill="#5b8f86">测下一片（对准 / 调平）</text>
+
+  <!-- ============ 交换箭头（两台之间，双向虚线弧） ============ -->
+  <g>
+    <path d="M640,392 Q730,340 820,392" fill="none" stroke="#b8752c" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#f9-ar)"/>
+    <path d="M820,412 Q730,464 640,412" fill="none" stroke="#b8752c" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#f9-ar2)"/>
+    <rect x="676" y="368" width="108" height="30" rx="15" fill="#fffdf8" stroke="#e6cfae"/>
+    <text x="730" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#b8752c">两台交换</text>
+  </g>
+  <defs>
+    <marker id="f9-ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#b8752c"/>
+    </marker>
+    <marker id="f9-ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#b8752c"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 底部数值条 ============ -->
+  <g filter="url(#f9-sh)">
+    <rect x="90" y="700" width="1300" height="56" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <g font-size="13" fill="#3d4b5e">
+    <text x="130" y="734">定位精度 <tspan font-weight="800" fill="#3b6ea5">0.25 nm</tspan></text>
+    <text x="420" y="734">每秒校正 <tspan font-weight="800" fill="#3b6ea5">20,000 次</tspan></text>
+    <text x="740" y="734">晶圆台加速度 <tspan font-weight="800" fill="#3b6ea5">7 g</tspan></text>
+    <text x="1040" y="734">传感器精度 <tspan font-weight="800" fill="#3b6ea5">60 pm</tspan></text>
+  </g>
+</svg>
+    <figcaption><b>图 9</b> 双工件台。左边曝光的同时，右边在测下一片——<b>把「测量时间」藏进「曝光时间」里</b>。
+    代价是：在测量位测到的位置，到了曝光位必须仍然成立——两个工位用的是两套测量系统，
+    参考系必须一致（用台面上的基准标记 TIS 校准），否则「测量的结果」和「曝光的位置」对不上，
+    这就是 overlay 误差的来源之一。</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <h4>套刻（overlay）为什么比分辨率更难</h4>
+    <p>分辨率是「这一层画多细」，套刻是「这一层和上一层对不对得齐」。
+    先进节点的套刻预算总共 <b>3 nm 以内</b>，而这 3 nm 要分给：机台本身（0.9 nm）、
+    掩模误差（0.5 nm）、片子形变（1 nm）、工艺热漂移（0.5 nm）……</p>
+    <p>所以光刻不是「一台机器的事」，是<b>整条线的位置一致性</b>：CMP 磨不平、退火让片子翘、
+    薄膜应力把片子拉变形，最后全记在套刻上。</p>
+  </div>
+</section>
+
+<!-- ============ 9 参数 ============ -->
+<section id="par">
+  <h2><span class="no">09</span>参数：四个旋钮，一个窗口</h2>
+  <p class="sub">光刻机能调的其实就四件事：剂量、焦距、NA、照明形状。难的是让它们同时落在窗口里。</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>① 剂量 Dose</h4>
+      <p><b>范围</b>：ArF 20–40 mJ/cm²；EUV 30–60 mJ/cm²<br>
+      <b>管什么</b>：胶里产生多少酸 → 显影后线宽<br>
+      <b>调大</b>：线变细（正胶）、边缘更清晰，但太大会断线<br>
+      <b>调小</b>：线变粗、残胶、图形粘在一起（桥连）</p>
+    </div>
+    <div class="box">
+      <h4>② 焦距 Focus</h4>
+      <p><b>范围</b>：由调平系统控制，±50 nm 内可调<br>
+      <b>管什么</b>：像面是否正好落在胶层中间<br>
+      <b>调偏</b>：图形模糊、CD 变化、胶侧壁角变差<br>
+      <b>注意</b>：焦深只有 50–60 nm，片子起伏 100 nm 就已经出界</p>
+    </div>
+    <div class="box">
+      <h4>③ 数值孔径 NA</h4>
+      <p><b>范围</b>：0.4–1.35（DUV），0.33 / 0.55（EUV）<br>
+      <b>管什么</b>：分辨率上限，但 NA 越大焦深越浅<br>
+      <b>实际用法</b>：不是「永远开最大」——不关键的层用小 NA，换更大焦深和工艺窗口</p>
+    </div>
+    <div class="box">
+      <h4>④ 照明形状 σ / 光瞳</h4>
+      <p><b>范围</b>：σ 0.3–0.95，形状可选环形/四极/偶极<br>
+      <b>管什么</b>：哪些衍射级进入物镜 → k₁<br>
+      <b>调法</b>：一维密集线用偶极，二维孔阵用四极，孤立线用传统大 σ</p>
+    </div>
+  </div>
+
+  <h3>剂量与焦距是耦合的：Bossung 曲线</h3>
+
+  <p>单独看剂量，线宽随剂量单调变化；单独看焦距，线宽在最佳焦面附近最小。
+  但这两个不是独立的——把「剂量-CD」曲线在不同焦距下画出来，会得到一组交叉的曲线，
+  形状像蝴蝶，叫 <b>Bossung 曲线</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 820" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f10-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f10-plot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f2f6fb"/>
+    </linearGradient>
+    <linearGradient id="f10-c1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6c6ef"/><stop offset="100%" stop-color="#b9a6dd"/>
+    </linearGradient>
+    <linearGradient id="f10-c2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a98fd6"/><stop offset="100%" stop-color="#7d5fb8"/>
+    </linearGradient>
+    <linearGradient id="f10-c3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a5cb8"/><stop offset="100%" stop-color="#4f3a86"/>
+    </linearGradient>
+    <linearGradient id="f10-win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5f8f6a" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#5f8f6a" stop-opacity=".10"/>
+    </linearGradient>
+    <filter id="f10-sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="f10-sh2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#22304a" flood-opacity=".16"/>
+    </filter>
+    <filter id="f10-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <marker id="f10-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a8797"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="820" fill="url(#f10-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">Bossung 曲线：那扇工艺窗口是怎么围出来的</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">三条线＝三个剂量下的「焦距-CD」关系；交叠出的矩形＝剂量和焦距同时允许漂移的范围</text>
+
+  <!-- ============ 绘图区 ============ -->
+  <g filter="url(#f10-sh)">
+    <rect x="70" y="110" width="850" height="560" rx="16" fill="url(#f10-plot)" stroke="#dbe6f0"/>
+  </g>
+  <!-- 网格 -->
+  <g stroke="#e6edf5" stroke-width="1.2">
+    <line x1="70" y1="200" x2="920" y2="200"/><line x1="70" y1="290" x2="920" y2="290"/>
+    <line x1="70" y1="380" x2="920" y2="380"/><line x1="70" y1="470" x2="920" y2="470"/>
+    <line x1="70" y1="560" x2="920" y2="560"/>
+    <line x1="240" y1="110" x2="240" y2="670"/><line x1="410" y1="110" x2="410" y2="670"/>
+    <line x1="580" y1="110" x2="580" y2="670"/><line x1="750" y1="110" x2="750" y2="670"/>
+  </g>
+
+  <!-- 轴 -->
+  <line x1="70" y1="670" x2="950" y2="670" stroke="#5b6b80" stroke-width="2.4" marker-end="url(#f10-ar)"/>
+  <text x="946" y="690" font-size="13" fill="#5b6b80" text-anchor="end">焦距 Focus（nm）</text>
+  <line x1="70" y1="670" x2="70" y2="104" stroke="#5b6b80" stroke-width="2.4" marker-end="url(#f10-ar)"/>
+  <text x="84" y="118" font-size="13" fill="#5b6b80">CD（线宽）</text>
+
+  <!-- 最佳焦面 -->
+  <line x1="500" y1="118" x2="500" y2="670" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="500" y="696" text-anchor="middle" font-size="12.5" fill="#7a8797">最佳焦面</text>
+
+  <!-- 目标 CD -->
+  <line x1="70" y1="392" x2="920" y2="392" stroke="#4f8f62" stroke-width="2" stroke-dasharray="9 5"/>
+  <text x="916" y="384" font-size="12.5" font-weight="700" fill="#3f7a52" text-anchor="end">目标 CD</text>
+
+  <!-- 容差带 ±10% -->
+  <rect x="70" y="344" width="850" height="96" fill="#5f8f6a" opacity=".06"/>
+  <line x1="70" y1="344" x2="920" y2="344" stroke="#5f8f6a" stroke-width="1.4" stroke-dasharray="4 4" opacity=".65"/>
+  <line x1="70" y1="440" x2="920" y2="440" stroke="#5f8f6a" stroke-width="1.4" stroke-dasharray="4 4" opacity=".65"/>
+  <text x="78" y="336" font-size="11.5" fill="#4f8f62">+10%</text>
+  <text x="78" y="458" font-size="11.5" fill="#4f8f62">−10%</text>
+
+  <!-- 三条 Bossung 曲线（带阴影） -->
+  <g fill="none" stroke-linecap="round" style="filter:drop-shadow(0 4px 5px rgba(40,30,90,.18))">
+    <path d="M100,520 C280,430 400,378 500,372 C600,378 720,430 900,520" stroke="url(#f10-c1)" stroke-width="7"/>
+    <path d="M100,560 C280,470 400,398 500,392 C600,398 720,470 900,560" stroke="url(#f10-c2)" stroke-width="8"/>
+    <path d="M100,606 C280,514 400,418 500,412 C600,418 720,514 900,606" stroke="url(#f10-c3)" stroke-width="8"/>
+  </g>
+
+  <!-- 曲线标签（放右侧空白） -->
+  <g font-size="13" font-weight="700">
+    <rect x="700" y="150" width="196" height="104" rx="8" fill="#ffffff" stroke="#dbe6f0" opacity=".92"/>
+    <line x1="716" y1="174" x2="748" y2="174" stroke="#b9a6dd" stroke-width="6" stroke-linecap="round"/>
+    <text x="758" y="179" fill="#8a76b8">剂量 −8%</text>
+    <line x1="716" y1="204" x2="748" y2="204" stroke="#7d5fb8" stroke-width="6" stroke-linecap="round"/>
+    <text x="758" y="209" fill="#6b4fa8">剂量 0（标称）</text>
+    <line x1="716" y1="234" x2="748" y2="234" stroke="#4f3a86" stroke-width="6" stroke-linecap="round"/>
+    <text x="758" y="239" fill="#4f3a86">剂量 +8%</text>
+  </g>
+
+  <!-- 工艺窗口矩形 -->
+  <g filter="url(#f10-sh2)">
+    <rect x="424" y="353" width="152" height="78" rx="6" fill="url(#f10-win)" stroke="#3f8a56" stroke-width="3"/>
+  </g>
+  <text x="500" y="338" text-anchor="middle" font-size="14" font-weight="800" fill="#2f7a46">工艺窗口</text>
+  <text x="500" y="322" text-anchor="middle" font-size="0" fill="none">.</text>
+  <!-- 窗口尺寸标注 -->
+  <g stroke="#3f8a56" stroke-width="1.4">
+    <line x1="424" y1="440" x2="424" y2="454"/><line x1="576" y1="440" x2="576" y2="454"/>
+    <line x1="424" y1="448" x2="576" y2="448"/>
+  </g>
+  <text x="500" y="470" text-anchor="middle" font-size="11.5" fill="#2f7a46">焦距容差 = 工艺窗口宽度</text>
+
+  <!-- ============ 右侧说明 ============ -->
+  <g filter="url(#f10-sh)">
+    <rect x="960" y="110" width="460" height="560" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="988" y="150" font-size="17" font-weight="800" fill="#1f2937">怎么读这张图</text>
+  <g font-size="13.5" fill="#3d4b5e">
+    <text x="988" y="186"><tspan font-weight="800" fill="#6b3fb8">①</tspan> 每条曲线：固定剂量，扫焦距</text>
+    <text x="988" y="210" fill="#7a8797">曲线越平 → 对焦距越不敏感</text>
+    <text x="988" y="246"><tspan font-weight="800" fill="#6b3fb8">②</tspan> 与「目标 CD」的交点</text>
+    <text x="988" y="270" fill="#7a8797">给出该剂量下允许的焦距范围</text>
+    <text x="988" y="306"><tspan font-weight="800" fill="#6b3fb8">③</tspan> 叠上 ±10% 容差线</text>
+    <text x="988" y="330" fill="#7a8797">四条线围出的矩形 = 工艺窗口</text>
+  </g>
+  <line x1="988" y1="356" x2="1392" y2="356" stroke="#e3e9f2"/>
+  <g font-size="13.5">
+    <text x="988" y="390" fill="#b8752c" font-weight="700">窗口越大，良率越稳</text>
+    <text x="988" y="414" fill="#a85c55">窗口 &lt; 机台漂移 → 必须改设计</text>
+  </g>
+  <g font-size="13" fill="#5b6b80">
+    <text x="988" y="454">193 浸没　DOF ≈ 53 nm　　EL ≈ 10%</text>
+    <text x="988" y="480">EUV 0.33　DOF ≈ 62 nm　　EL ≈ 8%</text>
+    <text x="988" y="506">High-NA DOF ≈ 22 nm　窗口最窄</text>
+  </g>
+  <line x1="988" y1="530" x2="1392" y2="530" stroke="#e3e9f2"/>
+  <text x="988" y="560" font-size="12.5" fill="#7a8797">曲线左右不对称 = 像差没校干净</text>
+  <text x="988" y="582" font-size="12.5" fill="#7a8797">← 这是判断机台状态的常用手段</text>
+
+  <!-- 底部提示 -->
+  <g filter="url(#f10-sh2)">
+    <rect x="40" y="736" width="1380" height="52" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="768" font-size="12.5" fill="#4a5262">怎么得到这张图：打一片 FEM（曝光矩阵）—— 整片分网格，每格用不同的「剂量 × 焦距」曝光，测 CD 后画出曲线。不能靠猜，必须靠打。</text>
+</svg>
+    <figcaption><b>图 10</b> Bossung 曲线与工艺窗口。三条曲线是三个剂量下的「焦距-CD」关系，
+    交叠出的矩形就是「剂量和焦距同时允许漂移的范围」。<b>光刻工程师每天的工作，就是守住这个矩形</b>。</figcaption>
+  </figure>
+
+  <div class="box key">
+    <h4>为什么要「曝光矩阵」（FEM）</h4>
+    <p>新胶、新机台、新掩模上线的第一件事，是打一片 <b>FEM 片</b>：
+    整片分成网格，每格用不同的剂量×焦距组合曝光，然后测量每格的 CD，画出上面这张图。
+    这是确定「工艺中心」的唯一办法——<b>不能靠猜，必须靠打</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 10 分辨率增强 ============ -->
+<section id="res">
+  <h2><span class="no">10</span>分辨率增强：不换机器也能画更细</h2>
+  <p class="sub">k₁ 从 0.6 压到 0.3，靠的不是硬件，是「骗过衍射」的一套方法。</p>
+
+  <table>
+    <thead><tr><th>技术</th><th>做什么</th><th>k₁ 收益</th><th>代价</th></tr></thead>
+    <tbody>
+      <tr><td><b>离轴照明 OAI</b></td><td>斜着照，让 ±1 级衍射都进光瞳</td><td>0.6 → 0.4</td><td>焦深变小，只适合一个方向</td></tr>
+      <tr><td><b>相移掩模 PSM</b></td><td>相邻透光区相位差 180°，边界处光强相消</td><td>→ 约 0.3</td><td>掩模制造难、检测难、贵 3–5 倍</td></tr>
+      <tr><td><b>光学邻近校正 OPC</b></td><td>预先在掩模上「反向变形」：加角、加衬线、改线宽</td><td>不提高分辨率，但把图形「拉回」设计值</td><td>计算量大（一片几万亿次运算）、掩模数据量爆炸</td></tr>
+      <tr><td><b>多重曝光 MP</b></td><td>一次画不出的间距，拆成两次/四次画</td><td>等效间距 ÷2 或 ÷4</td><td>套刻误差累积、成本翻倍、周期变长</td></tr>
+    </tbody>
+  </table>
+
+  <h3>为什么 OPC 是必须的</h3>
+
+  <p>因为光学系统是「低通滤波器」：它只保留有限的衍射级，把高频细节滤掉了。
+  结果是：<b>直角变圆角、线端缩短、密集区和孤立区线宽不一样</b>（这叫邻近效应）。</p>
+
+  <p>OPC 的做法是「预失真」：既然印出来会圆，就在掩模上画成尖的；既然线端会缩，
+  就在线端加两个小方块（serif）。这样经过光学系统「滤」一遍，正好回到设计形状。
+  <b>本质是给成像系统求逆</b>。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f11-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f11-si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f9"/><stop offset="55%" stop-color="#c9d6e6"/>
+      <stop offset="100%" stop-color="#93a5ba"/>
+    </linearGradient>
+    <linearGradient id="f11-siTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3ecf6"/><stop offset="50%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#cfdcea"/>
+    </linearGradient>
+    <linearGradient id="f11-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0e4ff"/><stop offset="45%" stop-color="#c9a0f0"/>
+      <stop offset="100%" stop-color="#8a5cc4"/>
+    </linearGradient>
+    <linearGradient id="f11-aSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a678e0"/><stop offset="100%" stop-color="#6b3fb0"/>
+    </linearGradient>
+    <linearGradient id="f11-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0c8"/><stop offset="45%" stop-color="#f0c060"/>
+      <stop offset="100%" stop-color="#b8862a"/>
+    </linearGradient>
+    <linearGradient id="f11-bSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9a23c"/><stop offset="100%" stop-color="#96691a"/>
+    </linearGradient>
+    <linearGradient id="f11-s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3f6f6"/><stop offset="45%" stop-color="#8fd0d0"/>
+      <stop offset="100%" stop-color="#3f8a94"/>
+    </linearGradient>
+    <linearGradient id="f11-sSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5faab4"/><stop offset="100%" stop-color="#2f6f7a"/>
+    </linearGradient>
+    <filter id="f11-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="f11-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <marker id="f11-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f11-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">多重曝光：把一次画不出的间距，拆成两次</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">LELE 靠「画两次错开」，SADP 靠「侧墙自对准」——都是为了把 43 nm 周期做出来</text>
+
+  <!-- ============ 上：LELE ============ -->
+  <g>
+    <text x="40" y="128" font-size="17" font-weight="800" fill="#2f3b4d">① LELE　光刻—刻蚀—光刻—刻蚀</text>
+    <text x="40" y="150" font-size="12.5" fill="#7a8797">每次画一半的线，两次错开半个周期 —— 简单，但套刻误差直接变成间距误差</text>
+
+    <!-- 三张卡 -->
+    <g filter="url(#f11-sh)">
+      <rect x="40" y="170" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="500" y="170" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="960" y="170" width="460" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+
+    <!-- 第一步：一次光刻，三根线，立体 -->
+    <text x="60" y="198" font-size="12" fill="#8a97a8">第一次光刻 · 周期 86 nm</text>
+    <g>
+      <rect x="60" y="212" width="390" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="100" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="100" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="230" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="230" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="360" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="360" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+      </g>
+    </g>
+    <text x="60" y="356" font-size="11.5" fill="#5b6b80">三根线，间距 86 nm（中心到中心）</text>
+
+    <!-- 第二步 -->
+    <text x="520" y="198" font-size="12" fill="#8a97a8">第二次光刻 · 错开半周期</text>
+    <g>
+      <rect x="520" y="212" width="390" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="560" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="560" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="690" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="690" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="820" y="212" width="44" height="120" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.2"/>
+        <rect x="820" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <!-- 第二次（黄） -->
+        <rect x="625" y="212" width="44" height="120" fill="url(#f11-b)" stroke="#96691a" stroke-width="1.2"/>
+        <rect x="625" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+        <rect x="755" y="212" width="44" height="120" fill="url(#f11-b)" stroke="#96691a" stroke-width="1.2"/>
+        <rect x="755" y="212" width="14" height="120" fill="#ffffff" opacity=".25"/>
+      </g>
+    </g>
+    <text x="520" y="356" font-size="11.5" fill="#a85c55">两层套刻偏 5 nm → 间距就差 5 nm</text>
+
+    <!-- 合成 -->
+    <text x="980" y="198" font-size="12" fill="#8a97a8">合成结果 · 周期 43 nm</text>
+    <g>
+      <rect x="980" y="212" width="420" height="120" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <g>
+        <rect x="985" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1050" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1115" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1180" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1245" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+        <rect x="1310" y="212" width="30" height="120" fill="url(#f11-b)" stroke="#96691a"/>
+        <rect x="1375" y="212" width="30" height="120" fill="url(#f11-a)" stroke="#6b3fb0"/>
+      </g>
+    </g>
+    <text x="980" y="356" font-size="11.5" fill="#4f8f62">间距减半，但掩模 ×2、周期 ×2</text>
+
+    <!-- 箭头 -->
+    <g stroke="#8a97a8" stroke-width="2.6" fill="none" marker-end="url(#f11-ar)">
+      <path d="M474,290 L496,290"/><path d="M934,290 L956,290"/>
+    </g>
+  </g>
+
+  <!-- 分隔 -->
+  <line x1="40" y1="446" x2="1420" y2="446" stroke="#d7e2ee"/>
+
+  <!-- ============ 下：SADP ============ -->
+  <g>
+    <text x="40" y="492" font-size="17" font-weight="800" fill="#2f3b4d">② SADP　自对准双重成形</text>
+    <text x="40" y="514" font-size="12.5" fill="#7a8797">一次光刻做心轴，沉积侧墙、回刻、去掉心轴 —— 间距由膜厚决定，可做到 20 nm</text>
+
+    <g filter="url(#f11-sh)">
+      <rect x="40" y="534" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="500" y="534" width="430" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+      <rect x="960" y="534" width="460" height="238" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    </g>
+
+    <!-- ① 心轴 -->
+    <text x="60" y="562" font-size="12" fill="#8a97a8">① 做心轴（mandrel）</text>
+    <g>
+      <rect x="60" y="576" width="390" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <path d="M110,576 L170,576 L170,700 L110,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M262,576 L322,576 L322,700 L262,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M350,576 L370,570 L370,694 L350,700 Z" fill="url(#f11-aSide)" opacity=".6"/>
+    </g>
+    <text x="60" y="744" font-size="11.5" fill="#5b6b80">两根心轴，间距 86 nm</text>
+
+    <!-- ② 侧墙 -->
+    <text x="520" y="562" font-size="12" fill="#8a97a8">② 沉积保形层 + 回刻</text>
+    <g>
+      <rect x="520" y="576" width="390" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <path d="M570,576 L630,576 L630,700 L570,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <path d="M722,576 L782,576 L782,700 L722,700 Z" fill="url(#f11-a)" stroke="#6b3fb0" stroke-width="1.4"/>
+      <!-- 侧墙（青） -->
+      <rect x="556" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="630" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="708" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="782" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+    </g>
+    <text x="520" y="744" font-size="11.5" fill="#5b6b80">侧墙厚度决定最终线宽</text>
+
+    <!-- ③ 去心轴 -->
+    <text x="980" y="562" font-size="12" fill="#8a97a8">③ 去掉心轴，只剩侧墙</text>
+    <g>
+      <rect x="980" y="576" width="420" height="130" rx="3" fill="url(#f11-si)" stroke="#8b9bb0"/>
+      <rect x="1016" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1090" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1168" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1242" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1320" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+      <rect x="1394" y="576" width="14" height="130" fill="url(#f11-s)" stroke="#2f6f7a"/>
+    </g>
+    <text x="980" y="744" font-size="11.5" fill="#4f8f62">间距由膜厚决定，可到 20 nm</text>
+
+    <g stroke="#8a97a8" stroke-width="2.6" fill="none" marker-end="url(#f11-ar)">
+      <path d="M474,654 L496,654"/><path d="M934,654 L956,654"/>
+    </g>
+  </g>
+
+  <!-- ============ 底部对比条 ============ -->
+  <g filter="url(#f11-sh)">
+    <rect x="40" y="794" width="1380" height="86" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <g font-size="13" fill="#3d4b5e">
+    <text x="64" y="826"><tspan font-weight="800" fill="#6b3fb8">LELE</tspan>　两次光刻，什么图形都能拆；但套刻误差直接写进间距，掩模 ×2</text>
+    <text x="64" y="856"><tspan font-weight="800" fill="#2f6f7a">SADP</tspan>　一次光刻 + 侧墙，精度高；但只能做规则重复的线/孔阵列</text>
+  </g>
+  <g font-size="12.5" fill="#7a8797">
+    <text x="1396" y="826" text-anchor="end">193 浸没单次 43 nm → SADP ≈ 21 nm → SAQP ≈ 11 nm</text>
+    <text x="1396" y="856" text-anchor="end">再往下只能上 EUV：8–13 nm 一次曝光，省掉整个堆叠</text>
+  </g>
+</svg>
+    <figcaption><b>图 11</b> 两种多重曝光。LELE 靠「画两次错开」，简单但套刻误差直接变成间距误差；
+    SADP 靠「侧墙自对准」，精度高但只能做规则图形。<b>07 章讲的自对准侧墙（spacer）就是同一招</b>，
+    只是那里用来做 LDD，这里用来做线条。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 11 光刻胶 ============ -->
+<section id="pr">
+  <h2><span class="no">11</span>光刻胶：化学放大与随机效应</h2>
+  <p class="sub">胶不是「感光纸」，是一套精密的化学放大器。它也决定了 EUV 最难的那道坎。</p>
+
+  <h3>正胶与负胶</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th></th><th>正胶 Positive</th><th>负胶 Negative</th></tr></thead>
+    <tbody>
+      <tr><td>曝光区</td><td><b>变得可溶</b>，显影时被溶掉</td><td><b>交联变不溶</b>，显影时留下</td></tr>
+      <tr><td>得到的图形</td><td>与掩模<b>相同</b>（明场掩模）</td><td>与掩模<b>相反</b>（暗场掩模）</td></tr>
+      <tr><td>剖面</td><td>接近矩形，侧壁陡</td><td>上宽下窄（倒梯形），因为表层交联更充分</td></tr>
+      <tr><td>分辨率</td><td>高（主流）</td><td>较低（溶胀效应），但耐蚀、附着力好</td></tr>
+      <tr><td>用在哪</td><td>绝大多数前道层</td><td>厚胶层、剥离（lift-off）、先进封装</td></tr>
+    </tbody>
+  </table>
+
+  <h3>化学放大：一个光子干很多活</h3>
+
+  <p>193 nm 的光子能量只有 6.4 eV，<b>不足以直接打断高分子链</b>（C–C 键约 3.6 eV，但聚合物很稳定）。
+  所以现代胶用「化学放大」：光不去断键，只去<b>产生酸</b>；酸在烘烤时去催化断键，一个酸分子能催化几百次反应。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 880" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f12-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f12-film" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="50%" stop-color="#e9bd62"/>
+      <stop offset="100%" stop-color="#c29136"/>
+    </linearGradient>
+    <linearGradient id="f12-dev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2faff"/><stop offset="45%" stop-color="#bfe3f7"/>
+      <stop offset="100%" stop-color="#7cc0e4"/>
+    </linearGradient>
+    <linearGradient id="f12-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="45%" stop-color="#dcefff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#9fd0ec" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="f12-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#f0e4ff"/>
+      <stop offset="72%" stop-color="#c9a0ff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f12-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="f12-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="f12-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <marker id="f12-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="880" fill="url(#f12-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">化学放大：光只负责「种酸」，后烘负责「放大」</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">CAR（化学放大胶）三步走 —— 也决定了 EUV 的随机效应（stochastics）为什么无解</text>
+
+  <!-- ============ 三步：曝光 → 后烘 → 显影 ============ -->
+  <g filter="url(#f12-sh)">
+    <rect x="40" y="110" width="430" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="500" y="110" width="430" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="960" y="110" width="460" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+
+  <!-- ① 曝光 -->
+  <g>
+    <text x="64" y="142" font-size="16" font-weight="800" fill="#2f3b4d">① 曝光 · 光子撞击 PAG</text>
+    <text x="64" y="162" font-size="11.5" fill="#8a97a8">光酸产生剂 Photo-Acid Generator</text>
+    <!-- 胶膜（厚板，3D） -->
+    <g filter="url(#f12-sh2)">
+      <path d="M70,250 L70,330 L470,330 L470,250 Z" fill="url(#f12-film)" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M70,250 L100,232 L500,232 L470,250 Z" fill="#ffeec4" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M470,250 L500,232 L500,312 L470,330 Z" fill="#a67a22" stroke="#b8893a" stroke-width="1.6"/>
+    </g>
+    <!-- 膜内 PAG 小球 -->
+    <g fill="#c9b6e4" stroke="#8a6fb0" stroke-width="1">
+      <circle cx="130" cy="290" r="9"/><circle cx="200" cy="270" r="9"/><circle cx="270" cy="300" r="9"/>
+      <circle cx="340" cy="276" r="9"/><circle cx="420" cy="296" r="9"/>
+    </g>
+    <g fill="#ffffff" opacity=".7"><circle cx="127" cy="287" r="3"/><circle cx="197" cy="267" r="3"/></g>
+    <!-- 光子箭头 -->
+    <g stroke="#8a6fb0" stroke-width="3.4" stroke-linecap="round">
+      <line x1="130" y1="182" x2="130" y2="232"/><line x1="270" y1="182" x2="270" y2="232"/>
+      <line x1="420" y1="182" x2="420" y2="232"/>
+    </g>
+    <g fill="#c9a0ff">
+      <path d="M130,240 l-8,-12 l16,0 z"/><path d="M270,240 l-8,-12 l16,0 z"/><path d="M420,240 l-8,-12 l16,0 z"/>
+    </g>
+    <!-- 光子波包 -->
+    <g fill="none" stroke="#b07de8" stroke-width="2" opacity=".8">
+      <path d="M112,196 q18,-12 36,0 q-18,12 -36,0"/><path d="M252,196 q18,-12 36,0 q-18,12 -36,0"/>
+      <path d="M402,196 q18,-12 36,0 q-18,12 -36,0"/>
+    </g>
+    <text x="64" y="378" font-size="12.5" fill="#4a5262">光子（13.5 nm 或 193 nm）打断 PAG → 释放 H⁺</text>
+    <text x="64" y="402" font-size="12" fill="#8a97a8">一个光子只产一个酸；但酸在后面会被放大</text>
+  </g>
+
+  <!-- ② 后烘 -->
+  <g>
+    <text x="524" y="142" font-size="16" font-weight="800" fill="#2f3b4d">② 后烘 · 酸扩散 + 催化</text>
+    <text x="524" y="162" font-size="11.5" fill="#8a97a8">PEB · 110 ℃ / 60 s</text>
+    <g filter="url(#f12-sh2)">
+      <path d="M530,250 L530,330 L930,330 L930,250 Z" fill="url(#f12-film)" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M530,250 L560,232 L960,232 L930,250 Z" fill="#ffeec4" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M930,250 L960,232 L960,312 L930,330 Z" fill="#a67a22" stroke="#b8893a" stroke-width="1.6"/>
+    </g>
+    <!-- 热浪 -->
+    <g stroke="#ff9a5c" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round">
+      <path d="M580,214 q-8,-10 0,-20 q8,-9 0,-18"/><path d="M660,206 q-8,-10 0,-20 q8,-9 0,-18"/>
+      <path d="M740,214 q-8,-10 0,-20 q8,-9 0,-18"/><path d="M820,206 q-8,-10 0,-20 q8,-9 0,-18"/>
+      <path d="M900,214 q-8,-10 0,-20 q8,-9 0,-18"/>
+    </g>
+    <!-- 酸点扩散 -->
+    <g fill="#c96a4a" opacity=".9">
+      <circle cx="620" cy="290" r="7"/><circle cx="700" cy="280" r="7"/><circle cx="780" cy="294" r="7"/>
+      <circle cx="860" cy="282" r="7"/>
+    </g>
+    <!-- 扩散圈 -->
+    <g fill="none" stroke="#e0a070" stroke-width="2" stroke-dasharray="4 4" opacity=".8">
+      <circle cx="620" cy="290" r="22"/><circle cx="700" cy="280" r="22"/>
+      <circle cx="780" cy="294" r="22"/><circle cx="860" cy="282" r="22"/>
+    </g>
+    <!-- 被催化的链 -->
+    <g fill="#8a6fb0" opacity=".55">
+      <circle cx="580" cy="312" r="5"/><circle cx="650" cy="318" r="5"/><circle cx="730" cy="310" r="5"/>
+      <circle cx="810" cy="318" r="5"/><circle cx="880" cy="306" r="5"/>
+    </g>
+    <text x="524" y="378" font-size="12.5" fill="#4a5262">一个酸分子催化几百次断键 —— 这就是「放大」</text>
+    <text x="524" y="402" font-size="12" fill="#a85c55">但扩散会把图形「抹宽」：PEB 温度差 1 ℃，线宽就变</text>
+  </g>
+
+  <!-- ③ 显影 -->
+  <g>
+    <text x="984" y="142" font-size="16" font-weight="800" fill="#2f3b4d">③ 显影 · 可溶区被洗掉</text>
+    <text x="984" y="162" font-size="11.5" fill="#8a97a8">2.38% TMAH · 60 s</text>
+    <!-- 显影槽 -->
+    <g filter="url(#f12-sh2)">
+      <path d="M990,232 L1410,232 L1390,362 L1010,362 Z" fill="#eef6fc" stroke="#7fb3d0" stroke-width="2"/>
+      <path d="M998,258 L1402,258 L1384,354 L1016,354 Z" fill="url(#f12-dev)" opacity=".9"/>
+    </g>
+    <!-- 槽中晶圆 -->
+    <ellipse cx="1200" cy="300" rx="150" ry="36" fill="#b9c9dc" stroke="#5d7188"/>
+    <ellipse cx="1200" cy="292" rx="150" ry="36" fill="#e3ecf6" stroke="#5d7188"/>
+    <!-- 图形：留下来 -->
+    <g fill="url(#f12-film)" stroke="#b8893a">
+      <rect x="1070" y="268" width="30" height="48"/><rect x="1120" y="260" width="30" height="56"/>
+      <rect x="1170" y="258" width="30" height="60"/><rect x="1220" y="260" width="30" height="56"/>
+      <rect x="1270" y="268" width="30" height="48"/>
+    </g>
+    <!-- 溶解掉的小点 -->
+    <g fill="#ffffff" opacity=".85">
+      <circle cx="1104" cy="286" r="5"/><circle cx="1152" cy="282" r="4"/><circle cx="1202" cy="280" r="5"/>
+      <circle cx="1250" cy="282" r="4"/>
+    </g>
+    <text x="984" y="392" font-size="12.5" fill="#4a5262">溶解速率对比 &gt; 1000 : 1，侧壁才陡</text>
+    <text x="984" y="416" font-size="12" fill="#4f8f62">留下的图形 = 掩模的「正片」</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#8a97a8" stroke-width="3" fill="none" marker-end="url(#f12-ar)">
+    <path d="M474,270 L496,270"/><path d="M934,270 L956,270"/>
+  </g>
+
+  <!-- ============ 下半：光子数与随机效应 ============ -->
+  <line x1="40" y1="466" x2="1420" y2="466" stroke="#d7e2ee"/>
+  <text x="40" y="506" font-size="19" font-weight="800" fill="#1f2937">为什么 EUV 有随机效应 —— 同样 30 mJ/cm²，数一遍光子</text>
+
+  <!-- 193 nm 卡 -->
+  <g filter="url(#f12-sh)">
+    <rect x="40" y="530" width="640" height="240" rx="16" fill="#ffffff" stroke="#c3d4e4"/>
+  </g>
+  <text x="68" y="572" font-size="18" font-weight="800" fill="#3b6ea5">193 nm（ArF）</text>
+  <text x="68" y="598" font-size="13" fill="#5b6b80">光子能量 6.4 eV　·　每个光子约 1.0×10⁻¹⁸ J</text>
+  <text x="68" y="652" font-size="30" font-weight="800" fill="#3b6ea5">2.9 × 10¹⁶</text>
+  <text x="68" y="678" font-size="13" fill="#5b6b80">光子 / cm²</text>
+  <!-- 光子雨（密） -->
+  <g fill="#3b6ea5" opacity=".75">
+    <circle cx="520" cy="560" r="3"/><circle cx="560" cy="580" r="3"/><circle cx="600" cy="566" r="3"/><circle cx="640" cy="590" r="3"/>
+    <circle cx="530" cy="610" r="3"/><circle cx="570" cy="630" r="3"/><circle cx="610" cy="616" r="3"/><circle cx="650" cy="640" r="3"/>
+    <circle cx="540" cy="660" r="3"/><circle cx="580" cy="680" r="3"/><circle cx="620" cy="666" r="3"/><circle cx="660" cy="690" r="3"/>
+    <circle cx="530" cy="710" r="3"/><circle cx="570" cy="730" r="3"/><circle cx="610" cy="716" r="3"/><circle cx="650" cy="740" r="3"/>
+    <circle cx="545" cy="755" r="3"/><circle cx="585" cy="750" r="3"/>
+  </g>
+
+  <!-- 13.5 nm 卡 -->
+  <g filter="url(#f12-sh)">
+    <rect x="712" y="530" width="708" height="240" rx="16" fill="#ffffff" stroke="#e0bcb8"/>
+  </g>
+  <text x="740" y="572" font-size="18" font-weight="800" fill="#a85c55">13.5 nm（EUV）</text>
+  <text x="740" y="598" font-size="13" fill="#5b6b80">光子能量 91.8 eV　·　每个光子对应 1.47×10⁻¹⁷ J</text>
+  <text x="740" y="652" font-size="30" font-weight="800" fill="#a85c55">2.0 × 10¹⁵</text>
+  <text x="740" y="678" font-size="13" fill="#5b6b80">光子 / cm²　→　少 14 倍</text>
+  <!-- 光子雨（稀） -->
+  <g fill="#a85c55" opacity=".8">
+    <circle cx="1120" cy="590" r="3.4"/><circle cx="1200" cy="628" r="3.4"/><circle cx="1276" cy="596" r="3.4"/>
+    <circle cx="1160" cy="690" r="3.4"/><circle cx="1240" cy="672" r="3.4"/><circle cx="1310" cy="712" r="3.4"/>
+    <circle cx="1330" cy="626" r="3.4"/>
+  </g>
+  <!-- 10x10 小块 -->
+  <g>
+    <rect x="1360" y="546" width="44" height="44" fill="none" stroke="#a85c55" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="1382" y="536" text-anchor="middle" font-size="11" fill="#a85c55">10 nm</text>
+  </g>
+  <text x="740" y="722" font-size="13" fill="#4a5262">一个 10×10 nm 的小块里：EUV 只有约 2000 个光子；扣掉胶吸收 30–40%，</text>
+  <text x="740" y="748" font-size="13" font-weight="800" fill="#a85c55">只剩几百个 → 几百个粒子的统计涨落 = 局部曝不透 / 曝过头 = 随机缺陷</text>
+
+  <!-- 底部条 -->
+  <g filter="url(#f12-sh2)">
+    <rect x="40" y="800" width="1380" height="52" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="832" font-size="12.5" fill="#4a5262">随机缺陷调焦解决不了，只能加剂量 —— 而剂量加 20%，产能就掉 17%。所以 EUV 的良率优化，本质是在「随机缺陷」和「产能」之间找一个点，每层都不一样。</text>
+</svg>
+    <figcaption><b>图 12</b> 上：化学放大的三步。光照只负责「种酸」，后烘负责「放大」，
+    所以 <b>PEB 温度直接等于线宽</b>。下：EUV 光子数比 193 nm 少 14 倍，
+    同样剂量下统计噪声大得多——这就是为什么 EUV 的胶要重新设计（金属氧化物胶、更高吸收）。</figcaption>
+  </figure>
+
+  <div class="box key">
+    <h4>为什么 EUV 的胶反而更薄</h4>
+    <p>因为焦深只有 60 nm（High-NA 只有 22 nm），厚胶无法在整个厚度内保持清晰；
+    也因为厚胶吸收强，底部曝不透。所以 EUV 胶厚降到 <b>20–40 nm</b>——
+    薄到只有几十个分子层，<b>胶的均匀性和缺陷控制难度陡增</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 12 缺陷 ============ -->
+<section id="def">
+  <h2><span class="no">12</span>缺陷：光刻坏在哪一步</h2>
+  <p class="sub">光刻的缺陷有个特点：它不毁片子，它毁「图形」。所以能修，但很难查。</p>
+
+  <figure>
+    <svg viewBox="0 0 1460 820" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f13-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f13-si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef3f9"/><stop offset="55%" stop-color="#c9d6e6"/>
+      <stop offset="100%" stop-color="#93a5ba"/>
+    </linearGradient>
+    <linearGradient id="f13-pr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="50%" stop-color="#eabf63"/>
+      <stop offset="100%" stop-color="#b8892f"/>
+    </linearGradient>
+    <linearGradient id="f13-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3effa"/><stop offset="100%" stop-color="#a9c6e0"/>
+    </linearGradient>
+    <linearGradient id="f13-ov" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="100%" stop-color="#c99a3f"/>
+    </linearGradient>
+    <radialGradient id="f13-dot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#f0c8c0"/>
+      <stop offset="100%" stop-color="#a85c55" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f13-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="f13-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#22304a" flood-opacity=".16"/>
+    </filter>
+    <filter id="f13-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="820" fill="url(#f13-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">四类典型缺陷：光刻不毁片子，它毁图形</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">前三种是「剂量-焦距」平面上的偏移，第四种是「位置」问题——排查路径完全不同</text>
+
+  <!-- ============ 四张卡（每张：小晶圆 + 缺陷放大） ============ -->
+  <g filter="url(#f13-sh)">
+    <rect x="40" y="108" width="340" height="392" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="400" y="108" width="340" height="392" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="760" y="108" width="340" height="392" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="1120" y="108" width="300" height="392" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+
+  <!-- ① 桥连 -->
+  <g>
+    <text x="64" y="142" font-size="16" font-weight="800" fill="#a85c55">① 桥连 Bridge</text>
+    <text x="64" y="160" font-size="10.5" fill="#9aa6b6">SHORT</text>
+    <!-- 晶圆片 -->
+    <g filter="url(#f13-sh2)">
+      <ellipse cx="210" cy="262" rx="120" ry="86" fill="#d3dfec" stroke="#7f92a6"/>
+      <ellipse cx="210" cy="254" rx="120" ry="86" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <!-- 线条（三条竖线，放大） -->
+    <g>
+      <rect x="140" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="196" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="252" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <!-- 桥连 -->
+      <rect x="162" y="232" width="34" height="18" fill="#c9932f" opacity=".95"/>
+      <rect x="162" y="232" width="34" height="4" fill="#f5d98a"/>
+    </g>
+    <text x="64" y="400" font-size="13" fill="#3d4b5e">相邻两条线粘在一起</text>
+    <g font-size="11.5" fill="#7a8797">
+      <text x="64" y="426">原因：剂量不足 / 残胶 / 焦距偏</text>
+      <text x="64" y="450">后果：短路</text>
+    </g>
+    <text x="64" y="482" font-size="11.5" font-weight="700" fill="#a85c55">查：FEM 窗口 + 缺陷坐标</text>
+  </g>
+
+  <!-- ② 断线 -->
+  <g>
+    <text x="424" y="142" font-size="16" font-weight="800" fill="#a85c55">② 断线 Broken</text>
+    <text x="424" y="160" font-size="10.5" fill="#9aa6b6">OPEN</text>
+    <g filter="url(#f13-sh2)">
+      <ellipse cx="570" cy="262" rx="120" ry="86" fill="#d3dfec" stroke="#7f92a6"/>
+      <ellipse cx="570" cy="254" rx="120" ry="86" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <g>
+      <rect x="500" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="556" y="188" width="22" height="58" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="556" y="270" width="22" height="50" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="612" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <!-- 断开缺口 -->
+      <rect x="550" y="244" width="34" height="28" fill="#eef3f9"/>
+    </g>
+    <text x="424" y="400" font-size="13" fill="#3d4b5e">一条线中间缺一段</text>
+    <g font-size="11.5" fill="#7a8797">
+      <text x="424" y="426">原因：剂量过大 / 遮挡 / 胶针孔</text>
+      <text x="424" y="450">后果：断路</text>
+    </g>
+    <text x="424" y="482" font-size="11.5" font-weight="700" fill="#a85c55">查：坐标是否固定 → 掩模 / 颗粒</text>
+  </g>
+
+  <!-- ③ 残胶 -->
+  <g>
+    <text x="784" y="142" font-size="16" font-weight="800" fill="#a85c55">③ 残胶 Scum</text>
+    <text x="784" y="160" font-size="10.5" fill="#9aa6b6">RESIDUE</text>
+    <g filter="url(#f13-sh2)">
+      <ellipse cx="930" cy="262" rx="120" ry="86" fill="#d3dfec" stroke="#7f92a6"/>
+      <ellipse cx="930" cy="254" rx="120" ry="86" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <g>
+      <rect x="860" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="916" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <rect x="972" y="188" width="22" height="132" fill="url(#f13-pr)" stroke="#a67a22"/>
+      <!-- 残胶薄层 -->
+      <rect x="854" y="300" width="146" height="20" fill="#e8c074" opacity=".9" stroke="#b8892f"/>
+      <rect x="854" y="300" width="146" height="4" fill="#fbe6c8"/>
+    </g>
+    <text x="784" y="400" font-size="13" fill="#3d4b5e">该挖开的地方还留一层膜</text>
+    <g font-size="11.5" fill="#7a8797">
+      <text x="784" y="426">原因：显影不足 / PEB 偏低</text>
+      <text x="784" y="450">后果：刻蚀刻不下去</text>
+    </g>
+    <text x="784" y="482" font-size="11.5" font-weight="700" fill="#a85c55">查：刻蚀后剖面夹杂</text>
+  </g>
+
+  <!-- ④ 套刻偏移 -->
+  <g>
+    <text x="1144" y="142" font-size="16" font-weight="800" fill="#a85c55">④ 套刻偏移</text>
+    <text x="1144" y="160" font-size="10.5" fill="#9aa6b6">OVERLAY</text>
+    <g filter="url(#f13-sh2)">
+      <ellipse cx="1270" cy="262" rx="104" ry="86" fill="#d3dfec" stroke="#7f92a6"/>
+      <ellipse cx="1270" cy="254" rx="104" ry="86" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <!-- 两层错位 -->
+    <rect x="1224" y="196" width="96" height="112" fill="none" stroke="#3b6ea5" stroke-width="3" stroke-dasharray="8 5"/>
+    <rect x="1240" y="208" width="96" height="112" fill="url(#f13-ov)" stroke="#a67a22" stroke-width="2.4" opacity=".9"/>
+    <g>
+      <line x1="1224" y1="196" x2="1240" y2="208" stroke="#3b6ea5" stroke-width="2"/>
+      <line x1="1320" y1="196" x2="1336" y2="208" stroke="#3b6ea5" stroke-width="2"/>
+      <line x1="1224" y1="308" x2="1240" y2="320" stroke="#3b6ea5" stroke-width="2"/>
+      <line x1="1320" y1="308" x2="1336" y2="320" stroke="#3b6ea5" stroke-width="2"/>
+    </g>
+    <text x="1144" y="400" font-size="13" fill="#3d4b5e">这一层与上一层没对齐</text>
+    <g font-size="11.5" fill="#7a8797">
+      <text x="1144" y="426">原因：对准 / 台面 / 片翘曲</text>
+      <text x="1144" y="450">后果：接触不良</text>
+    </g>
+    <text x="1144" y="482" font-size="11.5" font-weight="700" fill="#a85c55">查：overlay 量测</text>
+  </g>
+
+  <!-- ============ 下半：两类「不像缺陷的缺陷」 ============ -->
+  <text x="40" y="548" font-size="18" font-weight="800" fill="#1f2937">还有两类「不像缺陷的缺陷」</text>
+
+  <g filter="url(#f13-sh)">
+    <rect x="40" y="566" width="660" height="210" rx="16" fill="#ffffff" stroke="#e8cfcb"/>
+    <rect x="740" y="566" width="680" height="210" rx="16" fill="#ffffff" stroke="#e8dcc2"/>
+  </g>
+
+  <!-- ⑤ T-top -->
+  <g>
+    <text x="66" y="606" font-size="16" font-weight="800" fill="#a85c55">⑤ T-top</text>
+    <!-- 剖面：两条线，顶部有帽子 -->
+    <g transform="translate(66,620)">
+      <rect x="0" y="104" width="120" height="40" fill="#c9d6e6" stroke="#8b9bb0"/>
+      <g fill="url(#f13-pr)" stroke="#a67a22">
+        <rect x="14" y="40" width="34" height="64"/>
+        <rect x="72" y="40" width="34" height="64"/>
+      </g>
+      <!-- T 型帽 -->
+      <rect x="4" y="28" width="54" height="14" rx="4" fill="#e9bd62" stroke="#a67a22"/>
+      <rect x="62" y="28" width="54" height="14" rx="4" fill="#e9bd62" stroke="#a67a22"/>
+    </g>
+    <g font-size="12.5" fill="#4a5262">
+      <text x="210" y="646">胶图形顶部粘连、剖面像 T。</text>
+      <text x="210" y="672">原因：环境中的碱性气体（胺）中和了表面的酸，</text>
+      <text x="210" y="696">表面没反应完，显影后留下「帽子」。</text>
+      <text x="210" y="726" fill="#7a8797">对策：化学过滤器 / 缩短 Q-Time</text>
+    </g>
+  </g>
+
+  <!-- ⑥ Repeater -->
+  <g>
+    <text x="766" y="606" font-size="16" font-weight="800" fill="#b8752c">⑥ Repeater</text>
+    <!-- 一片晶圆：同一个位置重复 -->
+    <g transform="translate(766,620)">
+      <ellipse cx="60" cy="64" rx="58" ry="48" fill="#eef3f9" stroke="#7f92a6"/>
+      <g fill="#a85c55" opacity=".9">
+        <circle cx="42" cy="52" r="5"/><circle cx="58" cy="46" r="5"/><circle cx="72" cy="56" r="5"/>
+        <circle cx="52" cy="70" r="5"/><circle cx="70" cy="72" r="5"/>
+      </g>
+      <rect x="34" y="40" width="46" height="40" fill="none" stroke="#a85c55" stroke-width="1.6" stroke-dasharray="4 3"/>
+    </g>
+    <g font-size="12.5" fill="#4a5262">
+      <text x="900" y="646">掩模上的缺陷，会在每一片、每一个场重复出现同一位置。</text>
+      <text x="900" y="672">可怕之处：良率「看起来正常」，要按坐标聚类才发现是掩模。</text>
+      <text x="900" y="696">后果：一片 80 场 → 80 个重复缺陷，整批都带。</text>
+      <text x="900" y="726" fill="#7a8797">对策：actinic 检测 / pellicle / FIB 修复</text>
+    </g>
+  </g>
+
+  <!-- 底部提示 -->
+  <g filter="url(#f13-sh2)">
+    <rect x="40" y="792" width="1380" height="0" rx="0" fill="none"/>
+  </g>
+  <text x="40" y="800" font-size="12" fill="#7a8797">判据：桥连/断线看电学（开短路测试最快）；残胶看刻蚀后剖面；套刻看 overlay 标记；T-top 与 repeater 靠缺陷检测机台 + 坐标聚类。</text>
+</svg>
+    <figcaption><b>图 13</b> 光刻四类典型缺陷。前三种是「剂量-焦距」二维平面上的偏移，
+    第四种是「位置」问题——<b>它们的排查路径完全不同</b>：前三种查 FEM 窗口，
+    第四种查机台和片子形变。</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>缺陷</th><th>现象</th><th>最可能的原因</th><th>怎么查</th><th>对策</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>桥连</b></td><td>相邻线粘连</td>
+        <td>剂量偏低、焦距偏、胶太厚、显影不足、环境胺污染</td>
+        <td>缺陷检测 + CD-SEM 看剖面</td>
+        <td>调剂量/焦距、加化学过滤、缩短 Q-time</td>
+      </tr>
+      <tr>
+        <td><b>断线</b></td><td>线中间断开</td>
+        <td>剂量偏高、颗粒遮挡、胶针孔、掩模缺陷</td>
+        <td>缺陷坐标比对掩模坐标</td>
+        <td>若坐标固定 → 查掩模；随机 → 查颗粒</td>
+      </tr>
+      <tr>
+        <td><b>残胶</b></td><td>该开的地方有薄膜</td>
+        <td>显影时间短、PEB 温度低、剂量不足</td>
+        <td>刻蚀后剖面 SEM、光学显微</td>
+        <td>校准热板、延长显影、复核剂量</td>
+      </tr>
+      <tr>
+        <td><b>套刻偏移</b></td><td>层间错位</td>
+        <td>对准失败、台面漂移、片子翘曲、膜应力</td>
+        <td>overlay 量测（每片 20–40 点）</td>
+        <td>重校对准、修调平、改前道应力</td>
+      </tr>
+      <tr>
+        <td><b>随机缺陷</b></td><td>零星断线/桥连，位置不固定</td>
+        <td>EUV 光子噪声（随机效应）</td>
+        <td>统计缺陷密度 vs 剂量曲线</td>
+        <td>提高剂量（牺牲产能）、换胶、优化照明</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box bad">
+    <h4>「加剂量」为什么不能解决所有问题</h4>
+    <p>剂量加大能压住随机缺陷，但会让线变细、桥连风险上升，而且<b>直接按比例吃产能</b>——
+    剂量加 20%，产能掉 17%。所以 EUV 的良率优化本质是<b>在「随机缺陷」和「产能」之间找一个点</b>，
+    这个点随胶、照明、图形密度变化，每层都不一样。</p>
+  </div>
+</section>
+
+<!-- ============ 13 量测 ============ -->
+<section id="met">
+  <h2><span class="no">13</span>量测：怎么知道印对了</h2>
+  <p class="sub">光刻有三件事必须每片都测：线宽、套刻、缺陷。</p>
+
+  <table>
+    <thead><tr><th>测什么</th><th>设备</th><th>原理</th><th>速度</th><th>规格例</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>线宽 CD</b></td><td>CD-SEM</td>
+        <td>电子束扫描，二次电子强度跳变定边缘</td>
+        <td>慢（每点几秒），抽点</td>
+        <td>目标 ±10%，片内 3σ &lt; 2 nm</td>
+      </tr>
+      <tr>
+        <td><b>线宽（快）</b></td><td>OCD 光学散射</td>
+        <td>宽光谱反射谱拟合光栅结构</td>
+        <td>快（每点 &lt; 1 s），可多点</td>
+        <td>用于监控趋势，不作最终判定</td>
+      </tr>
+      <tr>
+        <td><b>套刻</b></td><td>Overlay 量测机</td>
+        <td>测上下两层专用标记的相对位移（光学成像或衍射）</td>
+        <td>快，每片 20–40 点</td>
+        <td>先进节点 &lt; 3 nm（总预算）</td>
+      </tr>
+      <tr>
+        <td><b>缺陷</b></td><td>明场/暗场光学检测</td>
+        <td>与参考片比对，找亮度差异</td>
+        <td>快，全片扫描</td>
+        <td>≥ 20 nm 颗粒计数</td>
+      </tr>
+      <tr>
+        <td><b>胶图形（剖面）</b></td><td>截面 SEM</td>
+        <td>切片看侧壁角、底宽、残胶</td>
+        <td>破坏性，极慢</td>
+        <td>侧壁角 85–90°</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>为什么 CD-SEM 不能全测</h4>
+    <p>电子束测一个点要几秒，一片 80 个场、每场 5 个点，就是 400 个点、20 分钟以上。
+    产线不可能每片都这么测。所以实际做法是：<b>每批抽 1–2 片做 CD-SEM 判定，其余靠 OCD 快速监控 + 机台自身的稳定性</b>。</p>
+    <p>这也是「机台稳定性」比「量测精度」更重要的原因——你不能靠测出来发现问题，只能靠机台不出问题。</p>
+  </div>
+
+  <h3>三道判定线</h3>
+
+  <ol>
+    <li><b>曝光后立即（ADI，After Develop Inspection）</b>——测 CD、看胶图形缺陷。
+    这一步发现问题还能重做（剥胶重来），代价最小。</li>
+    <li><b>刻蚀后（AEI，After Etch Inspection）</b>——测最终 CD、看剖面。
+    到这一步已经进了材料，不能重做。</li>
+    <li><b>电测（CP / WAT）</b>——测开短路、阈值电压。
+    这是最后一道，也是最贵的一道：到这里才发现问题，前面几十道工序全废。</li>
+  </ol>
+</section>
+
+<!-- ============ 14 速记 ============ -->
+<section id="s8">
+  <h2><span class="no">14</span>速记与自测</h2>
+
+  <div class="box key">
+    <h4>一页纸</h4>
+    <ul>
+      <li><b>一条公式</b>：HP = k₁·λ/NA。λ 管笔尖，NA 管角度，k₁ 管「有多拼」（下限 0.25）。</li>
+      <li><b>焦深代价</b>：DOF = k₂λ/NA²。193 浸没 53 nm，EUV 62 nm，High-NA <b>22 nm</b>。</li>
+      <li><b>五步</b>：涂胶 → 前烘 → 曝光 → 后烘 → 显影。PEB 温度 ≈ 线宽。</li>
+      <li><b>两台机器</b>：Track 管化学，Scanner 管光学，节拍锁死（EUV 约 16 s/片）。</li>
+      <li><b>四个台阶</b>：365 → 248 → 193（+水 → 等效 134）→ 13.5。</li>
+      <li><b>EUV 三个硬约束</b>：全反射（11 次 × 70% ≈ 2%）、真空、锡等离子体（5% 转换效率）。</li>
+      <li><b>High-NA 三个变化</b>：NA 0.55、曝光场减半（26×16.5）、改用 8:1 变形物镜。</li>
+      <li><b>随机效应</b>：EUV 光子数只有 193 的 1/14，局部断线/桥连无法靠调焦解决。</li>
+    </ul>
+  </div>
+
+  <h3>自测（点开看答案）</h3>
+  <div class="qa">
+    <details>
+      <summary>193 浸没的 NA 为什么是 1.35，不是 1.44？</summary>
+      <div class="ans">因为 NA = n·sinθ，而 sinθ 永远小于 1。水 n=1.44，理论上限 1.44，
+      但实际上光线在最大角度时会被全反射、被胶层吸收、像差急剧恶化，所以工程上停在 1.35（sinθ ≈ 0.94）。
+      再往上要换更高折射率的液体（如 1.64 的二代浸液），但材料、缺陷问题没解决。</div>
+    </details>
+    <details>
+      <summary>为什么 EUV 不用透镜，全用镜子？</summary>
+      <div class="ans">13.5 nm 下所有材料的折射率都接近 1，光进材料几乎不折射、只被吸收。
+      没有任何材料能做出「透镜」。唯一办法是多层膜布拉格反射（40–50 对 Mo/Si），
+      靠每层微弱反射同相位叠加。这也带来两个后果：必须真空（空气吸收）、必须斜入射（6°）。</div>
+    </details>
+    <details>
+      <summary>EUV 光路只剩 2% 的能量，为什么还能做量产？</summary>
+      <div class="ans">因为光源足够亮：500 W 的 EUV 光源，即使只剩 2%，硅片端还有 1 W 多。
+      而每场只需要 0.26 J（30 mJ/cm² × 8.58 cm²），0.2 秒一场 → 1.3 W。
+      刚好够用。所以 EUV 的产能是「按瓦算出来」的，光源功率每提一档都要重新攻光源稳定性。</div>
+    </details>
+    <details>
+      <summary>同样 30 mJ/cm²，为什么 EUV 的缺陷比 193 多？</summary>
+      <div class="ans">光子数不同。30 mJ/cm² 下 193 nm 约 2.9×10¹⁶ 光子/cm²，EUV 只有 2.0×10¹⁵，少 14 倍。
+      10×10 nm 的小区域里 EUV 只有约 2000 个光子，扣掉吸收只剩几百个。
+      几百个粒子的统计涨落会造成局部曝光不足或过度——这就是随机效应（stochastics）。</div>
+    </details>
+    <details>
+      <summary>7 nm 节点的金属间距 40 nm，为什么 193 浸没单次做不到？</summary>
+      <div class="ans">40 nm 间距 = 20 nm 半间距。代入 HP = k₁λ/NA：k₁ = 20×1.35/193 = 0.14，
+      低于 0.25 的理论下限，物理上不可能。所以必须 SADP（÷2 → 21.5 nm 勉强）或 SAQP（÷4 → 11 nm），
+      或者直接上 EUV（13 nm 单次，k₁=0.32）。</div>
+    </details>
+    <details>
+      <summary>为什么 PEB 温度差 1 ℃ 就能让线宽差 2–3 nm？</summary>
+      <div class="ans">因为化学放大胶靠「酸扩散」定图形。酸在胶里的扩散长度对温度是指数关系
+      （Arrhenius），温度高 1 ℃，扩散长度约增 3–5%。而扩散长度直接决定「反应区」比「曝光区」宽多少，
+      所以线宽跟着变。这也是为什么热板要控到 ±0.3 ℃、片间 ±0.1 ℃。</div>
+    </details>
+    <details>
+      <summary>High-NA 为什么曝光场要减半？</summary>
+      <div class="ans">NA 0.55 需要更大的镜片和更极端的入射角，若保持 4× 缩小，场会大到掩模做不出来。
+      所以改用「变形物镜」：扫描方向 8×、垂直方向 4×，场变成 26×16.5 mm（面积减半）。
+      代价是一个完整芯片要曝两次、拼接起来——套刻和拼接精度要求更高。</div>
+    </details>
+  </div>
+
+  <h3>术语对照</h3>
+  <table class="tbl-sm">
+    <thead><tr><th>中文</th><th>英文</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>数值孔径</td><td>NA (Numerical Aperture)</td><td>n·sinθ，镜头收光的角度锥</td></tr>
+      <tr><td>半间距</td><td>Half Pitch / HP</td><td>相邻两条线中心距的一半</td></tr>
+      <tr><td>焦深</td><td>DOF (Depth of Focus)</td><td>能保持清晰的高度范围</td></tr>
+      <tr><td>套刻</td><td>Overlay</td><td>这一层与上一层的对准误差</td></tr>
+      <tr><td>照明光瞳</td><td>Illumination Pupil</td><td>光的角度分布形状</td></tr>
+      <tr><td>光学邻近校正</td><td>OPC</td><td>预先让掩模图形「变形」以抵消衍射</td></tr>
+      <tr><td>自对准双重成形</td><td>SADP</td><td>用侧墙把间距减半</td></tr>
+      <tr><td>化学放大胶</td><td>CAR</td><td>光产酸、酸催化，一个光子干很多活</td></tr>
+      <tr><td>后烘</td><td>PEB</td><td>让酸扩散完成反应的烘烤</td></tr>
+      <tr><td>涂胶显影机</td><td>Track</td><td>与 Scanner 联机的化学处理线</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 15 视频分镜 ============ -->
+<section id="s9">
+  <h2><span class="no">15</span>视频分镜</h2>
+  <p class="sub">约 7 分钟。设备占最大篇幅——这章的看点在机器。</p>
+
+  <div class="shots">
+    <div class="shot"><div class="n">01</div><div>
+      <div class="t">开场：一条线有多细</div>
+      <div class="d">镜头从芯片全景推到一个晶体管，再推到一根金属线，标尺落到 13 nm。
+      <em>旁白：所有「几纳米」，说的都是光能画多细。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">02</div><div>
+      <div class="t">五步循环</div>
+      <div class="d">一片晶圆在 Track 里转过五个工位，剖面同步变化：裸膜 → 胶层 → 曝光 → PEB → 显影出图形。
+      <em>旁白：一遍光刻五步，缺一步图形就出不来。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">03</div><div>
+      <div class="t">一条公式三个杠杆</div>
+      <div class="d">HP 随 λ、NA、k₁ 三条滑块联动，数字实时变；最后停在 13 nm。
+      <em>旁白：三十年就干一件事——把这三个数往下压。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">04</div><div>
+      <div class="t">整机：两台机器焊在一起</div>
+      <div class="d">Track 与 Scanner 联机全景，光路从光源一路走到硅片，每一段高亮。
+      <em>旁白：一台管化学，一台管光学，节拍锁死。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">05</div><div>
+      <div class="t">光源：每秒五万次打靶 ★</div>
+      <div class="d">锡液滴队列下落 → 预脉冲拍扁 → 主脉冲引爆 → 等离子体闪光 → 收集镜收光。
+      <em>旁白：20 千瓦激光进去，500 瓦极紫外出来。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">06</div><div>
+      <div class="t">物镜：11 面镜子吃掉 98% ★</div>
+      <div class="d">光在镜间反射，每次反射亮度掉 30%，数字从 100% 一路滚到 2%。
+      <em>旁白：为了让剩下的 2% 够用，光源才要那么亮。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">07</div><div>
+      <div class="t">浸没与工件台</div>
+      <div class="d">水膜跟着镜头滑动；旁边双工件台交替：一个曝光、一个测量，位置数字跳到 0.25 nm。
+      <em>旁白：水里对到零点几纳米，还得一秒对两万次。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">08</div><div>
+      <div class="t">Bossung：那扇窗口</div>
+      <div class="d">三条曲线交叉，绿色矩形出现又缩窄；剂量滑块一动，矩形偏移。
+      <em>旁白：工艺窗口就是这个矩形，守住它才有良率。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">09</div><div>
+      <div class="t">缺陷：四种翻车</div>
+      <div class="d">桥连 / 断线 / 残胶 / 套刻偏移，四个剖面依次出现，每个配一行红字。
+      <em>旁白：光刻不毁片子，它毁图形。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">10</div><div>
+      <div class="t">收尾：图形有了，才轮到刻蚀</div>
+      <div class="d">胶图形做完，镜头下移，胶下面的氧化层还完好；刻蚀的离子从上方落下（停在这一帧）。
+      <em>旁白：胶只是模子。图形要真正进到材料里，还得挖——那是下一步。</em></div>
+    </div></div>
+  </div>
+</section>
+
+
+<!-- ============ 17 素材库 ============ -->
+<section id="lib">
+  <h2><span class="no">16</span>素材库：图与动画都在这里</h2>
+  <p class="sub">本章的图不是「配图」，是可直接复用的资产。视频要用哪一张，直接取，不用重画。</p>
+
+  <div class="box key">
+    <h4>三个位置，各管一段</h4>
+    <p><b>文档内联 SVG</b>：就在上面每一节里，改文字改色直接改 HTML。<br>
+    <b><code>assets/09-光刻/figNN.svg</code></b>：同一张图的独立文件，进 Illustrator / Inkscape 可逐元素编辑。<br>
+    <b><code>assets/09-光刻/png/figNN.png</code></b>：2× 分辨率（1800 px 宽），直接拖进剪辑软件。</p>
+  </div>
+
+  <h3>图：13 张，对应哪一幕</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>图</th><th>内容</th><th>用在哪一幕</th><th>文件</th></tr></thead>
+    <tbody>
+      <tr><td>图 1</td><td>前道五步循环，光刻占比</td><td>幕 1 开场</td><td><a href="../../assets/09-光刻/fig01.svg">fig01</a></td></tr>
+      <tr><td>图 2</td><td>五步循环，③ 曝光／潜像／显影</td><td>幕 2</td><td><a href="../../assets/09-光刻/fig02.svg">fig02</a></td></tr>
+      <tr><td>图 3</td><td>分辨率台阶（365→13.5）</td><td>幕 3</td><td><a href="../../assets/09-光刻/fig03.svg">fig03</a></td></tr>
+      <tr><td>图 4</td><td>Track + Scanner 整机剖面</td><td>幕 4</td><td><a href="../../assets/09-光刻/fig04.svg">fig04</a></td></tr>
+      <tr><td>图 5</td><td>EUV 光源腔（收集镜＋中心孔）</td><td>幕 5</td><td><a href="../../assets/09-光刻/fig05.svg">fig05</a></td></tr>
+      <tr><td>图 6</td><td>照明光瞳四态＋掩模 4× 缩小</td><td>幕 6</td><td><a href="../../assets/09-光刻/fig06.svg">fig06</a></td></tr>
+      <tr><td>图 7</td><td>DUV 折射物镜 vs EUV 6 镜</td><td>幕 6</td><td><a href="../../assets/09-光刻/fig07.svg">fig07</a></td></tr>
+      <tr><td>图 8</td><td>浸没水膜与 NA = n·sinθ</td><td>幕 7</td><td><a href="../../assets/09-光刻/fig08.svg">fig08</a></td></tr>
+      <tr><td>图 9</td><td>双工件台交替</td><td>幕 7</td><td><a href="../../assets/09-光刻/fig09.svg">fig09</a></td></tr>
+      <tr><td>图 10</td><td>Bossung 曲线与工艺窗口</td><td>幕 8</td><td><a href="../../assets/09-光刻/fig10.svg">fig10</a></td></tr>
+      <tr><td>图 11</td><td>LELE 与 SADP</td><td>未进视频（留给 11 章后）</td><td><a href="../../assets/09-光刻/fig11.svg">fig11</a></td></tr>
+      <tr><td>图 12</td><td>化学放大三步＋光子数对比</td><td>幕 9（取下半部分）</td><td><a href="../../assets/09-光刻/fig12.svg">fig12</a></td></tr>
+      <tr><td>图 13</td><td>四类缺陷＋随机缺陷</td><td>幕 9</td><td><a href="../../assets/09-光刻/fig13.svg">fig13</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>动画：5 段，先做成稿再进视频</h3>
+
+  <p>这五个 HTML 是<b>动画稿</b>（animatic），不是最终视频。作用是把动作、节奏、构图先定死——
+  做视频时照着搬，不用再讨论「这个动作对不对」。双击打开即可播放，带暂停／重播／时间轴。</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>#</th><th>动画</th><th>幕</th><th>时长</th><th>关键动作</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>A1</td><td><a href="../../assets/09-光刻/anim/a1-潜像显影.html">潜像 → 显影</a></td><td>幕 2</td><td>8 s</td>
+        <td>掩模下降 → 光写下潜像（虚线）→ 酸扩散 → 显影后变实线</td>
+      </tr>
+      <tr>
+        <td>A2</td><td><a href="../../assets/09-光刻/anim/a2-锡液滴打靶.html">锡液滴打靶</a></td><td>幕 5</td><td>6 s</td>
+        <td>液滴下落 → 预脉冲拍成饼 → 主脉冲引爆 → 镜面收集 → 汇聚 IF</td>
+      </tr>
+      <tr>
+        <td>A3</td><td><a href="../../assets/09-光刻/anim/a3-十一次反射.html">11 次反射掉到 2%</a></td><td>幕 6</td><td>7 s</td>
+        <td>光点走 11 个反射面 → 亮度每次 ×0.7 → 停在 2.0%</td>
+      </tr>
+      <tr>
+        <td>A4</td><td><a href="../../assets/09-光刻/anim/a4-地球类比.html">把地球磨成镜子</a></td><td>幕 6</td><td>8 s</td>
+        <td>地球缩小 → 镜面化 → 凸起被压平 → 标尺 7.6 mm</td>
+      </tr>
+      <tr>
+        <td>A5</td><td><a href="../../assets/09-光刻/anim/a5-双工件台.html">双工件台交换</a></td><td>幕 7</td><td>6 s</td>
+        <td>一台曝光（锥形光束＋狭缝扫描）、一台测标记 → 两台同时平移交换</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>动画稿怎么用</h4>
+    <ul>
+      <li><b>看节奏</b>：底部时间轴写着每段几秒做什么，视频按这个切。</li>
+      <li><b>定格核对</b>：地址后面加 <code>?t=3.4</code>，画面会停在 3.4 秒——查「那一帧对不对」不用等播放。</li>
+      <li><b>改参数</b>：每个文件底部都有 <code>const D = 6.0</code>（时长）和一堆 <code>seg(t, 起, 止)</code>，改数字就能调时间点。</li>
+      <li><b>进视频</b>：动作照搬，但渲染要用 <code>video/_kit</code> 里的 Remotion 渲染器（分辨率、字体、安全区都按视频规格）。</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <h4>动画稿里已经踩过的坑（做视频时别再踩）</h4>
+    <ul>
+      <li><b>SVG 的 id 不能重名</b>：渐变 <code>id="scan"</code> 和光束组 <code>id="scan"</code> 撞了，
+      <code>getElementById</code> 取到的是渐变，光束永远不显示——查了半天。</li>
+      <li><b>光线端点要算在弧线上</b>：EUV 收集镜是 Q 曲线，端点随手写会「穿模」，看起来像光穿过镜子。</li>
+      <li><b>标签别贴图形边缘</b>：10 px 的字放在结构体边界上，一缩放就压线，要么留 20 px，要么换位置。</li>
+      <li><b>潜像必须虚线</b>：这是整章最重要的一个视觉约定，做实心就跟「已显影」混了。</li>
+    </ul>
+  </div>
+
+  <h3>重新生成</h3>
+  <pre style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-size:13.5px;overflow:auto"><code>python 工具/导出SVG.py          # 从 HTML 提取全部内联 SVG → assets/&lt;讲&gt;/figNN.svg
+python 工具/导出PNG.py          # 批量转 2× PNG
+（只导某一讲）python 工具/导出PNG-单讲.py</code></pre>
+</section>
+
+<!-- ============ 16 参考 ============ -->
+<section id="s10">
+  <h2><span class="no">17</span>参考资料</h2>
+
+  <h3>原始与教材</h3>
+  <ul>
+    <li>Lord Rayleigh. <i>On the theory of optical images</i>. Phil. Mag. 1896. —— 分辨极限的原始表述</li>
+    <li>Mack, C. A. <i>Fundamental Principles of Optical Lithography</i>. Wiley, 2007. —— 光刻成像与胶化学的标准教材</li>
+    <li>Levinson, H. J. <i>Principles of Lithography</i>. 4th ed., SPIE Press. —— 工艺与设备的总览</li>
+    <li>Plummer, J. D.; Deal, M. D.; Griffin, P. B. <i>Silicon VLSI Technology</i>. —— 第 5 章 光刻</li>
+    <li>Wong, A. K.-K. <i>Resolution Enhancement Techniques in Optical Lithography</i>. SPIE. —— OPC/PSM/OAI 的推导</li>
+  </ul>
+
+  <h3>设备与产业数据（均取自厂商公开资料）</h3>
+  <ul>
+    <li>ASML, <i>TWINSCAN NXE:3800E</i> 产品页：NA 0.33、分辨率 13 nm、220 wph @30 mJ/cm²、匹配套刻 0.9 nm</li>
+    <li>ASML, <i>TWINSCAN EXE:5000</i> 产品页：NA 0.55、分辨率 8 nm、变形物镜、掩模标准尺寸不变</li>
+    <li>ASML, <i>EUV lithography systems</i> 技术页：13.5 nm、50,000 滴/秒、4× 缩小、晶圆台 0.25 nm / 20,000 次每秒 / 2 mK</li>
+    <li>ASML Investor Day 2024, <i>EUV products and business opportunity</i>：NXE:3600D 与 3800E 的分辨率、套刻、产能对比；500 W 光源</li>
+    <li>中国物理学会期刊网，《光刻机里的这面镜子》：10–11 次反射、单镜 70%、总透过率 2%、120,000 滴/秒实验室验证</li>
+  </ul>
+
+  <h3>本章口径说明</h3>
+  <table class="tbl-sm">
+    <thead><tr><th>量</th><th>本章取值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>193 浸没 DOF</td><td>53 nm</td><td>与 07 章一致（k₂=0.5, NA=1.35）</td></tr>
+      <tr><td>EUV 单次分辨率</td><td>13 nm</td><td>ASML 官方口径，对应 k₁=0.32</td></tr>
+      <tr><td>High-NA 分辨率</td><td>8 nm</td><td>ASML 官方口径，对应 k₁=0.33</td></tr>
+      <tr><td>k₁ 理论下限</td><td>0.25</td><td>两光束干涉的物理极限，量产不会低于 0.27</td></tr>
+      <tr><td>EUV 光路透过率</td><td>约 2%</td><td>0.7¹¹ ≈ 1.98%，取 2%</td></tr>
+      <tr><td>「节点」含义</td><td>营销口径</td><td>不等于线宽；可查的是栅长 / 金属间距 / 接触孔直径</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>待下一章衔接</h4>
+    <p>本章结尾停在「胶图形做好，等着被刻」。第 11 章刻蚀要接手的问题：
+    <b>怎么把胶的图形「原样」搬到下面的材料里，而且侧壁要直、选择比要高、片内要均匀</b>——
+    这三件事正好对应 RIE 的三个旋钮。</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    半导体基础 · 第 10 章　|　下一章：11 刻蚀　|　本章图 13 张，全部原创 SVG，可直接改色改字复用
+  </div>
+</footer>
+
+</body>
+</html>

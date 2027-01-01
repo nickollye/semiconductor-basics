@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LITHO · 黄光区</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.scene{height:420px}
+.tube{position:absolute;top:14px;left:16%;right:16%;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#e8cc84,#fff3c4,#e8cc84,transparent);
+  box-shadow:0 0 24px 6px rgba(232,204,132,.35)}
+@keyframes conePulse{0%,100%{opacity:.15}50%{opacity:.23}}
+.cone{position:absolute;top:18px;left:16%;right:16%;height:240px;
+  background:linear-gradient(180deg,rgba(232,204,132,.5),transparent 78%);
+  clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+  animation:conePulse 5s ease-in-out infinite}
+.tool{position:absolute;left:5%;bottom:16%;width:23%;height:66%;
+  background:linear-gradient(170deg,#1d2836,#141c26);border:1px solid #2a3a4e;
+  border-radius:6px 6px 0 0}
+.tool .win{position:absolute;left:11%;top:9%;width:78%;height:24%;
+  background:linear-gradient(160deg,#0c141e,#101a26);border:1px solid #22334a;border-radius:3px}
+.tool .panel{position:absolute;left:11%;top:40%;width:78%;height:30%;
+  background:#0f1822;border:1px solid #1f2c3c;border-radius:3px}
+.tool .row{position:absolute;left:14%;height:1.5px;background:#22303f;right:14%}
+.tool .led{position:absolute;width:6px;height:6px;border-radius:50%}
+@keyframes blink{0%,90%,100%{opacity:1}94%{opacity:.2}}
+.led.b{animation:blink 3.4s infinite}
+.tool .tag{position:absolute;left:0;right:0;bottom:5%;text-align:center;
+  font-family:Consolas,monospace;font-size:9.5px;color:#35495f;letter-spacing:.2em}
+.conv{position:absolute;left:0;right:0;bottom:0;height:16%;
+  background:repeating-linear-gradient(90deg,#18222d 0 24px,#111821 24px 48px);
+  border-top:1px solid #202e3c;animation:convMove 3.6s linear infinite}
+@keyframes convMove{to{background-position:48px 0}}
+@keyframes foupRun{0%{left:28%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:78%;opacity:0}}
+.foup-run{position:absolute;bottom:16%;width:46px;height:40px;
+  background:linear-gradient(170deg,#28374a,#1b2532);border:1px solid #3a4c62;
+  border-radius:3px;animation:foupRun 14s linear infinite}
+.foup-run::before{content:"";position:absolute;left:12%;top:16%;right:12%;height:3px;
+  background:#3d5070;border-radius:1px}
+.foup-run::after{content:"";position:absolute;left:12%;top:31%;right:12%;height:3px;
+  background:#334560;border-radius:1px}
+.scene .fig{width:104px}
+</style></head>
+<body>
+<div class="page">
+  <div class="crumb"><a href="index.html">FAB MAP</a> &nbsp;/&nbsp; <b>LITHO</b> &nbsp;/&nbsp; 现场</div>
+  <div class="head">
+    <h1>LITHO <span>光刻 · 黄光区</span></h1>
+    <div class="meta">24 台 scanner · 全厂最贵的房间<br>只开黄光，白光会让胶感光</div>
+  </div>
+
+  <div class="scene">
+    <div class="tube"></div><div class="cone"></div>
+    <div class="tool">
+      <div class="win"></div><div class="panel"></div>
+      <div class="row" style="top:74%"></div><div class="row" style="top:79%"></div>
+      <div class="led b" style="left:14%;bottom:9%;background:#5f9f6a;box-shadow:0 0 8px #5f9f6a"></div>
+      <div class="led" style="left:25%;bottom:9%;background:#c08a3a"></div>
+      <div class="led" style="left:36%;bottom:9%;background:#33455c"></div>
+      <div class="tag">SCANNER 07</div>
+    </div>
+    <div class="fig" style="left:31%;bottom:16%">
+      <svg viewBox="0 0 100 200" class="breath">
+        <g class="lean">
+          <g class="talkHead">
+            <ellipse cx="50" cy="22" rx="20" ry="21" fill="#dbe5f1"/>
+            <path d="M30 20 Q50 4 70 20 L70 37 Q50 30 30 37 Z" fill="#c6d4e4"/>
+            <path d="M33 18 Q50 11 67 18 L67 33 Q50 39 33 33 Z" fill="#7ba8c4" opacity=".5"/>
+          </g>
+          <rect x="26" y="41" width="48" height="74" rx="13" fill="#eef4fb"/>
+          <rect x="26" y="86" width="48" height="7" fill="#d2dcec"/>
+          <rect x="22" y="46" width="13" height="46" rx="6" fill="#eef4fb"/>
+          <g class="armG"><rect x="65" y="46" width="13" height="46" rx="6" fill="#eef4fb"/></g>
+          <rect x="32" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="53" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="29" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+          <rect x="51" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+        </g>
+      </svg>
+    </div>
+    <div class="conv"><div class="foup-run"></div></div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">OP</div>
+    <div class="msg">这台 <span class="term">scanner</span> 刚 <span class="term">release</span>，下一个 <span class="term">lot</span> 可以跑了吗？</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PE</div>
+    <div class="msg">等一下，先看 <span class="term">overlay</span>。上一批 <span class="term">CD</span> 偏了 2 纳米，<span class="term">spec</span> 快压线了。</div>
+  </div>
+  <div class="def">
+    <div class="en">Overlay</div><div class="zh">套刻精度</div>
+    <p>这一层图形和上一层对不对得准。先进节点要求 3 nm 以内，偏了就短路或断路。</p>
+    <div class="sub">和 <b>CD</b>（Critical Dimension，线宽）不是一回事：<span class="good"><b>CD 管"线多粗"，Overlay 管"对得准不准"</b></span>。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">OP</div>
+    <div class="msg">那这批得 <span class="term">hold</span> 吗？</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PE</div>
+    <div class="msg">先别 <span class="term">hold</span>。我 <span class="term">check</span> 一下 <span class="term">trend chart</span>，如果只是这一片飘，可能是 <span class="term">PR</span> 涂厚了。</div>
+  </div>
+  <div class="def">
+    <div class="en">Trend Chart</div><div class="zh">趋势图</div>
+    <p>每个监控参数按固定频率打一个点，连起来看走向。单点超 spec 叫 OOS，走出趋势才叫 OOC。</p>
+    <div class="sub">PE 的口头禅：<span class="good"><b>"看 trend 不看单点"</b></span>——单点可能是测量误差，趋势才是真问题。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">OP</div>
+    <div class="msg">好，那这批我先放 <span class="term">buffer</span>。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PE</div>
+    <div class="msg">行。要是 10 点前还没结论，我 <span class="term">pass down</span> 给中班。</div>
+  </div>
+  <div class="def">
+    <div class="en">Pass Down</div><div class="zh">交接</div>
+    <p>班次之间传递"现在什么状况、下一步谁做什么"。写不好会背锅，所以老手交接一定带数值、带单号、带责任人。</p>
+    <div class="sub">反面写法：<b>"机台正常"</b>。<br><span class="good">正面写法：<b>"Tool 03 pressure 在 1.2–1.3 Torr 波动，已贴 control limit 边缘"</b></span></div>
+  </div>
+
+  <div class="tail">
+    <h3>本 MODULE 会出现的其他词</h3>
+    <div class="chips">
+      <span class="chip">PR / Photoresist</span><span class="chip">Reticle</span>
+      <span class="chip">DUV / EUV</span><span class="chip">ADI</span>
+      <span class="chip">Rework</span><span class="chip">Q-Time</span>
+      <span class="chip">Hot Lot</span><span class="chip">Dummy Wafer</span><span class="chip">CDW</span>
+    </div>
+  </div>
+
+  <div class="pager">
+    <a href="index.html">← 回到地图</a>
+    <a href="etch.html">下一站 ETCH →</a>
+  </div>
+</div>
+</body></html>

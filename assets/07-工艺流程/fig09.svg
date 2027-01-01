@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <g transform="translate(30,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 刻沟</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <rect x="85" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">介质层开槽</text>
+    </g>
+
+    <g transform="translate(190,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a00">② 阻挡层</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <rect x="85" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <path d="M35,30 L35,80 M61,30 L61,80 M85,30 L85,80 M111,30 L111,80"
+        stroke="#7a4a00" stroke-width="2.2"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a4a00">Ta/TaN 3nm</text>
+    </g>
+
+    <g transform="translate(350,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b8752c">③ 电镀铜</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="10" y="24" width="130" height="8" fill="#d4823a" opacity="0.85"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">溢出表面</text>
+    </g>
+
+    <g transform="translate(510,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">④ CMP</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <line x1="6" y1="30" x2="144" y2="30" stroke="#0f766e" stroke-width="2.4"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#0f766e">只剩沟里</text>
+    </g>
+
+    <g transform="translate(670,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1f26">⑤ 下一层</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="10" y="12" width="130" height="18" fill="#b8c4d4" stroke="#8a94a8"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">叠 M2</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="640" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f11si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f11ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f11pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f11pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f11sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="46" font-size="24" fill="#1f2937" text-anchor="start" font-weight="800" >Bosch 工艺：一秒钟切换两次气体，把「各向同性」硬掰成垂直</text>
+<text x="40" y="74" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >SF₆ 只管化学（各向同性），C₄F₈ 只管钝化（全面沉积）。两者交替 + 离子只打底部，就得到深而直的硅槽——代价是侧壁扇贝。</text>
+<rect x="48" y="96" width="580" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="66" y="122" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >一个循环 3 s：钝化 1.2 s → 刻蚀 1.8 s</text>
+<text x="142" y="163" font-size="11.5" fill="#334155" text-anchor="end" font-weight="700" >C₄F₈ 钝化</text>
+<line x1="152" y1="168" x2="596" y2="168" stroke="#e2e8f0" stroke-width="1" />
+<rect x="153.0" y="148" width="57.19999999999999" height="20" fill="#d98a3d" stroke="none" stroke-width="0" rx="4" />
+<rect x="301.0" y="148" width="57.200000000000045" height="20" fill="#d98a3d" stroke="none" stroke-width="0" rx="4" />
+<rect x="449.0" y="148" width="57.200000000000045" height="20" fill="#d98a3d" stroke="none" stroke-width="0" rx="4" />
+<text x="142" y="197" font-size="11.5" fill="#334155" text-anchor="end" font-weight="700" >SF₆ 刻蚀</text>
+<line x1="152" y1="202" x2="596" y2="202" stroke="#e2e8f0" stroke-width="1" />
+<rect x="212.2" y="182" width="86.80000000000001" height="20" fill="#3b6ea5" stroke="none" stroke-width="0" rx="4" />
+<rect x="360.20000000000005" y="182" width="86.79999999999995" height="20" fill="#3b6ea5" stroke="none" stroke-width="0" rx="4" />
+<rect x="508.20000000000005" y="182" width="86.79999999999995" height="20" fill="#3b6ea5" stroke="none" stroke-width="0" rx="4" />
+<text x="142" y="231" font-size="11.5" fill="#334155" text-anchor="end" font-weight="700" >偏压 RF</text>
+<line x1="152" y1="236" x2="596" y2="236" stroke="#e2e8f0" stroke-width="1" />
+<rect x="197.4" y="216" width="101.6" height="20" fill="#6b5b95" stroke="none" stroke-width="0" rx="4" />
+<rect x="345.4" y="216" width="101.60000000000002" height="20" fill="#6b5b95" stroke="none" stroke-width="0" rx="4" />
+<rect x="493.40000000000003" y="216" width="101.59999999999997" height="20" fill="#6b5b95" stroke="none" stroke-width="0" rx="4" />
+<text x="181.6" y="143" font-size="9.5" fill="#8a5a1e" text-anchor="middle" font-weight="600" >1.2 s</text>
+<text x="255.6" y="177" font-size="9.5" fill="#2b5c8f" text-anchor="middle" font-weight="600" >1.8 s</text>
+<text x="248.2" y="211" font-size="9.5" fill="#5b4a93" text-anchor="middle" font-weight="600" >打开（先打通底部膜）</text>
+<line x1="152.0" y1="238" x2="152.0" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="201.33333333333331" y1="238" x2="201.33333333333331" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="250.66666666666666" y1="238" x2="250.66666666666666" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="300.0" y1="238" x2="300.0" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="349.3333333333333" y1="238" x2="349.3333333333333" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="398.6666666666667" y1="238" x2="398.6666666666667" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="448.0" y1="238" x2="448.0" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="497.3333333333333" y1="238" x2="497.3333333333333" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="546.6666666666666" y1="238" x2="546.6666666666666" y2="243" stroke="#94a3b8" stroke-width="1" />
+<line x1="596.0" y1="238" x2="596.0" y2="243" stroke="#94a3b8" stroke-width="1" />
+<text x="152.0" y="258" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >0 s</text>
+<text x="300.0" y="258" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >3 s</text>
+<text x="448.0" y="258" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >6 s</text>
+<text x="596.0" y="258" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >9 s</text>
+<text x="596" y="276" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >时间 →（同一腔体，只换气体）</text>
+<text x="48" y="298" font-size="14" fill="#1f2937" text-anchor="start" font-weight="800" >四步看一个循环：刻 → 护 → 打通底 → 再刻</text>
+<rect x="48" y="312" width="140" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<text x="58" y="334" font-size="12" fill="#1f2937" text-anchor="start" font-weight="700" >① SF₆ 刻蚀</text>
+<rect x="70" y="356" width="96" height="16" fill="#b9c4d4" stroke="#7c8ba0" stroke-width="1" />
+<rect x="70" y="372" width="96" height="58" fill="#9aa8bd" stroke="#55637a" stroke-width="1.1" />
+<path d="M104,372 L132,372 Q132,406 118,414 Q104,406 104,372 Z" fill="#f4f7fb" stroke="#4a78ab" stroke-width="1.2" />
+<circle cx="84" cy="376" r="2.5" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="90" cy="378" r="2.5" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="96" cy="380" r="2.5" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<text x="58" y="454" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >F 自由基各向同性</text>
+<text x="58" y="470" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >向下、向侧同时吃</text>
+<line x1="190.0" y1="382.0" x2="186.0" y2="382.0" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<rect x="196" y="312" width="140" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<text x="206" y="334" font-size="12" fill="#1f2937" text-anchor="start" font-weight="700" >② C₄F₈ 钝化</text>
+<rect x="218" y="356" width="96" height="16" fill="#b9c4d4" stroke="#7c8ba0" stroke-width="1" />
+<rect x="218" y="372" width="96" height="58" fill="#9aa8bd" stroke="#55637a" stroke-width="1.1" />
+<path d="M252,372 L280,372 Q280,406 266,414 Q252,406 252,372 Z" fill="#f4f7fb" stroke="#4a78ab" stroke-width="1.2" />
+<path d="M252,372 L280,372 Q280,406 266,414 Q252,406 252,372 Z" fill="none" stroke="#d98a3d" stroke-width="4" />
+<line x1="218" y1="356" x2="314" y2="356" stroke="#d98a3d" stroke-width="4" />
+<text x="206" y="454" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >碳氟链铺满所有表面</text>
+<text x="206" y="470" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >侧壁、底部都盖上</text>
+<line x1="338.0" y1="382.0" x2="334.0" y2="382.0" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<rect x="344" y="312" width="140" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<text x="354" y="334" font-size="12" fill="#1f2937" text-anchor="start" font-weight="700" >③ 离子清底</text>
+<rect x="366" y="356" width="96" height="16" fill="#b9c4d4" stroke="#7c8ba0" stroke-width="1" />
+<rect x="366" y="372" width="96" height="58" fill="#9aa8bd" stroke="#55637a" stroke-width="1.1" />
+<path d="M400,372 L428,372 Q428,406 414,414 Q400,406 400,372 Z" fill="#f4f7fb" stroke="#4a78ab" stroke-width="1.2" />
+<path d="M400,372 L406,372 Q406,400 414,406 Q422,400 422,372 L428,372 Q428,406 414,414 Q400,406 400,372 Z" fill="#f4f7fb" stroke="#d98a3d" stroke-width="1.0" />
+<path d="M400,372 L428,372 Q428,406 414,414 Q400,406 400,372 Z" fill="none" stroke="#d98a3d" stroke-width="3.5" />
+<path d="M404,386 Q414,406 424,386 L424,400 Q414,416 404,400 Z" fill="#f4f7fb" stroke="none" stroke-width="0" />
+<line x1="404.0" y1="358.0" x2="404.0" y2="382.0" stroke="#6b5b95" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-v)"/>
+<line x1="414.0" y1="358.0" x2="414.0" y2="382.0" stroke="#6b5b95" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-v)"/>
+<line x1="424.0" y1="358.0" x2="424.0" y2="382.0" stroke="#6b5b95" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-v)"/>
+<text x="354" y="454" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >垂直离子打掉底部膜</text>
+<text x="354" y="470" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >侧壁的膜留下</text>
+<line x1="486.0" y1="382.0" x2="482.0" y2="382.0" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<rect x="492" y="312" width="140" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<text x="502" y="334" font-size="12" fill="#1f2937" text-anchor="start" font-weight="700" >④ 再刻一轮</text>
+<rect x="514" y="356" width="96" height="16" fill="#b9c4d4" stroke="#7c8ba0" stroke-width="1" />
+<rect x="514" y="372" width="96" height="58" fill="#9aa8bd" stroke="#55637a" stroke-width="1.1" />
+<path d="M548,372 L548,390 Q548,398 554,400 Q550,406 554,416 L570,416 Q574,406 570,400 Q576,398 576,390 L576,372 Z" fill="#f4f7fb" stroke="#4a78ab" stroke-width="1.2" />
+<path d="M548,372 L548,386 Q548,393 553,395" fill="none" stroke="#d98a3d" stroke-width="3" />
+<path d="M576,372 L576,386 Q576,393 571,395" fill="none" stroke="#d98a3d" stroke-width="3" />
+<line x1="548" y1="395" x2="576" y2="395" stroke="#d98a3d" stroke-width="3" />
+<line x1="562.0" y1="414.0" x2="562.0" y2="422.0" stroke="#6b5b95" stroke-width="1.8" stroke-linecap="round" marker-end="url(#ar-v)"/>
+<text x="502" y="454" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >侧壁受保护，只往下</text>
+<text x="502" y="470" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >留下一个扇贝台阶</text>
+<rect x="48" y="520" width="580" height="96" fill="#fffaf2" stroke="#f0d9b8" stroke-width="1.2" rx="10" />
+<text x="66" y="546" font-size="13" fill="#8a5a1e" text-anchor="start" font-weight="700" >扇贝怎么算（自洽推导）</text>
+<text x="66" y="568" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >每循环前进 h = ER × T_cycle。ER 6 μm/min、T 3 s → h = 6000 × 3/60 = 300 nm/循环；</text>
+<text x="66" y="586" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >100 μm 的 TSV 要 100/0.3 ≈ 333 个循环 ≈ 16.7 min。横向扇贝 20–100 nm ≈ h 的 10–30%。</text>
+<text x="66" y="604" font-size="11" fill="#2f6b4b" text-anchor="start" font-weight="600" >快切到 10 Hz（T = 100 ms）：12 μm/min × 0.1/60 = 20 nm/循环 → 扇贝 &lt; 10 nm，速率反而更高。</text>
+<rect x="648" y="96" width="504" height="520" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="668" y="126" font-size="14" fill="#1f2937" text-anchor="start" font-weight="700" >典型 Bosch 参数（300 mm / 深硅）</text>
+<line x1="668" y1="138" x2="1132" y2="138" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="154" r="4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<text x="688" y="158" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >SF₆ 刻蚀流量</text>
+<text x="1130" y="158" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >300–450 sccm</text>
+<line x1="668" y1="176" x2="1132" y2="176" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="192" r="4" fill="#d98a3d" stroke="none" stroke-width="1" />
+<text x="688" y="196" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >C₄F₈ 钝化流量</text>
+<text x="1130" y="196" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >100–300 sccm</text>
+<line x1="668" y1="214" x2="1132" y2="214" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="230" r="4" fill="#0f766e" stroke="none" stroke-width="1" />
+<text x="688" y="234" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >腔压</text>
+<text x="1130" y="234" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >15–40 mTorr</text>
+<line x1="668" y1="252" x2="1132" y2="252" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="268" r="4" fill="#5b6ea8" stroke="none" stroke-width="1" />
+<text x="688" y="272" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >ICP 源功率（13.56 MHz）</text>
+<text x="1130" y="272" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >1–3 kW</text>
+<line x1="668" y1="290" x2="1132" y2="290" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="306" r="4" fill="#6b5b95" stroke="none" stroke-width="1" />
+<text x="688" y="310" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >偏压（13.56 MHz，脉冲）</text>
+<text x="1130" y="310" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >10–50 W（低占空比）</text>
+<line x1="668" y1="328" x2="1132" y2="328" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="344" r="4" fill="#1f2937" stroke="none" stroke-width="1" />
+<text x="688" y="348" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >循环时间 / 刻蚀速率</text>
+<text x="1130" y="348" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >1.5–3 s ｜ 4–22 μm/min</text>
+<line x1="668" y1="366" x2="1132" y2="366" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="382" r="4" fill="#1f2937" stroke="none" stroke-width="1" />
+<text x="688" y="386" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >深宽比（量产 / 研发）</text>
+<text x="1130" y="386" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >40–80 : 1 ｜ &gt;100 : 1</text>
+<line x1="668" y1="404" x2="1132" y2="404" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="420" r="4" fill="#3f7a55" stroke="none" stroke-width="1" />
+<text x="688" y="424" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >选择比 Si : 胶 ｜ Si : SiO₂</text>
+<text x="1130" y="424" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >75–150 : 1 ｜ 150–450 : 1</text>
+<line x1="668" y1="442" x2="1132" y2="442" stroke="#e8eef6" stroke-width="1" />
+<circle cx="676" cy="458" r="4" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="688" y="462" font-size="11.5" fill="#475569" text-anchor="start" font-weight="600" >扇贝（常速 / 快切）</text>
+<text x="1130" y="462" font-size="11.5" fill="#1f2937" text-anchor="end" font-weight="700" >20–150 nm ｜ &lt;10 nm</text>
+<rect x="668" y="512" width="464" height="86" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="682" y="534" font-size="12" fill="#1f2937" text-anchor="start" font-weight="700" >为什么不用「一次刻到底」？</text>
+<text x="682" y="554" font-size="10.8" fill="#475569" text-anchor="start" font-weight="normal" >纯 SF₆ 是各向同性：想刻 100 μm 深，侧向也会吃掉 100 μm，图形全没。</text>
+<text x="682" y="572" font-size="10.8" fill="#475569" text-anchor="start" font-weight="normal" >C₄F₈ 不参与刻蚀，只负责「把侧壁糊住」；所以必须轮流来——这是用时间换方向性。</text>
+<text x="682" y="590" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="normal" >另一条路：把晶圆冷到 −100 ℃ 左右（cryo），用 SF₆/O₂ 一次连续刻，侧壁靠低温氧化层保护。</text>
+<text x="600.0" y="628" font-size="12" fill="#334155" text-anchor="middle" font-weight="600" >Bosch 的代价写在侧壁上：每轮一个扇贝。要平滑就缩循环；要快就加长循环——速率与粗糙度只能选一个。</text>
+
+</svg>

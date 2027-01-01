@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071220"/>
+      <stop offset="0.55" stop-color="#0b1a2e"/>
+      <stop offset="1" stop-color="#081524"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfeaff"/>
+      <stop offset="0.42" stop-color="#6fb8f2"/>
+      <stop offset="0.72" stop-color="#1d70c6"/>
+      <stop offset="1" stop-color="#0b3a76"/>
+    </linearGradient>
+    <linearGradient id="ox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8dcff"/>
+      <stop offset="1" stop-color="#2f7fd0"/>
+    </linearGradient>
+    <linearGradient id="si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3550"/>
+      <stop offset="1" stop-color="#12233a"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.22" cy="0.16" r="0.75">
+      <stop offset="0" stop-color="#2a6fb8" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#2a6fb8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.72" cy="0.74" r="0.6">
+      <stop offset="0" stop-color="#2a6fb8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2a6fb8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <rect width="1600" height="1200" fill="url(#glow1)"/>
+  <rect width="1600" height="1200" fill="url(#glow2)"/>
+  <!-- 左上椭圆光斑（EP05 同款） -->
+  <ellipse cx="420" cy="330" rx="560" ry="270" fill="#2f7fd0" opacity="0.10"/>
+
+  <!-- 大标题 -->
+  <g text-anchor="start">
+    <text x="62" y="420" font-family="Microsoft YaHei" font-size="430" font-weight="900"
+      fill="none" stroke="#04101f" stroke-width="26" paint-order="stroke">氧化</text>
+    <text x="62" y="420" font-family="Microsoft YaHei" font-size="430" font-weight="900"
+      fill="url(#title)">氧化</text>
+    <text x="62" y="420" font-family="Microsoft YaHei" font-size="430" font-weight="900"
+      fill="none" stroke="#e2f5ff" stroke-width="2" opacity="0.45">氧化</text>
+  </g>
+  <!-- 副标题 -->
+  <g>
+    <text x="70" y="560" font-family="Microsoft YaHei" font-size="104" font-weight="900"
+      fill="none" stroke="#2a1a00" stroke-width="14" paint-order="stroke">硅里长出的膜</text>
+    <text x="70" y="560" font-family="Microsoft YaHei" font-size="104" font-weight="900"
+      fill="#ffb93c">硅里长出的膜</text>
+  </g>
+
+  <!-- 右下剖面图 -->
+  <g transform="translate(760,600)">
+    <!-- 环境光 -->
+    <ellipse cx="360" cy="300" rx="360" ry="120" fill="#1d4f8f" opacity="0.16"/>
+
+    <!-- 氧分子 -->
+    <g>
+      <g transform="translate(180,26)"><circle cx="-10" cy="0" r="15" fill="#ff6b6b"/><circle cx="11" cy="0" r="15" fill="#ff6b6b"/><circle cx="-13" cy="-5" r="6" fill="#ffb0b0" opacity="0.7"/></g>
+      <g transform="translate(400,-34)"><circle cx="-10" cy="0" r="15" fill="#ff6b6b"/><circle cx="11" cy="0" r="15" fill="#ff6b6b"/></g>
+      <g transform="translate(590,40)"><circle cx="-9" cy="0" r="13" fill="#ff6b6b"/><circle cx="10" cy="0" r="13" fill="#ff6b6b"/></g>
+    </g>
+    <!-- 轨迹 -->
+    <g stroke="#7fb8e8" stroke-width="3" opacity="0.3" stroke-dasharray="8 10" fill="none">
+      <line x1="170" y1="60" x2="180" y2="180"/>
+      <line x1="390" y1="0" x2="372" y2="180"/>
+      <line x1="582" y1="70" x2="574" y2="180"/>
+    </g>
+
+    <!-- 氧化层 -->
+    <rect x="20" y="180" width="680" height="96" rx="10" fill="url(#ox)"/>
+    <rect x="20" y="180" width="680" height="96" rx="10" fill="none" stroke="#c4ecff" stroke-width="4"/>
+    <rect x="34" y="190" width="652" height="14" rx="7" fill="#ffffff" opacity="0.22"/>
+    <!-- SiO2 纹理圈 -->
+    <g opacity="0.45">
+      <circle cx="110" cy="238" r="20" fill="none" stroke="#d8f0ff" stroke-width="3"/>
+      <circle cx="190" cy="246" r="14" fill="none" stroke="#d8f0ff" stroke-width="2.5"/>
+      <circle cx="270" cy="230" r="22" fill="none" stroke="#d8f0ff" stroke-width="3"/>
+      <circle cx="350" cy="248" r="16" fill="none" stroke="#d8f0ff" stroke-width="2.5"/>
+      <circle cx="430" cy="234" r="20" fill="none" stroke="#d8f0ff" stroke-width="3"/>
+      <circle cx="510" cy="248" r="14" fill="none" stroke="#d8f0ff" stroke-width="2.5"/>
+      <circle cx="588" cy="236" r="22" fill="none" stroke="#d8f0ff" stroke-width="3"/>
+      <circle cx="660" cy="244" r="16" fill="none" stroke="#d8f0ff" stroke-width="2.5"/>
+    </g>
+
+    <!-- 硅衬底 -->
+    <rect x="20" y="276" width="680" height="230" fill="url(#si)"/>
+    <rect x="20" y="276" width="680" height="230" fill="none" stroke="#3f6ea5" stroke-width="4"/>
+    <!-- 晶格点 -->
+    <g fill="#2f5d94" opacity="0.85">
+      <circle cx="70" cy="330" r="17"/><circle cx="140" cy="330" r="17"/><circle cx="210" cy="330" r="17"/><circle cx="280" cy="330" r="17"/><circle cx="350" cy="330" r="17"/><circle cx="420" cy="330" r="17"/><circle cx="490" cy="330" r="17"/><circle cx="560" cy="330" r="17"/><circle cx="630" cy="330" r="17"/>
+      <circle cx="105" cy="386" r="17"/><circle cx="175" cy="386" r="17"/><circle cx="245" cy="386" r="17"/><circle cx="315" cy="386" r="17"/><circle cx="385" cy="386" r="17"/><circle cx="455" cy="386" r="17"/><circle cx="525" cy="386" r="17"/><circle cx="595" cy="386" r="17"/>
+      <circle cx="70" cy="442" r="17"/><circle cx="140" cy="442" r="17"/><circle cx="210" cy="442" r="17"/><circle cx="280" cy="442" r="17"/><circle cx="350" cy="442" r="17"/><circle cx="420" cy="442" r="17"/><circle cx="490" cy="442" r="17"/><circle cx="560" cy="442" r="17"/><circle cx="630" cy="442" r="17"/>
+    </g>
+    <!-- 晶格高光 -->
+    <g fill="#6aa8dc" opacity="0.4">
+      <circle cx="63" cy="322" r="6"/><circle cx="133" cy="322" r="6"/><circle cx="203" cy="322" r="6"/><circle cx="273" cy="322" r="6"/><circle cx="343" cy="322" r="6"/><circle cx="413" cy="322" r="6"/><circle cx="483" cy="322" r="6"/><circle cx="553" cy="322" r="6"/><circle cx="623" cy="322" r="6"/>
+      <circle cx="98" cy="378" r="6"/><circle cx="168" cy="378" r="6"/><circle cx="238" cy="378" r="6"/><circle cx="308" cy="378" r="6"/><circle cx="378" cy="378" r="6"/><circle cx="448" cy="378" r="6"/><circle cx="518" cy="378" r="6"/><circle cx="588" cy="378" r="6"/>
+    </g>
+
+    <!-- 标注 -->
+    <text x="24" y="166" font-family="Microsoft YaHei" font-size="40" font-weight="800" fill="#a8dcff">SiO₂ 氧化层</text>
+    <text x="360" y="590" text-anchor="middle" font-family="Microsoft YaHei" font-size="40" font-weight="800" fill="#7fa8d0">Si 衬底</text>
+
+    <!-- 0.56 / 0.44 标尺 -->
+    <g font-family="Microsoft YaHei" font-size="32" font-weight="800">
+      <line x1="722" y1="180" x2="722" y2="276" stroke="#7fd4ff" stroke-width="4"/>
+      <text x="738" y="238" text-anchor="start" fill="#a8dcff">0.56</text>
+      <line x1="722" y1="276" x2="722" y2="506" stroke="#ffd08a" stroke-width="4"/>
+      <text x="738" y="400" text-anchor="start" fill="#ffd08a">0.44</text>
+    </g>
+  </g>
+
+  <!-- 左下系列标识（EP05 同款：绿竖条 + 系列名） -->
+  <rect x="70" y="1096" width="7" height="52" fill="#3ddc84"/>
+  <text x="96" y="1138" font-family="Microsoft YaHei" font-size="40" font-weight="700" fill="#8fe8b8">半导体基础 · 09</text>
+</svg>

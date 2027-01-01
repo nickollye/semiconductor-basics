@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 衬底 -->
+      <rect x="120" y="150" width="660" height="110" fill="#f6e9e7" stroke="#c9a9a4" stroke-width="1.2"/>
+      <text x="700" y="242" font-size="11.5" fill="#7a6a68">P 型衬底</text>
+      <!-- 源漏 -->
+      <rect x="170" y="150" width="130" height="46" fill="#1f4e8c" opacity="0.85"/>
+      <rect x="600" y="150" width="130" height="46" fill="#1f4e8c" opacity="0.85"/>
+      <text x="235" y="180" font-size="12.5" fill="#ffffff" text-anchor="middle">N⁺ 源</text>
+      <text x="665" y="180" font-size="12.5" fill="#ffffff" text-anchor="middle">N⁺ 漏</text>
+      <!-- 氧化层 -->
+      <rect x="300" y="132" width="300" height="18" fill="#e8eef4" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="450" y="126" font-size="11" fill="#4a5563" text-anchor="middle">栅氧（SiO₂，几纳米）</text>
+      <!-- 栅 -->
+      <rect x="300" y="98" width="300" height="30" fill="#4a5563"/>
+      <text x="450" y="119" font-size="12.5" fill="#ffffff" text-anchor="middle">栅极（多晶硅 / 金属）</text>
+      <!-- 反型层 -->
+      <rect x="300" y="150" width="300" height="14" fill="#2ee6a8" opacity="0.75"/>
+      <!-- 沟道内电流 -->
+      <path d="M312,157 L588,157" stroke="#b3261e" stroke-width="2.4" marker-end="url(#ar5)"/>
+      <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b3261e"/></marker></defs>
+      <text x="610" y="162" font-size="11" fill="#b3261e">电子流</text>
+      <!-- 耗尽区 -->
+      <path d="M300,164 L300,196 Q450,232 600,196 L600,164" fill="rgba(78,168,255,0.10)" stroke="#4ea8ff" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="450" y="212" font-size="11.5" fill="#0f766e" text-anchor="middle">反型层：栅压吸来的电子</text>
+      <text x="450" y="246" font-size="11" fill="#2c6da8" text-anchor="middle">耗尽区</text>
+      <text x="450" y="60" font-size="12.5" fill="#4a5563" text-anchor="middle">V_GS &gt; V_th 时，栅下的空穴被推走、电子聚集 → 表面反型</text>
+      <text x="450" y="80" font-size="11.5" fill="#7a8797" text-anchor="middle">栅极几乎不耗电流（只是一层电容），这是 MOS 的核心优势</text>
+    </svg>

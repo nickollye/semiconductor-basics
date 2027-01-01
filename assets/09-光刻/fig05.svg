@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1460 900" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f5-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f5-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4352"/><stop offset="8%" stop-color="#77839a"/>
+      <stop offset="22%" stop-color="#cdd7e4"/><stop offset="34%" stop-color="#eef3f9"/>
+      <stop offset="52%" stop-color="#aab7c8"/><stop offset="74%" stop-color="#667387"/>
+      <stop offset="90%" stop-color="#2e3644"/><stop offset="100%" stop-color="#1c222c"/>
+    </linearGradient>
+    <linearGradient id="f5-inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f141c"/><stop offset="30%" stop-color="#232c3a"/>
+      <stop offset="62%" stop-color="#1a2230"/><stop offset="100%" stop-color="#0b0f16"/>
+    </linearGradient>
+    <linearGradient id="f5-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="20%" stop-color="#d6e0ec"/>
+      <stop offset="45%" stop-color="#f4f8fc"/><stop offset="68%" stop-color="#9faec0"/>
+      <stop offset="86%" stop-color="#dde5ee"/><stop offset="100%" stop-color="#7d8da1"/>
+    </linearGradient>
+    <linearGradient id="f5-chrome2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8d9aab"/><stop offset="30%" stop-color="#e8eef5"/>
+      <stop offset="55%" stop-color="#b6c2d1"/><stop offset="100%" stop-color="#59667a"/>
+    </linearGradient>
+    <linearGradient id="f5-flange" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6f7c8e"/><stop offset="18%" stop-color="#eef3f9"/>
+      <stop offset="45%" stop-color="#b9c6d5"/><stop offset="72%" stop-color="#f4f8fc"/>
+      <stop offset="100%" stop-color="#667387"/>
+    </linearGradient>
+    <linearGradient id="f5-mirror" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5f6d80"/><stop offset="22%" stop-color="#dbe5f0"/>
+      <stop offset="46%" stop-color="#ffffff"/><stop offset="62%" stop-color="#a9b8c9"/>
+      <stop offset="100%" stop-color="#4c596b"/>
+    </linearGradient>
+    <radialGradient id="f5-plasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="14%" stop-color="#fbf0ff"/>
+      <stop offset="32%" stop-color="#d9b6ff" stop-opacity=".97"/>
+      <stop offset="52%" stop-color="#a678e8" stop-opacity=".8"/>
+      <stop offset="76%" stop-color="#6a3fb0" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#3b1f6e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="f5-if" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#e6d4ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f5-laser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2b04a" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#ffd76a"/><stop offset="100%" stop-color="#f0a030"/>
+    </linearGradient>
+    <filter id="f5-sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0b1020" flood-opacity=".30"/>
+    </filter>
+    <filter id="f5-sh2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0b1020" flood-opacity=".28"/>
+    </filter>
+    <filter id="f5-blur" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="f5-blur2" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="900" fill="url(#f5-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">EUV 光源腔 —— 每秒 5 万次打靶</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">卧式真空圆筒：锡液滴从顶部喷入，CO₂ 激光穿过中心孔打靶，等离子体辐射经椭球收集镜聚到中间焦点</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="740" cy="812" rx="640" ry="26" fill="#1b2434" opacity=".18" filter="url(#f5-blur)"/>
+
+  <!-- ============ 容器 ============ -->
+  <g filter="url(#f5-sh)">
+    <!-- 筒体 -->
+    <rect x="170" y="170" width="1080" height="560" fill="url(#f5-shell)" stroke="#1e2530" stroke-width="2.5"/>
+    <!-- 顶部高光条 -->
+    <rect x="170" y="188" width="1080" height="18" fill="#ffffff" opacity=".28"/>
+    <!-- 左端盖（椭圆，凸出） -->
+    <ellipse cx="170" cy="450" rx="58" ry="280" fill="url(#f5-chrome2)" stroke="#2b3340" stroke-width="2"/>
+    <ellipse cx="150" cy="450" rx="34" ry="190" fill="#c9d4e1" opacity=".55"/>
+    <!-- 左法兰 -->
+    <rect x="196" y="150" width="46" height="600" rx="6" fill="url(#f5-flange)" stroke="#2b3340" stroke-width="2"/>
+    <!-- 右法兰 -->
+    <rect x="1238" y="150" width="46" height="600" rx="6" fill="url(#f5-flange)" stroke="#2b3340" stroke-width="2"/>
+  </g>
+  <!-- 螺栓（左） -->
+  <g fill="url(#f5-chrome)" stroke="#2b3340" stroke-width="1">
+    <circle cx="219" cy="176" r="7"/><circle cx="219" cy="232" r="7"/><circle cx="219" cy="288" r="7"/>
+    <circle cx="219" cy="344" r="7"/><circle cx="219" cy="400" r="7"/><circle cx="219" cy="456" r="7"/>
+    <circle cx="219" cy="512" r="7"/><circle cx="219" cy="568" r="7"/><circle cx="219" cy="624" r="7"/>
+    <circle cx="219" cy="680" r="7"/><circle cx="219" cy="724" r="7"/>
+    <circle cx="1261" cy="176" r="7"/><circle cx="1261" cy="232" r="7"/><circle cx="1261" cy="288" r="7"/>
+    <circle cx="1261" cy="344" r="7"/><circle cx="1261" cy="400" r="7"/><circle cx="1261" cy="456" r="7"/>
+    <circle cx="1261" cy="512" r="7"/><circle cx="1261" cy="568" r="7"/><circle cx="1261" cy="624" r="7"/>
+    <circle cx="1261" cy="680" r="7"/><circle cx="1261" cy="724" r="7"/>
+  </g>
+  <!-- 加强筋 -->
+  <g stroke="#1e2530" stroke-width="3" opacity=".35">
+    <line x1="420" y1="170" x2="420" y2="730"/><line x1="700" y1="170" x2="700" y2="730"/>
+    <line x1="980" y1="170" x2="980" y2="730"/>
+  </g>
+
+  <!-- 内腔（深色开口） -->
+  <rect x="242" y="206" width="996" height="488" rx="10" fill="url(#f5-inside)" stroke="#05070b" stroke-width="2.5"/>
+  <!-- 内壁微光 -->
+  <rect x="242" y="206" width="996" height="46" fill="#ffffff" opacity=".06"/>
+  <rect x="242" y="640" width="996" height="54" fill="#000000" opacity=".25"/>
+
+  <!-- ============ 收集镜（椭球半壳，左侧，凹面朝右，中心有孔） ============ -->
+  <g filter="url(#f5-sh2)">
+    <!-- 上半壳 -->
+    <path d="M470,246 C356,282 300,346 300,410 L368,410 C368,356 400,310 470,282 Z"
+          fill="url(#f5-mirror)" stroke="#3d4a5c" stroke-width="2"/>
+    <!-- 下半壳 -->
+    <path d="M470,614 C356,578 300,514 300,450 L368,450 C368,504 400,550 470,578 Z"
+          fill="url(#f5-mirror)" stroke="#3d4a5c" stroke-width="2"/>
+    <!-- 镜面高光 -->
+    <path d="M450,258 C362,292 322,346 322,410" fill="none" stroke="#ffffff" stroke-width="3.5" opacity=".9"/>
+    <path d="M450,602 C362,568 322,514 322,450" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".5"/>
+    <!-- 内沿 -->
+    <path d="M434,282 C374,308 350,356 350,410" fill="none" stroke="#7f8fa3" stroke-width="2.5" opacity=".7"/>
+  </g>
+  <!-- 中心孔标注 -->
+  <g>
+    <text x="60" y="560" font-size="11.5" fill="#4f3f78">中心孔</text>
+    <path d="M110,554 L196,470" stroke="#9aa6b8" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- ============ 等离子体 ============ -->
+  <circle cx="560" cy="430" r="120" fill="#c9a0ff" opacity=".28" filter="url(#f5-blur)"/>
+  <circle cx="560" cy="430" r="60" fill="url(#f5-plasma)"/>
+  <circle cx="560" cy="430" r="14" fill="#ffffff"/>
+  <!-- 等离子体射线 -->
+  <g stroke="#e6d4ff" stroke-width="2" opacity=".55">
+    <line x1="560" y1="430" x2="480" y2="330"/><line x1="560" y1="430" x2="480" y2="530"/>
+    <line x1="560" y1="430" x2="470" y2="430"/><line x1="560" y1="430" x2="640" y2="350"/>
+    <line x1="560" y1="430" x2="640" y2="510"/>
+  </g>
+  <text x="676" y="316" font-size="14" font-weight="800" fill="#f3e8ff">22 万 ℃</text>
+
+  <!-- ============ 液滴发生器（顶部） ============ -->
+  <g filter="url(#f5-sh2)">
+    <rect x="504" y="150" width="112" height="58" rx="4" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.8"/>
+    <rect x="536" y="208" width="48" height="34" fill="url(#f5-chrome)" stroke="#3d4a5c" stroke-width="1.4"/>
+    <path d="M536,242 L584,242 L574,276 L546,276 Z" fill="url(#f5-chrome)" stroke="#3d4a5c" stroke-width="1.4"/>
+  </g>
+  <!-- 液滴列 -->
+  <g fill="#efe0ff" stroke="#8a54c8" stroke-width="1">
+    <circle cx="560" cy="290" r="4"/><circle cx="560" cy="308" r="4"/><circle cx="560" cy="326" r="4"/>
+    <circle cx="560" cy="344" r="4"/><circle cx="560" cy="362" r="4"/>
+  </g>
+  <text x="700" y="116" font-size="12.5" font-weight="700" fill="#4f3f78" text-anchor="start">液滴发生器</text>
+  <text x="700" y="132" font-size="10.5" fill="#7a8797" text-anchor="start">50,000 滴/秒 · 25–30 μm</text>
+  <path d="M676,122 L620,164" fill="none" stroke="#9aa6b8" stroke-width="1.2"/>
+
+  <!-- ============ 碎屑挡板（Vanes，右侧多层叶片） ============ -->
+  <g filter="url(#f5-sh2)">
+    <g fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.4">
+      <path d="M846,230 L878,230 L878,690 L846,690 Z"/>
+      <path d="M898,230 L936,230 L936,690 L898,690 Z"/>
+      <path d="M956,230 L1000,230 L1000,690 L956,690 Z"/>
+      <path d="M1020,230 L1070,230 L1070,690 L1020,690 Z"/>
+    </g>
+    <!-- 中间通光孔 -->
+    <g fill="#0b0f16">
+      <rect x="846" y="386" width="32" height="88"/><rect x="898" y="372" width="38" height="116"/>
+      <rect x="956" y="360" width="44" height="140"/><rect x="1020" y="348" width="50" height="164"/>
+    </g>
+    <!-- 叶片高光 -->
+    <g fill="#ffffff" opacity=".45">
+      <rect x="848" y="236" width="6" height="146"/><rect x="900" y="236" width="7" height="130"/>
+      <rect x="958" y="236" width="8" height="118"/><rect x="1022" y="236" width="9" height="106"/>
+    </g>
+  </g>
+  <text x="958" y="716" text-anchor="middle" font-size="11.5" fill="#8fa0b8">碎屑挡板（Vanes）</text>
+
+  <!-- ============ EUV 光路 ============ -->
+  <g opacity=".92">
+    <!-- 等离子体 → 镜面 -->
+    <g stroke="#d9b8ff" stroke-width="1.8" fill="none" opacity=".7">
+      <line x1="536" y1="380" x2="440" y2="330"/><line x1="520" y1="410" x2="410" y2="372"/>
+      <line x1="520" y1="450" x2="410" y2="490"/><line x1="536" y1="480" x2="440" y2="530"/>
+    </g>
+    <!-- 镜面 → 中心孔 → 右侧 -->
+    <g stroke="#c9a0ff" stroke-width="2.2" fill="none" opacity=".75">
+      <path d="M440,330 L360,410 L1310,428"/>
+      <path d="M410,372 L360,418 L1306,429"/>
+      <path d="M410,490 L360,442 L1306,431"/>
+      <path d="M440,530 L360,450 L1310,432"/>
+    </g>
+  </g>
+
+  <!-- 中间焦点（右端出口） -->
+  <circle cx="1322" cy="430" r="34" fill="url(#f5-if)"/>
+  <circle cx="1322" cy="430" r="9" fill="#ffffff"/>
+  <text x="1330" y="492" font-size="13" font-weight="700" fill="#4f3f78">中间焦点 IF</text>
+  <text x="1330" y="510" font-size="11" fill="#7a8797">→ 照明系统</text>
+
+  <!-- ============ 锡收集杯（底部） ============ -->
+  <g filter="url(#f5-sh2)">
+    <path d="M520,660 L600,660 L586,700 L534,700 Z" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.6"/>
+  </g>
+  <text x="530" y="720" font-size="11" fill="#8fa0b8">锡收集</text>
+
+  <!-- ============ CO2 激光（从左下穿中心孔） ============ -->
+  <g>
+    <line x1="150" y1="742" x2="330" y2="430" stroke="url(#f5-laser)" stroke-width="6" stroke-dasharray="16 10" opacity=".92"/>
+    <line x1="330" y1="430" x2="560" y2="430" stroke="#f0b040" stroke-width="5" stroke-dasharray="16 10" opacity=".92"/>
+    <g filter="url(#f5-sh2)">
+      <rect x="40" y="712" width="150" height="62" rx="6" fill="url(#f5-chrome2)" stroke="#3d4a5c" stroke-width="1.8"/>
+      <rect x="52" y="724" width="126" height="12" rx="3" fill="#3a4352"/>
+      <rect x="52" y="744" width="88" height="10" rx="3" fill="#667387"/>
+    </g>
+    <text x="40" y="640" font-size="12.5" font-weight="700" fill="#b8752c">CO₂ 激光系统 20 kW</text>
+    <text x="40" y="660" font-size="10.5" fill="#7a8797">近轴入射，穿过中心孔打靶</text>
+  </g>
+
+  <!-- ============ 标注 ============ -->
+  <g>
+    <text x="330" y="116" font-size="13" font-weight="700" fill="#4f3f78">收集镜（椭球面 · Mo/Si 多层膜）</text>
+    <text x="330" y="132" font-size="10.5" fill="#7a8797">口径 0.5 m · 凹面朝向等离子体</text>
+    <path d="M382,138 L392,296" stroke="#9aa6b8" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- 真空标注 -->
+  <text x="1220" y="132" text-anchor="end" font-size="11" fill="#7a8797">真空 &lt; 1 Pa · H₂ 缓冲气</text>
+
+  <!-- 底部说明条 -->
+  <g filter="url(#f5-sh2)">
+    <rect x="40" y="830" width="1380" height="46" rx="10" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="60" y="858" font-size="12" fill="#4a5262">转换效率约 5%：20 kW 进 → 250–500 W 出。收集镜被锡蒸气污染会缓慢掉反射率，需定期更换。</text>
+  <text x="1400" y="858" text-anchor="end" font-size="11" fill="#9aa6b6">真空腔 · 内壁为不锈钢</text>
+</svg>

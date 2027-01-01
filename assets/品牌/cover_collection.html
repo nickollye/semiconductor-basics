@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1080px; height:1080px; overflow:hidden; position:relative;
+    background:#05090f;
+    font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  .g1 {
+    position:absolute; width:1300px; height:1300px; left:-420px; top:-520px;
+    background:radial-gradient(circle, rgba(78,168,255,0.22) 0%, rgba(78,168,255,0.06) 42%, transparent 70%);
+  }
+  .g2 {
+    position:absolute; width:1100px; height:1100px; right:-420px; bottom:-480px;
+    background:radial-gradient(circle, rgba(46,230,168,0.16) 0%, rgba(46,230,168,0.04) 45%, transparent 72%);
+  }
+  .grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(120,170,230,0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,170,230,0.075) 1px, transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.95), transparent 78%);
+  }
+  .kicker {
+    position:absolute; left:78px; top:96px;
+    font-size:26px; letter-spacing:10px; color:#2ee6a8;
+  }
+  .rule {
+    position:absolute; left:78px; top:148px; width:96px; height:4px;
+    background:linear-gradient(90deg,#4ea8ff,#2ee6a8);
+  }
+  h1 {
+    position:absolute; left:78px; top:190px;
+    font-size:118px; line-height:1.1; font-weight:800; color:#eaf2ff;
+    letter-spacing:2px;
+  }
+  .sub {
+    position:absolute; left:82px; top:340px;
+    font-size:42px; color:#4ea8ff; letter-spacing:4px; font-weight:700;
+  }
+  .svgbox {
+    position:absolute; left:78px; top:430px; width:924px; height:470px;
+  }
+  .foot {
+    position:absolute; left:78px; bottom:74px;
+    display:flex; align-items:center; gap:18px;
+  }
+  .pill {
+    font-size:26px; color:#8ea3bd; letter-spacing:2px;
+  }
+  .dot { width:8px; height:8px; border-radius:50%; background:#2ee6a8; }
+  .num {
+    position:absolute; right:78px; bottom:70px;
+    font-size:30px; color:#4ea8ff; letter-spacing:2px; font-weight:700;
+  }
+</style>
+</head>
+<body>
+  <div class="g1"></div>
+  <div class="g2"></div>
+  <div class="grid"></div>
+
+  <div class="kicker">SEMICONDUCTOR BASICS</div>
+  <div class="rule"></div>
+
+  <h1>半导体基础</h1>
+  <div class="sub">从原子到晶圆</div>
+
+  <div class="svgbox">
+    <svg viewBox="0 0 924 470" xmlns="http://www.w3.org/2000/svg">
+      <!-- 晶圆 -->
+      <circle cx="290" cy="250" r="196" fill="rgba(78,168,255,0.045)" stroke="#4ea8ff" stroke-width="2.5" opacity="0.55"/>
+      <circle cx="290" cy="250" r="166" fill="none" stroke="#1e3a58" stroke-width="1.2"/>
+      <g fill="#3f7fb8" opacity="0.9">
+        <circle cx="200" cy="180" r="6"/><circle cx="260" cy="180" r="6"/><circle cx="320" cy="180" r="6"/><circle cx="380" cy="180" r="6"/>
+        <circle cx="200" cy="240" r="6"/><circle cx="260" cy="240" r="6"/><circle cx="320" cy="240" r="6"/><circle cx="380" cy="240" r="6"/>
+        <circle cx="200" cy="300" r="6"/><circle cx="260" cy="300" r="6"/><circle cx="320" cy="300" r="6"/><circle cx="380" cy="300" r="6"/>
+        <circle cx="200" cy="360" r="6"/><circle cx="260" cy="360" r="6"/><circle cx="320" cy="360" r="6"/><circle cx="380" cy="360" r="6"/>
+      </g>
+      <circle cx="320" cy="240" r="18" fill="none" stroke="#2ee6a8" stroke-width="3"/>
+      <circle cx="320" cy="240" r="6" fill="#2ee6a8"/>
+
+      <!-- 立方晶胞 -->
+      <g transform="translate(600,120)" stroke="#4ea8ff" stroke-width="2.6" fill="none" opacity="0.9">
+        <path d="M0,90 L150,90 L150,240 L0,240 Z" fill="rgba(78,168,255,0.05)"/>
+        <path d="M0,90 L46,44 L196,44 L150,90"/>
+        <path d="M150,90 L196,44 L196,194 L150,240"/>
+        <path d="M0,240 L46,194" stroke-dasharray="7 6" opacity="0.6"/>
+        <path d="M46,194 L196,194" stroke-dasharray="7 6" opacity="0.6"/>
+        <path d="M46,44 L46,194" stroke-dasharray="7 6" opacity="0.6"/>
+      </g>
+      <g fill="#2ee6a8" opacity="0.95">
+        <circle cx="600" cy="210" r="8"/><circle cx="750" cy="210" r="8"/>
+        <circle cx="750" cy="360" r="8"/><circle cx="600" cy="360" r="8"/>
+        <circle cx="646" cy="164" r="8"/><circle cx="796" cy="164" r="8"/>
+        <circle cx="796" cy="314" r="8"/><circle cx="646" cy="314" r="8"/>
+      </g>
+      <g fill="#ff5f6d">
+        <circle cx="675" cy="254" r="7"/><circle cx="723" cy="208" r="7"/>
+        <circle cx="723" cy="300" r="7"/><circle cx="675" cy="346" r="7"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <div class="dot"></div>
+    <div class="pill">AI 讲解 · 图文与视频同步更新</div>
+  </div>
+  <div class="num">更新中</div>
+</body>
+</html>

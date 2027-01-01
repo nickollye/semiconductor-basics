@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="0.55" stop-color="#0e1c30"/>
+      <stop offset="1" stop-color="#0c1526"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe6ff"/>
+      <stop offset="0.42" stop-color="#5fb2f0"/>
+      <stop offset="0.72" stop-color="#1c6fc4"/>
+      <stop offset="1" stop-color="#0d3f7e"/>
+    </linearGradient>
+    <linearGradient id="ox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd8ff"/>
+      <stop offset="1" stop-color="#2f7fd0"/>
+    </linearGradient>
+    <linearGradient id="si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3550"/>
+      <stop offset="1" stop-color="#12233a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#2a6fb8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#2a6fb8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <!-- 大标题 -->
+  <g transform="translate(300,150)" text-anchor="middle">
+    <text y="8" font-family="Microsoft YaHei" font-size="150" font-weight="900"
+      fill="none" stroke="#04101f" stroke-width="14" paint-order="stroke">氧化</text>
+    <text y="8" font-family="Microsoft YaHei" font-size="150" font-weight="900"
+      fill="url(#title)">氧化</text>
+    <text y="8" font-family="Microsoft YaHei" font-size="150" font-weight="900"
+      fill="none" stroke="#dff2ff" stroke-width="1.2" opacity="0.5">氧化</text>
+  </g>
+  <!-- 副标题 -->
+  <text x="300" y="248" text-anchor="middle" font-family="Microsoft YaHei"
+    font-size="44" font-weight="900" fill="none" stroke="#2a1a00" stroke-width="10"
+    paint-order="stroke">硅里长出的膜</text>
+  <text x="300" y="248" text-anchor="middle" font-family="Microsoft YaHei"
+    font-size="44" font-weight="900" fill="#ffc63c">硅里长出的膜</text>
+
+  <!-- 剖面图 -->
+  <g transform="translate(0,430)">
+    <!-- 环境光 -->
+    <ellipse cx="300" cy="80" rx="260" ry="90" fill="#1d4f8f" opacity="0.14"/>
+
+    <!-- 落下的氧分子 -->
+    <g opacity="0.95">
+      <g transform="translate(118,-30)"><circle cx="-6" cy="0" r="9" fill="#ff6b6b"/><circle cx="7" cy="0" r="9" fill="#ff6b6b"/><circle cx="-8" cy="-3" r="4" fill="#ffb0b0" opacity="0.7"/></g>
+      <g transform="translate(300,-88)"><circle cx="-6" cy="0" r="9" fill="#ff6b6b"/><circle cx="7" cy="0" r="9" fill="#ff6b6b"/></g>
+      <g transform="translate(470,-16)"><circle cx="-6" cy="0" r="8" fill="#ff6b6b"/><circle cx="7" cy="0" r="8" fill="#ff6b6b"/></g>
+    </g>
+    <!-- 下落轨迹 -->
+    <g stroke="#7fb8e8" stroke-width="2" opacity="0.35" stroke-dasharray="6 8" fill="none">
+      <line x1="112" y1="-12" x2="118" y2="-8"/>
+      <line x1="294" y1="-70" x2="302" y2="-8"/>
+      <line x1="464" y1="0" x2="448" y2="-8"/>
+    </g>
+
+    <!-- 氧化层（发光蓝） -->
+    <rect x="60" y="30" width="480" height="52" rx="6" fill="url(#ox)"/>
+    <rect x="60" y="30" width="480" height="52" rx="6" fill="none" stroke="#bfe8ff" stroke-width="2.5"/>
+    <rect x="70" y="36" width="460" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+    <!-- SiO2 分子纹理 -->
+    <g opacity="0.5">
+      <circle cx="110" cy="56" r="10" fill="none" stroke="#d8f0ff" stroke-width="1.6"/>
+      <circle cx="150" cy="60" r="7" fill="none" stroke="#d8f0ff" stroke-width="1.4"/>
+      <circle cx="196" cy="52" r="11" fill="none" stroke="#d8f0ff" stroke-width="1.6"/>
+      <circle cx="243" cy="62" r="8" fill="none" stroke="#d8f0ff" stroke-width="1.4"/>
+      <circle cx="292" cy="53" r="10" fill="none" stroke="#d8f0ff" stroke-width="1.6"/>
+      <circle cx="338" cy="61" r="7" fill="none" stroke="#d8f0ff" stroke-width="1.4"/>
+      <circle cx="386" cy="55" r="11" fill="none" stroke="#d8f0ff" stroke-width="1.6"/>
+      <circle cx="436" cy="60" r="8" fill="none" stroke="#d8f0ff" stroke-width="1.4"/>
+      <circle cx="484" cy="53" r="10" fill="none" stroke="#d8f0ff" stroke-width="1.6"/>
+    </g>
+
+    <!-- 硅衬底 -->
+    <rect x="60" y="82" width="480" height="110" fill="url(#si)"/>
+    <rect x="60" y="82" width="480" height="110" fill="none" stroke="#3f6ea5" stroke-width="2"/>
+    <!-- 硅晶格 -->
+    <g fill="#2f5d94" opacity="0.8">
+      <circle cx="105" cy="112" r="9"/><circle cx="153" cy="112" r="9"/><circle cx="201" cy="112" r="9"/><circle cx="249" cy="112" r="9"/><circle cx="297" cy="112" r="9"/><circle cx="345" cy="112" r="9"/><circle cx="393" cy="112" r="9"/><circle cx="441" cy="112" r="9"/><circle cx="489" cy="112" r="9"/>
+      <circle cx="129" cy="146" r="9"/><circle cx="177" cy="146" r="9"/><circle cx="225" cy="146" r="9"/><circle cx="273" cy="146" r="9"/><circle cx="321" cy="146" r="9"/><circle cx="369" cy="146" r="9"/><circle cx="417" cy="146" r="9"/><circle cx="465" cy="146" r="9"/>
+      <circle cx="105" cy="176" r="9"/><circle cx="153" cy="176" r="9"/><circle cx="201" cy="176" r="9"/><circle cx="249" cy="176" r="9"/><circle cx="297" cy="176" r="9"/><circle cx="345" cy="176" r="9"/><circle cx="393" cy="176" r="9"/><circle cx="441" cy="176" r="9"/><circle cx="489" cy="176" r="9"/>
+    </g>
+    <g fill="#5f9fd8" opacity="0.35">
+      <circle cx="101" cy="108" r="3"/><circle cx="149" cy="108" r="3"/><circle cx="197" cy="108" r="3"/><circle cx="245" cy="108" r="3"/><circle cx="293" cy="108" r="3"/><circle cx="341" cy="108" r="3"/><circle cx="389" cy="108" r="3"/><circle cx="437" cy="108" r="3"/><circle cx="485" cy="108" r="3"/>
+      <circle cx="125" cy="142" r="3"/><circle cx="173" cy="142" r="3"/><circle cx="221" cy="142" r="3"/><circle cx="269" cy="142" r="3"/><circle cx="317" cy="142" r="3"/><circle cx="365" cy="142" r="3"/><circle cx="413" cy="142" r="3"/><circle cx="461" cy="142" r="3"/>
+    </g>
+
+    <!-- 标注 -->
+    <text x="58" y="22" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#a8dcff">SiO₂ 氧化层</text>
+    <text x="540" y="115" text-anchor="end" font-family="Microsoft YaHei" font-size="21" font-weight="700" fill="#7fa8d0">Si 衬底</text>
+
+    <!-- 0.56 / 0.44 标尺 -->
+    <g font-family="Microsoft YaHei" font-size="17" font-weight="700">
+      <line x1="556" y1="30" x2="556" y2="82" stroke="#7fd4ff" stroke-width="2"/>
+      <text x="548" y="60" text-anchor="end" fill="#a8dcff">0.56</text>
+      <line x1="556" y1="82" x2="556" y2="192" stroke="#ffd08a" stroke-width="2"/>
+      <text x="548" y="140" text-anchor="end" fill="#ffd08a">0.44</text>
+    </g>
+  </g>
+
+  <!-- 底部系列名 -->
+  <text x="300" y="758" text-anchor="middle" font-family="Microsoft YaHei"
+    font-size="24" font-weight="700" fill="#5f7ba0">半导体基础 · 第 9 集</text>
+</svg>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 左：BJT -->
+    <g transform="translate(40,30)">
+      <text x="160" y="0" text-anchor="middle" font-size="14" font-weight="700" fill="#b3261e">BJT：输入端吃电流</text>
+      <rect x="40" y="40" width="240" height="100" fill="#f0c8cc" stroke="#a85a6a" stroke-width="1.5"/>
+      <text x="160" y="86" text-anchor="middle" font-size="13" fill="#5c1a24">基极 = 正偏 PN 结</text>
+      <text x="160" y="110" text-anchor="middle" font-size="12" fill="#5c1a24">像二极管，必须持续导通</text>
+      <!-- 电流箭头 -->
+      <line x1="280" y1="90" x2="330" y2="90" stroke="#b3261e" stroke-width="3"/>
+      <path d="M330,90 L318,84 L318,96 Z" fill="#b3261e"/>
+      <text x="305" y="80" text-anchor="middle" font-size="12" fill="#b3261e">I_B</text>
+      <text x="160" y="170" text-anchor="middle" font-size="12" fill="#5c1a24">mA 级，持续消耗</text>
+      <text x="160" y="192" text-anchor="middle" font-size="12" fill="#7a8797">→ 静态功耗大</text>
+    </g>
+
+    <!-- 右：MOS -->
+    <g transform="translate(460,30)">
+      <text x="160" y="0" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">MOS：输入端不吃电流</text>
+      <rect x="40" y="30" width="240" height="30" fill="#ffd98a" stroke="#c47a18" stroke-width="1.5"/>
+      <text x="160" y="52" text-anchor="middle" font-size="13" fill="#3d2000">栅极（金属）</text>
+      <rect x="40" y="60" width="240" height="16" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1.5"/>
+      <text x="160" y="72" text-anchor="middle" font-size="10" fill="#1a4a5c">SiO₂ 绝缘层</text>
+      <rect x="40" y="76" width="240" height="70" fill="#c8d0dc" stroke="#5c5c72" stroke-width="1.5"/>
+      <text x="160" y="116" text-anchor="middle" font-size="13" fill="#2c3a4c">硅表面</text>
+      <!-- 没有电流 -->
+      <text x="305" y="80" text-anchor="middle" font-size="12" fill="#0f766e">I_G ≈ 0</text>
+      <text x="160" y="170" text-anchor="middle" font-size="12" fill="#0f766e">pA 级，几乎为零</text>
+      <text x="160" y="192" text-anchor="middle" font-size="12" fill="#7a8797">→ 静态不耗电</text>
+    </g>
+  </g>
+</svg>

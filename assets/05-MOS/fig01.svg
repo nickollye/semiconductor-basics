@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sub2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c5c72"/><stop offset="100%" stop-color="#3a3a4c"/>
+    </linearGradient>
+    <linearGradient id="sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="100%" stop-color="#c47a18"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 衬底 -->
+    <rect x="120" y="220" width="620" height="150" fill="url(#sub2)"/>
+    <rect x="120" y="220" width="620" height="150" fill="url(#sub2)" opacity="0.3" stroke="#0a1018" stroke-width="1.5"/>
+    <text x="430" y="310" text-anchor="middle" font-size="16" fill="#c8d0dc">p 型衬底（Body）</text>
+    <text x="430" y="334" text-anchor="middle" font-size="12" fill="#8fa0b8">整个器件的"地基"</text>
+
+    <!-- 源漏 -->
+    <rect x="150" y="220" width="150" height="70" fill="#2f8fb5"/>
+    <text x="225" y="262" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">n⁺ 源极</text>
+    <text x="225" y="282" text-anchor="middle" font-size="11" fill="#cfeefa">10²⁰</text>
+
+    <rect x="560" y="220" width="150" height="70" fill="#2f8fb5"/>
+    <text x="635" y="262" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">n⁺ 漏极</text>
+
+    <!-- 栅氧 -->
+    <rect x="330" y="206" width="200" height="14" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1"/>
+    <text x="430" y="198" text-anchor="middle" font-size="12" fill="#1a4a5c">栅氧（SiO₂，1–2 nm）</text>
+
+    <!-- 栅极 -->
+    <rect x="336" y="140" width="188" height="66" rx="4" fill="url(#sm)"/>
+    <rect x="344" y="150" width="172" height="8" rx="4" fill="#fff" opacity="0.4"/>
+    <text x="430" y="182" text-anchor="middle" font-size="16" fill="#3d2000" font-weight="700">栅极</text>
+
+    <!-- 电极引线 -->
+    <line x1="225" y1="220" x2="225" y2="110" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="225" y="98" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">S</text>
+    <line x1="635" y1="220" x2="635" y2="110" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="635" y="98" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">D</text>
+    <line x1="430" y1="140" x2="430" y2="80" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="430" y="70" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">G</text>
+    <line x1="700" y1="370" x2="760" y2="395" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="772" y="400" font-size="14" fill="#1a1f26" font-weight="700">B</text>
+
+    <!-- 沟道区标注 -->
+    <g>
+      <line x1="300" y1="228" x2="300" y2="120" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="560" y1="228" x2="560" y2="120" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="430" y="112" text-anchor="middle" font-size="12" fill="#7a8797">沟道区（栅极正下方）</text>
+    </g>
+
+    <!-- 尺寸标注 -->
+    <line x1="330" y1="400" x2="530" y2="400" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="330" y1="394" x2="330" y2="406" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="530" y1="394" x2="530" y2="406" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="430" y="420" text-anchor="middle" font-size="12" fill="#0f766e">沟道长 L</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 阶段标签 -->
+    <text x="130" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS 小</text>
+    <text x="430" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS 接近阈值</text>
+    <text x="740" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS &gt; 阈值</text>
+
+    <!-- 阶段1：耗尽 -->
+    <g transform="translate(30,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#c8b8c8" opacity="0.85"/>
+      <text x="100" y="122" text-anchor="middle" font-size="10" fill="#5c4a5c">耗尽层</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <!-- 空穴符号 -->
+      <g fill="#b3261e">
+        <circle cx="40" cy="160" r="3"/><circle cx="80" cy="175" r="3"/>
+        <circle cx="120" cy="158" r="3"/><circle cx="160" cy="172" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#7a8797">空穴被赶走</text>
+    </g>
+
+    <!-- 阶段2：弱反型 -->
+    <g transform="translate(330,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#a8c8d8" opacity="0.9"/>
+      <text x="100" y="122" text-anchor="middle" font-size="10" fill="#1a4a5c">少量电子</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <g fill="#1f8fb5">
+        <circle cx="40" cy="116" r="3"/><circle cx="90" cy="114" r="3"/>
+        <circle cx="140" cy="117" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#7a8797">电子被吸上来，但很少</text>
+    </g>
+
+    <!-- 阶段3：强反型 -->
+    <g transform="translate(630,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#5ac8e8"/>
+      <text x="100" y="122" text-anchor="middle" font-size="11" fill="#04212e" font-weight="700">反型层（n 型）</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <g fill="#04212e">
+        <circle cx="30" cy="117" r="3"/><circle cx="55" cy="114" r="3"/>
+        <circle cx="80" cy="117" r="3"/><circle cx="105" cy="115" r="3"/>
+        <circle cx="130" cy="117" r="3"/><circle cx="155" cy="114" r="3"/>
+        <circle cx="180" cy="117" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">连成一片，能导电</text>
+    </g>
+
+    <text x="440" y="330" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      同样一块硅，栅压不同，表面状态完全不同
+    </text>
+    <text x="440" y="356" text-anchor="middle" font-size="12" fill="#7a8797">
+      BJT 的沟道是"长"出来的（外延/扩散），MOS 的沟道是"变"出来的（电场感应）
+    </text>
+  </g>
+</svg>

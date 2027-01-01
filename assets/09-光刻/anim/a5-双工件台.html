@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>动画稿 5 · 双工件台交换</title>
+<style>
+  :root{--ink:#1a1f26;--ink2:#4a5262;--ink3:#7a8797;--bg:#fbfcfe;--line:#e3e9f2;
+        --uv:#6b5b95;--uv2:#9b8ac4;--acc:#b8752c;--bad:#a85c55;--ok:#5f8f6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px}
+  .bar{max-width:940px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;gap:14px}
+  .bar h1{font-size:16px;margin:0;font-weight:800}
+  .bar .tag{font-size:12px;color:var(--uv);border:1px solid #cfc3e2;border-radius:999px;padding:2px 9px}
+  .bar .sp{flex:1}
+  button{font:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);
+         background:#fff;border-radius:7px;cursor:pointer;color:var(--ink2)}
+  button:hover{border-color:var(--uv2);color:var(--uv)}
+  .stage{max-width:940px;margin:0 auto;padding:0 20px}
+  svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .tl{max-width:940px;margin:10px auto 26px;padding:0 20px;display:flex;align-items:center;gap:10px;
+      font-size:12px;color:var(--ink3)}
+  .track{flex:1;height:6px;background:#eef2f7;border-radius:3px;position:relative;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c9b6e4,#6b5b95);width:0}
+  .note{max-width:940px;margin:0 auto 30px;padding:0 20px;font-size:12.5px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>双工件台：一个曝光，一个测量</h1>
+  <span class="tag">幕 7 · 6.0 s · 循环</span>
+  <span class="sp"></span>
+  <button id="btn">暂停</button>
+  <button id="rst">重播</button>
+</div>
+
+<div class="stage">
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="a5-granite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#66707f"/><stop offset="45%" stop-color="#4a5262"/>
+      <stop offset="100%" stop-color="#2c323c"/>
+    </linearGradient>
+    <linearGradient id="a5-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#e6ecf4"/>
+      <stop offset="60%" stop-color="#c3ccda"/><stop offset="100%" stop-color="#8d9aab"/>
+    </linearGradient>
+    <linearGradient id="a5-obj" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8d9aab"/><stop offset="18%" stop-color="#f2f6fa"/>
+      <stop offset="55%" stop-color="#c9d3e0"/><stop offset="100%" stop-color="#5d6878"/>
+    </linearGradient>
+    <radialGradient id="a5-wafer" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="50%" stop-color="#b9c9dc"/>
+      <stop offset="100%" stop-color="#67778d"/>
+    </radialGradient>
+    <linearGradient id="a5-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b07de8" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#6a3fb0" stop-opacity=".25"/>
+    </linearGradient>
+    <filter id="a5-sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0b1020" flood-opacity=".20"/>
+    </filter>
+    <marker id="a5-ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#b8752c"/>
+    </marker>
+  </defs>
+
+  <text id="phase" x="30" y="30" font-size="15" font-weight="700" fill="#1a1f26">曝光台在曝光，测量台在测下一片</text>
+  <text x="30" y="50" font-size="11" fill="#9aa6b8">两台交替，把「测量时间」藏进「曝光时间」里</text>
+
+  <!-- 花岗岩基座 -->
+  <g filter="url(#a5-sh)">
+    <rect x="56" y="386" width="848" height="34" rx="3" fill="url(#a5-granite)" stroke="#20242d"/>
+    <rect x="60" y="388" width="840" height="5" fill="#ffffff" opacity=".10"/>
+  </g>
+  <g fill="#8a96a8" opacity=".55">
+    <circle cx="100" cy="398" r="1.6"/><circle cx="150" cy="410" r="1.6"/><circle cx="220" cy="396" r="1.6"/>
+    <circle cx="290" cy="412" r="1.6"/><circle cx="360" cy="402" r="1.6"/><circle cx="430" cy="414" r="1.6"/>
+    <circle cx="500" cy="398" r="1.6"/><circle cx="570" cy="410" r="1.6"/><circle cx="650" cy="400" r="1.6"/>
+    <circle cx="720" cy="412" r="1.6"/><circle cx="800" cy="398" r="1.6"/><circle cx="860" cy="408" r="1.6"/>
+  </g>
+
+  <!-- 物镜（中心 250，与曝光台 A 同轴） -->
+  <g filter="url(#a5-sh)">
+    <path d="M197,72 L303,72 L303,150 L197,150 Z" fill="url(#a5-obj)" stroke="#4a5362" stroke-width="1.5"/>
+    <rect x="191" y="70" width="118" height="8" rx="2" fill="#c9d3e0" stroke="#5d6878"/>
+    <text x="250" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#3b6ea5">投影物镜</text>
+  </g>
+
+  <!-- 测量头（中心 754，与测量台 B 同轴） -->
+  <g filter="url(#a5-sh)">
+    <rect x="709" y="96" width="90" height="38" rx="4" fill="url(#a5-steel)" stroke="#4a5362" stroke-width="1.4"/>
+  </g>
+  <text x="754" y="120" text-anchor="middle" font-size="10" fill="#3b6ea5">测量头</text>
+  <!-- 测量光线：对准测量工位中心 754，收敛到晶圆表面 (754,324) -->
+  <g id="alignBeam" stroke="#3b6ea5" stroke-width="1.6" stroke-dasharray="4 3">
+    <line x1="735" y1="134" x2="754" y2="324"/><line x1="773" y1="134" x2="754" y2="324"/>
+  </g>
+
+  <!-- 台 A（初始在曝光工位，中心 250） -->
+  <g id="stageA">
+    <g filter="url(#a5-sh)">
+      <rect x="148" y="340" width="204" height="20" rx="3" fill="url(#a5-steel)" stroke="#5d6878" stroke-width="1.4"/>
+    </g>
+    <ellipse cx="250" cy="340" rx="84" ry="16" fill="url(#a5-wafer)" stroke="#5d6878"/>
+    <ellipse cx="250" cy="337" rx="66" ry="11" fill="#eef4fa" opacity=".65"/>
+  </g>
+
+  <!-- 台 B（初始在测量工位，中心 754） -->
+  <g id="stageB">
+    <g filter="url(#a5-sh)">
+      <rect x="652" y="340" width="204" height="20" rx="3" fill="url(#a5-steel)" stroke="#5d6878" stroke-width="1.4"/>
+    </g>
+    <ellipse cx="754" cy="340" rx="84" ry="16" fill="url(#a5-wafer)" stroke="#5d6878"/>
+    <ellipse cx="754" cy="337" rx="66" ry="11" fill="#eef4fa" opacity=".65"/>
+  </g>
+
+  <!-- 测量位标记（固定在测量工位，不随台移动） -->
+  <g id="measureMarks">
+    <g fill="#3f9a86">
+      <circle cx="712" cy="336" r="3"/><circle cx="754" cy="330" r="3"/><circle cx="796" cy="336" r="3"/>
+      <circle cx="726" cy="342" r="3"/><circle cx="782" cy="342" r="3"/><circle cx="754" cy="347" r="3"/>
+    </g>
+    <circle cx="754" cy="336" r="34" fill="none" stroke="#3f9a86" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>
+  </g>
+
+  <!-- 工位标签（位置固定：左边物镜下=曝光工位，右边测量头下=测量工位） -->
+  <text x="250" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#4f4a7a">曝光工位</text>
+  <text x="754" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#4f4a7a">测量工位</text>
+
+  <!-- 曝光光束（锥形，固定在物镜正下方，不随交换移动） -->
+  <g id="scan" opacity="0">
+    <path d="M209,158 L291,158 L277,324 L223,324 Z" fill="url(#a5-beam)"/>
+    <path d="M225,158 L275,158 L267,324 L233,324 Z" fill="#ffffff" opacity=".18"/>
+    <rect id="slit" x="223" y="160" width="54" height="5" rx="2" fill="#4f3f78" opacity=".55"/>
+    <ellipse cx="250" cy="324" rx="28" ry="6" fill="#c9a0ff" opacity=".6"/>
+  </g>
+
+  <!-- 交换箭头 -->
+  <g id="swap" opacity="0">
+    <path d="M372,296 L596,296" fill="none" stroke="#b8752c" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5-ar)"/>
+    <path d="M612,314 L388,314" fill="none" stroke="#b8752c" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#a5-ar)"/>
+    <text x="490" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b8752c">交换</text>
+  </g>
+
+  <!-- 数值 -->
+  <g font-size="11.5" fill="#4a5262">
+    <text x="60" y="452">定位精度 0.25 nm</text>
+    <text x="330" y="452">每秒校正 20,000 次</text>
+    <text x="640" y="452" fill="#7a8797">晶圆台加速度 7 g</text>
+    <text x="904" y="452" text-anchor="end" fill="#7a8797">花岗岩基座：隔振 ＋ 热稳定</text>
+  </g>
+</svg>
+</div>
+
+<div class="tl">
+  <span>0s</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span>6s</span>
+</div>
+
+<div class="note">
+  时间轴：0–2.2 s A 在曝光工位扫描、B 在测量工位读标记 ｜ 2.2–3.6 s 两台同时平移交换 ｜ 3.6–6.0 s B 到曝光位、A 到测量位。<br>
+  动画要点：物镜固定在曝光工位、测量头固定在测量工位，<b>光束不跟着台子跑</b>；交换是<b>两台同时平移</b>（A 向右、B 向左，B 走下层避让）；
+  动画为看清把 3.6 s 的交换放慢了，真实机台是一次快速同步平移。
+</div>
+
+<script>
+const D = 6.0;
+const $ = id => document.getElementById(id);
+const A = $("stageA"), B = $("stageB"), scan = $("scan"), swap = $("swap"),
+      alignBeam = $("alignBeam"), marks = $("measureMarks"),
+      phase = $("phase"), fill = $("fill");
+
+let t0 = performance.now(), paused = false, elapsed = 0;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+function render(t) {
+  const k = ease(seg(t, 2.2, 3.6));
+  const dx = 504 * k;                     // 754 - 250，两工位间距
+  const lane = Math.sin(Math.PI * k) * 16; // 交换时 B 走下层，避免两片叠在一起
+
+  A.setAttribute("transform", `translate(${dx},0)`);
+  B.setAttribute("transform", `translate(${-dx},${lane})`);
+
+  // 曝光光束固定在物镜正下方（x=250），不随台移动
+  scan.setAttribute("opacity", (t < 2.2 || t > 3.8) ? 1 : 0);
+  // 狭缝上下扫（163 → 303，落在光束范围内）
+  const sy = 163 + 140 * (0.5 - 0.5 * Math.cos(t * 5.2));
+  $("slit").setAttribute("y", sy);
+
+  // 测量光束、对准标记固定在测量工位（x=754）
+  const measuring = (t < 2.2) || (t > 3.8);
+  alignBeam.setAttribute("opacity", measuring ? 1 : 0);
+  marks.setAttribute("opacity", measuring ? 1 : 0);
+
+  swap.setAttribute("opacity", (t > 2.0 && t < 3.8) ? seg(t, 2.0, 2.4) * (1 - seg(t, 3.6, 3.9)) : 0);
+
+  if (t < 2.2) phase.textContent = "① A 在曝光，B 在测下一片";
+  else if (t < 3.8) phase.textContent = "② 两台同时平移，交换位置";
+  else phase.textContent = "③ B 到曝光位，A 到测量位";
+
+  fill.style.width = (t / D * 100) + "%";
+}
+
+function loop(now) {
+  if (!paused) { elapsed = ((now - t0) / 1000) % D; render(elapsed); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const fixT = new URLSearchParams(location.search).get("t");
+if (fixT !== null) { paused = true; elapsed = parseFloat(fixT); render(elapsed); $("btn").textContent = "播放"; }
+
+$("btn").onclick = e => {
+  paused = !paused; e.target.textContent = paused ? "播放" : "暂停";
+  if (!paused) t0 = performance.now() - elapsed * 1000;
+};
+$("rst").onclick = () => { t0 = performance.now(); };
+</script>
+</body>
+</html>

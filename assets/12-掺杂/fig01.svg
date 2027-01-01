@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 590" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="590" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f1si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f1ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f1pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f1pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f1sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="44" font-size="23" fill="#1f2937" text-anchor="start" font-weight="800" >本征硅几乎绝缘；掺杂把电阻率调低 6–7 个数量级</text>
+<text x="40" y="70" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="normal" >室温本征硅 n = p = nᵢ ≈ 1×10¹⁰ cm⁻³，电阻率 10⁵ Ω·cm 量级（≈2×10⁵）。掺进 10¹⁸ cm⁻³ 的 P 或 B，电阻率掉到 ≈ 0.02–0.06 Ω·cm——器件才「导得动、关得住」。</text>
+<rect x="40" y="100" width="440" height="250" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="60" y="130" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >一句话：掺杂 = 往硅里「定量、定深、定位置」加杂质</text>
+<rect x="60" y="145" width="54" height="26" fill="#b8752c" stroke="none" stroke-width="0" rx="7" opacity="0.12"/>
+<text x="87" y="164" font-size="12" fill="#b8752c" text-anchor="middle" font-weight="800" >掺什么</text>
+<text x="126" y="164" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >B（p 型，受主） / P、As（n 型，施主）</text>
+<rect x="60" y="191" width="54" height="26" fill="#3b6ea5" stroke="none" stroke-width="0" rx="7" opacity="0.12"/>
+<text x="87" y="210" font-size="12" fill="#3b6ea5" text-anchor="middle" font-weight="800" >掺多少</text>
+<text x="126" y="210" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >剂量 Q：10¹¹–10¹⁶ cm⁻²（面密度）→ 体浓度 10¹⁵–10²¹ cm⁻³</text>
+<rect x="60" y="237" width="54" height="26" fill="#6b5b95" stroke="none" stroke-width="0" rx="7" opacity="0.12"/>
+<text x="87" y="256" font-size="12" fill="#6b5b95" text-anchor="middle" font-weight="800" >掺多深</text>
+<text x="126" y="256" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >能量 E：0.2 keV–MeV → Rp 从 5 nm 到 2 μm</text>
+<rect x="60" y="283" width="54" height="26" fill="#0f766e" stroke="none" stroke-width="0" rx="7" opacity="0.12"/>
+<text x="87" y="302" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="800" >掺到哪</text>
+<text x="126" y="302" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >光刻胶 / SiO₂ / 多晶硅做掩模，只在开口处注入</text>
+<line x1="60" y1="314" x2="460" y2="314" stroke="#e2e8f0" stroke-width="1" />
+<text x="60" y="336" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal" >室温本征硅：n = p = nᵢ ≈ 1×10¹⁰ cm⁻³，几乎没有可动载流子 →</text>
+<text x="60" y="350" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal" >电阻率 ~10⁵ Ω·cm 量级，比掺杂后高 6–7 个数量级。</text>
+<rect x="520" y="100" width="640" height="420" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="540" y="128" font-size="12.5" fill="#334155" text-anchor="start" font-weight="700" >电阻率 ρ（Ω·cm）随掺杂浓度 N 变化（室温，经验迁移率，示意）</text>
+<line x1="580.0" y1="142" x2="580.0" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="580.0" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁴</text>
+<line x1="655.7142857142858" y1="142" x2="655.7142857142858" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="655.7142857142858" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁵</text>
+<line x1="731.4285714285714" y1="142" x2="731.4285714285714" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="731.4285714285714" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁶</text>
+<line x1="807.1428571428571" y1="142" x2="807.1428571428571" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="807.1428571428571" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁷</text>
+<line x1="882.8571428571429" y1="142" x2="882.8571428571429" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="882.8571428571429" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁸</text>
+<line x1="958.5714285714286" y1="142" x2="958.5714285714286" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="958.5714285714286" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10¹⁹</text>
+<line x1="1034.2857142857142" y1="142" x2="1034.2857142857142" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="1034.2857142857142" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10²⁰</text>
+<line x1="1110.0" y1="142" x2="1110.0" y2="434" stroke="#eef2f7" stroke-width="1" />
+<text x="1110.0" y="450" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10²¹</text>
+<line x1="580" y1="434.0" x2="1110" y2="434.0" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="437.5" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10⁻⁴</text>
+<line x1="580" y1="375.6" x2="1110" y2="375.6" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="379.1" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10⁻²</text>
+<line x1="580" y1="317.2" x2="1110" y2="317.2" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="320.7" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >1</text>
+<line x1="580" y1="258.8" x2="1110" y2="258.8" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="262.3" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10²</text>
+<line x1="580" y1="200.39999999999998" x2="1110" y2="200.39999999999998" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="203.89999999999998" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10⁴</text>
+<line x1="580" y1="142.0" x2="1110" y2="142.0" stroke="#eef2f7" stroke-width="1" />
+<text x="572" y="145.5" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10⁶</text>
+<text x="845.0" y="470" font-size="12" fill="#64748b" text-anchor="middle" font-weight="600" >掺杂浓度 N（cm⁻³）</text>
+<text x="534" y="288.0" font-size="12" fill="#64748b" font-weight="600" text-anchor="middle" transform="rotate(-90 534 288.0)">电阻率 ρ（Ω·cm）</text>
+<line x1="580" y1="162.40992412661177" x2="1110" y2="162.40992412661177" stroke="#a85c55" stroke-width="1.6" stroke-dasharray="7,5"/>
+<text x="586" y="155.40992412661177" font-size="10.5" fill="#a85c55" text-anchor="start" font-weight="700" >本征硅 ≈ 2×10⁵ Ω·cm 量级</text>
+<rect x="1034.2857142857142" y="142" width="75.71428571428578" height="292" fill="#f0c080" stroke="none" stroke-width="0" opacity="0.22"/>
+<text x="1072.142857142857" y="186" font-size="10.2" fill="#a0621c" text-anchor="middle" font-weight="700" >固溶度上限</text>
+<text x="1072.142857142857" y="200" font-size="9.8" fill="#a0621c" text-anchor="middle" font-weight="normal" >10²⁰–10²¹</text>
+<path d="M655.7,297.8 L731.4,327.0 L807.1,347.9 L882.9,366.2 L958.6,386.6 L1034.3,408.0" fill="none" stroke="#3b6ea5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="655.7142857142858" cy="297.84747131489803" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<circle cx="731.4285714285714" cy="327.047471314898" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<circle cx="807.1428571428571" cy="347.8778118059686" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<circle cx="882.8571428571429" cy="366.1911965937696" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<circle cx="958.5714285714286" cy="386.6011207203813" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<circle cx="1034.2857142857142" cy="407.95083760143797" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<path d="M655.7,284.7 L731.4,313.0 L807.1,334.8 L882.9,353.5 L958.6,375.1 L1034.3,400.5" fill="none" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="655.7142857142858" cy="284.6728541126404" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<circle cx="731.4285714285714" cy="313.0239678325804" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<circle cx="807.1428571428571" cy="334.7801517467765" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<circle cx="882.8571428571429" cy="353.52845421436325" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<circle cx="958.5714285714286" cy="375.1026264924756" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<circle cx="1034.2857142857142" cy="400.5330613581955" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<rect x="592" y="184" width="238" height="80" fill="#ffffff" stroke="#dbe4ef" stroke-width="1" rx="8" fill-opacity="0.97"/>
+<line x1="602" y1="196" x2="626" y2="196" stroke="#3b6ea5" stroke-width="2.8" />
+<circle cx="614" cy="196" r="3.4" fill="#3b6ea5" stroke="none" stroke-width="1" />
+<text x="634" y="200" font-size="10.5" fill="#3b6ea5" text-anchor="start" font-weight="700" >n 型（P / As）</text>
+<line x1="602" y1="214" x2="626" y2="214" stroke="#b8752c" stroke-width="2.8" />
+<circle cx="614" cy="214" r="3.4" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="634" y="218" font-size="10.5" fill="#b8752c" text-anchor="start" font-weight="700" >p 型（B）</text>
+<text x="604" y="238" font-size="10.2" fill="#475569" text-anchor="start" font-weight="normal" >10¹⁶ cm⁻³ → 0.46 Ω·cm</text>
+<text x="604" y="254" font-size="10.2" fill="#475569" text-anchor="start" font-weight="normal" >10¹⁸ cm⁻³ → 0.021 Ω·cm</text>
+<text x="540" y="505" font-size="12" fill="#64748b" text-anchor="start" font-weight="normal" >σ = q(nμₙ + pμₚ)：浓度上去 → 载流子多；但迁移率随浓度下降，所以 ρ 不是直线往下掉。</text>
+
+</svg>

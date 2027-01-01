@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体基础 01 · 晶体与晶格</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1a1f26; --ink2:#4a5563; --ink3:#7a8797;
+  --line:#dfe4ea; --blue:#1f4e8c; --blue-soft:#eaf1fa; --red:#b3261e; --red-soft:#fdecea;
+  --teal:#0f766e; --teal-soft:#e6f4f1; --amber:#9a6a00; --amber-soft:#fdf6e3;
+  --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:224px 1fr;gap:36px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0 16px 60px}.toc{display:none}}
+
+/* 封面 */
+.hero{grid-column:1/-1;padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--blue);
+  background:var(--blue-soft);padding:4px 10px;border-radius:3px;margin-bottom:18px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;letter-spacing:-.5px}
+.hero .sub{font-size:17px;color:var(--ink2);margin:0 0 18px}
+.hero .meta{font-size:13px;color:var(--ink3)}
+.hero .meta span{margin-right:18px}
+
+/* 目录 */
+.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;padding-top:28px}
+.toc h4{font-size:11px;letter-spacing:.14em;color:var(--ink3);margin:0 0 12px;font-weight:600}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:5px 10px;border-left:2px solid transparent;
+  border-radius:0 4px 4px 0;transition:.15s}
+.toc a:hover{background:#fff;color:var(--blue);border-left-color:var(--blue)}
+.toc a.on{background:#fff;color:var(--blue);border-left-color:var(--blue);font-weight:600}
+.toc .num{display:inline-block;width:22px;color:var(--ink3);font-family:var(--mono);font-size:12px}
+
+/* 正文 */
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px 38px;margin-bottom:22px}
+@media(max-width:600px){section{padding:22px 18px}}
+h2{font-size:25px;margin:0 0 6px;letter-spacing:-.3px;line-height:1.4}
+h2 .idx{color:var(--blue);font-family:var(--mono);font-size:19px;margin-right:10px;opacity:.75}
+h2+.lead{color:var(--ink2);font-size:15.5px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+h3{font-size:18.5px;margin:34px 0 12px;padding-left:11px;border-left:4px solid var(--blue);line-height:1.5}
+h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+strong{color:#0d2c54}
+em{font-style:normal;background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 2px}
+code{font-family:var(--mono);font-size:13.5px;background:#f1f3f6;padding:2px 6px;border-radius:3px;color:#8a2f2a}
+
+/* 组件 */
+.fig{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:18px 16px 10px;margin:22px 0}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink3);text-align:center;margin-top:10px;line-height:1.6}
+.cap b{color:var(--ink2)}
+
+.formula{background:var(--blue-soft);border-left:3px solid var(--blue);padding:12px 16px;margin:16px 0;
+  font-family:var(--mono);font-size:14.5px;line-height:2;color:#12355f;overflow-x:auto}
+.formula .fr{color:var(--ink2);font-size:13px;font-family:inherit}
+
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#0b4f49}
+.note b{color:#06403b}
+.warn{background:var(--red-soft);border-left:3px solid var(--red);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#7a1a15}
+.warn b{color:#6b120e}
+.eng{background:var(--amber-soft);border-left:3px solid var(--amber);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#6b4a00}
+.eng b{color:#573b00}
+.eng::before{content:"⚙ 与工艺 / 面试的接口";display:block;font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--amber);margin-bottom:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;overflow:hidden;border-radius:6px}
+th{background:#eef2f7;color:#22364f;text-align:left;padding:9px 11px;font-weight:600;border-bottom:2px solid #d3dbe5;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #edf0f4;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num,th.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.kcard{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.kcard .t{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.06em;margin-bottom:5px}
+.kcard .v{font-size:15px;color:var(--ink);line-height:1.65}
+.kcard .v b{font-family:var(--mono);font-size:16px;color:#8a2f2a}
+
+.script{background:#f7f8fa;border:1px dashed #c3ccd8;border-radius:8px;padding:16px 18px;margin:18px 0;font-size:14px}
+.script .row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0;border-bottom:1px dotted #dde3ea}
+.script .row:last-child{border-bottom:none}
+.script .sh{color:var(--blue);font-weight:600;font-size:13px}
+.script .sd{color:var(--ink2)}
+
+.qa{counter-reset:q}
+.qa .item{padding:12px 0;border-bottom:1px solid #eef1f5}
+.qa .item:last-child{border-bottom:none}
+.qa .q{font-weight:600;margin-bottom:5px}
+.qa .q::before{counter-increment:q;content:"Q" counter(q) "　";color:var(--blue);font-family:var(--mono);font-size:13px}
+.qa .a{color:var(--ink2);font-size:14.5px;padding-left:30px}
+.qa .a::before{content:"答　";color:var(--ink3);font-size:13px}
+
+.footer{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);padding:24px 0 0;border-top:1px solid var(--line);margin-top:10px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.pill.g{background:var(--teal-soft);color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">半导体基础 · 第一讲</div>
+  <h1>晶体与晶格</h1>
+  <p class="sub">从"原子怎么排队"出发，一路讲到晶向、晶面、缺陷与晶圆工艺——把后面所有章节的地基打牢。</p>
+  <div class="meta"><span>文档版本 v1.0</span><span>2026-10-23</span><span>配套：视频脚本 / 自测考卷</span></div>
+</header>
+
+<nav class="toc">
+  <h4>本讲目录</h4>
+  <a href="#s1"><span class="num">01</span>从"有序"说起</a>
+  <a href="#s2"><span class="num">02</span>描述晶体的语言</a>
+  <a href="#s3"><span class="num">03</span>七大晶系与 14 种格子</a>
+  <a href="#s4"><span class="num">04</span>晶向与晶面·密勒指数</a>
+  <a href="#s5"><span class="num">05</span>半导体三大骨架</a>
+  <a href="#s6"><span class="num">06</span>定量：密度与间距</a>
+  <a href="#s7"><span class="num">07</span>晶格缺陷</a>
+  <a href="#s8"><span class="num">08</span>晶格振动与声子</a>
+  <a href="#s9"><span class="num">09</span>晶格如何决定工艺</a>
+  <a href="#s10"><span class="num">10</span>怎样"看见"晶格</a>
+  <a href="#s11"><span class="num">11</span>速记与自测</a>
+  <a href="#s12"><span class="num">12</span>参考资料与版本</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <h2><span class="idx">01</span>从"有序"说起：什么是晶体</h2>
+  <p class="lead">这一章只回答一个问题：为什么半导体必须是晶体？答案藏在"周期性"三个字里。</p>
+
+  <h3>1.1 三种固体：一张图看完</h3>
+  <p>把原子想成一群排队的人。排得整齐、从队首到队尾都不乱，是<strong>单晶</strong>；分成许多小块各自排整齐、块与块之间方向随意，是<strong>多晶</strong>；完全挤成一团、没有队形，是<strong>非晶</strong>。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <defs>
+        <pattern id="lat1" width="34" height="34" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="5.2" fill="#2e5aac"/><circle cx="25" cy="8" r="5.2" fill="#2e5aac"/>
+          <circle cx="8" cy="25" r="5.2" fill="#2e5aac"/><circle cx="25" cy="25" r="5.2" fill="#2e5aac"/>
+        </pattern>
+      </defs>
+      <!-- 单晶 -->
+      <g>
+        <rect x="40" y="46" width="200" height="160" fill="url(#lat1)" stroke="#c9d3e0" stroke-width="1"/>
+        <text x="140" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">单晶</text>
+        <text x="140" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">整块只有一个取向，长程有序</text>
+      </g>
+      <!-- 多晶 -->
+      <g>
+        <rect x="330" y="46" width="200" height="160" fill="#fff" stroke="#c9d3e0"/>
+        <g>
+          <rect x="330" y="46" width="100" height="80" fill="#eaf1fa"/>
+          <g transform="translate(330,46)"><g stroke="#2e5aac" stroke-width="1.4">
+            <line x1="10" y1="0" x2="10" y2="80"/><line x1="35" y1="0" x2="35" y2="80"/><line x1="60" y1="0" x2="60" y2="80"/><line x1="85" y1="0" x2="85" y2="80"/>
+            <line x1="0" y1="18" x2="100" y2="18"/><line x1="0" y1="40" x2="100" y2="40"/><line x1="0" y1="62" x2="100" y2="62"/></g></g>
+          <rect x="430" y="46" width="100" height="80" fill="#f4f8ec"/>
+          <g transform="translate(430,46)"><g stroke="#5c8a2e" stroke-width="1.4">
+            <line x1="0" y1="0" x2="100" y2="80"/><line x1="25" y1="0" x2="100" y2="60"/><line x1="0" y1="25" x2="75" y2="80"/>
+            <line x1="100" y1="0" x2="0" y2="80"/><line x1="75" y1="0" x2="0" y2="60"/><line x1="100" y1="25" x2="25" y2="80"/></g></g>
+          <rect x="330" y="126" width="100" height="80" fill="#fdf6e3"/>
+          <g transform="translate(330,126)"><g stroke="#9a6a00" stroke-width="1.4">
+            <line x1="0" y1="15" x2="100" y2="15"/><line x1="0" y1="40" x2="100" y2="40"/><line x1="0" y1="65" x2="100" y2="65"/>
+            <line x1="15" y1="0" x2="15" y2="80" stroke-dasharray="4 4"/><line x1="50" y1="0" x2="50" y2="80" stroke-dasharray="4 4"/><line x1="85" y1="0" x2="85" y2="80" stroke-dasharray="4 4"/></g></g>
+          <rect x="430" y="126" width="100" height="80" fill="#fdecea"/>
+          <g transform="translate(430,126)"><g stroke="#b3261e" stroke-width="1.4">
+            <line x1="0" y1="0" x2="100" y2="30"/><line x1="0" y1="25" x2="100" y2="55"/><line x1="0" y1="50" x2="100" y2="80"/>
+          </g></g>
+        </g>
+        <text x="430" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">多晶</text>
+        <text x="430" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">许多小晶粒拼接，晶界处断开</text>
+      </g>
+      <!-- 非晶 -->
+      <g>
+        <rect x="620" y="46" width="200" height="160" fill="#f7f8fa" stroke="#c9d3e0"/>
+        <g fill="#8b98a8">
+          <circle cx="650" cy="70" r="6"/><circle cx="676" cy="62" r="6"/><circle cx="700" cy="78" r="6"/><circle cx="726" cy="64" r="6"/><circle cx="752" cy="80" r="6"/><circle cx="780" cy="66" r="6"/><circle cx="800" cy="86" r="6"/>
+          <circle cx="640" cy="98" r="6"/><circle cx="668" cy="104" r="6"/><circle cx="694" cy="92" r="6"/><circle cx="722" cy="110" r="6"/><circle cx="748" cy="96" r="6"/><circle cx="776" cy="112" r="6"/><circle cx="804" cy="100" r="6"/>
+          <circle cx="654" cy="132" r="6"/><circle cx="682" cy="126" r="6"/><circle cx="708" cy="140" r="6"/><circle cx="736" cy="128" r="6"/><circle cx="762" cy="144" r="6"/><circle cx="790" cy="132" r="6"/>
+          <circle cx="644" cy="164" r="6"/><circle cx="672" cy="172" r="6"/><circle cx="700" cy="158" r="6"/><circle cx="728" cy="176" r="6"/><circle cx="756" cy="162" r="6"/><circle cx="784" cy="180" r="6"/><circle cx="806" cy="160" r="6"/>
+          <circle cx="660" cy="192" r="6"/><circle cx="690" cy="188" r="6"/><circle cx="718" cy="196" r="6"/><circle cx="746" cy="186" r="6"/><circle cx="774" cy="194" r="6"/><circle cx="800" cy="188" r="6"/>
+        </g>
+        <text x="720" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">非晶</text>
+        <text x="720" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">短程有配位、长程无序（SiO₂、光刻胶）</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 1</b>　单晶 / 多晶 / 非晶。半导体器件要的是单晶：只有周期性完整，电子的波才能在晶格里"通行无阻"。</div>
+  </div>
+
+  <h3>1.2 为什么半导体非单晶不可</h3>
+  <p>晶体最本质的性质不是"好看"，而是<strong>平移周期性</strong>：存在一组矢量 <b>R</b>，把整个晶体平移 <b>R</b> 之后，自己和自己完全重合。数学上写作</p>
+  <div class="formula">n₁<b>a</b>₁ + n₂<b>a</b>₂ + n₃<b>a</b>₃ = <b>R</b>　（n 为整数，<b>a</b>ᵢ 为三个基本平移矢量）</div>
+  <p>这个条件一旦成立，布洛赫定理才有立足点，电子才能用"能带"而不是"一堆杂乱能级"来描述；反过来，晶格一旦被打断（晶界、位错、杂质），能带图景局部失效，就会出现<em>局域态、复合中心、漏电通道</em>。这就是为什么后面所有的电学参数——迁移率、少子寿命、击穿电压——最终都要回到"晶格完不完整"。</p>
+
+  <div class="note"><b>一句话记住：</b>单晶给电子提供"规则的地形"，器件才能被设计；缺陷是地形的坑，坑多了，任何电路模型都不准。</div>
+
+  <h3>1.3 顺带认识两个"近亲"</h3>
+  <ul>
+    <li><strong>多晶硅（poly-Si）</strong>：晶粒 + 晶界。晶界是杂质和缺陷的富集区，电阻率高、掺杂激活率低。它在集成电路里不是"次品"，而是被专门使用的材料——栅极、互连、电容极板都用它，因为它能"耐高温、可自对准"。注意：这里的 poly-Si 是<em>薄膜</em>，和光伏用的<em>多晶硅片</em>不是一回事（见 1.4）。</li>
+    <li><strong>非晶（a-Si、a-SiO₂、光刻胶）</strong>：没有长程序。热氧化长出的 SiO₂ 是非晶，这正是它"致密、连续、无晶界漏电"的原因；反过来，非晶硅迁移率极低，只能用于薄膜晶体管和太阳能电池。</li>
+  </ul>
+
+  <div class="eng">
+    衬底选单晶（决定器件性能），绝缘层与钝化层选非晶（决定可靠性），栅极/接触选多晶或金属（决定工艺兼容性）。<strong>"晶态选择"本身就是一项工艺决策。</strong>
+  </div>
+
+  <h3>1.4 一个真实的取舍：光伏为什么曾经用多晶，后来又全面倒向单晶</h3>
+  <p>很多教材写"太阳能电池用多晶硅片"，这句话在 2015 年成立，今天已经过时。这条产业曲线的转折，恰好是"结构决定性质、成本决定路线"的最好案例。</p>
+
+  <p><strong>先说物理上为什么多晶"能用"。</strong>晶界确实是复合中心，但要不要紧，取决于<strong>复合长度与器件尺寸的关系</strong>：</p>
+  <ul>
+    <li>电池片厚度约 180 μm，晶粒尺寸 1–10 mm——一片里横跨几十到几百个晶粒，晶界密度不低。</li>
+    <li>但晶界悬挂键可以被<strong>氢钝化</strong>：SiNₓ 钝化层里的氢在退火中扩散到晶界，把界面态填掉，晶界复合速度可以从 10⁴ cm/s 量级降到 10² 量级。</li>
+    <li>钝化后多晶硅的少子扩散长度 L 仍有 200–400 μm，<strong>大于 180 μm 的片厚</strong>——光生载流子在被复合掉之前，来得及走到结区被收集。</li>
+  </ul>
+  <p>所以"晶界多"不等于"不能用"。但"能用"和"好用"是两件事：</p>
+
+  <table>
+    <thead><tr><th></th><th>多晶硅片（铸锭）</th><th>单晶硅片（直拉 CZ）</th></tr></thead>
+    <tbody>
+      <tr><td>晶体质量</td><td>晶粒 1–10 mm，含晶界、位错、杂质富集</td><td>无晶界，位错密度低 2–3 个数量级</td></tr>
+      <tr><td>电池效率（量产）</td><td>约 19–20%（PERC 多晶）</td><td>22–23%（PERC）、25–26%（TOPCon / HJT）</td></tr>
+      <tr><td>光衰</td><td>更严重（晶界与氧相关缺陷）</td><td>可通过 LIR / 氢钝化抑制</td></tr>
+      <tr><td>硅料利用率</td><td>方锭直接切片，边角料少</td><td>圆柱棒需切方，边角料多</td></tr>
+      <tr><td>可切厚度</td><td>受晶体结构限制，难以薄片化</td><td>可切到 130 μm 以下</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>再说为什么 2019 年之后翻盘。</strong>多晶的优势只有一个——便宜。而 2014–2019 年三件事把这个优势抹平了：</p>
+  <ol>
+    <li><strong>RCZ 多次装料拉晶</strong>：一个坩埚从"只能拉一根棒、60 kg"变成"可拉 9 根、1500 kg+"，拉晶速度提升 80% 以上，单晶每公斤成本快速逼近铸锭。</li>
+    <li><strong>金刚线切割</strong>：切割速度是传统砂浆法的 4–5 倍，出片率提高 15–20%，硅料损耗大幅下降。关键细节是——<em>单晶结构稳定，能切到 150 μm 以下；多晶受晶界影响，切薄就碎</em>，这项红利基本只有单晶吃得到。</li>
+    <li><strong>PERC 与效率门槛</strong>：PERC 在单晶上提效 0.8–1.0%，在多晶上只有 0.6–0.8%；2015 年"光伏领跑者"计划对组件效率划线，直接把订单推向单晶。</li>
+  </ol>
+
+  <p>结果：单晶市占率从 2014 年的不足 20%，到 2019 年反超，2024 年接近 100%，2025 年多晶硅片已萎缩到 <strong>3% 以下</strong>。</p>
+
+  <div class="note">
+    <b>这个案例值得记住的地方：</b>它不是"多晶变差了"，而是"单晶变便宜了"。晶界复合这个物理劣势一直都在，只是当成本差足够大时，产业愿意用效率换价格；当成本差被技术抹平，物理劣势立刻变成市场份额的劣势。<b>判断一条技术路线，要同时看"物理上限"和"成本曲线的斜率"，只看其中一个都会误判。</b>
+  </div>
+
+</section>
+
+<section id="s2">
+  <h2><span class="idx">02</span>描述晶体的语言：点阵、基元、晶胞</h2>
+  <p class="lead">晶体 = 点阵 + 基元。这五个字是整个固体物理最省力的一个公式，务必先吃透。</p>
+
+  <h3>2.1 点阵与基元：把"花样"和"位置"分开</h3>
+  <p>设想一面贴了重复花纹的墙。花纹本身（一只蝴蝶）叫<strong>基元（basis）</strong>；蝴蝶所在的每个位置（网格点）叫<strong>格点（lattice point）</strong>；所有格点组成的无限网格叫<strong>点阵（lattice）</strong>。三者关系是：</p>
+  <div class="formula">晶体结构 = 点阵 + 基元　<span class="fr">（Crystal = Lattice + Basis）</span></div>
+  <p>这条式子的威力在于"解耦"：不管是硅、砷化镓还是铜，点阵只有 14 种可能（见第 3 章），差别全在基元上。硅的点阵是面心立方，基元是 2 个原子；砷化镓的点阵还是面心立方，基元换成 Ga + As 两个<em>不同</em>原子。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <text x="118" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">① 基元（一个"花样"）</text>
+      <g transform="translate(70,60)">
+        <circle cx="24" cy="24" r="9" fill="#2e5aac"/><circle cx="66" cy="34" r="7" fill="#b3261e"/>
+        <line x1="24" y1="24" x2="66" y2="34" stroke="#7a8797" stroke-width="1.4"/>
+        <rect x="0" y="0" width="92" height="58" fill="none" stroke="#c9d3e0" stroke-dasharray="4 3"/>
+      </g>
+      <text x="118" y="196" font-size="12" fill="#4a5563" text-anchor="middle">两个原子 + 相对位置</text>
+
+      <text x="290" y="130" font-size="30" fill="#7a8797">+</text>
+
+      <text x="450" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">② 点阵（无限网格）</text>
+      <g transform="translate(340,52)">
+        <g fill="#9aa8b8">
+          <circle cx="0" cy="0" r="3.2"/><circle cx="55" cy="0" r="3.2"/><circle cx="110" cy="0" r="3.2"/><circle cx="165" cy="0" r="3.2"/><circle cx="220" cy="0" r="3.2"/>
+          <circle cx="0" cy="55" r="3.2"/><circle cx="55" cy="55" r="3.2"/><circle cx="110" cy="55" r="3.2"/><circle cx="165" cy="55" r="3.2"/><circle cx="220" cy="55" r="3.2"/>
+          <circle cx="0" cy="110" r="3.2"/><circle cx="55" cy="110" r="3.2"/><circle cx="110" cy="110" r="3.2"/><circle cx="165" cy="110" r="3.2"/><circle cx="220" cy="110" r="3.2"/>
+        </g>
+        <g stroke="#c9d3e0" stroke-width=".8">
+          <line x1="0" y1="0" x2="220" y2="0"/><line x1="0" y1="55" x2="220" y2="55"/><line x1="0" y1="110" x2="220" y2="110"/>
+          <line x1="0" y1="0" x2="0" y2="110"/><line x1="55" y1="0" x2="55" y2="110"/><line x1="110" y1="0" x2="110" y2="110"/><line x1="165" y1="0" x2="165" y2="110"/><line x1="220" y1="0" x2="220" y2="110"/>
+        </g>
+      </g>
+      <text x="290" y="130" font-size="30" fill="#7a8797">=</text>
+
+      <text x="690" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">③ 晶体（点阵 + 基元）</text>
+      <g transform="translate(590,50)">
+        <g>
+          <g transform="translate(0,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(0,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(0,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+        </g>
+      </g>
+      <text x="690" y="228" font-size="12" fill="#4a5563" text-anchor="middle">每个格点复制一份基元</text>
+    </svg>
+    <div class="cap"><b>图 2</b>　晶体 = 点阵 + 基元。这个分解是后面理解"为什么同一种结构可以装不同材料"的钥匙。</div>
+  </div>
+
+  <h3>2.2 原胞、晶胞、Wigner–Seitz 胞</h3>
+  <p>既然要重复，就得挑一个"最小重复单元"。这里有两个容易混的概念：</p>
+  <ul>
+    <li><strong>原胞（primitive cell）</strong>：体积最小、只含<em>一个</em>格点的平行六面体。它的三个棱就是三个基本平移矢量 <b>a</b>₁、<b>a</b>₂、<b>a</b>₃。</li>
+    <li><strong>常规晶胞（conventional cell / unit cell）</strong>：为了显现立方对称性，故意选得大一些，含<em>多个</em>格点。硅的常规立方晶胞含 8 个原子，但它不是原胞。</li>
+  </ul>
+  <p>同一个面心立方点阵，原胞是一个斜的菱方体（体积 a³/4），常规晶胞是正方体（体积 a³）。<em>体积比 4:1</em>，正好等于含格点数之比。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <text x="230" y="26" font-size="14" font-weight="bold" fill="#1f4e8c" text-anchor="middle">二维点阵：同一堆点，三种圈法</text>
+      <!-- A: 常规 -->
+      <g transform="translate(60,50)">
+        <g fill="#9aa8b8">
+          <circle cx="0" cy="0" r="3.4"/><circle cx="60" cy="0" r="3.4"/><circle cx="120" cy="0" r="3.4"/><circle cx="180" cy="0" r="3.4"/><circle cx="240" cy="0" r="3.4"/>
+          <circle cx="0" cy="60" r="3.4"/><circle cx="60" cy="60" r="3.4"/><circle cx="120" cy="60" r="3.4"/><circle cx="180" cy="60" r="3.4"/><circle cx="240" cy="60" r="3.4"/>
+          <circle cx="0" cy="120" r="3.4"/><circle cx="60" cy="120" r="3.4"/><circle cx="120" cy="120" r="3.4"/><circle cx="180" cy="120" r="3.4"/><circle cx="240" cy="120" r="3.4"/>
+          <circle cx="0" cy="180" r="3.4"/><circle cx="60" cy="180" r="3.4"/><circle cx="120" cy="180" r="3.4"/><circle cx="180" cy="180" r="3.4"/><circle cx="240" cy="180" r="3.4"/>
+        </g>
+        <rect x="0" y="0" width="120" height="120" fill="rgba(46,90,172,.10)" stroke="#2e5aac" stroke-width="2"/>
+        <text x="120" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">常规晶胞：体积大、对称性显</text>
+      </g>
+      <!-- B: 原胞 -->
+      <g transform="translate(390,50)">
+        <g fill="#9aa8b8">
+          <circle cx="0" cy="0" r="3.4"/><circle cx="60" cy="0" r="3.4"/><circle cx="120" cy="0" r="3.4"/><circle cx="180" cy="0" r="3.4"/><circle cx="240" cy="0" r="3.4"/>
+          <circle cx="0" cy="60" r="3.4"/><circle cx="60" cy="60" r="3.4"/><circle cx="120" cy="60" r="3.4"/><circle cx="180" cy="60" r="3.4"/><circle cx="240" cy="60" r="3.4"/>
+          <circle cx="0" cy="120" r="3.4"/><circle cx="60" cy="120" r="3.4"/><circle cx="120" cy="120" r="3.4"/><circle cx="180" cy="120" r="3.4"/><circle cx="240" cy="120" r="3.4"/>
+          <circle cx="0" cy="180" r="3.4"/><circle cx="60" cy="180" r="3.4"/><circle cx="120" cy="180" r="3.4"/><circle cx="180" cy="180" r="3.4"/><circle cx="240" cy="180" r="3.4"/>
+        </g>
+        <polygon points="0,0 60,0 120,60 60,60" fill="rgba(15,118,110,.12)" stroke="#0f766e" stroke-width="2"/>
+        <text x="120" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">原胞：只含 1 个格点、面积最小</text>
+      </g>
+      <!-- C: WS -->
+      <g transform="translate(720,50)">
+        <g fill="#9aa8b8">
+          <circle cx="0" cy="0" r="3.4"/><circle cx="60" cy="0" r="3.4"/><circle cx="120" cy="0" r="3.4"/>
+          <circle cx="0" cy="60" r="3.4"/><circle cx="60" cy="60" r="3.4"/><circle cx="120" cy="60" r="3.4"/>
+          <circle cx="0" cy="120" r="3.4"/><circle cx="60" cy="120" r="3.4"/><circle cx="120" cy="120" r="3.4"/>
+        </g>
+        <polygon points="30,30 60,0 90,30 90,90 60,120 30,90" fill="rgba(154,106,0,.12)" stroke="#9a6a00" stroke-width="2"/>
+        <text x="60" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">Wigner–Seitz 胞：离某点最近的全部区域</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 3</b>　三种选法没有对错，只有用途：<b>常规晶胞</b>看对称、<b>原胞</b>做计算、<b>WS 胞</b>讲布里渊区（第 02 讲会用）。</div>
+  </div>
+
+  <h3>2.3 配位数与致密度：衡量"排得紧不紧"</h3>
+  <p><strong>配位数</strong>是最近邻原子的个数；<strong>致密度（APF）</strong>是原子硬球占晶胞体积的比例。对于金刚石结构：</p>
+  <div class="formula">
+    配位数 = 4　（sp³ 四面体，四个共价键）<br>
+    原子半径 r = √3·a / 8　→　APF = 8 × (4/3)πr³ / a³ = √3π/16 ≈ 0.34
+  </div>
+  <p>0.34 这个数字很低（金属 FCC 是 0.74），因为金刚石结构"靠方向性很强的共价键搭骨架"，而不是靠球堆积。<em>空隙大 → 可以塞进杂质原子 → 这正是掺杂、扩散、离子注入的物理基础。</em></p>
+
+  <div class="kgrid">
+    <div class="kcard"><div class="t">硅 Si · 金刚石结构</div><div class="v">a = <b>0.5431</b> nm　配位 4　APF 0.34</div></div>
+    <div class="kcard"><div class="t">锗 Ge · 金刚石结构</div><div class="v">a = <b>0.5658</b> nm　配位 4</div></div>
+    <div class="kcard"><div class="t">砷化镓 GaAs · 闪锌矿</div><div class="v">a = <b>0.5653</b> nm　配位 4（Ga–As 异种）</div></div>
+    <div class="kcard"><div class="t">碳 C · 金刚石</div><div class="v">a = <b>0.3567</b> nm　配位 4（最硬）</div></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="idx">03</span>七大晶系与 14 种布拉维格子</h2>
+  <p class="lead">世界上所有的晶体，按"平移 + 对称"归类，只有 14 种点阵。这是一个出人意料的强结论。</p>
+
+  <h3>3.1 先按"盒子形状"分七类</h3>
+  <p>晶胞是一个平行六面体，由三条棱长 a、b、c 和三个夹角 α、β、γ 描述。按这些参数之间的约束关系分类，得到<strong>七大晶系</strong>：</p>
+
+  <table>
+    <thead><tr><th>晶系</th><th>棱长关系</th><th>夹角关系</th><th>半导体例子</th></tr></thead>
+    <tbody>
+      <tr><td><strong>立方 Cubic</strong></td><td>a = b = c</td><td>α = β = γ = 90°</td><td>Si、Ge、GaAs、SiC(3C)、金刚石</td></tr>
+      <tr><td><strong>六方 Hexagonal</strong></td><td>a = b ≠ c</td><td>α = β = 90°，γ = 120°</td><td>GaN、SiC(4H/6H)、ZnO</td></tr>
+      <tr><td><strong>四方 Tetragonal</strong></td><td>a = b ≠ c</td><td>α = β = γ = 90°</td><td>钙钛矿铁电体（BaTiO₃ 畸变相）</td></tr>
+      <tr><td><strong>正交 Orthorhombic</strong></td><td>a ≠ b ≠ c</td><td>α = β = γ = 90°</td><td>部分有机半导体</td></tr>
+      <tr><td><strong>三方（菱方）Rhombohedral</strong></td><td>a = b = c</td><td>α = β = γ ≠ 90°</td><td>蓝宝石 Al₂O₃、Bi₂Se₃</td></tr>
+      <tr><td><strong>单斜 Monoclinic</strong></td><td>a ≠ b ≠ c</td><td>两个 90°，一个 ≠ 90°</td><td>Ga₂O₃（β 相，功率器件新宠）</td></tr>
+      <tr><td><strong>三斜 Triclinic</strong></td><td>a ≠ b ≠ c</td><td>三个都不等于 90°</td><td>极少，低对称晶体</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g stroke="#2e5aac" stroke-width="1.6" fill="rgba(46,90,172,.07)">
+        <!-- 立方 -->
+        <g transform="translate(40,50)">
+          <path d="M0,20 L70,20 L70,90 L0,90 Z"/><path d="M0,20 L26,0 L96,0 L70,20"/><path d="M70,20 L96,0 L96,70 L70,90"/>
+          <text x="48" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">立方</text>
+        </g>
+        <!-- 六方 -->
+        <g transform="translate(155,50)">
+          <path d="M0,90 L60,90 L60,20 L0,20 Z"/><path d="M0,20 L28,0 L88,0 L60,20"/>
+          <text x="44" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">六方</text>
+        </g>
+        <!-- 四方 -->
+        <g transform="translate(270,50)">
+          <path d="M0,10 L55,10 L55,95 L0,95 Z"/><path d="M0,10 L22,0 L77,0 L55,10"/><path d="M55,10 L77,0 L77,85 L55,95"/>
+          <text x="40" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">四方</text>
+        </g>
+        <!-- 正交 -->
+        <g transform="translate(385,50)">
+          <path d="M0,30 L40,30 L40,90 L0,90 Z"/><path d="M0,30 L30,0 L70,0 L40,30"/><path d="M40,30 L70,0 L70,60 L40,90"/>
+          <text x="36" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">正交</text>
+        </g>
+        <!-- 三方 -->
+        <g transform="translate(500,50)">
+          <path d="M0,25 L62,15 L62,88 L0,92 Z"/><path d="M0,25 L25,0 L87,0 L62,15"/><path d="M62,15 L87,0 L87,73 L62,88"/>
+          <text x="44" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">三方</text>
+        </g>
+        <!-- 单斜 -->
+        <g transform="translate(615,50)">
+          <path d="M0,30 L40,30 L40,95 L0,95 Z"/><path d="M0,30 L34,2 L74,2 L40,30"/><path d="M40,30 L74,2 L74,67 L40,95"/>
+          <text x="38" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">单斜</text>
+        </g>
+        <!-- 三斜 -->
+        <g transform="translate(730,50)">
+          <path d="M0,30 L44,20 L44,92 L0,95 Z"/><path d="M0,30 L30,4 L74,4 L44,20"/><path d="M44,20 L74,4 L74,76 L44,92"/>
+          <text x="38" y="120" font-size="12" fill="#1a1f26" text-anchor="middle">三斜</text>
+        </g>
+      </g>
+      <text x="450" y="170" font-size="12.5" fill="#4a5563" text-anchor="middle">棱长与夹角越自由，对称性越低；半导体常用的只有<tspan font-weight="bold">立方</tspan>和<tspan font-weight="bold">六方</tspan>两种</text>
+      <text x="450" y="198" font-size="12" fill="#7a8797" text-anchor="middle">（图中格子形状为示意，不按真实轴比绘制）</text>
+    </svg>
+    <div class="cap"><b>图 4</b>　七大晶系。<b>立方</b>（Si、GaAs）与<b>六方</b>（GaN、SiC）覆盖了 99% 的半导体讨论。</div>
+  </div>
+
+  <h3>3.2 再加"带心"，得到 14 种布拉维格子</h3>
+  <p>同一个晶系里，还可以在体心、面心、底心塞额外的格点。法国晶体学家布拉维（Bravais）证明：把七大晶系与四种带心方式做组合、剔除重复和破坏对称的组合之后，<em>只可能剩下 14 种</em>三维点阵。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g stroke="#2e5aac" stroke-width="1.3" fill="none">
+        <!-- 简单立方 P -->
+        <g transform="translate(30,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">简单立方 P</text>
+        </g>
+        <!-- 体心 -->
+        <g transform="translate(130,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/><circle cx="33" cy="33" r="4" fill="#0f766e"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">体心立方 I</text>
+        </g>
+        <!-- 面心 -->
+        <g transform="translate(230,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/></g>
+          <g fill="#0f766e" stroke="none"><circle cx="24" cy="18" r="4"/><circle cx="24" cy="66" r="4"/><circle cx="0" cy="42" r="4"/><circle cx="48" cy="42" r="4"/><circle cx="33" cy="9" r="4"/><circle cx="33" cy="57" r="4"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">面心立方 F ★</text>
+        </g>
+        <!-- 六方 -->
+        <g transform="translate(340,40)">
+          <path d="M63,86 L48,101 L18,101 L3,86 L18,71 L48,71 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M63,30 L48,45 L18,45 L3,30 L18,15 L48,15 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M63,86 L3,86 L3,30 L63,30 L63,86"/>
+          <path d="M18,101 L18,45"/><path d="M48,101 L48,45"/>
+          <path d="M3,30 L18,15 L48,15 L63,30 L48,45 L18,45 Z"/>
+          <g fill="#b3261e">
+            <circle cx="63" cy="30" r="3.2"/><circle cx="48" cy="15" r="3.2"/><circle cx="18" cy="15" r="3.2"/><circle cx="3" cy="30" r="3.2"/><circle cx="18" cy="45" r="3.2"/><circle cx="48" cy="45" r="3.2"/>
+            <circle cx="63" cy="86" r="3.2"/><circle cx="48" cy="101" r="3.2"/><circle cx="18" cy="101" r="3.2"/><circle cx="3" cy="86" r="3.2"/>
+          </g>
+          <circle cx="33" cy="58" r="3.6" fill="#0f766e"/>
+          <text x="33" y="120" font-size="11.5" fill="#1a1f26" text-anchor="middle">六方 H</text>
+        </g>
+        <!-- 三方 -->
+        <g transform="translate(440,40)">
+          <path d="M10,84 L56,72 L66,84 L20,96 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M16,26 L62,14 L72,26 L26,38 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M10,84 L16,26"/><path d="M56,72 L62,14"/><path d="M66,84 L72,26"/><path d="M20,96 L26,38"/>
+          <path d="M16,26 L62,14 L72,26 L26,38 Z"/>
+          <path d="M10,84 L56,72 L66,84 L20,96 Z"/>
+          <g fill="#b3261e">
+            <circle cx="10" cy="84" r="3.2"/><circle cx="56" cy="72" r="3.2"/><circle cx="66" cy="84" r="3.2"/><circle cx="20" cy="96" r="3.2"/>
+            <circle cx="16" cy="26" r="3.2"/><circle cx="62" cy="14" r="3.2"/><circle cx="72" cy="26" r="3.2"/><circle cx="26" cy="38" r="3.2"/>
+          </g>
+          <circle cx="38" cy="61" r="3.6" fill="#0f766e"/>
+          <text x="38" y="116" font-size="11.5" fill="#1a1f26" text-anchor="middle">菱方 R</text>
+        </g>
+        <!-- 四方 -->
+        <g transform="translate(540,40)">
+          <path d="M0,14 L36,14 L36,76 L0,76 Z"/><path d="M0,14 L16,0 L52,0 L36,14"/><path d="M36,14 L52,0 L52,62 L36,76"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="36" cy="76" r="3"/><circle cx="0" cy="76" r="3"/><circle cx="16" cy="0" r="3"/><circle cx="52" cy="0" r="3"/><circle cx="52" cy="62" r="3"/><circle cx="16" cy="62" r="3"/><circle cx="26" cy="45" r="3.6" fill="#0f766e"/></g>
+          <text x="26" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">四方 I</text>
+        </g>
+        <!-- 正交 -->
+        <g transform="translate(640,40)">
+          <path d="M0,30 L34,30 L34,78 L0,78 Z"/><path d="M0,30 L18,4 L52,4 L34,30"/><path d="M34,30 L52,4 L52,52 L34,78"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="30" r="3"/><circle cx="34" cy="30" r="3"/><circle cx="34" cy="78" r="3"/><circle cx="0" cy="78" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="52" cy="4" r="3"/><circle cx="52" cy="52" r="3"/><circle cx="18" cy="52" r="3"/></g>
+          <text x="26" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">正交 P</text>
+        </g>
+        <!-- 单斜 -->
+        <g transform="translate(740,40)">
+          <path d="M0,26 L30,26 L30,80 L0,80 Z"/><path d="M0,26 L26,2 L56,2 L30,26"/><path d="M30,26 L56,2 L56,56 L30,80"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="30" cy="80" r="3"/><circle cx="0" cy="80" r="3"/><circle cx="26" cy="2" r="3"/><circle cx="56" cy="2" r="3"/><circle cx="56" cy="56" r="3"/><circle cx="26" cy="56" r="3"/><circle cx="15" cy="53" r="3.6" fill="#0f766e"/></g>
+          <text x="28" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">单斜 P</text>
+        </g>
+        <!-- 三斜 -->
+        <g transform="translate(830,40)">
+          <path d="M0,30 L28,22 L28,74 L0,78 Z"/><path d="M0,30 L20,6 L48,0 L28,22"/><path d="M28,22 L48,0 L48,52 L28,74"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="30" r="3"/><circle cx="28" cy="22" r="3"/><circle cx="28" cy="74" r="3"/><circle cx="0" cy="78" r="3"/><circle cx="20" cy="6" r="3"/><circle cx="48" cy="0" r="3"/><circle cx="48" cy="52" r="3"/><circle cx="20" cy="52" r="3"/></g>
+          <text x="24" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">三斜 P</text>
+        </g>
+      </g>
+      <text x="450" y="196" font-size="13" font-weight="bold" fill="#1f4e8c" text-anchor="middle">以上 9 种是"原始格 + 主要带心格"的代表，14 种完整列表如下</text>
+      <text x="60" y="226" font-size="12.5" fill="#4a5563">三斜 P　│　单斜 P、C　│　正交 P、C、I、F　│　四方 P、I　│　三方 R　│　</text>
+      <text x="60" y="249" font-size="12.5" fill="#4a5563">六方 H　│　立方 P、I、F　（P 简单 / C 底心 / I 体心 / F 面心）</text>
+      <g transform="translate(60,270)">
+        <rect x="0" y="0" width="780" height="52" rx="6" fill="#eaf1fa" stroke="#c9d3e0"/>
+        <text x="14" y="22" font-size="12.5" fill="#12355f">数一数：1 + 2 + 4 + 2 + 1 + 1 + 3 = <tspan font-weight="bold" fill="#b3261e">14</tspan>　—— 这就是著名的"14 种布拉维格子"。</text>
+        <text x="14" y="42" font-size="12.5" fill="#12355f">半导体只用其中 3 种：立方 F（Si/Ge/GaAs 的点阵）、立方 P（部分化合物）、六方 H（GaN/SiC）。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 5</b>　14 种布拉维格子的代表形状。记住"<b>Si 的点阵是面心立方（F）</b>"这一条，其余当背景知识。</div>
+  </div>
+
+  <div class="warn"><b>常见混淆：</b>"硅是面心立方结构"这句话<em>只对一半</em>。严格说，硅的<strong>点阵</strong>是面心立方，<strong>结构</strong>是金刚石结构（FCC + 2 原子基元）。面心立方（FCC）本身的配位数是 12、每个格点 1 个原子；金刚石的配位数是 4、每个格点 2 个原子。<em>把两者混为一谈，后面算原子数必错。</em></div>
+
+  <div class="eng">
+    为什么非要背这 14 种？因为它们决定了"哪些面等价、哪些方向等价"。等价关系一变，<strong>刻蚀速率、解理方向、外延取向</strong>全变。GaN 是六方，所以它没有立方晶体那种四重对称，(0001) 蓝宝石衬底上长 GaN 会有 30° 的晶畴旋转问题——这类工艺难题的根都在晶系。
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="idx">04</span>晶向与晶面：密勒指数</h2>
+  <p class="lead">同一块硅，沿不同方向切、沿不同方向刻，行为完全不同。要谈"方向"，先学会两套记号。</p>
+
+  <h3>4.1 两套括号，别写混</h3>
+  <table>
+    <thead><tr><th>记号</th><th>含义</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td><strong>[uvw]</strong> 方括号</td><td>一个<strong>晶向</strong>（矢量）</td><td>[100] 沿 x 轴；[110] 面对角线</td></tr>
+      <tr><td><strong>&lt;uvw&gt;</strong> 尖括号</td><td>一组<strong>等价方向</strong></td><td>&lt;100&gt; = [100]+[010]+[001]+[1̄00]+…（共 6 个）</td></tr>
+      <tr><td><strong>(hkl)</strong> 圆括号</td><td>一个<strong>晶面</strong></td><td>(100) 垂直于 x 轴的平面</td></tr>
+      <tr><td><strong>{hkl}</strong> 花括号</td><td>一组<strong>等价晶面</strong></td><td>{100} 含 6 个面；{111} 含 8 个面</td></tr>
+    </tbody>
+  </table>
+  <p>口诀：<em>方框指方向，圆括指平面，尖角花括说"一族"</em>。另外，"1̄"读作"一横"，表示 −1。</p>
+
+  <h3>4.2 密勒指数的三步法</h3>
+  <p>求 (hkl) 的过程只有三步：<strong>取截距 → 取倒数 → 化最简整数比</strong>。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g stroke="#2e5aac" stroke-width="1.5" fill="none">
+        <g transform="translate(70,60)">
+          <path d="M0,40 L110,40 L110,150 L0,150 Z"/><path d="M0,40 L40,0 L150,0 L110,40"/><path d="M110,40 L150,0 L150,110 L110,150"/>
+          <line x1="0" y1="150" x2="0" y2="40" stroke="#7a8797" stroke-width="1"/><text x="-14" y="150" font-size="12" fill="#4a5563">x</text>
+          <text x="-8" y="34" font-size="12" fill="#4a5563">y</text>
+          <polygon points="110,40 110,150 40,150 40,80" fill="rgba(179,38,30,.18)" stroke="#b3261e" stroke-width="2"/>
+          <text x="75" y="176" font-size="12.5" fill="#b3261e" text-anchor="middle">截距 (1, 1, ∞)</text>
+          <text x="75" y="196" font-size="12.5" fill="#4a5563" text-anchor="middle">倒数 (1, 1, 0)</text>
+          <text x="75" y="216" font-size="13" font-weight="bold" fill="#1f4e8c" text-anchor="middle">→ (110)</text>
+          <text x="75" y="240" font-size="12" fill="#7a8797" text-anchor="middle">① 取截距 → ② 取倒数 → ③ 化最简</text>
+        </g>
+      </g>
+      <g font-size="12.5" fill="#4a5563">
+        <text x="300" y="70" font-size="13.5" font-weight="bold" fill="#1f4e8c">三个易错点</text>
+        <text x="300" y="100">① 晶面与坐标轴平行时，截距为 ∞，倒数为 0</text>
+        <text x="300" y="130">② 截距在负半轴时，指数上加一横，如 (1̄00)</text>
+        <text x="300" y="160">③ 截距若是 1/2，倒数是 2，不必再除；只化到互质为止</text>
+        <text x="300" y="200" font-size="13.5" font-weight="bold" fill="#1f4e8c">立方晶系的三条捷径</text>
+        <text x="300" y="230">(100) ⊥ x 轴　｜　(110) 是"斜切一刀"　｜　(111) 是"切掉一个角"</text>
+        <text x="300" y="258">同指数的晶向与晶面互相垂直：[100] ⊥ (100)、[111] ⊥ (111)</text>
+        <text x="300" y="286" fill="#b3261e">注意：这条"垂直"只在立方晶系成立，六方晶系不成立</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 6</b>　密勒指数三步法。图中红色面截 x、y 轴各于 1a，与 z 轴平行，故为 (110)。</div>
+  </div>
+
+  <h3>4.3 坐标轴不是随手画的：晶轴怎么定</h3>
+  <p>很多人卡在第一步：x、y、z 到底怎么摆？能不能转一下，让某个轴正好落在晶面上？</p>
+  <p>关键认知：晶体的坐标系不是普通的直角坐标，它的三个轴叫<strong>晶轴</strong>，由晶体自身的对称性决定，<em>不是观察者随手选的</em>。国际约定（Miller，1839）的规则是：</p>
+  <ol>
+    <li>三轴交于一点，原点通常取在格点或对称中心；</li>
+    <li>三个轴分别沿晶体的<strong>特征方向</strong>——对称轴或主要晶棱的方向；</li>
+    <li>轴上的<strong>长度单位是晶胞边长</strong> a、b、c，三轴不一定等长；</li>
+    <li>轴间夹角 α（b 与 c）、β（a 与 c）、γ（a 与 b）由晶系决定，<strong>不一定 90°</strong>。</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>晶系</th><th>轴长关系</th><th>轴间夹角</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>立方</strong></td><td>a = b = c</td><td>α = β = γ = 90°</td><td>Si、Ge、GaAs；三轴完全等价</td></tr>
+      <tr><td><strong>四方</strong></td><td>a = b ≠ c</td><td>90°</td><td>c 轴特殊</td></tr>
+      <tr><td><strong>正交</strong></td><td>a ≠ b ≠ c</td><td>90°</td><td>三轴互相垂直但不等长</td></tr>
+      <tr><td><strong>六方</strong></td><td>a₁ = a₂ = a₃ ≠ c</td><td>γ = 120°，与 c 成 90°</td><td>用<strong>四轴</strong>，见下</td></tr>
+      <tr><td><strong>三方（菱方）</strong></td><td>a = b = c</td><td>α = β = γ ≠ 90°</td><td>三轴对称倾斜</td></tr>
+      <tr><td><strong>单斜</strong></td><td>a ≠ b ≠ c</td><td>α = γ = 90° ≠ β</td><td>只有一个斜角</td></tr>
+      <tr><td><strong>三斜</strong></td><td>a ≠ b ≠ c</td><td>三个角都不等</td><td>对称性最低</td></tr>
+    </tbody>
+  </table>
+
+  <h4>六方为什么要用四个轴</h4>
+  <p>六方晶系有六重对称，用三个轴写指数会出现"同一个面族指数长得不一样"的麻烦。所以约定用四个轴 a₁、a₂、a₃、c，其中 a₃ 是前两个的负矢量和：</p>
+  <div class="formula">a₃ = −(a₁ + a₂)　→　指数写成 (hkil)，且 i = −(h + k)</div>
+  <p>好处是等价面可以通过<strong>下标轮换</strong>直接看出来，例如 (101̄0)、(011̄0)、(1̄100) 是同一族。GaN、SiC 的文献里几乎都写四位指数，看到三位的是简写。</p>
+
+  <h4>回到那个疑问：能不能让某个轴"落在晶面上"</h4>
+  <p>不是"让不让"的问题——晶轴固定之后，一个晶面是否平行于某条轴是<strong>客观事实</strong>：平行则截距为 ∞、指数记 0。你能自由选择的只有<strong>原点位置</strong>，而原点平移不改变截距之比，(hkl) 不变。</p>
+  <p>反过来说：如果允许随意换轴，同一个面就会得到不同的指数，全世界没法对话。这套约定的意义就在这儿——说"(111)"，在任何实验室、任何语言里都指同一个面。</p>
+
+  <div class="note">
+    <b>一个容易忽略的细节：</b>晶轴长度以晶胞边长为单位，所以截距写"1"意思是"一个 a"，不是"1 纳米"。求指数时用<strong>归一化截距</strong>（截距 ÷ 该轴周期），这一步漏掉，指数就全错。
+  </div>
+
+  <h3>4.4 三个最重要晶面长什么样</h3>
+  <p>对硅来说，(100)、(110)、(111) 三个面的地位完全不同。下面这张图把三个面在晶胞里的位置和它们的原子排布放在一起看。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- (100) -->
+      <g transform="translate(45,45)">
+        <text x="70" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">(100) 面</text>
+        <g stroke="#2e5aac" stroke-width="1.2" fill="none">
+          <path d="M0,30 L80,30 L80,130 L0,130 Z"/><path d="M0,30 L28,0 L108,0 L80,30"/><path d="M80,30 L108,0 L108,100 L80,130"/>
+          <polygon points="0,30 0,130 80,130 80,30" fill="rgba(46,90,172,.15)" stroke="none"/>
+        </g>
+        <g fill="#b3261e">
+          <circle cx="0" cy="30" r="4"/><circle cx="80" cy="30" r="4"/><circle cx="80" cy="130" r="4"/><circle cx="0" cy="130" r="4"/><circle cx="40" cy="80" r="4"/>
+        </g>
+        <text x="40" y="160" font-size="11.5" fill="#4a5563" text-anchor="middle">正方形排布，每格 2 个原子</text>
+        <text x="40" y="180" font-size="11.5" fill="#7a8797" text-anchor="middle">6.78×10¹⁴ cm⁻²</text>
+      </g>
+      <!-- (110) -->
+      <g transform="translate(240,45)">
+        <text x="80" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">(110) 面</text>
+        <g stroke="#2e5aac" stroke-width="1.2" fill="none">
+          <path d="M0,30 L80,30 L80,130 L0,130 Z"/><path d="M0,30 L28,0 L108,0 L80,30"/><path d="M80,30 L108,0 L108,100 L80,130"/>
+        </g>
+        <polygon points="0,30 80,30 108,0 28,0" fill="rgba(179,38,30,.15)"/>
+        <polygon points="0,30 80,30 108,0 28,0" fill="none" stroke="#b3261e" stroke-width="1.8"/>
+        <text x="54" y="160" font-size="11.5" fill="#4a5563" text-anchor="middle">斜切，呈锯齿状条纹</text>
+        <text x="54" y="180" font-size="11.5" fill="#7a8797" text-anchor="middle">9.59×10¹⁴ cm⁻²（最高）</text>
+      </g>
+      <!-- (111) -->
+      <g transform="translate(440,45)">
+        <text x="70" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">(111) 面</text>
+        <g stroke="#2e5aac" stroke-width="1.2" fill="none">
+          <path d="M0,30 L80,30 L80,130 L0,130 Z"/><path d="M0,30 L28,0 L108,0 L80,30"/><path d="M80,30 L108,0 L108,100 L80,130"/>
+        </g>
+        <polygon points="80,30 108,0 108,100" fill="rgba(15,118,110,.18)"/>
+        <polygon points="80,30 108,0 108,100" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="70" y="160" font-size="11.5" fill="#4a5563" text-anchor="middle">切掉一个角，六方排布</text>
+        <text x="70" y="180" font-size="11.5" fill="#7a8797" text-anchor="middle">7.83×10¹⁴ cm⁻²</text>
+      </g>
+      <!-- 原子面视图 -->
+      <g transform="translate(620,40)">
+        <text x="120" y="0" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">俯视原子排布</text>
+        <g transform="translate(0,16)">
+          <rect x="0" y="0" width="80" height="80" fill="#fbfcfd" stroke="#c9d3e0"/>
+          <g fill="#2e5aac"><circle cx="0" cy="0" r="4"/><circle cx="40" cy="0" r="4"/><circle cx="80" cy="0" r="4"/><circle cx="0" cy="40" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="80" cy="40" r="4"/><circle cx="0" cy="80" r="4"/><circle cx="40" cy="80" r="4"/><circle cx="80" cy="80" r="4"/></g>
+          <text x="40" y="100" font-size="11" fill="#4a5563" text-anchor="middle">(100)</text>
+        </g>
+        <g transform="translate(96,16)">
+          <rect x="0" y="0" width="80" height="80" fill="#fbfcfd" stroke="#c9d3e0"/>
+          <g fill="#b3261e"><circle cx="0" cy="0" r="4"/><circle cx="40" cy="20" r="4"/><circle cx="80" cy="0" r="4"/><circle cx="0" cy="40" r="4"/><circle cx="40" cy="60" r="4"/><circle cx="80" cy="40" r="4"/><circle cx="0" cy="80" r="4"/><circle cx="40" cy="100" r="4"/><circle cx="80" cy="80" r="4"/></g>
+          <text x="40" y="118" font-size="11" fill="#4a5563" text-anchor="middle">(110)</text>
+        </g>
+        <g transform="translate(192,16)">
+          <rect x="0" y="0" width="80" height="80" fill="#fbfcfd" stroke="#c9d3e0"/>
+          <g fill="#0f766e"><circle cx="0" cy="0" r="4"/><circle cx="40" cy="0" r="4"/><circle cx="80" cy="0" r="4"/><circle cx="20" cy="34" r="4"/><circle cx="60" cy="34" r="4"/><circle cx="0" cy="69" r="4"/><circle cx="40" cy="69" r="4"/><circle cx="80" cy="69" r="4"/></g>
+          <text x="40" y="100" font-size="11" fill="#4a5563" text-anchor="middle">(111)</text>
+        </g>
+      </g>
+      <text x="450" y="300" font-size="12" fill="#7a8797" text-anchor="middle">三个面的位置（左）与最外层原子排布（右）。数值为表面原子面密度，硅 a = 0.5431 nm。</text>
+    </svg>
+    <div class="cap"><b>图 7</b>　(100)(110)(111) 三个低指数面。注意 (111) 的原子呈六方排布，(110) 呈之字形条纹。</div>
+  </div>
+
+  <h3>4.5 晶面间距与晶面夹角</h3>
+  <p>立方晶系有两个万能公式，第 6 章全部计算都靠它们：</p>
+  <div class="formula">
+    面间距：　d<sub>hkl</sub> = a / √(h² + k² + l²)<br>
+    两晶面夹角：cos θ = (h₁h₂ + k₁k₂ + l₁l₂) / [√(h₁²+k₁²+l₁²) · √(h₂²+k₂²+l₂²)]
+  </div>
+  <p>代入硅的 a = 0.5431 nm，立刻得到三个关键值：d₁₀₀ = 0.543 nm，d₁₁₀ = 0.384 nm，d₁₁₁ = 0.314 nm。用夹角公式还能验证 [100] 与 [111] 的夹角是 54.74° —— <em>这正是 KOH 刻蚀 V 型槽那个 54.7° 的来历</em>（第 9 章展开）。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g transform="translate(80,30)">
+        <g stroke="#9aa8b8" stroke-width="1.2" fill="none">
+          <path d="M0,60 L120,60 L120,180 L0,180 Z"/><path d="M0,60 L34,26 L154,26 L120,60"/><path d="M120,60 L154,26 L154,146 L120,180"/>
+        </g>
+        <g stroke="#b3261e" stroke-width="2.4">
+          <line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="100" x2="120" y2="100"/><line x1="0" y1="140" x2="120" y2="140"/><line x1="0" y1="180" x2="120" y2="180"/>
+        </g>
+        <g stroke="#1f4e8c" stroke-width="1" stroke-dasharray="4 3"><line x1="135" y1="60" x2="135" y2="100"/></g>
+        <text x="142" y="86" font-size="12" fill="#1f4e8c">d</text>
+        <text x="60" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">(100) 面族：面间距 = a</text>
+        <text x="60" y="232" font-size="11.5" fill="#7a8797" text-anchor="middle">面越"疏"，间距越大</text>
+      </g>
+      <g transform="translate(400,30)">
+        <g stroke="#9aa8b8" stroke-width="1.2" fill="none">
+          <path d="M0,60 L120,60 L120,180 L0,180 Z"/><path d="M0,60 L34,26 L154,26 L120,60"/><path d="M120,60 L154,26 L154,146 L120,180"/>
+        </g>
+        <g stroke="#0f766e" stroke-width="2.2">
+          <line x1="0" y1="180" x2="120" y2="60"/><line x1="22" y1="180" x2="142" y2="60"/>
+        </g>
+        <text x="60" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">(110) 面族：面间距 = a/√2</text>
+        <text x="60" y="232" font-size="11.5" fill="#7a8797" text-anchor="middle">0.384 nm</text>
+      </g>
+      <g transform="translate(690,30)">
+        <g stroke="#9aa8b8" stroke-width="1.2" fill="none">
+          <path d="M0,60 L120,60 L120,180 L0,180 Z"/><path d="M0,60 L34,26 L154,26 L120,60"/><path d="M120,60 L154,26 L154,146 L120,180"/>
+        </g>
+        <g stroke="#9a6a00" stroke-width="2.2">
+          <line x1="0" y1="180" x2="120" y2="180"/><line x1="34" y1="146" x2="154" y2="146"/><line x1="0" y1="120" x2="120" y2="120"/>
+        </g>
+        <text x="60" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">(111) 面族：面间距最小</text>
+        <text x="60" y="232" font-size="11.5" fill="#7a8797" text-anchor="middle">a/√3 = 0.314 nm</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 8</b>　同一晶胞，三个面族的间距不同。面间距越小，沿该方向"原子层越密"。</div>
+  </div>
+
+  <div class="eng">
+    <b>晶向不是学术名词，是采购规格。</b>晶圆订单上必写 "N-type &lt;100&gt;, 8 Ω·cm"：晶向决定迁移率与界面态，电阻率决定衬底掺杂。<b>光刻的对准、划片的走向、MEMS 的 V 槽角度</b>，全部对着晶向标定。见第 9 章。
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="idx">05</span>半导体的三大骨架：金刚石、闪锌矿、纤锌矿</h2>
+  <p class="lead">前面都是通用晶体学。现在把镜头对准硅、砷化镓、氮化镓，看它们各自的原子怎么搭。</p>
+
+  <h3>5.1 金刚石结构：硅和锗的真身</h3>
+  <p>金刚石结构可以这样"装配"：先拿一个面心立方（FCC）点阵，再给每个格点配一个<strong>两原子基元</strong>——一个坐在格点上，另一个沿体对角线挪走 1/4 的长度，即 (¼, ¼, ¼)a。两套 FCC 相互穿插，就得到金刚石结构。</p>
+  <div class="formula">
+    基元：<b>B</b>₁ = (0, 0, 0)　　<b>B</b>₂ = (¼, ¼, ¼)·a<br>
+    每个立方晶胞含原子数：8 个角 × ⅛ + 6 个面心 × ½ + 4 个体内 = <b>8 个</b><br>
+    键长 = √3·a/4 ≈ <b>0.235 nm</b>　　键角 = <b>109.47°</b>　　配位数 = <b>4</b>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 晶胞 -->
+      <g>
+        <text x="210" y="26" font-size="14" font-weight="bold" fill="#1f4e8c" text-anchor="middle">金刚石晶胞（8 个原子 / 立方晶胞）</text>
+        <g stroke="#a9b6c6" stroke-width="1.4" fill="none">
+          <path d="M120,330 L270,330 L270,180 L120,180 Z"/>
+          <path d="M120,180 L187.5,135 L337.5,135 L270,180"/>
+          <path d="M270,180 L337.5,135 L337.5,285 L270,330"/>
+          <path d="M120,330 L120,180"/>
+        </g>
+        <g stroke="#c1cbd8" stroke-width="1.1" stroke-dasharray="5 4" fill="none">
+          <path d="M187.5,285 L337.5,285 L337.5,135 L187.5,135 Z"/>
+          <line x1="120" y1="330" x2="187.5" y2="285"/>
+        </g>
+        <!-- 键 -->
+        <g stroke="#c2cbd8" stroke-width="1.8">
+          <!-- 体内原子1 连 角(0,0,0) 与 面心 -->
+          <line x1="174.4" y1="281.3" x2="120" y2="330"/>
+          <line x1="174.4" y1="281.3" x2="228.8" y2="307.5"/>
+          <line x1="174.4" y1="281.3" x2="153.8" y2="232.5"/>
+          <line x1="174.4" y1="281.3" x2="195" y2="255"/>
+          <!-- 体内原子2 -->
+          <line x1="249.4" y1="206.3" x2="270" y2="180"/>
+          <line x1="249.4" y1="206.3" x2="303.8" y2="232.5"/>
+          <line x1="249.4" y1="206.3" x2="195" y2="255"/>
+          <line x1="249.4" y1="206.3" x2="228.8" y2="157.5"/>
+          <!-- 体内原子3 -->
+          <line x1="283.1" y1="258.8" x2="228.8" y2="307.5"/>
+          <line x1="283.1" y1="258.8" x2="337.5" y2="285"/>
+          <line x1="283.1" y1="258.8" x2="262.5" y2="210"/>
+          <line x1="283.1" y1="258.8" x2="303.8" y2="232.5"/>
+          <!-- 体内原子4 -->
+          <line x1="208.1" y1="183.8" x2="187.5" y2="135"/>
+          <line x1="208.1" y1="183.8" x2="228.8" y2="157.5"/>
+          <line x1="208.1" y1="183.8" x2="262.5" y2="210"/>
+          <line x1="208.1" y1="183.8" x2="153.8" y2="232.5"/>
+        </g>
+        <!-- 顶点 -->
+        <g fill="#2e5aac">
+          <circle cx="120" cy="330" r="6"/><circle cx="270" cy="330" r="6"/><circle cx="270" cy="180" r="6"/><circle cx="120" cy="180" r="6"/>
+          <circle cx="187.5" cy="135" r="6"/><circle cx="337.5" cy="135" r="6"/><circle cx="337.5" cy="285" r="6"/><circle cx="187.5" cy="285" r="6"/>
+        </g>
+        <!-- 面心 -->
+        <g fill="#2e5aac" opacity=".75">
+          <circle cx="195" cy="255" r="5.4"/><circle cx="262.5" cy="210" r="5.4"/><circle cx="228.8" cy="307.5" r="5.4"/>
+          <circle cx="228.8" cy="157.5" r="5.4"/><circle cx="153.8" cy="232.5" r="5.4"/><circle cx="303.8" cy="232.5" r="5.4"/>
+        </g>
+        <!-- 体内 -->
+        <g fill="#b3261e" stroke="#fff" stroke-width="1.2">
+          <circle cx="174.4" cy="281.3" r="7"/><circle cx="249.4" cy="206.3" r="7"/>
+          <circle cx="283.1" cy="258.8" r="7"/><circle cx="208.1" cy="183.8" r="7"/>
+        </g>
+        <g font-size="11.5" fill="#4a5563">
+          <text x="120" y="356" text-anchor="middle">角原子 8×⅛</text>
+          <text x="228" y="356" text-anchor="middle">面心 6×½</text>
+          <text x="300" y="356" text-anchor="middle">体内 4×1</text>
+        </g>
+      </g>
+      <!-- 四面体 -->
+      <g transform="translate(650,80)">
+        <text x="90" y="-30" font-size="14" font-weight="bold" fill="#1f4e8c" text-anchor="middle">sp³ 四面体配位</text>
+        <g stroke="#c9d3e0" stroke-width="1.1" stroke-dasharray="5 4">
+          <line x1="90" y1="10" x2="20" y2="145"/>
+          <line x1="90" y1="10" x2="160" y2="145"/>
+          <line x1="20" y1="145" x2="160" y2="145"/>
+          <line x1="160" y1="145" x2="90" y2="185"/>
+          <line x1="20" y1="145" x2="90" y2="185"/>
+        </g>
+        <g stroke="#2e5aac" stroke-width="2.4">
+          <line x1="90" y1="90" x2="90" y2="10"/>
+          <line x1="90" y1="90" x2="20" y2="145"/>
+          <line x1="90" y1="90" x2="160" y2="145"/>
+          <line x1="90" y1="90" x2="90" y2="185"/>
+        </g>
+        <g>
+          <circle cx="90" cy="90" r="9" fill="#b3261e"/>
+          <circle cx="90" cy="10" r="6.5" fill="#2e5aac"/><circle cx="20" cy="145" r="6.5" fill="#2e5aac"/>
+          <circle cx="160" cy="145" r="6.5" fill="#2e5aac"/><circle cx="90" cy="185" r="6.5" fill="#2e5aac"/>
+        </g>
+        <line x1="90" y1="50" x2="130" y2="62" stroke="#9a6a00" stroke-width="1.2"/>
+        <text x="134" y="58" font-size="12" fill="#9a6a00">键角 109.47°</text>
+        <text x="90" y="214" font-size="12" fill="#4a5563" text-anchor="middle">键长 0.235 nm，四个键完全等价</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 9</b>　左：金刚石晶胞，蓝=面心立方格点上的原子，红=沿体对角线偏移 ¼ 的原子。右：每个原子与 4 个近邻成键，构成正四面体。</div>
+  </div>
+
+  <p>这张图要看出两件事。第一，<strong>红球与蓝球是同一元素</strong>，只是为了区分"两套子晶格"才标不同颜色；这一点和 GaAs 本质不同。第二，<strong>每个原子恰好 4 个键</strong>，硅的 4 个价电子全部用于成键，所以<em>本征硅在 0 K 时是绝缘体</em>——这就是第 3 章"本征载流子"的几何起点。</p>
+
+  <h3>5.2 闪锌矿：GaAs 与所有 III–V</h3>
+  <p>把金刚石结构里两套子晶格换成<strong>不同元素</strong>，就得到闪锌矿（zinc blende）结构：Ga 占一套 FCC，As 占另一套。结构完全同构，但对称性降了一级 —— 因为 Ga 和 As 不一样，晶体<em>失去了反演中心</em>。</p>
+
+  <table>
+    <thead><tr><th>对比项</th><th>金刚石（Si、Ge、C）</th><th>闪锌矿（GaAs、InP、GaP）</th></tr></thead>
+    <tbody>
+      <tr><td>点阵</td><td>面心立方 F</td><td>面心立方 F</td></tr>
+      <tr><td>基元</td><td>2 个<strong>同种</strong>原子</td><td>2 个<strong>不同</strong>原子（III + V）</td></tr>
+      <tr><td>配位数</td><td>4</td><td>4</td></tr>
+      <tr><td>反演中心</td><td>有</td><td><strong>无</strong>（因此有极性面、压电性）</td></tr>
+      <tr><td>{100} 面</td><td>等价，无差别</td><td>分为 <strong>Ga 面</strong> 与 <strong>As 面</strong>，化学性质不同</td></tr>
+      <tr><td>晶格常数</td><td>Si 0.5431 nm</td><td>GaAs 0.5653 nm；InP 0.5869 nm</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>为什么"极性面"是工艺问题：</b>GaAs 的 (100) 有 Ga 面与 As 面之分，两面在氧化、腐蚀、外延成核上速率不同。所以 III–V 外延衬底要标"epi-ready、Ga-face"，MBE 生长时先长哪种原子也影响界面质量。硅没有这个麻烦（金刚石结构有反演中心），这也是硅工艺"好做"的底层原因之一。</div>
+
+  <h3>5.3 纤锌矿：GaN、SiC 与 LED 的骨架</h3>
+  <p>GaN 不取立方而取<strong>六方</strong>：密排的六方原子层按 ABAB… 堆垛，形成纤锌矿（wurtzite）结构。它的点阵是六方，晶格常数用 a 和 c 两个参数描述。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g transform="translate(90,40)">
+        <text x="100" y="-8" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">纤锌矿（GaN）· 六方</text>
+        <g stroke="#c1cbd8" stroke-width="1.3" fill="none">
+          <path d="M40,40 L120,40 L160,80 L120,120 L40,120 L0,80 Z"/>
+          <path d="M40,160 L120,160 L160,200 L120,240 L40,240 L0,200 Z"/>
+          <path d="M0,80 L0,200"/><path d="M40,40 L40,160"/><path d="M120,40 L120,160"/><path d="M160,80 L160,200"/><path d="M120,120 L120,240"/>
+        </g>
+        <g fill="#2e5aac" opacity=".8">
+          <circle cx="40" cy="40" r="5"/><circle cx="120" cy="40" r="5"/><circle cx="160" cy="80" r="5"/><circle cx="120" cy="120" r="5"/><circle cx="40" cy="120" r="5"/><circle cx="0" cy="80" r="5"/>
+          <circle cx="40" cy="160" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="160" cy="200" r="5"/><circle cx="120" cy="240" r="5"/><circle cx="40" cy="240" r="5"/><circle cx="0" cy="200" r="5"/>
+        </g>
+        <g fill="#b3261e">
+          <circle cx="80" cy="80" r="4.4"/><circle cx="80" cy="200" r="4.4"/>
+        </g>
+        <g stroke="#9a6a00" stroke-width="1" stroke-dasharray="4 3">
+          <line x1="200" y1="40" x2="200" y2="240"/>
+        </g>
+        <text x="212" y="70" font-size="12" fill="#9a6a00">c 轴</text>
+        <text x="212" y="90" font-size="11.5" fill="#7a8797">（极性方向）</text>
+        <text x="80" y="272" font-size="12" fill="#4a5563" text-anchor="middle">ABAB… 堆垛，a = 0.3189 nm，c = 0.5185 nm</text>
+      </g>
+      <g transform="translate(430,40)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="10" font-size="13.5" font-weight="bold" fill="#1f4e8c">为什么 GaN 是六方？</text>
+        <text x="0" y="40">III–V 材料有一个经验规律：</text>
+        <text x="0" y="66">离子性越强（键越" ionic"），越倾向六方。</text>
+        <text x="0" y="92">GaN、AlN、ZnO 都是纤锌矿；</text>
+        <text x="0" y="118">GaAs、InP 离子性弱，是闪锌矿。</text>
+        <text x="0" y="152" font-size="13.5" font-weight="bold" fill="#1f4e8c">六方带来的三个工程后果</text>
+        <text x="0" y="180">① c 轴极性 → 自发极化 + 压电极化</text>
+        <text x="0" y="206">② 没有立方那样的四重对称 → 解理面不同</text>
+        <text x="0" y="232">③ 衬底失配大 → 外延需缓冲层（GaN-on-Si / SiC）</text>
+      </g>
+      <g transform="translate(430,292)">
+        <rect x="0" y="0" width="410" height="44" rx="6" fill="#fdf6e3" stroke="#e6d5a8"/>
+        <text x="12" y="20" font-size="12" fill="#6b4a00">SiC 更特殊：它是"多型体"（polytype）材料——3C 立方、4H/6H 六方，</text>
+        <text x="12" y="38" font-size="12" fill="#6b4a00">同一化学式、不同堆垛顺序，带隙从 2.3 eV 变到 3.3 eV。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 10</b>　纤锌矿结构（GaN）。蓝=Ga，红=N（仅示意一层，实际每层都是四面体配位）。</div>
+  </div>
+
+  <div class="kgrid">
+    <div class="kcard"><div class="t">Si</div><div class="v">金刚石 · 立方 · a=0.5431 nm · Eg=1.12 eV</div></div>
+    <div class="kcard"><div class="t">Ge</div><div class="v">金刚石 · 立方 · a=0.5658 nm · Eg=0.66 eV</div></div>
+    <div class="kcard"><div class="t">GaAs</div><div class="v">闪锌矿 · 立方 · a=0.5653 nm · Eg=1.42 eV</div></div>
+    <div class="kcard"><div class="t">4H-SiC</div><div class="v">六方 · a=0.3073 / c=1.0053 nm · Eg=3.26 eV</div></div>
+    <div class="kcard"><div class="t">GaN</div><div class="v">纤锌矿 · 六方 · a=0.3189 / c=0.5185 nm · Eg=3.4 eV</div></div>
+    <div class="kcard"><div class="t">Si 的"表亲"</div><div class="v">C（金刚石 a=0.3567）、α-Sn（0.6489）</div></div>
+  </div>
+
+  <div class="eng">
+    看到 "GaN on Si (111)" 这样的写法不要奇怪：<b>硅 (111) 面与 GaN 的 (0001) 面原子排布都是六方</b>，把六方对准六方，外延缺陷才少。晶系匹配是选衬底的第一原则，其次才是晶格常数匹配（第 9.4 节）。
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="idx">06</span>定量：原子密度、面密度、键密度</h2>
+  <p class="lead">这一章把前面的几何变成数字。工艺里的每一个"多少"，几乎都能追到这三个密度。</p>
+
+  <h3>6.1 体密度：一立方厘米里有多少个硅原子</h3>
+  <div class="formula">
+    N = 8 / a³ = 8 / (5.431×10⁻⁸ cm)³ = <b>5.00×10²² cm⁻³</b>
+  </div>
+  <p>交叉验证：硅密度 2.329 g/cm³、摩尔质量 28.09 g/mol，则摩尔体积 12.06 cm³/mol，<em>N_A / 12.06 = 4.99×10²²</em>，两条路结果一致。</p>
+  <p>这个数字有多重要？掺杂浓度通常 10¹⁵–10²⁰ cm⁻³，也就是说<strong>每 10⁵–10⁸ 个硅原子里才掺进去 1 个杂质原子</strong>。所谓"半导体级纯度 99.9999999%（9 个 9）"，换算过来残余杂质约 10¹³ cm⁻³——仍在掺杂浓度之下，所以掺杂是"可控污染"，而金属污染必须压到 10¹⁰ cm⁻³ 以下。</p>
+
+  <h3>6.2 面密度：三个面的真实数字</h3>
+  <p>面密度的算法是"<em>取该面的二维原胞，数里面有几个原子，再除以原胞面积</em>"。对金刚石结构，三个低指数面的结果如下：</p>
+
+  <table>
+    <thead><tr><th>晶面</th><th>二维原胞</th><th class="num">原胞内原子数</th><th class="num">面密度 (cm⁻²)</th><th class="num">面间距 (nm)</th><th>表面形貌</th></tr></thead>
+    <tbody>
+      <tr><td><strong>(100)</strong></td><td>正方形，边长 a</td><td class="num">2</td><td class="num">6.78×10¹⁴</td><td class="num">0.543</td><td>正方排布，最"平"</td></tr>
+      <tr><td><strong>(110)</strong></td><td>矩形，a × √2a</td><td class="num">4</td><td class="num">9.59×10¹⁴</td><td class="num">0.384</td><td>锯齿条纹，原子最挤</td></tr>
+      <tr><td><strong>(111)</strong></td><td>菱形，边长 a/√2、夹角 60°</td><td class="num">1（每层）</td><td class="num">7.83×10¹⁴</td><td class="num">0.314</td><td>六方排布，双层结构</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    (100)：ρ = 2/a²　　(110)：ρ = 2√2/a²　　(111)：ρ = 4/(√3·a²)
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 坐标轴 -->
+      <g stroke="#c9d3e0" stroke-width="1">
+        <line x1="90" y1="270" x2="430" y2="270"/>
+        <line x1="90" y1="270" x2="90" y2="50"/>
+        <line x1="90" y1="190" x2="430" y2="190" stroke-dasharray="3 4"/>
+        <line x1="90" y1="110" x2="430" y2="110" stroke-dasharray="3 4"/>
+      </g>
+      <g font-size="11" fill="#7a8797">
+        <text x="78" y="274" text-anchor="end">0</text>
+        <text x="78" y="194" text-anchor="end">5</text>
+        <text x="78" y="114" text-anchor="end">10</text>
+        <text x="94" y="38">×10¹⁴ cm⁻²</text>
+      </g>
+      <!-- 柱 -->
+      <g>
+        <rect x="120" y="161" width="66" height="109" fill="#2e5aac" opacity=".85" rx="2"/>
+        <text x="153" y="152" font-size="13" font-weight="bold" fill="#1f4e8c" text-anchor="middle">6.78</text>
+        <text x="153" y="292" font-size="13" fill="#1a1f26" text-anchor="middle">(100)</text>
+
+        <rect x="232" y="117" width="66" height="153" fill="#b3261e" opacity=".85" rx="2"/>
+        <text x="265" y="108" font-size="13" font-weight="bold" fill="#b3261e" text-anchor="middle">9.59</text>
+        <text x="265" y="292" font-size="13" fill="#1a1f26" text-anchor="middle">(110)</text>
+
+        <rect x="344" y="145" width="66" height="125" fill="#0f766e" opacity=".85" rx="2"/>
+        <text x="377" y="136" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">7.83</text>
+        <text x="377" y="292" font-size="13" fill="#1a1f26" text-anchor="middle">(111)</text>
+      </g>
+      <text x="260" y="312" font-size="12" fill="#4a5563" text-anchor="middle">表面原子面密度：(110) 最高，(100) 最低</text>
+
+      <!-- 右侧：悬挂键 -->
+      <g transform="translate(500,40)">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">表面悬挂键密度</text>
+        <g font-size="12" fill="#4a5563">
+          <text x="0" y="30">每个表面原子未被饱和的键数：</text>
+          <text x="20" y="54">(100)　2 个/原子</text>
+          <text x="20" y="76">(110)　1 个/原子</text>
+          <text x="20" y="98">(111)　1 个/原子</text>
+        </g>
+        <g stroke="#dfe4ea" stroke-width="1">
+          <line x1="0" y1="118" x2="360" y2="118"/>
+        </g>
+        <g font-size="12" fill="#4a5563">
+          <text x="0" y="144">相乘得到悬挂键密度：</text>
+          <text x="20" y="170" font-weight="bold" fill="#b3261e">(100) 1.36×10¹⁵ cm⁻²　← 最高</text>
+          <text x="20" y="194">(110) 9.6×10¹⁴ cm⁻²</text>
+          <text x="20" y="218">(111) 7.8×10¹⁴ cm⁻²　← 最低</text>
+        </g>
+        <rect x="0" y="238" width="368" height="44" rx="5" fill="#e6f4f1" stroke="#bcdfd8"/>
+        <text x="10" y="256" font-size="11.8" fill="#0b4f49">悬挂键少 → 表面能低 → (111) 最难被腐蚀、也最难长好。</text>
+        <text x="10" y="274" font-size="11.8" fill="#0b4f49">这条规律是第 9 章"各向异性刻蚀"的全部物理。</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 11</b>　面密度与悬挂键密度。注意两者排序不同：(110) 原子最多，但 (100) 悬挂键最多。工程上用的是后者。</div>
+  </div>
+
+  <h3>6.3 一个必须澄清的口径问题："(111) 到底是不是最密排面？"</h3>
+  <p>很多教材（包括一些中文资料）会写"(111) 是密排面，原子密度最大"。这句话<strong>要看用什么尺子量</strong>，否则会和上面的数字打架。正确的说法是：</p>
+
+  <table>
+    <thead><tr><th>度量方式</th><th>结果</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>单层表面原子密度</strong>（每 cm² 最外层原子数）</td><td>(110) 9.59 &gt; (111) 7.83 &gt; (100) 6.78</td><td>三个面的二维原胞面积不同，(110) 最小</td></tr>
+      <tr><td><strong>面间距 d<sub>hkl</sub></strong></td><td>(111) 0.314 &lt; (110) 0.384 &lt; (100) 0.543</td><td>(111) 间距最小，沿法向"层最密"</td></tr>
+      <tr><td><strong>面内近邻配位</strong>（同层最近原子数）</td><td>(111) 6 &gt; (100) 4 &gt; (110) 2</td><td>(111) 面内是六方网，(110) 是链状</td></tr>
+    </tbody>
+  </table>
+
+  <p>所以：(111) 是<strong>沿 [111] 方向堆垛最密、面内配位最高</strong>的面，传统称"密排面"没错；但<strong>单层表面原子数最多的是 (110)</strong>。两个结论描述的是不同的事，并不矛盾。<em>凡是看到"最密"二字，先问一句：按面积数、按间距数、还是按配位数？</em></p>
+
+  <div class="warn">
+    <b>口径纠正（针对旧版讲义）：</b>旧稿曾写"面密度 (100) &lt; (110) &lt; (111)，(111) 最密"，并按此推出"悬挂键少"。<br>
+    <b>修正为：</b>面密度 (110) &gt; (111) &gt; (100)；悬挂键密度排序是 (100) &gt; (110) &gt; (111)。<br>
+    <b>结论不变的部分：</b>(111) 悬挂键最少、表面能最低、(111) 是解理面、CMOS 仍用 (100)。这四条与修正后的数据完全自洽。
+  </div>
+
+  <h3>6.4 键密度与"键的账本"</h3>
+  <p>每个硅原子 4 个键，每根键被 2 个原子共有，所以</p>
+  <div class="formula">键密度 = 4 × N / 2 = 2N ≈ <b>1.0×10²³ 键/cm³</b></div>
+  <p>这个数字可以解释很多"感觉上的量级"：热氧化一层 1 nm 的 SiO₂，要消耗约 4.5×10¹⁴ 个硅原子/cm²——差不多正好是 (100) 面的 0.7 个原子层；而离子注入 1×10¹⁵ cm⁻² 的剂量，相当于把表面两三个原子层"打乱一遍"。<em>工艺参数的量级感，来自这些密度。</em></p>
+
+  <table>
+    <thead><tr><th>材料</th><th class="num">a (nm)</th><th class="num">原子体密度 (cm⁻³)</th><th class="num">最近邻距离 (nm)</th><th>结构</th></tr></thead>
+    <tbody>
+      <tr><td>Si</td><td class="num">0.5431</td><td class="num">5.00×10²²</td><td class="num">0.235</td><td>金刚石</td></tr>
+      <tr><td>Ge</td><td class="num">0.5658</td><td class="num">4.42×10²²</td><td class="num">0.245</td><td>金刚石</td></tr>
+      <tr><td>GaAs</td><td class="num">0.5653</td><td class="num">2.21×10²²（原子对）</td><td class="num">0.245</td><td>闪锌矿</td></tr>
+      <tr><td>4H-SiC</td><td class="num">0.3073 / 1.0053</td><td class="num">4.8×10²²</td><td class="num">0.189</td><td>六方（4H）</td></tr>
+      <tr><td>GaN</td><td class="num">0.3189 / 0.5185</td><td class="num">4.4×10²²</td><td class="num">0.195</td><td>纤锌矿</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s7">
+  <h2><span class="idx">07</span>晶格缺陷：完美晶体不存在</h2>
+  <p class="lead">热力学上，一定温度下必然存在一定浓度的空位——缺陷不是"工艺没做好"，而是自然规律。工程师的任务是控制它。</p>
+
+  <h3>7.1 按维度分类：一张图看全</h3>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 0D -->
+      <g transform="translate(30,40)">
+        <rect x="0" y="0" width="196" height="150" rx="6" fill="#fbfcfd" stroke="#dfe4ea"/>
+        <text x="98" y="22" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">0 维 · 点缺陷</text>
+        <g fill="#2e5aac">
+          <circle cx="34" cy="52" r="5"/><circle cx="60" cy="52" r="5"/><circle cx="86" cy="52" r="5"/><circle cx="112" cy="52" r="5"/><circle cx="138" cy="52" r="5"/><circle cx="164" cy="52" r="5"/>
+          <circle cx="34" cy="78" r="5"/><circle cx="86" cy="78" r="5"/><circle cx="112" cy="78" r="5"/><circle cx="138" cy="78" r="5"/><circle cx="164" cy="78" r="5"/>
+          <circle cx="34" cy="104" r="5"/><circle cx="60" cy="104" r="5"/><circle cx="86" cy="104" r="5"/><circle cx="112" cy="104" r="5"/><circle cx="138" cy="104" r="5"/><circle cx="164" cy="104" r="5"/>
+        </g>
+        <circle cx="60" cy="78" r="5" fill="none" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="60" y="82" font-size="10" fill="#b3261e" text-anchor="middle">V</text>
+        <circle cx="130" cy="64" r="5" fill="#9a6a00"/>
+        <text x="130" y="44" font-size="10" fill="#9a6a00" text-anchor="middle">I</text>
+        <circle cx="20" cy="128" r="5" fill="#0f766e"/>
+        <text x="98" y="142" font-size="10.5" fill="#7a8797" text-anchor="middle">空位 / 间隙 / 替位</text>
+      </g>
+      <!-- 1D -->
+      <g transform="translate(246,40)">
+        <rect x="0" y="0" width="196" height="150" rx="6" fill="#fbfcfd" stroke="#dfe4ea"/>
+        <text x="98" y="22" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">1 维 · 位错</text>
+        <g stroke="#c9d3e0" stroke-width="1">
+          <line x1="20" y1="44" x2="176" y2="44"/><line x1="20" y1="60" x2="176" y2="60"/><line x1="20" y1="76" x2="120" y2="76"/>
+          <line x1="20" y1="92" x2="176" y2="92"/><line x1="20" y1="108" x2="176" y2="108"/><line x1="20" y1="124" x2="176" y2="124"/>
+        </g>
+        <line x1="120" y1="76" x2="176" y2="76" stroke="#b3261e" stroke-width="2"/>
+        <line x1="120" y1="76" x2="120" y2="132" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <text x="128" y="140" font-size="10" fill="#b3261e">⊥ 刃型</text>
+        <text x="98" y="38" font-size="10.5" fill="#7a8797" text-anchor="middle">多出半原子面</text>
+      </g>
+      <!-- 2D -->
+      <g transform="translate(462,40)">
+        <rect x="0" y="0" width="196" height="150" rx="6" fill="#fbfcfd" stroke="#dfe4ea"/>
+        <text x="98" y="22" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">2 维 · 面缺陷</text>
+        <g fill="#2e5aac">
+          <circle cx="30" cy="46" r="4"/><circle cx="56" cy="46" r="4"/><circle cx="82" cy="46" r="4"/><circle cx="108" cy="46" r="4"/><circle cx="134" cy="46" r="4"/><circle cx="160" cy="46" r="4"/>
+          <circle cx="30" cy="66" r="4"/><circle cx="56" cy="66" r="4"/><circle cx="82" cy="66" r="4"/><circle cx="108" cy="66" r="4"/><circle cx="134" cy="66" r="4"/><circle cx="160" cy="66" r="4"/>
+        </g>
+        <line x1="18" y1="80" x2="178" y2="80" stroke="#b3261e" stroke-width="2"/>
+        <g fill="#0f766e">
+          <circle cx="43" cy="94" r="4"/><circle cx="69" cy="94" r="4"/><circle cx="95" cy="94" r="4"/><circle cx="121" cy="94" r="4"/><circle cx="147" cy="94" r="4"/>
+          <circle cx="30" cy="114" r="4"/><circle cx="56" cy="114" r="4"/><circle cx="82" cy="114" r="4"/><circle cx="108" cy="114" r="4"/><circle cx="134" cy="114" r="4"/><circle cx="160" cy="114" r="4"/>
+        </g>
+        <text x="98" y="142" font-size="10.5" fill="#b3261e" text-anchor="middle">层错 / 孪晶界</text>
+      </g>
+      <!-- 3D -->
+      <g transform="translate(678,40)">
+        <rect x="0" y="0" width="196" height="150" rx="6" fill="#fbfcfd" stroke="#dfe4ea"/>
+        <text x="98" y="22" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">3 维 · 体缺陷</text>
+        <g fill="#2e5aac" opacity=".85">
+          <circle cx="30" cy="50" r="4"/><circle cx="58" cy="50" r="4"/><circle cx="86" cy="50" r="4"/><circle cx="114" cy="50" r="4"/><circle cx="142" cy="50" r="4"/><circle cx="168" cy="50" r="4"/>
+          <circle cx="30" cy="78" r="4"/><circle cx="58" cy="78" r="4"/><circle cx="142" cy="78" r="4"/><circle cx="168" cy="78" r="4"/>
+          <circle cx="30" cy="106" r="4"/><circle cx="58" cy="106" r="4"/><circle cx="86" cy="106" r="4"/><circle cx="114" cy="106" r="4"/><circle cx="142" cy="106" r="4"/><circle cx="168" cy="106" r="4"/>
+        </g>
+        <ellipse cx="100" cy="78" rx="30" ry="18" fill="none" stroke="#b3261e" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text x="100" y="82" font-size="10" fill="#b3261e" text-anchor="middle">空洞</text>
+        <text x="98" y="140" font-size="10" fill="#7a8797" text-anchor="middle">空洞 / 沉淀 / 裂纹 / 气泡</text>
+      </g>
+      <text x="450" y="212" font-size="12.5" fill="#4a5563" text-anchor="middle">缺陷按几何维度分四类。器件的失效模式，几乎都能对号入座。</text>
+      <g transform="translate(30,226)" font-size="12" fill="#4a5563">
+        <rect x="0" y="0" width="840" height="146" rx="6" fill="#fbfcfd" stroke="#dfe4ea"/>
+        <text x="16" y="26" font-size="13" font-weight="bold" fill="#1f4e8c">一句话对应关系</text>
+        <text x="16" y="54">点缺陷 → 散射中心、复合中心、掺杂失活（影响迁移率与少子寿命）</text>
+        <text x="16" y="80">位错 → 漏电通道、金属扩散管道、结尖峰（影响漏电与击穿）</text>
+        <text x="16" y="106">层错 / 晶界 → 局部应力场、杂质富集、氧化层完整性下降</text>
+        <text x="16" y="132">空洞 / 沉淀 → 栅氧击穿、光刻散焦、机械强度下降</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 12</b>　缺陷的四个维度。注意"点缺陷"是热力学必然，"位错"是工艺事故，两者的控制思路完全不同。</div>
+  </div>
+
+  <h3>7.2 点缺陷：热力学必然，浓度可算</h3>
+  <p>空位的平衡浓度服从玻尔兹曼分布：</p>
+  <div class="formula">
+    [V] = N · exp(−E<sub>v</sub> / k<sub>B</sub>T)<br>
+    <span class="fr">硅的空位形成能 E<sub>v</sub> ≈ 3.6–4.0 eV；熔点 1687 K 时 [V] ≈ 10¹⁴–10¹⁵ cm⁻³（约占原子数的 10⁻⁸）</span>
+  </div>
+  <p>点缺陷的四种基本型：</p>
+  <ul>
+    <li><strong>空位（vacancy, V）</strong>：格点空缺。CZ 生长时在凝固前沿大量产生；冷却到约 1100 °C 时会聚集<em>成八面体空洞</em>，直径约 100 nm，叫 <strong>COP</strong>（crystal-originated particle，晶体原生颗粒）——它会击穿栅氧，是硅片质量的关键指标。</li>
+    <li><strong>自间隙（self-interstitial, I）</strong>：多塞进去一个硅原子，稳定形态是"哑铃型"（两个原子共享一个格点）。离子注入会产生过量自间隙，形成 {311} 缺陷，并导致<strong>瞬态增强扩散（TED）</strong>——浅结做不浅，根在这里。</li>
+    <li><strong>替位杂质（substitutional）</strong>：B、P、As 占据硅的位置，这是"有意为之"的掺杂；但 Fe、Cu、Ni 替位则是致命污染，它们引入深能级，做复合中心。</li>
+    <li><strong>弗仑克尔对 / 肖特基缺陷</strong>：空位 + 间隙成对产生（辐照）；空位跑到表面（热平衡）。这两个概念在抗辐照器件里会用到。</li>
+  </ul>
+
+  <div class="note"><b>氧的两面性（CZ 硅的核心剧情）：</b>石英坩埚会溶进氧，浓度约 10¹⁸ cm⁻³（间隙态）。热处理时氧聚集成 SiO₂ 沉淀，形成<strong>体微缺陷（BMD）</strong>。坏处是它破坏晶格、影响器件；好处是它能像海绵一样吸走金属杂质——这就是<strong>内吸杂（intrinsic gettering）</strong>。现代硅片用"高温退火造出近表面无缺陷区（denuded zone）+ 体内 BMD 层"的结构，把坏事变好事。</div>
+
+  <h3>7.3 位错：一条线的破坏力</h3>
+  <p>位错是原子面"错了一排"的线缺陷，用<strong>伯格斯矢量 b</strong> 描述错开的量。硅中常见的是 <strong>b = a/2&lt;110&gt;</strong>，滑移系为 {111}&lt;110&gt;。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 刃型 -->
+      <g transform="translate(50,30)">
+        <text x="130" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">刃型位错（edge）</text>
+        <g stroke="#c9d3e0" stroke-width="1.4">
+          <line x1="0" y1="40" x2="260" y2="40"/><line x1="0" y1="70" x2="260" y2="70"/>
+          <line x1="0" y1="100" x2="260" y2="100"/><line x1="0" y1="130" x2="180" y2="130"/>
+          <line x1="0" y1="160" x2="260" y2="160"/><line x1="0" y1="190" x2="260" y2="190"/><line x1="0" y1="220" x2="260" y2="220"/>
+        </g>
+        <line x1="180" y1="130" x2="260" y2="130" stroke="#b3261e" stroke-width="2.4"/>
+        <line x1="180" y1="130" x2="180" y2="230" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <text x="186" y="248" font-size="12" fill="#b3261e">位错线 ⊥</text>
+        <text x="130" y="272" font-size="12" fill="#4a5567" text-anchor="middle">多出"半原子面"，插入处晶格被挤压</text>
+      </g>
+      <!-- 螺型 -->
+      <g transform="translate(470,30)">
+        <text x="130" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">螺型位错（screw）</text>
+        <g stroke="#c9d3e0" stroke-width="1.4" fill="none">
+          <path d="M0,60 L240,60 L240,120 L0,120 Z"/>
+          <path d="M0,60 L0,120"/><path d="M60,60 L60,120"/><path d="M120,60 L120,120"/><path d="M180,60 L180,120"/>
+        </g>
+        <g stroke="#b3261e" stroke-width="1.8" fill="none">
+          <path d="M0,60 L120,60 L120,120 L240,120"/>
+          <path d="M0,30 L120,30 L120,150 L240,150" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/>
+        </g>
+        <path d="M196,86 A26,26 0 1 1 196,54" fill="none" stroke="#9a6a00" stroke-width="1.8" marker-end="url(#ar1)"/>
+        <defs><marker id="ar1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#9a6a00"/></marker></defs>
+        <text x="130" y="272" font-size="12" fill="#4a5567" text-anchor="middle">原子面绕位错线盘旋成螺旋面，b 平行于位错线</text>
+      </g>
+      <text x="450" y="292" font-size="11.5" fill="#7a8797" text-anchor="middle">实际晶体中多为"混合位错"，两种成分都有。位错一出现就会增殖，整根晶锭可能报废。</text>
+    </svg>
+    <div class="cap"><b>图 13</b>　刃型与螺型位错。位错线附近的晶格畸变会形成应力场，吸引杂质、加速扩散、提供漏电通道。</div>
+  </div>
+
+  <p>现代 CZ 硅用 <strong>Dash 缩颈</strong>技术（先拉出一根细颈，把位错"甩掉"）实现"零位错"晶体。但位错仍会在后续环节冒出来：热应力（快速升温降温）、颗粒掉到生长界面、机械加工损伤、划片崩边。器件工艺中如果热预算过猛，还会产生<strong>滑移线</strong>（slip line）——肉眼可见的雾状条纹，整片报废。</p>
+
+  <h3>7.4 面缺陷与体缺陷</h3>
+  <ul>
+    <li><strong>堆垛层错（stacking fault）</strong>：密排面的堆垛顺序本该是 ABCABC…，若少了一层变成 ABC<em>BC</em>ABC 或插入一层变成 ABC<em>B</em>ABC，就形成层错。硅中常见 <strong>OISF</strong>（氧化诱生层错）：热氧化时注入自间隙，层错长大，长度可达微米级——它会短路浅结、破坏栅氧。</li>
+    <li><strong>孪晶界（twin boundary）</strong>：两侧呈镜像对称的界面，能量低，但会改变局部取向，影响外延与刻蚀。</li>
+    <li><strong>晶界（grain boundary）</strong>：多晶硅里无处不在。晶界是"陷阱 + 杂质短路 + 势垒"的复合体，这也是多晶硅电阻率高于单晶的原因。</li>
+    <li><strong>体缺陷</strong>：空洞（void）、氧沉淀、金属夹杂、微裂纹。它们往往在 CMP、键合、划片时成为裂源。</li>
+  </ul>
+
+  <table>
+    <thead><tr><th>缺陷</th><th>典型尺寸/密度</th><th>对器件的直接影响</th><th>工艺对策</th></tr></thead>
+    <tbody>
+      <tr><td>空位 / COP</td><td>~100 nm，10⁵–10⁶ cm⁻³</td><td>栅氧击穿（TDDB）、漏电</td><td>控制 v/G、氢退火、高温氧化"修复"</td></tr>
+      <tr><td>自间隙 / {311}</td><td>几 nm</td><td>TED 使浅结展宽</td><td>低能注入、快速退火（spike/RTA）、碳共注</td></tr>
+      <tr><td>位错</td><td>线密度 10²–10⁴ cm⁻²</td><td>结漏电、金属管道、击穿电压下降</td><td>Dash 缩颈、控制热梯度、避免机械损伤</td></tr>
+      <tr><td>OISF</td><td>1–10 μm</td><td>浅结短路、栅氧缺陷</td><td>控制氧化气氛、降低注入损伤</td></tr>
+      <tr><td>金属污染（Fe/Cu）</td><td>&lt;10¹⁰ cm⁻³ 要求</td><td>少子寿命骤降、漏电</td><td>内吸杂 BMD、清洁工艺、getter 层</td></tr>
+      <tr><td>氧沉淀</td><td>10–100 nm</td><td>应力场、翘曲；但可用于吸杂</td><td>设计 denuded zone + BMD 分布</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eng">
+    面试常问"为什么 CZ 硅要控制氧含量"。标准答法：<b>氧含量太低 → 没有 BMD，无法内吸杂，金属污染压不住；太高 → 沉淀过多，应力大、漏电高、甚至产生滑移</b>。所以氧浓度要卡在 10–15 ppma 这个窗口，并且要在径向和轴向都均匀。这类"两头都有害、必须找窗口"的题，答出<em>权衡</em>比答出数字更得分。
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="idx">08</span>晶格振动与声子：为什么芯片要"退火"</h2>
+  <p class="lead">原子不是钉死的。温度一升高，它们就在平衡位置附近抖——这种集体振动量子化之后，叫声子。</p>
+
+  <h3>8.1 两支振动模式</h3>
+  <p>把一维晶体想成一串由"弹簧"（化学键）连接的球。若每个原胞只有一个原子，只有一支<strong>声学支</strong>（acoustic branch）：波长很长时，相邻原子同向移动，频率趋于零，对应"整体声波"。若原胞里有两个不同的原子（如 GaAs 的 Ga 和 As），会多出一支<strong>光学支</strong>（optical branch）：两个原子<em>反向</em>振动，质心不动，频率在 k=0 处不为零，可以用光（红外）直接激发，所以叫"光学"。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 色散 -->
+      <g transform="translate(90,40)">
+        <g stroke="#c9d3e0" stroke-width="1">
+          <line x1="0" y1="220" x2="300" y2="220"/>
+          <line x1="0" y1="220" x2="0" y2="10"/>
+        </g>
+        <g font-size="11" fill="#7a8797">
+          <text x="-8" y="224" text-anchor="end">0</text>
+          <text x="-8" y="120" text-anchor="end">ω</text>
+          <text x="150" y="242" text-anchor="middle">0</text>
+          <text x="300" y="242" text-anchor="middle">π/a</text>
+          <text x="0" y="242" text-anchor="middle">−π/a</text>
+          <text x="150" y="262" fill="#4a5563" text-anchor="middle">波矢 k</text>
+        </g>
+        <!-- 声学支 -->
+        <path d="M0,220 Q75,150 150,120 Q225,150 300,220" fill="none" stroke="#2e5aac" stroke-width="2.6"/>
+        <!-- 光学支 -->
+        <path d="M0,60 Q75,40 150,34 Q225,40 300,60" fill="none" stroke="#b3261e" stroke-width="2.6"/>
+        <!-- 禁带 -->
+        <rect x="0" y="34" width="300" height="86" fill="rgba(154,106,0,.07)"/>
+        <text x="300" y="82" font-size="11.5" fill="#9a6a00" text-anchor="end">频隙（无振动模式）</text>
+        <text x="60" y="200" font-size="12" fill="#2e5aac">声学支</text>
+        <text x="60" y="60" font-size="12" fill="#b3261e">光学支</text>
+      </g>
+      <g transform="translate(450,50)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">三维晶体里一共有 3N 支</text>
+        <text x="0" y="28">3 支声学（1 纵 LA + 2 横 TA）</text>
+        <text x="0" y="52">3(n−1) 支光学（n 为原胞原子数）</text>
+        <text x="0" y="52" fill="none"> </text>
+        <text x="0" y="88" font-size="13.5" font-weight="bold" fill="#1f4e8c">硅的关键数字</text>
+        <text x="0" y="116">Raman 峰：520 cm⁻¹（≈64 meV）</text>
+        <text x="0" y="140">德拜温度 Θ<sub>D</sub> ≈ 645 K</text>
+        <text x="0" y="164">室温热导率 148 W/(m·K)</text>
+        <text x="0" y="196" font-size="13.5" font-weight="bold" fill="#1f4e8c">三个直接后果</text>
+        <text x="0" y="224">① 热导：声子传热，界面/缺陷散射它</text>
+        <text x="0" y="248">② 热膨胀：非谐效应，晶格常数随 T 变</text>
+        <text x="0" y="272">③ 间接复合：Si 是间接带隙，复合要靠声子"补动量"</text>
+      </g>
+      <text x="450" y="322" font-size="11.5" fill="#7a8797" text-anchor="middle">左图为双原子链的示意色散，真实硅的色散更复杂，但"声学支 + 光学支 + 频隙"的骨架相同。</text>
+    </svg>
+    <div class="cap"><b>图 14</b>　晶格振动的色散关系。光学支的频率对应红外/Raman 的特征峰，是表征应力的探针。</div>
+  </div>
+
+  <h3>8.2 声子与工艺的三条连线</h3>
+  <ul>
+    <li><strong>热预算（thermal budget）</strong>：扩散、氧化、退火都是"给声子加热"。温度决定原子能否越过势垒，时间决定它走多远。快速退火（RTA，秒级）之所以能"激活掺杂但不让结展宽"，就是因为它只给足够的热量、不给足够的时间。</li>
+    <li><strong>热应力</strong>：薄膜与衬底热膨胀系数不同（Si 2.6×10⁻⁶/K，SiO₂ 0.5×10⁻⁶/K，Cu 17×10⁻⁶/K），降温时被"拽住"，产生应力 → 翘曲（bow/warpage）、位错、甚至开裂。第 9 章的应变工程与这里的应力是同一个物理。</li>
+    <li><strong>Raman 测温/测应力</strong>：520 cm⁻¹ 峰位偏移与应力线性相关（约 1 cm⁻¹ ≈ 0.4–0.5 GPa，视应力类型），峰宽反映晶格无序度。这是产线上非接触检测应力的常用手段。</li>
+  </ul>
+
+  <div class="eng">
+    激光退火（laser anneal）为什么能做到"只熔表层几纳米"？因为脉冲宽度只有纳秒级，热扩散长度 √(D·t) 极小（硅热扩散系数约 0.9 cm²/s，100 ns 对应约 0.3 μm）。<b>时间尺度决定空间尺度</b>，这是热预算设计的第一性原理。
+  </div>
+</section>
+
+<section id="s9">
+  <h2><span class="idx">09</span>晶格如何决定工艺：六个真实场景</h2>
+  <p class="lead">前面七章是"看懂"，这一章是"用上"。晶向、解理、失配、各向异性——每一条都直接写在工艺规范里。</p>
+
+  <h3>9.1 为什么 CMOS 用 (100)，功率器件爱 (110)</h3>
+  <table>
+    <thead><tr><th>晶向</th><th>电子迁移率</th><th>空穴迁移率</th><th>Si/SiO₂ 界面态</th><th>典型用途</th></tr></thead>
+    <tbody>
+      <tr><td><strong>(100)</strong></td><td>最高（基准 1.0）</td><td>基准 1.0</td><td>最低（~10¹⁰ cm⁻²eV⁻¹）</td><td>标准 CMOS、逻辑、DRAM</td></tr>
+      <tr><td><strong>(110)</strong></td><td>较低（约 0.6）</td><td><strong>最高（约 2.0）</strong></td><td>较高（~10¹¹）</td><td>PMOS、部分功率器件、MEMS</td></tr>
+      <tr><td><strong>(111)</strong></td><td>中等</td><td>中等</td><td>最高</td><td>双极工艺、III–V 外延衬底、GaN-on-Si</td></tr>
+    </tbody>
+  </table>
+  <p>CMOS 需要 NMOS 和 PMOS 同时做好，而 (110) 上空穴快、电子慢，所以主流取折中——(100)。若只看 PMOS，(110) 能快一倍，这就是"混合晶向（hybrid orientation）"技术的出发点：在同一片上做出 (100) 与 (110) 两个区域，各取所长。代价是工艺复杂度陡增，所以只在特定高性能产品上用。</p>
+
+  <h3>9.2 晶圆上的记号：notch 与参考面</h3>
+  <p>晶圆边缘那个小缺口（notch）不是装饰，它标的是<strong>面内晶向</strong>：对 (100) 硅片，notch 指向 &lt;110&gt; 方向，也就是<strong>解理面</strong>的方向。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 366" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <defs>
+        <clipPath id="waferclip"><circle cx="130" cy="130" r="117"/></clipPath>
+      </defs>
+      <!-- 晶圆 -->
+      <g transform="translate(60,36)">
+        <circle cx="130" cy="130" r="120" fill="#eef2f7" stroke="#b9c3d0" stroke-width="2"/>
+        <circle cx="130" cy="130" r="104" fill="none" stroke="#dfe4ea"/>
+        <!-- 解理网格 -->
+        <g clip-path="url(#waferclip)" stroke="#8fa0b5" stroke-width="0.9" stroke-dasharray="5 4">
+          <line x1="-40" y1="-40" x2="300" y2="300"/>
+          <line x1="-40" y1="20" x2="300" y2="360"/>
+          <line x1="-40" y1="80" x2="300" y2="420"/>
+          <line x1="-40" y1="140" x2="300" y2="480"/>
+          <line x1="-40" y1="100" x2="300" y2="-180"/>
+          <line x1="-40" y1="160" x2="300" y2="-120"/>
+          <line x1="-40" y1="220" x2="300" y2="-60"/>
+          <line x1="-40" y1="280" x2="300" y2="0"/>
+        </g>
+        <!-- notch -->
+        <path d="M121,11 L130,31 L139,11 Z" fill="#fbfcfd" stroke="#b3261e" stroke-width="1.4"/>
+        <line x1="130" y1="31" x2="130" y2="130" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="130" y="152" font-size="11.5" fill="#b3261e" text-anchor="middle">notch → &lt;110&gt;</text>
+      </g>
+      <g transform="translate(370,60)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">SEMI 标准的读法</text>
+        <text x="0" y="30">· 200 mm 及以下：用<tspan font-weight="bold">参考面（flat）</tspan></text>
+        <text x="0" y="54">· 300 mm：统一用<tspan font-weight="bold">notch</tspan>（省边缘面积）</text>
+        <text x="0" y="78">· 主参考面 / notch 位置 = 面内晶向</text>
+        <text x="0" y="102">· 副参考面 = 导电类型与晶向的组合标识</text>
+        <text x="0" y="126">· 老标准：副面与主面成 90° → p 型；180° → n 型</text>
+        <text x="0" y="150">· (111) 片的副面则成 45°</text>
+        <text x="0" y="184" font-size="13.5" font-weight="bold" fill="#1f4e8c">为什么要标出来</text>
+        <text x="0" y="212">① 光刻对准：掩模版必须与晶向对齐</text>
+        <text x="0" y="236">② 划片：沿 {110} 解理面切，崩边最小</text>
+        <text x="0" y="260">③ 刻蚀：V 槽侧壁角度由晶向决定</text>
+        <text x="0" y="284">④ 外延：偏角（off-cut）方向必须可追溯</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 15</b>　晶圆标记与解理方向。虚线是 {110} 解理面，与 notch 方向一致的切割道最容易裂齐。</div>
+    <div class="note" style="margin-top:12px"><b>偏角片（miscut）：</b>SiC 常切 4° off (0001)，GaAs 切 2° off (100)，用来诱导台阶流生长、减少反相畴与缺陷。晶圆直径越大，边缘排除区（edge exclusion）占比越小，但翘曲与均匀性控制越难。</div>
+  </div>
+
+  <h3>9.3 解理与划片：为什么芯片是方的</h3>
+  <p>硅沿 {110} 面解理最省力（该面原子面间距 0.384 nm，层间键密度在三个低指数面里居中，但解理路径连续、无台阶阻碍）。所以传统砂轮划片（dicing）要在 <strong>&lt;110&gt;</strong> 方向开槽，让裂纹自己沿着解理面走，切出的边才平整、崩边才小。这也是为什么芯片（die）的边总是互相垂直、并与晶圆 notch 成 45° 或 0°/90° 的关系。</p>
+  <p>先进封装里改用<strong>激光隐形切割（stealth dicing）</strong>或<strong>等离子切割</strong>：前者在晶体内部造一层改性层，让芯片自己"裂开"，无粉尘、无崩边；后者用 SF₆ 等离子体直接刻穿，适合薄晶圆和异形 die。</p>
+
+  <h3>9.4 各向异性刻蚀：54.74° 从哪里来</h3>
+  <p>先把两个容易混的问题分开：<strong>晶片的表面是哪个晶面</strong>，以及<strong>刻出来的侧壁与表面成多少度</strong>。</p>
+
+  <h4>① 晶圆是怎么切出来的</h4>
+  <p>直拉法长出的硅锭是一根圆柱，它的<strong>生长轴就是 [100]</strong>（单晶生长沿这个方向最稳定）。切片时用线锯<strong>垂直于生长轴</strong>切，所以切下来的圆片，表面法线就是 [100]——这块片子的表面就是 <strong>(100) 面</strong>。</p>
+  <p>换句话说：不是"先挑一个面再切"，而是"先定生长方向，切片方向跟着定"。晶向是由<strong>生长工艺</strong>决定的，切片只是把已经存在的晶面暴露出来。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 晶锭 -->
+      <ellipse cx="150" cy="140" rx="20" ry="58" fill="#e5ebf3" stroke="#b9c3d0" stroke-width="1.4"/>
+      <rect x="150" y="82" width="240" height="116" fill="#eef2f7" stroke="none"/>
+      <line x1="150" y1="82" x2="390" y2="82" stroke="#b9c3d0" stroke-width="1.4"/>
+      <line x1="150" y1="198" x2="390" y2="198" stroke="#b9c3d0" stroke-width="1.4"/>
+      <ellipse cx="390" cy="140" rx="20" ry="58" fill="#f6f9fc" stroke="#b9c3d0" stroke-width="1.4"/>
+
+      <!-- 切割线 -->
+      <g stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 4">
+        <line x1="230" y1="82" x2="230" y2="198"/>
+        <line x1="275" y1="82" x2="275" y2="198"/>
+        <line x1="320" y1="82" x2="320" y2="198"/>
+      </g>
+      <text x="275" y="222" font-size="11.5" fill="#b3261e" text-anchor="middle">线锯垂直切片</text>
+
+      <!-- 轴向 -->
+      <line x1="90" y1="140" x2="90" y2="66" stroke="#9a6a00" stroke-width="2" marker-end="url(#ax1)"/>
+      <defs><marker id="ax1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9a6a00"/></marker></defs>
+      <text x="84" y="58" font-size="12" fill="#9a6a00" text-anchor="middle">[100]</text>
+      <text x="150" y="52" font-size="12" fill="#4a5563" text-anchor="middle">生长轴 = [100]</text>
+
+      <!-- 切下的片 -->
+      <ellipse cx="520" cy="140" rx="13" ry="56" fill="#dbe8f8" stroke="#2e5aac" stroke-width="2"/>
+      <line x1="520" y1="84" x2="520" y2="196" stroke="#2e5aac" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="520" y="222" font-size="12" fill="#2e5aac" text-anchor="middle">一片晶圆（侧视）</text>
+
+      <!-- 右侧说明 -->
+      <g font-size="12.5" fill="#4a5563">
+        <text x="600" y="80" font-size="13.5" font-weight="bold" fill="#1f4e8c">表面 = (100) 面</text>
+        <text x="600" y="108">因为切片方向 ⟂ [100]，</text>
+        <text x="600" y="132">表面法线就是 [100]，</text>
+        <text x="600" y="156">这个面按定义就是 (100)。</text>
+        <text x="600" y="190" fill="#7a8797" font-size="11.5">同理：沿 ⟂[111] 切 → (111) 片</text>
+        <text x="600" y="212" fill="#7a8797" font-size="11.5">功率器件常用 (111)、(110) 片</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 16</b>　晶圆不是"挑一个晶面切出来的"，而是先沿 [100] 长成晶锭，再垂直于生长轴切片，表面自然就是 (100)。想得到 (111) 片，就得让生长轴沿 [111]。</div>
+  </div>
+
+  <h4>② 54.74° 是算出来的，不是调出来的</h4>
+  <p>KOH / TMAH 对硅的刻蚀速率强烈依赖晶面：<em>{111} 极慢，{100} 与 {110} 快</em>。原因是 {111} 面每个表面原子有 3 个背键撑着，且表面易被氧化钝化；{100} 只有 2 个背键，{110} 更少，更容易被 OH⁻ 攻破。</p>
+  <p>于是刻蚀会自动停在 {111} 面上——侧壁角就等于<strong>表面与 {111} 面的夹角</strong>。两晶面夹角用米勒指数的余弦公式：</p>
+  <div class="formula">cos θ = |h₁h₂ + k₁k₂ + l₁l₂| / [ √(h₁²+k₁²+l₁²) · √(h₂²+k₂²+l₂²) ]
+(100) 与 (111)：(1×1 + 0 + 0) / (1 × √3) = 1/√3 = 0.5774
+θ = arccos(0.5774) = 54.74°</div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 剖面 -->
+      <rect x="90" y="110" width="380" height="150" fill="#f4f7fb" stroke="#c9d3e0"/>
+      <line x1="90" y1="110" x2="470" y2="110" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="100" y="102" font-size="12" fill="#1f4e8c">(100) 表面</text>
+
+      <!-- V 槽：宽 160，深 113 -->
+      <path d="M150,110 L270,223 L390,110" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+      <text x="270" y="252" font-size="11.5" fill="#b3261e" text-anchor="middle">{111} 侧壁</text>
+
+      <!-- 角度 -->
+      <path d="M196,110 A46,46 0 0 1 183,143" fill="none" stroke="#9a6a00" stroke-width="2"/>
+      <text x="200" y="142" font-size="12.5" fill="#9a6a00">54.74°</text>
+      <!-- 直角对照 -->
+      <rect x="356" y="110" width="14" height="14" fill="none" stroke="#7a8797" stroke-width="1" stroke-dasharray="3 2"/>
+
+      <!-- 尺寸标注 -->
+      <line x1="150" y1="88" x2="390" y2="88" stroke="#7a8797" stroke-width="1"/>
+      <line x1="150" y1="82" x2="150" y2="94" stroke="#7a8797"/>
+      <line x1="390" y1="82" x2="390" y2="94" stroke="#7a8797"/>
+      <text x="270" y="80" font-size="11.5" fill="#7a8797" text-anchor="middle">w</text>
+      <line x1="270" y1="223" x2="430" y2="223" stroke="#7a8797" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="272" y="218" font-size="11.5" fill="#7a8797">d</text>
+
+      <!-- 右侧推导 -->
+      <g font-size="12.5" fill="#4a5563">
+        <text x="510" y="60" font-size="13.5" font-weight="bold" fill="#1f4e8c">为什么是 54.74° 而不是 45°</text>
+        <text x="510" y="92">(111) 面在每个晶胞里"斜切一个角"，</text>
+        <text x="510" y="116">它的法线是 [111]，与 [100] 的夹角：</text>
+        <text x="510" y="148" font-family="Consolas,monospace" font-size="13" fill="#12355f">cos θ = 1/√3 ≈ 0.577</text>
+        <text x="510" y="176" font-family="Consolas,monospace" font-size="13" fill="#12355f">θ = 54.74°</text>
+        <text x="510" y="210">如果硅是简单立方，这个角会不一样；</text>
+        <text x="510" y="234">54.74° 里藏着"体对角线 = √3 a"这个事实。</text>
+        <text x="510" y="266" fill="#b3261e">槽底角 = 180° − 2×54.74° = 70.52°</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 17</b>　V 槽的几何来源。(100) 表面与 {111} 侧壁的夹角由两面法线夹角决定，cos θ = 1/√3，得 54.74°。这个角只取决于晶体结构，换刻蚀液、改温度都不会变；能变的只有刻蚀速率和选择比。</div>
+  </div>
+
+  <h4>③ 掩膜窗口必须沿 &lt;110&gt; 对齐</h4>
+  <p>还有一处容易忽略：光刻版上的<strong>矩形窗口，边必须平行于 &lt;110&gt;</strong>。因为 (100) 面上 {111} 面的交线正是 &lt;110&gt; 方向——窗口对不齐，刻出来就不是规整的 V 槽，而是多边形坑、侧壁出现斜面小面（faceting），深度也不好控。</p>
+  <p>这就是为什么晶圆上的 notch 要标 &lt;110&gt;：它同时是<strong>解理方向</strong>和<strong>刻蚀窗口的对准基准</strong>，两个用途共用一个记号。</p>
+
+  <h4>④ 为什么主流选 (100) 而不是 (111)</h4>
+  <table>
+    <thead><tr><th>考虑</th><th>(100)</th><th>(111)</th></tr></thead>
+    <tbody>
+      <tr><td>MOS 界面态</td><td><strong>最低</strong>（~10¹⁰ cm⁻²eV⁻¹）</td><td>最高（约高一个数量级）</td></tr>
+      <tr><td>电子迁移率</td><td><strong>最高</strong></td><td>中等</td></tr>
+      <tr><td>各向异性刻蚀</td><td>能出规整 V 槽 / 金字塔</td><td>本身就是自停止面，刻不出结构</td></tr>
+      <tr><td>解理/划片</td><td>沿 &lt;110&gt; 解理，崩边小</td><td>解理面不同，划片行为不一样</td></tr>
+      <tr><td>外延</td><td>常用</td><td>III–V 与 GaN-on-Si 常选，减少反相畴</td></tr>
+    </tbody>
+  </table>
+  <p>所以逻辑是：<strong>CMOS 因为界面态和迁移率选 (100)；选了 (100) 之后，又正好能用 {111} 自停止做出规整的 V 槽和金字塔</strong>。这是一个"选对了衬底，顺带白拿一个工艺能力"的例子。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g transform="translate(90,70)">
+        <!-- 开口尺寸 w -->
+        <line x1="150" y1="-18" x2="210" y2="-18" stroke="#7a8797" stroke-width="1"/>
+        <line x1="150" y1="-24" x2="150" y2="-12" stroke="#7a8797" stroke-width="1"/>
+        <line x1="210" y1="-24" x2="210" y2="-12" stroke="#7a8797" stroke-width="1"/>
+        <text x="180" y="-28" font-size="11.5" fill="#7a8797" text-anchor="middle">开口 w</text>
+        <!-- 掩膜 -->
+        <rect x="0" y="0" width="360" height="26" fill="#dfe4ea" stroke="#b9c3d0"/>
+        <rect x="150" y="0" width="60" height="26" fill="#fff" stroke="#b9c3d0"/>
+        <text x="10" y="17" font-size="11.5" fill="#3f4a58">Si₃N₄ / SiO₂ 掩膜</text>
+        <!-- 硅体 -->
+        <path d="M0,26 L360,26 L360,200 L0,200 Z" fill="#f4f7fb" stroke="#c9d3e0"/>
+        <!-- V 槽 -->
+        <path d="M150,26 L180,110 L210,26 Z" fill="#fff" stroke="none"/>
+        <line x1="150" y1="26" x2="180" y2="110" stroke="#b3261e" stroke-width="2.4"/>
+        <line x1="210" y1="26" x2="180" y2="110" stroke="#b3261e" stroke-width="2.4"/>
+        <!-- 角度弧 -->
+        <path d="M190,26 A40,40 0 0 1 173.1,58.7" fill="none" stroke="#9a6a00" stroke-width="1.6"/>
+        <text x="214" y="50" font-size="12" fill="#9a6a00">54.74°</text>
+        <!-- 标注 -->
+        <line x1="96" y1="72" x2="160" y2="60" stroke="#b3261e" stroke-width=".9"/>
+        <text x="92" y="76" font-size="11.5" fill="#b3261e" text-anchor="end">{111} 侧壁</text>
+        <text x="252" y="78" font-size="11.5" fill="#4a5563">(100) 表面</text>
+        <line x1="250" y1="74" x2="232" y2="30" stroke="#7a8797" stroke-width=".9"/>
+        <text x="300" y="180" font-size="12" fill="#4a5563" text-anchor="middle">(100) 硅衬底</text>
+        <!-- 深度 d -->
+        <line x1="180" y1="110" x2="180" y2="196" stroke="#7a8797" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="174" y1="196" x2="300" y2="196" stroke="#7a8797" stroke-width="1"/>
+        <text x="196" y="150" font-size="11.5" fill="#7a8797">深度 d</text>
+      </g>
+      <g transform="translate(520,60)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">几何关系</text>
+        <text x="0" y="30">d = (w/2) · tan(54.74°) ≈ 0.707 w</text>
+        <text x="0" y="58">所以 V 槽的宽深比是固定的，不能任意设计</text>
+        <text x="0" y="92" font-size="13.5" font-weight="bold" fill="#1f4e8c">刻蚀速率比（KOH，30%，80 ℃）</text>
+        <text x="0" y="120">(110) : (100) : (111) ≈ 160 : 100 : 1</text>
+        <text x="0" y="148" fill="#b3261e">→ {111} 天然充当"自停止面"</text>
+        <text x="0" y="182" font-size="13.5" font-weight="bold" fill="#1f4e8c">工程要点</text>
+        <text x="0" y="210">· (100) 片 → V 槽 / 金字塔坑</text>
+        <text x="0" y="234">· (110) 片 → 垂直侧壁（{111} 立起来）</text>
+        <text x="0" y="258">· 重掺 p⁺ 层可作刻蚀停止层（速率骤降）</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 18</b>　(100) 硅片上的 KOH 各向异性刻蚀。侧壁角 54.74° 等于 [100] 与 [111] 的夹角，是晶格几何的直接结果。</div>
+  </div>
+
+  <div class="warn"><b>注意：</b>KOH 含碱金属离子（K⁺），是 CMOS 产线的<strong>致命污染源</strong>，绝不允许进入前道（FEOL）设备。所以 MEMS 常用 KOH，而 CMOS 兼容工艺改用 <strong>TMAH</strong>（不含金属离子，但刻蚀速率慢、对 {111} 选择性略差）。这类"性能好但不能用"的取舍，是工艺选型的典型场景。</div>
+
+  <h3>9.5 外延、应变与晶格失配</h3>
+  <p>在一种晶体上长另一种晶体（异质外延），晶格常数必须"对得上"。失配度定义为</p>
+  <div class="formula">f = (a<sub>外延层</sub> − a<sub>衬底</sub>) / a<sub>衬底</sub></div>
+  <p>失配小（&lt;2%）时，外延层先<strong>弹性应变</strong>，把晶格"拽"成衬底的尺寸；应变能随厚度积累，超过<strong>临界厚度</strong>就靠<strong>位错</strong>释放，界面出现大量失配位错。这就是为什么 SiGe 不能无限长厚，为什么 GaN-on-Si 必须插 AlN/AlGaN 缓冲层。</p>
+
+  <table>
+    <thead><tr><th>体系</th><th class="num">失配度</th><th>后果与对策</th></tr></thead>
+    <tbody>
+      <tr><td>Si / Si₁₋ₓGeₓ（x=0.2）</td><td class="num">≈0.8%</td><td>可做应变沟道（压应变提升空穴迁移率）；厚度受限，需渐变缓冲层</td></tr>
+      <tr><td>Si / Ge</td><td class="num">4.2%</td><td>临界厚度仅几 nm，必须用低温缓冲层 / 图形化衬底</td></tr>
+      <tr><td>GaAs / Si</td><td class="num">4.1%</td><td>反相畴 + 位错，需两步生长或 Si 表面钝化</td></tr>
+      <tr><td>GaN / Si(111)</td><td class="num">≈17%</td><td>必须 AlN 成核层 + AlGaN 渐变层，靠"压应变补偿"防裂</td></tr>
+      <tr><td>GaN / SiC</td><td class="num">≈3.5%</td><td>失配小、导热好，是功率 GaN 的首选，但衬底贵</td></tr>
+      <tr><td>AlGaAs / GaAs</td><td class="num">&lt;0.1%</td><td>近乎完美，可长量子阱、激光器</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g transform="translate(60,40)">
+        <text x="110" y="0" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">① 失配小、厚度薄：弹性应变</text>
+        <rect x="0" y="80" width="220" height="40" fill="#fdf6e3" stroke="#9a6a00"/>
+        <rect x="0" y="120" width="220" height="60" fill="#eef2f7" stroke="#b9c3d0"/>
+        <g stroke="#b3261e" stroke-width="1.4">
+          <line x1="20" y1="80" x2="20" y2="120"/><line x1="60" y1="80" x2="60" y2="120"/><line x1="100" y1="80" x2="100" y2="120"/><line x1="140" y1="80" x2="140" y2="120"/><line x1="180" y1="80" x2="180" y2="120"/>
+        </g>
+        <text x="110" y="70" font-size="11.5" fill="#9a6a00" text-anchor="middle">外延层（被横向压缩）</text>
+        <text x="110" y="200" font-size="11.5" fill="#4a5563" text-anchor="middle">衬底</text>
+        <text x="110" y="222" font-size="11" fill="#7a8797" text-anchor="middle">晶格被"拽齐"，无位错</text>
+      </g>
+      <g transform="translate(370,40)">
+        <text x="110" y="0" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">② 超过临界厚度：产生失配位错</text>
+        <rect x="0" y="80" width="220" height="56" fill="#fdf6e3" stroke="#9a6a00"/>
+        <rect x="0" y="136" width="220" height="60" fill="#eef2f7" stroke="#b9c3d0"/>
+        <g stroke="#b3261e" stroke-width="1.4">
+          <line x1="20" y1="80" x2="20" y2="136"/><line x1="60" y1="80" x2="60" y2="136"/><line x1="100" y1="80" x2="100" y2="136"/><line x1="140" y1="80" x2="140" y2="136"/><line x1="180" y1="80" x2="180" y2="136"/>
+        </g>
+        <path d="M100,136 L112,120 L124,136" fill="none" stroke="#0f766e" stroke-width="2"/>
+        <path d="M170,136 L182,152 L194,136" fill="none" stroke="#0f766e" stroke-width="2"/>
+        <text x="110" y="70" font-size="11.5" fill="#9a6a00" text-anchor="middle">外延层（部分弛豫）</text>
+        <text x="110" y="216" font-size="11" fill="#0f766e" text-anchor="middle">绿色"⊥"为失配位错，应变被释放</text>
+      </g>
+      <g transform="translate(680,40)">
+        <text x="100" y="0" font-size="12.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">③ 临界厚度趋势</text>
+        <g stroke="#c9d3e0" stroke-width="1">
+          <line x1="10" y1="150" x2="200" y2="150"/><line x1="10" y1="150" x2="10" y2="30"/>
+        </g>
+        <path d="M20,40 Q60,60 90,100 Q120,130 190,146" fill="none" stroke="#b3261e" stroke-width="2.4"/>
+        <text x="105" y="170" font-size="11" fill="#4a5563" text-anchor="middle">失配度 f →</text>
+        <text x="2" y="28" font-size="11" fill="#4a5563">h<sub>c</sub></text>
+        <text x="110" y="196" font-size="11" fill="#7a8797" text-anchor="middle">f 越大，能长的厚度越小</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 19</b>　晶格失配的两种命运：弹性应变，或靠位错释放。临界厚度随失配度增大而迅速减小。</div>
+  </div>
+
+  <h3>9.6 热氧化：晶向也管氧化速率</h3>
+  <p>热氧化不是"镀一层 SiO₂"，而是<strong>消耗硅</strong>：每长 1 nm 氧化层，约消耗 0.44 nm 硅。氧化速率与晶向有关——(111) 面的线性氧化速率常数比 (100) 大约 <strong>1.68 倍</strong>（湿氧，Deal-Grove 线性区），因为 (111) 面原子密度高、反应位点多。</p>
+  <p>但 CMOS 仍然选 (100)，因为<em>界面质量比速率重要</em>：(100) 的 Si/SiO₂ 界面态密度低一个数量级，栅氧可靠性好。这就是"晶格决定工艺参数，但工艺取舍由器件性能拍板"的例子。</p>
+
+  <div class="eng">
+    面试里被问"为什么不用 (111) 做 CMOS"，标准答法分两层：<b>① (111) 氧化快、原子密度高，但界面态密度高、栅氧漏电大；② (100) 电子迁移率最高、Dit 最低，综合最优。</b>顺手补一句"功率器件和 III–V 外延反而偏爱 (111)/(110)"，层次就出来了。
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="idx">10</span>怎样"看见"晶格：表征手段</h2>
+  <p class="lead">晶格只有 0.5 nm 量级，肉眼看不见。要证明"它是单晶、取向对、缺陷少"，得靠专门的仪器。</p>
+
+  <table>
+    <thead><tr><th>手段</th><th>测什么</th><th>分辨率/能力</th><th>破坏性</th><th>常见用途</th></tr></thead>
+    <tbody>
+      <tr><td><strong>XRD 高分辨（HRXRD）</strong></td><td>晶格常数、组分、应变、厚度</td><td>0.001 nm 级</td><td>非破坏</td><td>外延层质量、SiGe 组分、超晶格</td></tr>
+      <tr><td><strong>XRD 摇摆曲线</strong></td><td>晶体完整性（位错密度）</td><td>半高宽 FWHM</td><td>非破坏</td><td>GaN/SiC 外延的位错评价</td></tr>
+      <tr><td><strong>劳厄法（Laue）</strong></td><td>单晶取向、偏角</td><td>角度 0.1°</td><td>非破坏</td><td>晶锭/晶圆定向、miscut 测量</td></tr>
+      <tr><td><strong>X 射线形貌（XRT）</strong></td><td>位错、层错的分布</td><td>μm 级</td><td>非破坏</td><td>整片缺陷地图</td></tr>
+      <tr><td><strong>TEM（含 HRTEM）</strong></td><td>原子排列、界面、缺陷结构</td><td>0.1 nm（原子级）</td><td><strong>破坏</strong>（需减薄）</td><td>栅氧界面、位错核心、析出物</td></tr>
+      <tr><td><strong>EBSD</strong></td><td>晶粒取向、晶界类型</td><td>~50 nm</td><td>非破坏</td><td>多晶/金属互连的取向分析</td></tr>
+      <tr><td><strong>Raman</strong></td><td>应力、组分、晶化度</td><td>μm 光斑</td><td>非破坏</td><td>Si 应力、SiGe 组分、激光退火监控</td></tr>
+      <tr><td><strong>缺陷腐蚀 + 光学显微</strong></td><td>位错密度（EPD）</td><td>腐蚀坑计数</td><td><strong>破坏</strong></td><td>衬底来料检验、晶锭质量</td></tr>
+      <tr><td><strong>RHEED</strong></td><td>表面重构、生长速率</td><td>单原子层</td><td>非破坏</td><td>MBE 原位监控</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>一条实用的选择逻辑：</b>想知道"取向对不对"→ 劳厄/XRD；想知道"缺不缺陷"→ XRT/EPD/摇摆曲线；想知道"界面长什么样"→ TEM；想知道"应力多大"→ Raman/XRD；想知道"整片均匀性"→ 面扫 mapping。先明确问题，再选仪器，别反过来。</div>
+</section>
+
+<section id="s11">
+  <h2><span class="idx">11</span>一页速记与自测</h2>
+  <p class="lead">考前/面试前只看这一页；自测题做完再回看对应章节。</p>
+
+  <h3>11.1 必须条件反射的 12 个数字</h3>
+  <div class="kgrid">
+    <div class="kcard"><div class="t">Si 晶格常数</div><div class="v">a = <b>0.5431</b> nm</div></div>
+    <div class="kcard"><div class="t">Si 原子体密度</div><div class="v"><b>5.00×10²²</b> cm⁻³</div></div>
+    <div class="kcard"><div class="t">Si 键长</div><div class="v"><b>0.235</b> nm（√3a/4）</div></div>
+    <div class="kcard"><div class="t">键角 / 配位数</div><div class="v"><b>109.47°</b> / <b>4</b></div></div>
+    <div class="kcard"><div class="t">每晶胞原子数</div><div class="v"><b>8</b> 个</div></div>
+    <div class="kcard"><div class="t">致密度 APF</div><div class="v"><b>0.34</b>（√3π/16）</div></div>
+    <div class="kcard"><div class="t">面间距 (100)/(110)/(111)</div><div class="v"><b>0.543 / 0.384 / 0.314</b> nm</div></div>
+    <div class="kcard"><div class="t">面密度 (100)/(110)/(111)</div><div class="v"><b>6.78 / 9.59 / 7.83</b>×10¹⁴ cm⁻²</div></div>
+    <div class="kcard"><div class="t">悬挂键密度</div><div class="v">(100) <b>1.36×10¹⁵</b> &gt; (110) 9.6×10¹⁴ &gt; (111) 7.8×10¹⁴</div></div>
+    <div class="kcard"><div class="t">硅熔点 / 密度</div><div class="v"><b>1414 ℃</b> / <b>2.33</b> g·cm⁻³</div></div>
+    <div class="kcard"><div class="t">Si / Ge / GaAs 键长</div><div class="v">0.235 / 0.245 / 0.245 nm</div></div>
+    <div class="kcard"><div class="t">KOH 刻蚀比</div><div class="v">(110):(100):(111) ≈ <b>160:100:1</b></div></div>
+  </div>
+
+  <h3>11.2 三条主线（把整章串起来）</h3>
+  <ol>
+    <li><strong>几何 → 电子学：</strong>周期性 → 布洛赫定理 → 能带；sp³ 四键 → 价带 → 带隙 1.12 eV。</li>
+    <li><strong>几何 → 工艺：</strong>晶向决定迁移率、氧化速率、刻蚀形貌；解理面决定划片；失配决定外延厚度。</li>
+    <li><strong>几何 → 可靠性：</strong>缺陷密度决定漏电、寿命、栅氧击穿；应力决定翘曲与开裂。</li>
+  </ol>
+
+  <h3>11.3 自测 15 题</h3>
+  <div class="qa">
+    <div class="item"><div class="q">晶体、点阵、基元三者的关系是什么？</div>
+      <div class="a">晶体结构 = 点阵 + 基元。点阵是无限周期性网格，基元是每个格点上复制的原子团。</div></div>
+    <div class="item"><div class="q">原胞和常规晶胞的区别？硅的常规晶胞含几个原子、几个格点？</div>
+      <div class="a">原胞体积最小、只含 1 个格点；常规晶胞为显示对称性可含多个格点。硅的立方晶胞含 8 个原子、4 个格点（FCC）。</div></div>
+    <div class="item"><div class="q">为什么只有 14 种布拉维格子？</div>
+      <div class="a">7 种晶系与 4 种带心方式组合后，剔除破坏对称性或与其他组合等价的，只剩 14 种三维点阵。</div></div>
+    <div class="item"><div class="q">硅的点阵是什么？它的"结构"又叫什么？</div>
+      <div class="a">点阵是面心立方（F）；结构是金刚石结构（FCC + 2 原子基元）。两者不能混为一谈：FCC 配位数 12，金刚石配位数 4。</div></div>
+    <div class="item"><div class="q">金刚石结构和闪锌矿结构的唯一本质区别？</div>
+      <div class="a">两套 FCC 子晶格上的原子是否相同。相同 → 金刚石（有反演中心）；不同 → 闪锌矿（无反演中心，出现极性面）。</div></div>
+    <div class="item"><div class="q">硅的晶胞里有 8 个原子，为什么配位数只有 4？</div>
+      <div class="a">配位数指最近邻数，由 sp³ 杂化决定；8 是晶胞内原子总数，两者概念不同。</div></div>
+    <div class="item"><div class="q">(111) 面到底是不是"最密排面"？</div>
+      <div class="a">分三种度量：单层表面原子密度 (110) 最高；面间距 (111) 最小；面内配位 (111) 最高（6）。传统称 (111) 密排面是按后两者，不能用来推"表面原子最多"。</div></div>
+    <div class="item"><div class="q">为什么 (111) 的悬挂键密度最低，却最难被 KOH 腐蚀？</div>
+      <div class="a">悬挂键少说明表面原子与体内成键更完整（3 个背键），且 (111) 表面易氧化钝化，OH⁻ 难以进攻，所以刻蚀最慢，成为自停止面。</div></div>
+    <div class="item"><div class="q">CMOS 为什么用 (100) 而不用 (111)？</div>
+      <div class="a">(100) 的 Si/SiO₂ 界面态密度低约一个数量级、电子迁移率最高、栅氧可靠性好。(111) 虽然氧化快，但界面质量差。</div></div>
+    <div class="item"><div class="q">晶圆 notch 指向哪个方向？为什么重要？</div>
+      <div class="a">(100) 片的 notch 指向 &lt;110&gt;，即解理面方向。它决定光刻对准、划片走向和刻蚀槽的方向。</div></div>
+    <div class="item"><div class="q">KOH 刻蚀 (100) 硅片，V 槽侧壁角为什么是 54.74°？</div>
+      <div class="a">侧壁是 {111} 面，54.74° 是 [100] 与 [111] 的夹角（cos θ = 1/√3）。几何上由晶格决定，与工艺参数无关。</div></div>
+    <div class="item"><div class="q">为什么 KOH 不能进 CMOS 前道？</div>
+      <div class="a">K⁺ 是碱金属离子，会造成可动离子污染（Na⁺/K⁺ 在栅氧中漂移，导致阈值不稳、TDDB 失效）。CMOS 兼容工艺用 TMAH。</div></div>
+    <div class="item"><div class="q">COP 是什么？怎么产生的？有什么危害？</div>
+      <div class="a">晶体原生颗粒，是空位在约 1100 ℃ 聚集成的八面体空洞，约 100 nm。会击穿栅氧、造成漏电。通过控制 v/G 与氢退火抑制。</div></div>
+    <div class="item"><div class="q">什么是 TED？和晶格有什么关系？</div>
+      <div class="a">瞬态增强扩散。离子注入产生过量自间隙，形成 {311} 缺陷，退火时释放间隙原子，使硼扩散远超预期，浅结展宽。对策是低能注入 + 快速退火。</div></div>
+    <div class="item"><div class="q">晶格失配 4% 的两个材料，能直接长 1 μm 外延层吗？</div>
+      <div class="a">不能。失配大时临界厚度只有几纳米，超过就产生失配位错。需要渐变缓冲层、低温缓冲层或图形化衬底。</div></div>
+  </div>
+
+  <h3>11.4 术语中英对照（面试可直接用）</h3>
+  <table>
+    <thead><tr><th>中文</th><th>英文</th><th>中文</th><th>英文</th></tr></thead>
+    <tbody>
+      <tr><td>晶格 / 点阵</td><td>lattice</td><td>基元</td><td>basis</td></tr>
+      <tr><td>原胞 / 晶胞</td><td>primitive cell / unit cell</td><td>配位数</td><td>coordination number</td></tr>
+      <tr><td>密勒指数</td><td>Miller indices</td><td>晶面间距</td><td>interplanar spacing</td></tr>
+      <tr><td>金刚石结构</td><td>diamond cubic</td><td>闪锌矿 / 纤锌矿</td><td>zinc blende / wurtzite</td></tr>
+      <tr><td>悬挂键</td><td>dangling bond</td><td>表面重构</td><td>surface reconstruction</td></tr>
+      <tr><td>空位 / 自间隙</td><td>vacancy / self-interstitial</td><td>位错</td><td>dislocation</td></tr>
+      <tr><td>层错 / 孪晶界</td><td>stacking fault / twin boundary</td><td>伯格斯矢量</td><td>Burgers vector</td></tr>
+      <tr><td>吸杂</td><td>gettering</td><td>体微缺陷</td><td>BMD (bulk micro defect)</td></tr>
+      <tr><td>晶格失配</td><td>lattice mismatch</td><td>临界厚度</td><td>critical thickness</td></tr>
+      <tr><td>各向异性刻蚀</td><td>anisotropic etching</td><td>偏角片</td><td>off-cut / miscut wafer</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+
+<section id="s12">
+  <h2><span class="idx">12</span>参考资料与版本记录</h2>
+
+  <h3>13.1 已下载到本地（books/）</h3>
+  <table>
+    <thead><tr><th>文件</th><th>说明</th><th>许可</th></tr></thead>
+    <tbody>
+      <tr><td>Semiconductor Devices - Theory and Application (Fiore).pdf</td><td>407 页，器件为主，第 1–2 章讲晶体结构与载流子，适合打底</td><td>CC BY-NC-SA</td></tr>
+      <tr><td>Lab Manual - Semiconductor Devices (Fiore).pdf</td><td>配套实验手册，含二极管/晶体管实测</td><td>CC BY-NC-SA</td></tr>
+    </tbody>
+  </table>
+
+  <h3>13.2 延伸阅读（未下载，按需查阅）</h3>
+  <ul>
+    <li>S. M. Sze &amp; K. K. Ng, <em>Physics of Semiconductor Devices</em>, 3rd ed. —— 器件物理的标准参考，第 1 章晶体结构、附录有硅的完整参数表。</li>
+    <li>施敏《半导体器件物理》—— 中文版，与上书对应。</li>
+    <li>刘恩科《半导体物理学》—— 国内教材，晶格与能带部分讲得细。</li>
+    <li>C. Kittel, <em>Introduction to Solid State Physics</em> —— 晶体学与声子的经典教材。</li>
+    <li>MIT OCW 3.091 <em>Introduction to Solid State Chemistry</em>（CC BY-NC-SA）—— 第 15–19 讲：晶体结构、密勒指数、X 射线衍射、缺陷，讲义与视频公开。</li>
+    <li>MIT OCW 3.012 <em>Fundamentals of Materials Science</em>（CC BY-NC-SA）—— L14 点群与布拉维格子、L16 固体结构。</li>
+  </ul>
+
+  <h3>13.3 数据核对来源</h3>
+  <ul>
+    <li>硅的晶格常数、原子体密度、三个低指数面的面密度：TU Graz 硅材料参数页（6.78 / 9.59 / 7.83 ×10¹⁴ cm⁻²）与 RWTH Aachen 学位论文（同值），与本文按 a=0.5431 nm 独立计算结果一致。</li>
+    <li>KOH 各向异性刻蚀速率比、54.74° 侧壁：多篇 MEMS 工艺文献，取 (110):(100):(111) ≈ 160:100:1（30% KOH, 80 ℃），不同文献给出的绝对值有差异，比值量级一致。</li>
+    <li>缺陷类型与器件影响、CZ 硅氧沉淀与内吸杂：见 7.4 节脚注所列综述与厂商技术资料。</li>
+  </ul>
+
+  <h3>13.4 版本记录</h3>
+  <table>
+    <thead><tr><th>版本</th><th>日期</th><th>改动</th></tr></thead>
+    <tbody>
+      <tr><td>v1.0</td><td>2026-10-23</td><td>首版。含 13 节、19 张原创 SVG、15 道自测题。<b>修正旧稿口径</b>：面密度排序改为 (110)&gt;(111)&gt;(100)，并说明"密排面"的三种度量；补充悬挂键密度数值与各向异性刻蚀的定量依据。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:24px">
+    <b>下一讲预告：</b>第 02 讲《能带与载流子》—— 从"周期性势场"推出布洛赫定理，解释为什么硅是间接带隙、为什么 GaAs 能发光，以及费米能级到底在画什么。本讲的晶格常数、晶向、缺陷密度，都会在那一讲变成能带图上的参数。
+  </div>
+</section>
+
+</main>
+</div>
+</body>
+</html>

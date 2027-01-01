@@ -1,0 +1,245 @@
+<!-- ============================================================ 12 -->
+<section id="s12">
+  <h2><span class="no">12</span>缺陷与量测：翻车图鉴与五件量测</h2>
+  <p class="sub">注入出问题，剖面上一定有「形状特征」；判责靠五件量测——化学剖面、电激活、损伤状态是三件不同的事，不能互相替代。</p>
+
+  {{FIG15}}
+
+  <table class="tbl-sm">
+    <thead><tr><th>症状</th><th>剖面特征</th><th>最可能的原因</th><th>怎么查</th></tr></thead>
+    <tbody>
+      <tr><td>Rs 全片偏低 / V<sub>t</sub> 漂</td><td>峰整体变高</td><td>剂量偏高（束流积分 / 法拉第杯污染 / 扫描重叠）</td><td>四探针 mapping、SIMS 积分</td></tr>
+      <tr><td>Rs 偏高、接触电阻大</td><td>峰变矮</td><td>剂量偏低、束流不稳、剂量设定错</td><td>Rs 49 点、剂量监控片</td></tr>
+      <tr><td>穿通 / 漏电大</td><td>峰变深变宽</td><td>能量偏高（加速电压 / 能量污染）</td><td>SIMS、SRP</td></tr>
+      <tr><td>Rs 高但剂��对</td><td>峰太浅</td><td>能量偏低（减速失败 / 中性束）</td><td>SIMS、Rs</td></tr>
+      <tr><td>器件不对称、边缘偏</td><td>左右不对称</td><td>倾角 / 扭转偏差、图形阴影、扫描不均</td><td>角控片、分片 SIMS</td></tr>
+      <tr><td>结深超设计</td><td>主峰后拖出深肩</td><td>沟道效应：倾角不对 / 没 PAI / 屏氧太薄</td><td>SIMS（看尾巴）、RBS-c</td></tr>
+      <tr><td>栅氧击穿、栅漏电</td><td>剖面正常</td><td>充电损伤（电子淋浴失效、束流过大）</td><td>C-V、I-V、表面电位</td></tr>
+      <tr><td>漏电大、激活率低</td><td>剖面正常但 Rs 高</td><td>退火不足（EOR 缺陷、未激活）</td><td>Raman / TEM / Hall</td></tr>
+    </tbody>
+  </table>
+
+  <h3>五件量测：各管哪一段</h3>
+  <table class="tbl-sm">
+    <thead><tr><th>工具</th><th>量什么</th><th>关键指标</th><th>它不能告诉你</th></tr></thead>
+    <tbody>
+      <tr><td><b>四探针 Rs</b></td><td>薄层方块电阻（电学 + 已激活）</td><td>49 点 mapping；均匀性 1σ &lt;1%</td><td>深度分布、是否激活到固溶度</td></tr>
+      <tr><td><b>SIMS</b></td><td>化学浓度剖面（所有原子，不管激不激活）</td><td>检测限 ~10¹⁴ cm⁻³；看 Rp、ΔRp、沟道尾</td><td>电学激活率（它只数原子）</td></tr>
+      <tr><td><b>SRP / Hall</b></td><td>电激活浓度、迁移率</td><td>SRP 深度分辨 ~5 nm；Hall 给载流子浓度 + 迁移率</td><td>化学总量（要和 SIMS 对比才知激活率）</td></tr>
+      <tr><td><b>RBS-c / Raman / TEM</b></td><td>晶格损伤与非晶化</td><td>RBS 沟道谱判非晶；Raman 520→480 cm⁻¹；TEM 看 EOR 缺陷</td><td>宏观剂量（取样极小）</td></tr>
+      <tr><td><b>器件电测</b></td><td>V<sub>t</sub>、I<sub>on</sub>/I<sub>off</sub>、结漏电</td><td>最终只认电性</td><td>定位到哪一步（要前四件反推）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>一句口诀</h4>
+    <p><b>Rs 先筛，SIMS 看形状，SRP/Hall 看激活，RBS/Raman/TEM 看损伤，电测定生死。</b>化学浓度（SIMS）高但激活浓度（Hall）低，就是「剂量够了但退火没激活 / 超过固溶度」；两者都低才是注入本身没打够。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section id="s13">
+  <h2><span class="no">13</span>先进与前沿：冷、热、团簇、PIII 与超固溶度</h2>
+  <p class="sub">当结深压到 10 nm 以下、器件变成三维（FinFET / GAA），注入的难题从「打多深」变成「怎么在极浅、极陡的界面上把杂质激活到极限，又不损伤晶格」。</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>冷注入（cryo implant）</h4>
+      <p>把晶圆冷到约 −100 ℃ 再注入。低温抑制动态退火（缺陷来不及复合），同样的剂量能形成更彻底的非晶层；随后的固相外延（SPE）再结晶得到更陡、更均匀的结，漏电更低。凯世通 iStellar-500C 就是这类机台。</p>
+    </div>
+    <div class="box">
+      <h4>高温注入（hot implant）</h4>
+      <p>把晶圆加热到 200–600 ℃ 注入，主要用于 SiC / GaN 等宽禁带器件：高温让晶格「动起来」，减少损伤累积、提高激活率。SiC 的 Al / N 注入常要 300–500 ℃ 以上，需要专门的高温机台。</p>
+    </div>
+    <div class="box">
+      <h4>团簇 / 分子注入</h4>
+      <p>用 B₁₈H₂₂、B₁₀H₁₄（癸硼烷）、As₄、P₄ 这类「大分子」整体注入：等效能量低（每个 B 只分到 1/18 能量）却保持较高束流，解决低能大束流的产能难题，同时减轻损伤、抑制 TED。</p>
+    </div>
+    <div class="box">
+      <h4>等离子体浸没注入 PIII / PLAD</h4>
+      <p>把晶圆直接浸在等离子体里、对它加脉冲偏压，让离子从各个方向同时注入。没有视线遮挡问题，适合三维结构（FinFET 源漏、GAA 沟道）的共形掺杂；代价是能量均匀性和剂量控制比束线机难。</p>
+    </div>
+    <div class="box">
+      <h4>单原子 / 确定性注入</h4>
+      <p>实验室里的「单离子注入」可以一次只打一个离子、计数到 1 个，用来做单原子器件、量子器件（如 Si:P 量子比特）——产线不用，但代表了注入精度的极限。</p>
+    </div>
+    <div class="box">
+      <h4>超固溶度与毫秒退火</h4>
+      <p>激光 / 闪光退火在 &lt;1 ms 内把表面加热到 1200–1350 ℃，在杂质来不及形成团簇前把它「冻结」在替位上，可获得高于平衡固溶度的亚稳态激活（As 可到 ~10²¹ cm⁻³）。但它是亚稳的：后续中等温度的热预算会把它退活，必须算总热账。</p>
+    </div>
+  </div>
+
+  <p>还有几件「顺带」的注入用途，不只为掺杂：<b>Smart Cut / SOI</b> 用 H⁺ 注入在硅里造一层气泡层，再把薄层「撕」下来；<b>SiGe 源漏</b>用 Ge 预非晶化 + 应力工程；<b>CIS 图像传感器</b> 对金属沾污极度敏感，需要无灯丝微波中和、极致纯度的束线；<b>功率器件</b>（IGBT、SiC）用高能 H⁺ / He⁺ 做寿命控制与场截止层。同一个「离子注入」工具，在不同器件里扮演完全不同的角色。</p>
+</section>
+
+<!-- ============================================================ 14 -->
+<section id="s14">
+  <h2><span class="no">14</span>速记与自测</h2>
+
+  <h3>必背数字（12 个）</h3>
+  <table class="tbl-sm">
+    <thead><tr><th>量</th><th>数</th><th>来源 / 说明</th></tr></thead>
+    <tbody>
+      <tr><td>Si 原子密度 N</td><td>5.00×10²² cm⁻³</td><td>a = 0.5431 nm，8 原子/胞</td></tr>
+      <tr><td>本征硅电阻率</td><td>≈ 2×10⁵ Ω·cm（量级）</td><td>nᵢ ≈ 1×10¹⁰ cm⁻³ @ 室温</td></tr>
+      <tr><td>B⁺ 30 keV / 100 keV Rp</td><td>114 nm / 296 nm</td><td>ΔR<sub>p</sub> = 48.3 / 85.7 nm</td></tr>
+      <tr><td>As⁺ 30 keV / 100 keV Rp</td><td>22.6 nm / 69.2 nm</td><td>ΔR<sub>p</sub> = 10.2 / 26.1 nm</td></tr>
+      <tr><td>高斯峰值</td><td>N<sub>p</sub> = 0.4·Q/ΔR<sub>p</sub></td><td>Q=10¹⁵、ΔR<sub>p</sub>=48.3 nm → 8.3×10¹⁹ cm⁻³</td></tr>
+      <tr><td>剂量公式</td><td>Q = I·t/(q·A)</td><td>10 mA、300 mm、10¹⁵ → 11.3 s</td></tr>
+      <tr><td>磁刚度</td><td>Bρ = 1.442×10⁻⁴·√(M·E)/z　T·m</td><td>¹¹B⁺ 30 keV → 0.0828 T·m；B=0.25 T → r=331 mm</td></tr>
+      <tr><td>质量分辨</td><td>m/Δm = r/(2Δr)</td><td>r=500 mm、±2 mm → 125</td></tr>
+      <tr><td>7° 倾角 + 扭转角</td><td>tilt 7°，twist 22–45°</td><td>躲 ⟨100⟩ 沟道；PAI：Ge 30–35 keV 3–4×10¹⁴</td></tr>
+      <tr><td>固溶度（1000 ℃）</td><td>B 4×10²⁰ · P 1×10²¹ · As ≈3×10²⁰ cm⁻³</td><td>激活上限；As、P 实际电激活 ~2–4×10²⁰</td></tr>
+      <tr><td>退火窗口</td><td>spike 1000–1100 ℃ &lt;1–2 s；MSA 1200–1350 ℃ &lt;1 ms</td><td>RTA soak 900–1100 ℃ 5–60 s</td></tr>
+      <tr><td>热预算算例</td><td>1000 ℃、D≈2.6×10⁻¹⁴ cm²/s → 10 s 扩散 5.1 nm；TED ×100 → 51 nm</td><td>spike 1 s：1.6 nm / 含 TED ~16 nm</td></tr>
+    </tbody>
+  </table>
+
+  <h3>自测（点开看答案）</h3>
+  <div class="qa">
+    <details><summary>1. 为什么同样能量，B 比 As 打得深得多、也散得多？</summary><div class="ans">B（11 u）比 Si（28 u）轻得多，单次碰撞传给硅核的能量比例小，主要靠电子阻止慢慢减速、需要很多次碰撞才停——所以 Rp 大、ΔR<sub>p</sub> 大；As（75 u）与 Si 质量接近，核阻止强、一次碰撞就交掉大量能量，停得浅且集中。</div></details>
+    <details><summary>2. 剂量 1×10¹⁵ cm⁻²、B⁺ 30 keV，峰值浓度大约多少？</summary><div class="ans">N<sub>p</sub> = 0.4 Q/ΔR<sub>p</sub> = 0.4×10¹⁵ / (48.3×10⁻⁷ cm) ≈ 8.3×10¹⁹ cm⁻³。</div></details>
+    <details><summary>3. 为什么注入机需要质量分析磁铁？没有它会怎样？</summary><div class="ans">BF₃ 等离子体里除 ¹¹B⁺ 还有 ¹⁰B⁺、¹²C⁺、BF₂⁺ 以及金属沾污离子。磁铁按 m/q 把它们按半径分开、狭缝只放目标离子；没有它，等于把碳、金属一起打进晶圆，漏电和栅氧可靠性立刻坏掉。</div></details>
+    <details><summary>4. 同样是 30 keV、B = 0.25 T，为什么 ¹²C⁺ 会偏得比 ¹¹B⁺ 远？远多少？</summary><div class="ans">r ∝ √m：r(¹²C) = r(¹¹B)×√(12/11) = 331×1.044 = 346 mm，比 ¹¹B 远 15 mm，撞在狭缝挡板上被挡掉。</div></details>
+    <details><summary>5. Q = I·t/(q·A)：10 mA 的束流注入 300 mm 晶圆到 1×10¹⁵ cm⁻² 至少要多久？</summary><div class="ans">A = 706.9 cm²，电荷量 = Q·A·q = 0.113 C，t = 0.113/0.010 = 11.3 s（不含换片、抽真空等开销）。</div></details>
+    <details><summary>6. 注入为什么要倾斜 7°？7° 为什么又不能包治百病？</summary><div class="ans">7° 让入射方向偏离 ⟨100⟩ 轴向沟道，抑制深尾；但它可能撞上 ⟨110⟩ 平面沟道、对高能 As/P 或极低能浅结（临界角更大）仍不足，需要再加扭转角、屏蔽氧化层、PAI。先进节点的浅结靠 PAI 才是主力。</div></details>
+    <details><summary>7. 注完为什么不直接量 Rs，非要退火？</summary><div class="ans">注入后杂质大多在间隙位、不提供载流子，且晶格损伤使迁移率低，Rs 没有意义。退火让它进替位激活、修复晶格，Rs 才反映真实电学激活。</div></details>
+    <details><summary>8. 为什么退火「温度要高、时间要短」？用扩散长度算一下。</summary><div class="ans">高温才能激活 + 消除缺陷，但扩散长度 L<sub>d</sub> = √(Dt) 随时间平方根增长。1000 ℃、D≈2.6×10⁻¹⁴ cm²/s：10 s → 5.1 nm；若 TED 把 D 放大 100× → 51 nm。spike 把时间压到 1 s：平衡 1.6 nm（含 TED 约 16 nm），换来浅结 + 高激活。</div></details>
+    <details><summary>9. 固溶度对注入工艺意味着什么？</summary><div class="ans">它决定「电激活浓度的上限」：1000 ℃ 时 B≈4×10²⁰、P≈1×10²¹、As≈3×10²⁰ cm⁻³（As、P 实际电激活约 2–4×10²⁰）。剂量打再多，超过的部分只会形成团簇 / 沉淀，不贡献载流子；毫秒退火能得到亚稳态超固溶度，但后续热预算会把它退回去。</div></details>
+    <details><summary>10. 端站里法拉第杯和电子淋浴各起什么作用？</summary><div class="ans">法拉第杯收集束流电荷、量出 I 并对时间积分 = 剂量 Q，也用于均匀性 / 重复性；电子淋浴往晶圆表面喷低能电子，中和正离子积累的电荷，防止充电损伤、栅氧击穿和晶圆粘住。</div></details>
+    <details><summary>11. LDD 和 Halo 都是用「低剂量注入」，它们有什么区别？</summary><div class="ans">LDD（轻掺杂漏 / 源漏延伸）用低能、小剂量、同型掺杂贴着栅边做浅结，缓解栅边电场尖峰（热载流子）；Halo（口袋）用大倾角（25–45°）+ 旋转、反型掺杂，把杂质塞到栅边缘下面抑制穿通。一个「浅」，一个「斜」。</div></details>
+    <details><summary>12. 一颗 CMOS 大概要做几次注入？为什么每次都要配光刻？</summary><div class="ans">平面 CMOS 约 7–10 次：阱（N/P 各一次）、V<sub>t</sub> 调整、Halo、LDD、源漏、多晶硅栅，加 PAI 等。每次注入只该进到「该进的那块区域」，所以每次之前都要用光刻（+ 光刻胶 / 硬掩模）把不该注入的地方挡住。</div></details>
+  </div>
+
+  <h3>术语对照</h3>
+  <table class="tbl-sm">
+    <thead><tr><th>中文</th><th>英文 / 缩写</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>离子注入</td><td>ion implantation</td><td>用电场加速杂质离子打入硅</td></tr>
+      <tr><td>剂量</td><td>dose, Q（cm⁻²）</td><td>单位面积打进多少离子</td></tr>
+      <tr><td>投影射程 / 纵向标准差</td><td>projected range R<sub>p</sub> / straggle ΔR<sub>p</sub></td><td>平均深度 / 深度分散</td></tr>
+      <tr><td>阻止本领</td><td>stopping power, S<sub>n</sub> / S<sub>e</sub></td><td>核阻止 / 电子阻止</td></tr>
+      <tr><td>沟道效应</td><td>channeling</td><td>沿晶格通道入射导致的深尾</td></tr>
+      <tr><td>预非晶化</td><td>PAI（pre-amorphization implant）</td><td>Ge/Si 注入把表层先打成非晶</td></tr>
+      <tr><td>质量分析器</td><td>analyzing magnet / mass analyzer</td><td>按 m/q 分离离子</td></tr>
+      <tr><td>法拉第杯</td><td>Faraday cup</td><td>测束流 → 积分出剂量</td></tr>
+      <tr><td>电子淋浴</td><td>electron flood gun / plasma flood（PEF）</td><td>中和晶圆表面电荷</td></tr>
+      <tr><td>瞬态增强扩散</td><td>TED</td><td>过剩自间隙让 B 扩散快 10–1000×</td></tr>
+      <tr><td>快速热退火 / 尖峰退火</td><td>RTA / spike anneal</td><td>900–1100 ℃、秒级以下</td></tr>
+      <tr><td>毫秒退火</td><td>MSA / flash / laser anneal</td><td>1200–1350 ℃、&lt;1 ms</td></tr>
+      <tr><td>方块电阻</td><td>sheet resistance R<sub>s</sub>（Ω/sq）</td><td>四探针测的电学激活结果</td></tr>
+      <tr><td>二次离子质谱</td><td>SIMS</td><td>测化学浓度剖面</td></tr>
+      <tr><td>扩展电阻 / 霍尔</td><td>SRP / Hall</td><td>测电激活浓度与迁移率</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 15 -->
+<section id="s15">
+  <h2><span class="no">15</span>视频分镜（EP12 草案）</h2>
+  <p class="sub">十二幕、约 8 分半。设备占一半以上篇幅——这一集的主角是机器；3D 场景全部来自 <code>assets/12-掺杂/3d/</code>，可复用于成片。详细脚本见 <code>video/大纲.md</code>。</p>
+
+  <div class="shots">
+    <div class="shot"><div class="n">S1</div><div><div class="t">开场：刻完的晶圆还是「死的」</div><div class="d">剖面：沟槽、栅极已经刻好；一束离子从上方落下（停住）。字幕：「形状有了，电性还没来。」<em>3D：implanter 远景入画</em></div></div></div>
+    <div class="shot"><div class="n">S2</div><div><div class="t">为什么必须掺杂</div><div class="d">本征硅电阻率 ~10⁵ Ω·cm 量级 → 掺 10¹⁸ 掉到 0.02 Ω·cm；电阻率–浓度曲线滚出；四问（掺什么/多少/多深/到哪）。<em>SVG：fig01</em></div></div></div>
+    <div class="shot"><div class="n">S3</div><div><div class="t">扩散退场，注入接棒</div><div class="d">左右对照：热扩散（横向钻、受固溶度限）vs 注入（垂直、剂量可调）；底部四条对比。<em>SVG：fig02</em></div></div></div>
+    <div class="shot"><div class="n">S4</div><div><div class="t">整机：一条真空里的离子流水线</div><div class="d">3D 整机沿束线走一遍：源 → 分析磁铁 → 加速管 → 扫描 → 端站，逐段点亮。<em>3D：implanter</em></div></div></div>
+    <div class="shot"><div class="n">S5</div><div><div class="t">束线特写：质量分析磁铁怎么挑离子</div><div class="d">一锅混合离子（10B/11B/12C/BF₂）进磁铁 → 四条弧线分开 → 狭缝只放 11B⁺；r ∝ √(m/q) 滚动数字 331/316/346/698 mm。<em>3D：beam + SVG：fig07</em></div></div></div>
+    <div class="shot"><div class="n">S6</div><div><div class="t">剂量是「数」出来的：Q = I·t/(q·A)</div><div class="d">法拉第杯积分动画：10 mA × 11.3 s = 10¹⁵ cm⁻²；束流功率 600 W 变成热；三类机台分区图。<em>3D：end 法拉第杯 / SVG：fig08</em></div></div></div>
+    <div class="shot"><div class="n">S7</div><div><div class="t">端站：7° 倾角、法拉第杯、电子淋浴</div><div class="d">3D 端站剖开：晶圆转 7°，束流打上去，电子淋浴中和，法拉第杯切进来量。<em>3D：end</em></div></div></div>
+    <div class="shot"><div class="n">S8</div><div><div class="t">沟道效应与四招抑制</div><div class="d">3D 晶格双联：0° 直穿 vs 7° 撞原子列；SIMS 剖面 0°/7°/PAI 三条线对比。<em>3D：lattice + SVG：fig11</em></div></div></div>
+    <div class="shot"><div class="n">S9</div><div><div class="t">一个离子怎么停下来</div><div class="d">级联轨迹 + 两种阻止本领曲线 + Rp/ΔRp 表：B 30 keV = 114/48.3 nm，As = 22.6/10.2 nm。<em>SVG：fig03/fig04</em></div></div></div>
+    <div class="shot"><div class="n">S10</div><div><div class="t">注完还不算完：损伤、激活与退火窗口</div><div class="d">T–t 热预算图四代工艺滑过；RTP 腔 3D 灯阵亮起；扩散 5 nm → TED 51 nm 数字对比。<em>3D：rtp + SVG：fig13</em></div></div></div>
+    <div class="shot"><div class="n">S11</div><div><div class="t">一颗 CMOS 要打七八次</div><div class="d">器件剖面逐点亮 ①–⑥：阱 / Vt / Halo / LDD / 源漏 / 多晶硅栅；参数卡一张张出现。<em>SVG：fig14</em></div></div></div>
+    <div class="shot"><div class="n">S12</div><div><div class="t">收尾：翻车图鉴与量测链 + 钩子</div><div class="d">八格缺陷快切 → 五件量测链；末句：「注入把杂质放进去，退火才让它真正导电——下一章，退火。」<em>SVG：fig15</em></div></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 16 -->
+<section id="s16">
+  <h2><span class="no">16</span>素材库：图与 3D 模型</h2>
+
+  <table class="tbl-sm">
+    <thead><tr><th>图</th><th>内容</th><th>类型</th><th>源文件</th></tr></thead>
+    <tbody>
+      <tr><td>图 1</td><td>电阻率随掺杂浓度变化（n / p，双对数）</td><td>SVG</td><td><code>_build/figs_a.py · fig01</code></td></tr>
+      <tr><td>图 2</td><td>热扩散 vs 离子注入</td><td>SVG</td><td><code>figs_a.py · fig02</code></td></tr>
+      <tr><td>图 3</td><td>级联碰撞与两种阻止本领</td><td>SVG</td><td><code>figs_a.py · fig03</code></td></tr>
+      <tr><td>图 4</td><td>高斯分布、Rp–能量曲线与算例</td><td>SVG</td><td><code>figs_a.py · fig04</code></td></tr>
+      <tr><td>图 5</td><td><b>离子注入机整机</b></td><td><b>three.js 3D</b></td><td><code>assets/12-掺杂/3d ?s=implanter</code></td></tr>
+      <tr><td>图 6</td><td><b>质量分析束线（四物种分束）</b></td><td><b>three.js 3D</b></td><td><code>3d ?s=beam</code></td></tr>
+      <tr><td>图 7</td><td>分析磁铁原理与质量分辨</td><td>SVG</td><td><code>figs_a.py · fig07</code></td></tr>
+      <tr><td>图 8</td><td>剂量算例与三类机台分区</td><td>SVG</td><td><code>figs_a.py · fig08</code></td></tr>
+      <tr><td>图 9</td><td><b>端站剖切（7° 倾角/法拉第杯/电子淋浴）</b></td><td><b>three.js 3D</b></td><td><code>3d ?s=end</code></td></tr>
+      <tr><td>图 10</td><td><b>硅晶格：0° 沟道 vs 7° 倾角</b></td><td><b>three.js 3D</b></td><td><code>3d ?s=lattice</code></td></tr>
+      <tr><td>图 11</td><td>沟道效应 SIMS 对比与四种抑制</td><td>SVG</td><td><code>figs_b.py · fig11</code></td></tr>
+      <tr><td>图 12</td><td><b>RTP 快速热退火腔（留给第 13 章复用）</b></td><td><b>three.js 3D</b></td><td><code>3d ?s=rtp</code></td></tr>
+      <tr><td>图 13</td><td>退火热预算 T–t 窗口与固溶度</td><td>SVG</td><td><code>figs_b.py · fig13</code></td></tr>
+      <tr><td>图 14</td><td>CMOS 注入地图与参数表</td><td>SVG</td><td><code>figs_b.py · fig14</code></td></tr>
+      <tr><td>图 15</td><td>翻车图鉴与五件量测链</td><td>SVG</td><td><code>figs_b.py · fig15</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3D 模型怎么打开、怎么截帧、怎么搬进视频</h3>
+  <div class="box">
+    <p><b>打开（可拖动旋转）</b>：<code>cd assets/12-掺杂/3d &amp;&amp; python -m http.server 8791</code>，浏览器访问 <code>http://127.0.0.1:8791/index.html?s=implanter</code>（或 <code>beam / end / lattice / rtp</code>）。ES Module 必须走 http，直接双击是空白。</p>
+    <p><b>截帧 + 锚点</b>：<code>python shot.py</code> → <code>out/*.png</code>（1600×1000）+ <code>out/anchors.json</code>；<code>compose3d.py</code> 把 PNG 与矢量标注合成图 5/6/9/10/12。</p>
+    <p><b>搬进 Remotion 视频</b>：模型全部是过程式几何（<code>rBox / cyl / ringAt / discAt / sectorAt / tubeMesh / seg2</code> helper + 材质表 M），没有 GLB / 贴图依赖；按 <code>3d/README.md</code> 的说明把对应 <code>buildXxx()</code> 搬进 R3F 组件，用 <code>useCurrentFrame()</code> 驱动即可。第 13 章《退火》可直接复用 <code>rtp</code> 场景 + <code>lattice</code> 场景做非晶化 / 再结晶。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 17 -->
+<section id="s17">
+  <h2><span class="no">17</span>参考资料</h2>
+  <h3>教材与经典</h3>
+  <ul>
+    <li>Campbell, <i>Fabrication Engineering at the Micro- and Nanoscale</i>：离子注入章节（射程表、沟道、注入机、损伤与退火）。</li>
+    <li>Sze &amp; Ng, <i>Physics of Semiconductor Devices</i>；Plummer–Deal–Griffin, <i>Silicon VLSI Technology</i>（工艺集成视角）。</li>
+    <li>Lindhard, Scharff &amp; Schiøtt (1963)：LSS 阻止理论；Gibbons, Johnson &amp; Mylroie：<i>Projected Range Statistics</i>（射程表）。</li>
+    <li>Trumbore (1960)：Si/Ge 中杂质的固溶度；Lietoila et al. (1980)：As 的亚稳固溶度与失活。</li>
+    <li>Timans et al. (2003)：Ultra-Shallow Junction Technologies（spike 退火、毫秒退火、Rs 均匀性数据）。</li>
+  </ul>
+  <h3>设备与行业资料（取自厂商公开资料 / 行业公开报道，仅作量级参考）</h3>
+  <ul>
+    <li>Applied Materials：VIISta 平台（900XP / 3000XP / Trident 等）公开产品页；Axcelis：Purion H / M / XE 系列公开产品页（能量范围、产能、PEF / 角控）。</li>
+    <li>凯世通（万业企业 / 先导基电）：iStellar-500 系列、Hyperion、iKing 360 公开资料；烁科中科信：CIP / CIC / CIE 系列公开资料。</li>
+    <li>QYResearch / 券商研报（2024–2025）：离子注入机市场份额、市场规模（口径差异见正文标注）。</li>
+    <li>22 nm 平面逻辑工艺流程公开文献（阱 / V<sub>t</sub> / RTA 1000 ℃ 10 s 的典型配方）。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 18 -->
+<section id="s18">
+  <h2><span class="no">18</span>本章口径说明</h2>
+  <table class="tbl-sm">
+    <thead><tr><th>条目</th><th>本章取值</th><th>口径 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>Rp / ΔRp 表</td><td>B 30 keV 114 / 48.3 nm；As 30 keV 22.6 / 10.2 nm；P 30 keV 47.3 / 17.9 nm</td><td>常用教材表（非晶 Si、正入射）；不同来源可差 10–30%，全章统一用此表，不与 SRIM 数值混用</td></tr>
+      <tr><td>峰值公式</td><td>N<sub>p</sub> = 0.4·Q/ΔR<sub>p</sub></td><td>高斯近似（1/√(2π) ≈ 0.399）</td></tr>
+      <tr><td>剂量算例</td><td>10 mA、300 mm、10¹⁵ → 11.3 s</td><td>物理下限；实际节拍还要加换片、抽真空、稳定</td></tr>
+      <tr><td>磁刚度系数</td><td>1.442×10⁻⁴·√(M·E)/z（T·m）</td><td>由 Bρ = √(2mV/q)/B... 直接推导；例：¹¹B⁺ 30 keV → 0.0828 T·m</td></tr>
+      <tr><td>三类机台参数</td><td>大束流 0.2–100 keV；中束流 0.1–1 MeV；高能 0.2–15 MeV</td><td>厂商公开能量范围归纳；不同机型有延伸</td></tr>
+      <tr><td>退火窗口</td><td>spike 1000–1100 ℃ &lt;1–2 s；MSA 1200–1350 ℃ &lt;1 ms；RTA soak 900–1100 ℃ 5–60 s</td><td>公开文献量级；具体配方随机型 / 节点变</td></tr>
+      <tr><td>固溶度</td><td>1000 ℃：B 4×10²⁰、P 1×10²¹、As ≈3×10²⁰ cm⁻³</td><td>Trumbore / Lietoila；实际电激活（As、P）约 2–4×10²⁰</td></tr>
+      <tr><td>热预算</td><td>D<sub>B</sub>(1000 ℃) ≈ 2.6×10⁻¹⁴ cm²/s；10 s → 5.1 nm</td><td>用 L<sub>d</sub>=√(Dt) 的平衡扩散；TED 放大 10–1000× 另算</td></tr>
+      <tr><td>市场份额</td><td>AMAT ≈63%、Axcelis ≈21%（2024 销量口径）；大束流 / 中束流 / 高能 ≈ 60 / 20 / 20</td><td>QYResearch 与券商口径，随年份波动</td></tr>
+      <tr><td>3D 模型尺寸</td><td>示意性工业建模，不作比例工程图</td><td>分段顺序（源→磁铁→加速→扫描→端站）与物理顺序一致</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>与相邻章节的衔接</h4>
+    <p>上一章（第 11 章 刻蚀）把图形刻进材料；本章把杂质打进去；下一章（第 13 章 退火）把损伤修好、把杂质激活。本篇的 3D 模型里，<code>rtp</code>（RTP 腔）与 <code>lattice</code>（晶格）就是为第 13 章准备的。</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    半导体基础 · 第 12 章　|　上一章：11 刻蚀　|　下一章：13 退火　|　本章 15 张图（10 张 SVG + 5 张 three.js 3D 渲染图），全部原创，可直接改色改字复用
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1460 880" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f12-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f12-film" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="50%" stop-color="#e9bd62"/>
+      <stop offset="100%" stop-color="#c29136"/>
+    </linearGradient>
+    <linearGradient id="f12-dev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2faff"/><stop offset="45%" stop-color="#bfe3f7"/>
+      <stop offset="100%" stop-color="#7cc0e4"/>
+    </linearGradient>
+    <linearGradient id="f12-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="45%" stop-color="#dcefff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#9fd0ec" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="f12-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="36%" stop-color="#f0e4ff"/>
+      <stop offset="72%" stop-color="#c9a0ff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f12-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="f12-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="f12-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <marker id="f12-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="880" fill="url(#f12-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">化学放大：光只负责「种酸」，后烘负责「放大」</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">CAR（化学放大胶）三步走 —— 也决定了 EUV 的随机效应（stochastics）为什么无解</text>
+
+  <!-- ============ 三步：曝光 → 后烘 → 显影 ============ -->
+  <g filter="url(#f12-sh)">
+    <rect x="40" y="110" width="430" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="500" y="110" width="430" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="960" y="110" width="460" height="330" rx="16" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+
+  <!-- ① 曝光 -->
+  <g>
+    <text x="64" y="142" font-size="16" font-weight="800" fill="#2f3b4d">① 曝光 · 光子撞击 PAG</text>
+    <text x="64" y="162" font-size="11.5" fill="#8a97a8">光酸产生剂 Photo-Acid Generator</text>
+    <!-- 胶膜（厚板，3D） -->
+    <g filter="url(#f12-sh2)">
+      <path d="M70,250 L70,330 L470,330 L470,250 Z" fill="url(#f12-film)" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M70,250 L100,232 L500,232 L470,250 Z" fill="#ffeec4" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M470,250 L500,232 L500,312 L470,330 Z" fill="#a67a22" stroke="#b8893a" stroke-width="1.6"/>
+    </g>
+    <!-- 膜内 PAG 小球 -->
+    <g fill="#c9b6e4" stroke="#8a6fb0" stroke-width="1">
+      <circle cx="130" cy="290" r="9"/><circle cx="200" cy="270" r="9"/><circle cx="270" cy="300" r="9"/>
+      <circle cx="340" cy="276" r="9"/><circle cx="420" cy="296" r="9"/>
+    </g>
+    <g fill="#ffffff" opacity=".7"><circle cx="127" cy="287" r="3"/><circle cx="197" cy="267" r="3"/></g>
+    <!-- 光子箭头 -->
+    <g stroke="#8a6fb0" stroke-width="3.4" stroke-linecap="round">
+      <line x1="130" y1="182" x2="130" y2="232"/><line x1="270" y1="182" x2="270" y2="232"/>
+      <line x1="420" y1="182" x2="420" y2="232"/>
+    </g>
+    <g fill="#c9a0ff">
+      <path d="M130,240 l-8,-12 l16,0 z"/><path d="M270,240 l-8,-12 l16,0 z"/><path d="M420,240 l-8,-12 l16,0 z"/>
+    </g>
+    <!-- 光子波包 -->
+    <g fill="none" stroke="#b07de8" stroke-width="2" opacity=".8">
+      <path d="M112,196 q18,-12 36,0 q-18,12 -36,0"/><path d="M252,196 q18,-12 36,0 q-18,12 -36,0"/>
+      <path d="M402,196 q18,-12 36,0 q-18,12 -36,0"/>
+    </g>
+    <text x="64" y="378" font-size="12.5" fill="#4a5262">光子（13.5 nm 或 193 nm）打断 PAG → 释放 H⁺</text>
+    <text x="64" y="402" font-size="12" fill="#8a97a8">一个光子只产一个酸；但酸在后面会被放大</text>
+  </g>
+
+  <!-- ② 后烘 -->
+  <g>
+    <text x="524" y="142" font-size="16" font-weight="800" fill="#2f3b4d">② 后烘 · 酸扩散 + 催化</text>
+    <text x="524" y="162" font-size="11.5" fill="#8a97a8">PEB · 110 ℃ / 60 s</text>
+    <g filter="url(#f12-sh2)">
+      <path d="M530,250 L530,330 L930,330 L930,250 Z" fill="url(#f12-film)" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M530,250 L560,232 L960,232 L930,250 Z" fill="#ffeec4" stroke="#b8893a" stroke-width="1.6"/>
+      <path d="M930,250 L960,232 L960,312 L930,330 Z" fill="#a67a22" stroke="#b8893a" stroke-width="1.6"/>
+    </g>
+    <!-- 热浪 -->
+    <g stroke="#ff9a5c" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round">
+      <path d="M580,214 q-8,-10 0,-20 q8,-9 0,-18"/><path d="M660,206 q-8,-10 0,-20 q8,-9 0,-18"/>
+      <path d="M740,214 q-8,-10 0,-20 q8,-9 0,-18"/><path d="M820,206 q-8,-10 0,-20 q8,-9 0,-18"/>
+      <path d="M900,214 q-8,-10 0,-20 q8,-9 0,-18"/>
+    </g>
+    <!-- 酸点扩散 -->
+    <g fill="#c96a4a" opacity=".9">
+      <circle cx="620" cy="290" r="7"/><circle cx="700" cy="280" r="7"/><circle cx="780" cy="294" r="7"/>
+      <circle cx="860" cy="282" r="7"/>
+    </g>
+    <!-- 扩散圈 -->
+    <g fill="none" stroke="#e0a070" stroke-width="2" stroke-dasharray="4 4" opacity=".8">
+      <circle cx="620" cy="290" r="22"/><circle cx="700" cy="280" r="22"/>
+      <circle cx="780" cy="294" r="22"/><circle cx="860" cy="282" r="22"/>
+    </g>
+    <!-- 被催化的链 -->
+    <g fill="#8a6fb0" opacity=".55">
+      <circle cx="580" cy="312" r="5"/><circle cx="650" cy="318" r="5"/><circle cx="730" cy="310" r="5"/>
+      <circle cx="810" cy="318" r="5"/><circle cx="880" cy="306" r="5"/>
+    </g>
+    <text x="524" y="378" font-size="12.5" fill="#4a5262">一个酸分子催化几百次断键 —— 这就是「放大」</text>
+    <text x="524" y="402" font-size="12" fill="#a85c55">但扩散会把图形「抹宽」：PEB 温度差 1 ℃，线宽就变</text>
+  </g>
+
+  <!-- ③ 显影 -->
+  <g>
+    <text x="984" y="142" font-size="16" font-weight="800" fill="#2f3b4d">③ 显影 · 可溶区被洗掉</text>
+    <text x="984" y="162" font-size="11.5" fill="#8a97a8">2.38% TMAH · 60 s</text>
+    <!-- 显影槽 -->
+    <g filter="url(#f12-sh2)">
+      <path d="M990,232 L1410,232 L1390,362 L1010,362 Z" fill="#eef6fc" stroke="#7fb3d0" stroke-width="2"/>
+      <path d="M998,258 L1402,258 L1384,354 L1016,354 Z" fill="url(#f12-dev)" opacity=".9"/>
+    </g>
+    <!-- 槽中晶圆 -->
+    <ellipse cx="1200" cy="300" rx="150" ry="36" fill="#b9c9dc" stroke="#5d7188"/>
+    <ellipse cx="1200" cy="292" rx="150" ry="36" fill="#e3ecf6" stroke="#5d7188"/>
+    <!-- 图形：留下来 -->
+    <g fill="url(#f12-film)" stroke="#b8893a">
+      <rect x="1070" y="268" width="30" height="48"/><rect x="1120" y="260" width="30" height="56"/>
+      <rect x="1170" y="258" width="30" height="60"/><rect x="1220" y="260" width="30" height="56"/>
+      <rect x="1270" y="268" width="30" height="48"/>
+    </g>
+    <!-- 溶解掉的小点 -->
+    <g fill="#ffffff" opacity=".85">
+      <circle cx="1104" cy="286" r="5"/><circle cx="1152" cy="282" r="4"/><circle cx="1202" cy="280" r="5"/>
+      <circle cx="1250" cy="282" r="4"/>
+    </g>
+    <text x="984" y="392" font-size="12.5" fill="#4a5262">溶解速率对比 &gt; 1000 : 1，侧壁才陡</text>
+    <text x="984" y="416" font-size="12" fill="#4f8f62">留下的图形 = 掩模的「正片」</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#8a97a8" stroke-width="3" fill="none" marker-end="url(#f12-ar)">
+    <path d="M474,270 L496,270"/><path d="M934,270 L956,270"/>
+  </g>
+
+  <!-- ============ 下半：光子数与随机效应 ============ -->
+  <line x1="40" y1="466" x2="1420" y2="466" stroke="#d7e2ee"/>
+  <text x="40" y="506" font-size="19" font-weight="800" fill="#1f2937">为什么 EUV 有随机效应 —— 同样 30 mJ/cm²，数一遍光子</text>
+
+  <!-- 193 nm 卡 -->
+  <g filter="url(#f12-sh)">
+    <rect x="40" y="530" width="640" height="240" rx="16" fill="#ffffff" stroke="#c3d4e4"/>
+  </g>
+  <text x="68" y="572" font-size="18" font-weight="800" fill="#3b6ea5">193 nm（ArF）</text>
+  <text x="68" y="598" font-size="13" fill="#5b6b80">光子能量 6.4 eV　·　每个光子约 1.0×10⁻¹⁸ J</text>
+  <text x="68" y="652" font-size="30" font-weight="800" fill="#3b6ea5">2.9 × 10¹⁶</text>
+  <text x="68" y="678" font-size="13" fill="#5b6b80">光子 / cm²</text>
+  <!-- 光子雨（密） -->
+  <g fill="#3b6ea5" opacity=".75">
+    <circle cx="520" cy="560" r="3"/><circle cx="560" cy="580" r="3"/><circle cx="600" cy="566" r="3"/><circle cx="640" cy="590" r="3"/>
+    <circle cx="530" cy="610" r="3"/><circle cx="570" cy="630" r="3"/><circle cx="610" cy="616" r="3"/><circle cx="650" cy="640" r="3"/>
+    <circle cx="540" cy="660" r="3"/><circle cx="580" cy="680" r="3"/><circle cx="620" cy="666" r="3"/><circle cx="660" cy="690" r="3"/>
+    <circle cx="530" cy="710" r="3"/><circle cx="570" cy="730" r="3"/><circle cx="610" cy="716" r="3"/><circle cx="650" cy="740" r="3"/>
+    <circle cx="545" cy="755" r="3"/><circle cx="585" cy="750" r="3"/>
+  </g>
+
+  <!-- 13.5 nm 卡 -->
+  <g filter="url(#f12-sh)">
+    <rect x="712" y="530" width="708" height="240" rx="16" fill="#ffffff" stroke="#e0bcb8"/>
+  </g>
+  <text x="740" y="572" font-size="18" font-weight="800" fill="#a85c55">13.5 nm（EUV）</text>
+  <text x="740" y="598" font-size="13" fill="#5b6b80">光子能量 91.8 eV　·　每个光子对应 1.47×10⁻¹⁷ J</text>
+  <text x="740" y="652" font-size="30" font-weight="800" fill="#a85c55">2.0 × 10¹⁵</text>
+  <text x="740" y="678" font-size="13" fill="#5b6b80">光子 / cm²　→　少 14 倍</text>
+  <!-- 光子雨（稀） -->
+  <g fill="#a85c55" opacity=".8">
+    <circle cx="1120" cy="590" r="3.4"/><circle cx="1200" cy="628" r="3.4"/><circle cx="1276" cy="596" r="3.4"/>
+    <circle cx="1160" cy="690" r="3.4"/><circle cx="1240" cy="672" r="3.4"/><circle cx="1310" cy="712" r="3.4"/>
+    <circle cx="1330" cy="626" r="3.4"/>
+  </g>
+  <!-- 10x10 小块 -->
+  <g>
+    <rect x="1360" y="546" width="44" height="44" fill="none" stroke="#a85c55" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="1382" y="536" text-anchor="middle" font-size="11" fill="#a85c55">10 nm</text>
+  </g>
+  <text x="740" y="722" font-size="13" fill="#4a5262">一个 10×10 nm 的小块里：EUV 只有约 2000 个光子；扣掉胶吸收 30–40%，</text>
+  <text x="740" y="748" font-size="13" font-weight="800" fill="#a85c55">只剩几百个 → 几百个粒子的统计涨落 = 局部曝不透 / 曝过头 = 随机缺陷</text>
+
+  <!-- 底部条 -->
+  <g filter="url(#f12-sh2)">
+    <rect x="40" y="800" width="1380" height="52" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="62" y="832" font-size="12.5" fill="#4a5262">随机缺陷调焦解决不了，只能加剂量 —— 而剂量加 20%，产能就掉 17%。所以 EUV 的良率优化，本质是在「随机缺陷」和「产能」之间找一个点，每层都不一样。</text>
+</svg>

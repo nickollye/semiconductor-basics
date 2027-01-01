@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氧化：硅自己长出一层玻璃</title>
+<style>
+  :root{
+    --ink:#1a1f26; --ink2:#4a5262; --ink3:#7a8797;
+    --bg:#fbfcfe; --card:#fff; --line:#e3e9f2;
+    --acc:#b8752c; --acc2:#d8a060; --acc3:#f0c080;
+    --teal:#0f766e; --teal2:#5f9aa5; --teal3:#8fc4cc;
+    --si:#5a6478; --o:#3b6ea5; --bad:#a85c55; --ok:#5f8f6a; --warn:#c08a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#f6f9fd 100%)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--acc);
+    text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.22;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:19px;color:var(--ink2);max-width:760px;margin:0}
+  .meta{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  nav.toc{margin:56px 0;padding:28px 32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px}
+  nav.toc h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  nav.toc li{margin:7px 0;font-size:15px}
+  nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  section{margin:76px 0}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800;
+    display:flex;align-items:baseline;gap:14px}
+  h2 .no{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:.1em;
+    padding:3px 10px;border:1.5px solid var(--acc2);border-radius:999px;flex:none}
+  .sub{color:var(--ink2);font-size:17px;margin:0 0 30px;max-width:820px}
+
+  h3{font-size:21px;margin:40px 0 14px;font-weight:700}
+  h3 .en{font-size:14px;color:var(--ink3);font-weight:400;margin-left:8px;font-family:Consolas,monospace}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:980px){.g2,.g3{grid-template-columns:1fr}}
+
+  figure{margin:38px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:24px 24px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:14px;font-size:14px;color:var(--ink3);line-height:1.7}
+  figcaption b{color:var(--acc);font-weight:700}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 26px;margin:26px 0}
+  .box.key{border-left:3px solid var(--acc2);background:linear-gradient(90deg,#fffdf8,#fff)}
+  .box.warn{border-left:3px solid var(--warn);background:#fffdf6}
+  .box h4{margin:0 0 10px;font-size:17px;font-weight:700}
+  .box p:last-child{margin-bottom:0}
+
+  .formula{background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:20px 24px;margin:22px 0;font-family:"Cambria Math",Georgia,serif;
+    font-size:19px;text-align:center;line-height:2.1}
+  .formula .note{display:block;font-family:inherit;font-size:14px;
+    color:var(--ink3);margin-top:10px;text-align:left}
+
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f9fd;font-weight:700;color:var(--ink2);font-size:14px}
+  td b{color:var(--acc);font-weight:700}
+  tbody tr:hover{background:#fafcfe}
+
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:5px;
+    background:#f0f4f9;color:var(--ink2);margin-right:6px;font-family:Consolas,monospace}
+  .tag.g{background:#eef7f1;color:var(--ok)}
+  .tag.r{background:#fbf0ef;color:var(--bad)}
+
+  ul{padding-left:22px}
+  li{margin:7px 0}
+
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;overflow:hidden;margin:24px 0}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{padding:15px 22px;cursor:pointer;font-weight:600;font-size:15px;
+    list-style:none;position:relative;padding-right:44px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:after{content:"+";position:absolute;right:22px;top:14px;
+    color:var(--acc);font-size:19px;font-weight:400}
+  .qa details[open] summary:after{content:"−"}
+  .qa details[open] summary{background:#fafcfe}
+  .qa .ans{padding:0 22px 18px;color:var(--ink2);font-size:15px}
+
+  .shots{counter-reset:s}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:16px 20px;margin:12px 0;display:grid;
+    grid-template-columns:56px 1fr;gap:16px;align-items:start}
+  .shot .n{font-family:Consolas,monospace;font-size:13px;color:var(--acc);
+    font-weight:700;padding-top:2px}
+  .shot .t{font-weight:700;margin-bottom:4px}
+  .shot .d{font-size:14px;color:var(--ink2);line-height:1.7}
+  .shot .d em{font-style:normal;color:var(--teal);font-size:13px}
+
+  footer{margin-top:100px;padding:48px 0 64px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--ink3)}
+  footer a{color:var(--ink2)}
+
+  @media(max-width:720px){
+    .wrap{padding:0 22px} h1{font-size:36px} h2{font-size:25px}
+    header{padding:56px 0 40px} nav.toc ol{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">半导体基础 · 第 09 章</div>
+    <h1>氧化：硅自己<br><em>长出一层玻璃</em></h1>
+    <p class="lede">
+      芯片不是画在硅上的。是在硅上「养」出来的——第一件事，就是让硅在高温里
+      自己长出一层二氧化硅。这层玻璃既是掩模、也是绝缘、还是保护层，
+      而且它不占地方，是把硅「吃」进去长的。
+    </p>
+    <div class="meta">
+      <span><b>上一章</b> 07 工艺流程总览</span>
+      <span><b>下一章</b> 10 光刻</span>
+      <span><b>核心模型</b> Deal-Grove</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">为什么第一步是氧化</a></li>
+    <li><a href="#s2">直觉：不是涂上去，是吃进去</a></li>
+    <li><a href="#s3">0.44 这个数怎么来的</a></li>
+    <li><a href="#s4">Deal-Grove：两个区段</a></li>
+    <li><a href="#s5">干氧与湿氧</a></li>
+    <li><a href="#s6">五种用途，五个厚度</a></li>
+    <li><a href="#eq">设备：三种炉子，三种脾气</a></li>
+    <li><a href="#par">参数：四个旋钮，各管一摊</a></li>
+    <li><a href="#def">缺陷：四种最常见的翻车</a></li>
+    <li><a href="#met">量测：怎么知道做对了</a></li>
+    <li><a href="#s7">工程接口：氧化前为什么必须洗</a></li>
+    <li><a href="#s8">速记与自测</a></li>
+    <li><a href="#s9">视频分镜</a></li>
+    <li><a href="#s10">参考资料</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="no">01</span>为什么第一步是氧化</h2>
+  <p class="sub">把整个前道摊开看，第一步不是光刻，是长一层膜。</p>
+
+  <p>07 章给过前道的轮廓：阱与隔离 → 栅极 → 源漏 → 退火与硅化物。
+  但这套流程真正开动之前，硅片上必须先有一层东西。这层东西就是<b>二氧化硅</b>。</p>
+
+  <p>为什么不能直接刻？三个理由，缺一不可：</p>
+
+  <div class="grid g3">
+    <div class="box">
+      <h4>① 光刻胶挡不住离子</h4>
+      <p>光刻胶是高分子，几十纳米厚。离子注入动不动就是几十 keV，
+      直接穿过去。需要一层硬掩模。</p>
+    </div>
+    <div class="box">
+      <h4>② 硅表面是「脏」的</h4>
+      <p>刚切出来的硅，表面全是悬挂键，见空气就氧化、见水就吸附。
+      不钝化，后面每一步都在跟污染物打架。</p>
+    </div>
+    <div class="box">
+      <h4>③ 栅极必须有绝缘层</h4>
+      <p>MOS 的栅极和沟道之间隔的就是二氧化硅。这层膜的质量
+      直接决定器件性能。</p>
+    </div>
+  </div>
+
+  <div class="box key">
+    <h4>一句话</h4>
+    <p>氧化不是「一道工序」，是<b>贯穿前道的底子</b>——掩模用它、绝缘用它、
+    保护还是用它。所以它排在所有工序之前。</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="no">02</span>直觉：不是涂上去，是吃进去</h2>
+  <p class="sub">这是氧化最容易搞错的一点。</p>
+
+  <p>常见的涂层（比如光刻胶）是<b>往表面堆</b>：堆 100 nm，表面就高 100 nm。</p>
+
+  <p>热氧化不是。氧扩散到硅表面，和硅原子反应生成二氧化硅。这层新生成的
+  氧化物<b>占据了原来硅的位置，还往外鼓出来一点</b>。</p>
+
+  <p>结果是：</p>
+
+  <ul>
+    <li><b>硅被消耗掉了</b>——不是消失，是变成了氧化物的一部分</li>
+    <li><b>表面会升高</b>——因为氧化物体积比硅大</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#7a8797"/>
+        </marker>
+      </defs>
+
+      <!-- 左：氧化前 -->
+      <text x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1f26">氧化前</text>
+      <rect x="60" y="120" width="240" height="150" fill="#edf1f7"/>
+      <rect x="60" y="120" width="240" height="150" fill="none" stroke="#c8d2e0"/>
+      <line x1="60" y1="120" x2="300" y2="120" stroke="#5a6478" stroke-width="2.5"/>
+      <g fill="#5a6478">
+        <circle cx="90" cy="150" r="4"/><circle cx="130" cy="150" r="4"/>
+        <circle cx="170" cy="150" r="4"/><circle cx="210" cy="150" r="4"/>
+        <circle cx="250" cy="150" r="4"/>
+        <circle cx="90" cy="185" r="4"/><circle cx="130" cy="185" r="4"/>
+        <circle cx="170" cy="185" r="4"/><circle cx="210" cy="185" r="4"/>
+        <circle cx="250" cy="185" r="4"/>
+        <circle cx="90" cy="220" r="4"/><circle cx="130" cy="220" r="4"/>
+        <circle cx="170" cy="220" r="4"/><circle cx="210" cy="220" r="4"/>
+        <circle cx="250" cy="220" r="4"/>
+      </g>
+      <text x="180" y="300" text-anchor="middle" font-size="14" fill="#5a6478">纯硅表面</text>
+
+      <!-- 箭头 -->
+      <line x1="345" y1="195" x2="410" y2="195" stroke="#7a8797" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="378" y="182" text-anchor="middle" font-size="13" fill="#b8752c">高温 + O₂</text>
+
+      <!-- 右：氧化后 -->
+      <text x="640" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1a1f26">氧化后</text>
+
+      <!-- 原硅面位置（虚线） -->
+      <line x1="500" y1="120" x2="780" y2="120" stroke="#a85c55" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="790" y="122" font-size="12" fill="#a85c55">原表面</text>
+
+      <!-- 新生长的氧化物（向上凸出） -->
+      <rect x="500" y="86" width="280" height="34" fill="#cfe3f5"/>
+      <rect x="500" y="86" width="280" height="34" fill="none" stroke="#3b6ea5"/>
+      <text x="640" y="108" text-anchor="middle" font-size="13" fill="#3b6ea5">新生长的 SiO₂</text>
+
+      <!-- 消耗掉的硅（向下） -->
+      <rect x="500" y="120" width="280" height="22" fill="#f3e6d6"/>
+      <rect x="500" y="120" width="280" height="22" fill="none" stroke="#b8752c" stroke-dasharray="4 4"/>
+      <text x="640" y="136" text-anchor="middle" font-size="12" fill="#b8752c">被消耗的 Si</text>
+
+      <!-- 剩余硅 -->
+      <rect x="500" y="142" width="280" height="128" fill="#edf1f7"/>
+      <rect x="500" y="142" width="280" height="128" fill="none" stroke="#c8d2e0"/>
+      <g fill="#5a6478">
+        <circle cx="530" cy="175" r="4"/><circle cx="570" cy="175" r="4"/>
+        <circle cx="610" cy="175" r="4"/><circle cx="650" cy="175" r="4"/>
+        <circle cx="690" cy="175" r="4"/><circle cx="730" cy="175" r="4"/>
+        <circle cx="530" cy="210" r="4"/><circle cx="570" cy="210" r="4"/>
+        <circle cx="610" cy="210" r="4"/><circle cx="650" cy="210" r="4"/>
+        <circle cx="690" cy="210" r="4"/><circle cx="730" cy="210" r="4"/>
+        <circle cx="530" cy="245" r="4"/><circle cx="570" cy="245" r="4"/>
+        <circle cx="610" cy="245" r="4"/><circle cx="650" cy="245" r="4"/>
+        <circle cx="690" cy="245" r="4"/><circle cx="730" cy="245" r="4"/>
+      </g>
+
+      <!-- 标注 -->
+      <line x1="830" y1="86" x2="830" y2="142" stroke="#3b6ea5" stroke-width="1.4"/>
+      <line x1="824" y1="86" x2="836" y2="86" stroke="#3b6ea5" stroke-width="1.4"/>
+      <line x1="824" y1="142" x2="836" y2="142" stroke="#3b6ea5" stroke-width="1.4"/>
+
+      <text x="450" y="345" text-anchor="middle" font-size="13" fill="#4a5262">
+        表面升高 ≈ 0.56 × 氧化层厚度　·　硅被消耗 ≈ 0.44 × 氧化层厚度
+      </text>
+    </svg>
+    <figcaption><b>图 1</b> 热氧化是「消耗式生长」。氧和硅反应生成 SiO₂，体积膨胀，
+    所以表面整体抬高；抬高的部分里，约 56% 在原来的硅面以上，44% 是原来硅的位置被「吃」掉了。</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <h4>为什么这件事重要</h4>
+    <p>因为后面所有尺寸都是按「原硅面」算的。你长 100 nm 氧化层，沟道并没有变浅 100 nm——
+    <b>只变浅了 44 nm</b>。算错这个，栅氧厚度和结深全部对不上。</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="no">03</span>0.44 这个数怎么来的</h2>
+  <p class="sub">不用背，两分钟能推出来。</p>
+
+  <p>思路很简单：<b>硅原子守恒</b>。生成的 SiO₂ 里有几个硅原子，就是消耗了几个硅原子。</p>
+
+  <p>设氧化层厚度为 <i>t</i><sub>ox</sub>（单位 nm），取 1 cm² 面积：</p>
+
+  <div class="formula">
+    SiO₂ 中的 Si 原子数 =
+    <span style="border-bottom:1.5px solid #4a5262;padding:0 4px;">
+      t<sub>ox</sub> × ρ<sub>ox</sub> / M<sub>ox</sub>
+    </span> × N<sub>A</sub>
+    <span class="note">ρ<sub>ox</sub> = 2.2 g/cm³（SiO₂ 密度），M<sub>ox</sub> = 60 g/mol（SiO₂ 摩尔质量）</span>
+  </div>
+
+  <p>这些硅原子原来占的体积，就是被消耗的硅厚度 <i>t</i><sub>Si</sub>：</p>
+
+  <div class="formula">
+    t<sub>Si</sub> =
+    <span style="border-bottom:1.5px solid #4a5262;padding:0 4px;">
+      (SiO₂ 中的 Si 原子数)
+    </span> ÷ N<sub>Si</sub>
+    <span class="note">N<sub>Si</sub> = 5.0 × 10²² cm⁻³（硅的原子密度）</span>
+  </div>
+
+  <p>代入数字，1 nm 的氧化层：</p>
+
+  <ul>
+    <li>SiO₂ 中的 Si 原子数 = 1×10⁻⁷ × 2.2 / 60 × 6.02×10²³ = <b>2.21 × 10¹⁵ cm⁻²</b></li>
+    <li>消耗的硅厚度 = 2.21×10¹⁵ / 5.0×10²² = 4.42×10⁻⁸ cm = <b>0.442 nm</b></li>
+  </ul>
+
+  <table>
+    <thead><tr><th>量</th><th>数值</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>SiO₂ 密度 ρ<sub>ox</sub></td><td>2.2 g/cm³</td><td>热氧化硅（非晶）</td></tr>
+      <tr><td>SiO₂ 摩尔质量 M<sub>ox</sub></td><td>60 g/mol</td><td>28 + 16×2</td></tr>
+      <tr><td>Si 原子密度 N<sub>Si</sub></td><td>5.0 × 10²² cm⁻³</td><td>金刚石结构，a = 0.5431 nm</td></tr>
+      <tr><td><b>消耗比</b></td><td><b>0.44</b></td><td>1 nm SiO₂ 消耗 0.44 nm Si</td></tr>
+      <tr><td><b>体积膨胀比</b></td><td><b>2.26</b></td><td>(1 − 0.44) 之上多出的部分</td></tr>
+    </tbody>
+  </table>
+
+  <p>反过来，如果氧化的是一层<b>已经定义的图形</b>（比如刻好的沟槽侧壁），
+  氧化层会向两侧各鼓出一点，把沟槽「挤窄」。这就是<b>鸟嘴</b>（bird's beak）
+  的由来——LOCOS 隔离工艺里最讨厌的东西。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="no">04</span>Deal-Grove：两个区段，一个公式</h2>
+  <p class="sub">1965 年，Bruce Deal 和 Andrew Grove 把氧化速率写成了一行式子。</p>
+
+  <p>氧化要发生，氧必须<b>穿过已经长出来的氧化层</b>，到达硅表面。
+  膜越厚，路越长。所以：</p>
+
+  <ul>
+    <li><b>薄的时候</b>——路短，瓶颈是「表面反应有多快」→ 速率恒定 → <b>线性</b></li>
+    <li><b>厚的时候</b>——路长，瓶颈是「氧扩散得多快」→ 速率随厚度衰减 → <b>抛物线</b></li>
+  </ul>
+
+  <div class="formula" style="font-size:22px;">
+    x² + A·x = B·(t + τ)
+    <span class="note">
+      x = 氧化层厚度；t = 氧化时间；τ = 初始氧化层带来的时间偏移（原生氧化层修正）<br>
+      A、B 都是与温度、气氛（干氧/湿氧）、晶向有关的常数
+    </span>
+  </div>
+
+  <p>这个式子可以拆成两个极限：</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>薄氧化层 → 线性区</h4>
+      <p style="font-family:Georgia,serif;font-size:18px;text-align:center;margin:10px 0">x ≈ (B/A) · t</p>
+      <p>反应控制。B/A 叫<b>线性速率常数</b>，单位 μm/h。干氧 1000 ℃ 约 0.03 μm/h，
+      湿氧同温度约 0.3 μm/h。</p>
+    </div>
+    <div class="box">
+      <h4>厚氧化层 → 抛物线区</h4>
+      <p style="font-family:Georgia,serif;font-size:18px;text-align:center;margin:10px 0">x ≈ √(B·t)</p>
+      <p>扩散控制。B 叫<b>抛物线速率常数</b>，单位 μm²/h。厚度随时间开方增长，
+      越长越慢。</p>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- 坐标轴 -->
+      <line x1="90" y1="350" x2="840" y2="350" stroke="#7a8797" stroke-width="1.8"/>
+      <line x1="90" y1="350" x2="90" y2="50" stroke="#7a8797" stroke-width="1.8"/>
+      <text x="845" y="356" font-size="13" fill="#4a5262">时间 t</text>
+      <text x="60" y="48" font-size="13" fill="#4a5262">厚度 x</text>
+
+      <!-- 网格 -->
+      <g stroke="#eef2f7" stroke-width="1">
+        <line x1="90" y1="290" x2="840" y2="290"/><line x1="90" y1="230" x2="840" y2="230"/>
+        <line x1="90" y1="170" x2="840" y2="170"/><line x1="90" y1="110" x2="840" y2="110"/>
+        <line x1="240" y1="50" x2="240" y2="350"/><line x1="390" y1="50" x2="390" y2="350"/>
+        <line x1="540" y1="50" x2="540" y2="350"/><line x1="690" y1="50" x2="690" y2="350"/>
+      </g>
+
+      <!-- 线性区（0~t1） -->
+      <line x1="90" y1="350" x2="330" y2="200" stroke="#b8752c" stroke-width="3"/>
+      <!-- 抛物线区 -->
+      <path d="M330,200 Q430,120 560,88 T820,62" fill="none" stroke="#3b6ea5" stroke-width="3"/>
+
+      <!-- 分区标注 -->
+      <line x1="330" y1="200" x2="330" y2="350" stroke="#b8752c" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <text x="200" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#b8752c">线性区</text>
+      <text x="200" y="320" text-anchor="middle" font-size="12" fill="#7a8797">反应控制 · 斜率 = B/A</text>
+
+      <text x="620" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">抛物线区</text>
+      <text x="620" y="170" text-anchor="middle" font-size="12" fill="#7a8797">扩散控制 · x ≈ √(Bt)</text>
+
+      <!-- 转折点 -->
+      <circle cx="330" cy="200" r="5" fill="#fff" stroke="#b8752c" stroke-width="2.5"/>
+      <text x="345" y="196" font-size="12" fill="#4a5262">转折（x ≈ A）</text>
+
+      <!-- 说明 -->
+      <text x="465" y="395" text-anchor="middle" font-size="13" fill="#4a5262">
+        转折点处 x ≈ A。A 越小，越早进入抛物线区
+      </text>
+    </svg>
+    <figcaption><b>图 2</b> Deal-Grove 的两段。早期是直线（反应控制），后期变成抛物线（扩散控制）。
+    实际工艺里，栅氧（几纳米）落在线性区，场氧（几百纳米到微米）落在抛物线区。</figcaption>
+  </figure>
+
+  <div class="box key">
+    <h4>为什么要记这个</h4>
+    <p>因为「氧化多久能长多厚」不是线性外推的。有人会想「1000 ℃ 一小时长 0.3 μm，
+    那两小时就是 0.6 μm」——错。两小时大概只有 0.42 μm 左右。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="no">05</span>干氧与湿氧</h2>
+  <p class="sub">同样的温度，速度差一个数量级。</p>
+
+  <p>氧化剂有两种：</p>
+
+  <table>
+    <thead><tr><th>方式</th><th>氧化剂</th><th>速度</th><th>膜质量</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>干氧</b> Dry</td><td>O₂</td>
+        <td>慢（基准 1×）</td>
+        <td>致密、缺陷少、界面态低</td>
+        <td>栅氧、隧道氧</td>
+      </tr>
+      <tr>
+        <td><b>湿氧</b> Wet</td><td>H₂O 蒸气</td>
+        <td>快（<b>10–20×</b>）</td>
+        <td>疏松、含羟基、缺陷多</td>
+        <td>场氧、掩模氧、牺牲氧</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>快的原因：H₂O 分子比 O₂ 小，而且在水里的溶解度更高，扩散进氧化层更容易。
+  但代价是膜里残留 Si–OH 键，密度低、耐压差。</p>
+
+  <figure>
+    <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- 干氧 -->
+      <text x="225" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1f26">干氧 O₂</text>
+      <rect x="60" y="120" width="330" height="60" fill="#edf1f7" stroke="#c8d2e0"/>
+      <rect x="60" y="180" width="330" height="70" fill="#e4e9f0"/>
+      <text x="225" y="156" text-anchor="middle" font-size="13" fill="#5a6478">Si 衬底</text>
+      <!-- O2 分子 -->
+      <g fill="#3b6ea5">
+        <circle cx="110" cy="90" r="5"/><circle cx="118" cy="90" r="5"/>
+        <circle cx="200" cy="70" r="5"/><circle cx="208" cy="70" r="5"/>
+        <circle cx="290" cy="95" r="5"/><circle cx="298" cy="95" r="5"/>
+        <circle cx="350" cy="72" r="5"/><circle cx="358" cy="72" r="5"/>
+      </g>
+      <g stroke="#3b6ea5" stroke-width="1.4" marker-end="url(#ar)">
+        <line x1="114" y1="100" x2="114" y2="116"/>
+        <line x1="204" y1="80" x2="204" y2="116"/>
+        <line x1="294" y1="105" x2="294" y2="116"/>
+        <line x1="354" y1="82" x2="354" y2="116"/>
+      </g>
+      <text x="225" y="285" text-anchor="middle" font-size="13" fill="#7a8797">分子大 · 扩散慢 · 膜致密</text>
+
+      <!-- 湿氧 -->
+      <text x="675" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1f26">湿氧 H₂O</text>
+      <rect x="510" y="120" width="330" height="60" fill="#edf1f7" stroke="#c8d2e0"/>
+      <rect x="510" y="180" width="330" height="70" fill="#e4e9f0"/>
+      <text x="675" y="156" text-anchor="middle" font-size="13" fill="#5a6478">Si 衬底</text>
+      <g fill="#0f766e">
+        <circle cx="560" cy="92" r="4"/><circle cx="568" cy="92" r="4"/><circle cx="564" cy="85" r="4"/>
+        <circle cx="640" cy="72" r="4"/><circle cx="648" cy="72" r="4"/><circle cx="644" cy="65" r="4"/>
+        <circle cx="720" cy="95" r="4"/><circle cx="728" cy="95" r="4"/><circle cx="724" cy="88" r="4"/>
+        <circle cx="790" cy="74" r="4"/><circle cx="798" cy="74" r="4"/><circle cx="794" cy="67" r="4"/>
+      </g>
+      <g stroke="#0f766e" stroke-width="1.4" marker-end="url(#ar)">
+        <line x1="564" y1="102" x2="564" y2="116"/>
+        <line x1="644" y1="82" x2="644" y2="116"/>
+        <line x1="724" y1="105" x2="724" y2="116"/>
+        <line x1="794" y1="84" x2="794" y2="116"/>
+      </g>
+      <text x="675" y="285" text-anchor="middle" font-size="13" fill="#7a8797">分子小 · 扩散快 · 膜疏松</text>
+
+      <text x="450" y="325" text-anchor="middle" font-size="14" font-weight="700" fill="#b8752c">
+        同样温度下，湿氧速度约为干氧的 10–20 倍
+      </text>
+    </svg>
+    <figcaption><b>图 3</b> 干氧与湿氧的分子差异。H₂O 分子小、在 SiO₂ 中溶解度高，
+    所以扩散快；但带入的氢会形成 Si–OH，降低膜密度。</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <h4>栅氧为什么不用湿氧</h4>
+    <p>栅氧要的是<b>界面态密度低</b>和<b>耐压高</b>。湿氧膜里残留的羟基会成为陷阱，
+    击穿电压掉一个量级。所以栅氧宁可慢，也用干氧——而且往往还要在
+    干氧之后加一步 N₂ 退火，把界面缺陷钝化掉。</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="no">06</span>五种用途，五个厚度</h2>
+  <p class="sub">同一层二氧化硅，在五个位置干五种不同的活。</p>
+
+  <table>
+    <thead><tr><th>用途</th><th>位置</th><th>典型厚度</th><th>气氛</th><th>关键要求</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>栅氧</b> Gate Oxide</td><td>栅极与沟道之间</td>
+        <td>1.2–2 nm（先进节点）<br>5–50 nm（成熟节点）</td>
+        <td>干氧</td><td>缺陷密度、界面态、耐压</td>
+      </tr>
+      <tr>
+        <td><b>场氧</b> Field Oxide</td><td>器件之间的隔离</td>
+        <td>300–800 nm</td><td>湿氧</td><td>够厚、不漏电</td>
+      </tr>
+      <tr>
+        <td><b>掩模氧</b> Hard Mask</td><td>注入或刻蚀的阻挡层</td>
+        <td>20–100 nm</td><td>干氧/湿氧</td><td>致密度、针孔</td>
+      </tr>
+      <tr>
+        <td><b>牺牲氧</b> Sacrificial</td><td>表面净化</td>
+        <td>10–30 nm</td><td>任意</td><td>后续要全部去掉</td>
+      </tr>
+      <tr>
+        <td><b>钝化层</b> Passivation</td><td>芯片最外层，挡住水汽和离子</td>
+        <td>0.5–2 μm</td><td>PECVD（低温）</td><td>致密、无针孔</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- 硅衬底 -->
+      <rect x="40" y="170" width="820" height="90" fill="#e9eef5"/>
+      <rect x="40" y="170" width="820" height="90" fill="none" stroke="#c8d2e0"/>
+      <text x="450" y="285" text-anchor="middle" font-size="13" fill="#7a8797">硅衬底</text>
+
+      <!-- 场氧（左） -->
+      <rect x="60" y="120" width="150" height="50" fill="#cfe3f5" stroke="#3b6ea5"/>
+      <text x="135" y="150" text-anchor="middle" font-size="12" fill="#1e4a73">场氧 300–800 nm</text>
+
+      <!-- 牺牲氧（中左） -->
+      <rect x="240" y="162" width="110" height="8" fill="#dbe9f6" stroke="#5f9aa5"/>
+      <text x="295" y="145" text-anchor="middle" font-size="11" fill="#0f766e">牺牲氧</text>
+
+      <!-- 掩模氧 + 注入（中右） -->
+      <rect x="380" y="152" width="150" height="18" fill="#cfe3f5" stroke="#3b6ea5"/>
+      <text x="455" y="140" text-anchor="middle" font-size="11" fill="#1e4a73">掩模氧 20–100 nm</text>
+      <g fill="#a85c55">
+        <circle cx="410" cy="120" r="3"/><circle cx="440" cy="105" r="3"/>
+        <circle cx="470" cy="122" r="3"/><circle cx="500" cy="108" r="3"/>
+      </g>
+      <g stroke="#a85c55" stroke-width="1.2">
+        <line x1="410" y1="124" x2="410" y2="150"/>
+        <line x1="440" y1="109" x2="440" y2="150"/>
+        <line x1="470" y1="126" x2="470" y2="150"/>
+        <line x1="500" y1="112" x2="500" y2="150"/>
+      </g>
+
+      <!-- 栅氧（右） -->
+      <rect x="580" y="164" width="240" height="6" fill="#8fc4cc" stroke="#0f766e"/>
+      <text x="700" y="152" text-anchor="middle" font-size="11" fill="#0f766e">栅氧 1–2 nm</text>
+      <!-- 栅极 -->
+      <rect x="600" y="126" width="40" height="38" fill="#5a6478"/>
+      <text x="620" y="150" text-anchor="middle" font-size="10" fill="#fff">栅</text>
+      <rect x="680" y="126" width="40" height="38" fill="#5a6478"/>
+      <text x="700" y="150" text-anchor="middle" font-size="10" fill="#fff">栅</text>
+    </svg>
+    <figcaption><b>图 4</b> 前四种在同一张硅片上同时存在，厚度差两个数量级；钝化层在最后覆盖全片。
+    栅氧最薄也最讲究，钝化层最厚但要求最低。</figcaption>
+  </figure>
+
+  <div class="box key">
+    <h4>厚度决定的不是工艺，是器件性能</h4>
+    <p>栅氧每薄 0.1 nm，等效氧化层厚度 EOT 就变一点，驱动电流、漏电、
+    阈值电压全跟着变。这就是为什么先进节点要死磕栅氧——<b>它已经是原子层级了</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 设备 ============ -->
+<section id="eq">
+  <h2><span class="no">07</span>设备：三种炉子，三种脾气</h2>
+  <p class="sub">氧化不是"扔进炉子烧"，炉子决定你能做什么、做多好。</p>
+
+  <h3>三种设备的分工</h3>
+
+  <table>
+    <thead><tr><th>设备</th><th>温度范围</th><th>升温速度</th><th>产能</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr><td><b>卧式炉</b> Horizontal Furnace</td><td>600–1200 ℃</td><td>慢（5–10 ℃/min）</td><td>大批量（100–150 片/批）</td><td>场氧、牺牲氧、栅氧（成熟节点）</td></tr>
+      <tr><td><b>立式炉</b> Vertical Furnace</td><td>600–1200 ℃</td><td>慢（同上）</td><td>大批量，占地小</td><td>同上，新厂主流</td></tr>
+      <tr><td><b>RTP</b> 快速热处理</td><td>400–1300 ℃</td><td><b>快（50–200 ℃/s）</b></td><td>单片</td><td>超薄栅氧、退火、硅化物</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>为什么需要 RTP</h4>
+    <p>炉子升温慢，意味着片子要在高温里待很久——<b>掺杂会扩散，结深会变</b>。
+    到 90 nm 以下，栅氧只有 1–2 nm，用炉子做，升温那几分钟就已经长过头了。
+    RTP 用灯阵几秒钟升到 1000 ℃，<b>热预算</b>才压得住。</p>
+  </div>
+
+  <h3>卧式炉：拆开看</h3>
+
+  <figure>
+    <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#7a8797"/>
+        </marker>
+        <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6d5a8" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#f0b878" stop-opacity=".55"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 炉体外壳 -->
+      <rect x="120" y="110" width="660" height="150" rx="8" fill="#eef1f6" stroke="#c8d2e0"/>
+      <!-- 加热区（三段） -->
+      <rect x="200" y="122" width="180" height="126" fill="url(#hot)" stroke="#d8a060" stroke-dasharray="4 3"/>
+      <rect x="390" y="122" width="180" height="126" fill="url(#hot)" stroke="#d8a060" stroke-dasharray="4 3"/>
+      <rect x="580" y="122" width="180" height="126" fill="url(#hot)" stroke="#d8a060" stroke-dasharray="4 3"/>
+      <text x="290" y="118" text-anchor="middle" font-size="12" fill="#b8752c">Zone 1</text>
+      <text x="480" y="118" text-anchor="middle" font-size="12" fill="#b8752c">Zone 2</text>
+      <text x="670" y="118" text-anchor="middle" font-size="12" fill="#b8752c">Zone 3</text>
+
+      <!-- 石英管 -->
+      <rect x="180" y="150" width="540" height="70" rx="34" fill="#eaf4fb" stroke="#7fb3d5" stroke-width="2"/>
+      <text x="450" y="196" text-anchor="middle" font-size="13" fill="#3b6ea5">石英管 Quartz Tube（耐 1200℃，不污染硅）</text>
+
+      <!-- 晶舟 + 硅片 -->
+      <rect x="300" y="160" width="300" height="50" fill="none" stroke="#5a6478" stroke-width="1.6"/>
+      <text x="450" y="155" text-anchor="middle" font-size="11" fill="#5a6478">SiC 晶舟（150 片）</text>
+      <g fill="#c8d2e0" stroke="#7a8797" stroke-width=".8">
+        <ellipse cx="330" cy="185" rx="7" ry="20"/><ellipse cx="370" cy="185" rx="7" ry="20"/>
+        <ellipse cx="410" cy="185" rx="7" ry="20"/><ellipse cx="450" cy="185" rx="7" ry="20"/>
+        <ellipse cx="490" cy="185" rx="7" ry="20"/><ellipse cx="530" cy="185" rx="7" ry="20"/>
+        <ellipse cx="570" cy="185" rx="7" ry="20"/>
+      </g>
+
+      <!-- 气体入口 -->
+      <rect x="90" y="172" width="90" height="16" fill="#dfe9f3" stroke="#7fb3d5"/>
+      <text x="90" y="165" font-size="12" fill="#3b6ea5">O₂ / H₂O</text>
+      <line x1="130" y1="188" x2="200" y2="188" stroke="#3b6ea5" stroke-width="2" marker-end="url(#a2)"/>
+
+      <!-- 尾气 -->
+      <rect x="720" y="172" width="70" height="16" fill="#f2f4f7" stroke="#c8d2e0"/>
+      <line x1="720" y1="180" x2="790" y2="180" stroke="#7a8797" stroke-width="2" marker-end="url(#a2)"/>
+      <text x="800" y="176" font-size="11" fill="#7a8797">尾气</text>
+
+      <!-- 炉口 -->
+      <rect x="740" y="140" width="18" height="90" fill="#d8dee8" stroke="#b0bac8"/>
+      <text x="760" y="252" font-size="11" fill="#7a8797">炉口</text>
+      <text x="760" y="266" font-size="11" fill="#7a8797">（进出片）</text>
+
+      <!-- 温度曲线 -->
+      <line x1="120" y1="330" x2="780" y2="330" stroke="#7a8797" stroke-width="1.6"/>
+      <line x1="120" y1="330" x2="120" y2="290" stroke="#7a8797" stroke-width="1.6"/>
+      <text x="98" y="292" font-size="11" fill="#7a8797">温度</text>
+      <path d="M140,330 L200,300 L580,300 L640,308 L740,308" fill="none" stroke="#b8752c" stroke-width="2.5"/>
+      <text x="390" y="348" text-anchor="middle" font-size="12" fill="#4a5262">三段独立控温，保证片内温度均匀（±1 ℃）</text>
+
+      <text x="450" y="390" text-anchor="middle" font-size="13" fill="#a85c55">
+        关键：气从一端进，尾气从另一端出——气流方向决定厚度均匀性
+      </text>
+    </svg>
+    <figcaption><b>图 5</b> 卧式炉剖面。三个独立控温区让 1.5 米长的炉管保持恒温；石英管隔离污染；
+    SiC 晶舟承载 100–150 片；气体从炉口端进入，沿管轴流过所有硅片。</figcaption>
+  </figure>
+
+  <h3>每个部件为什么是这个材料</h3>
+
+  <table>
+    <thead><tr><th>部件</th><th>材料</th><th>为什么</th><th>坏了会怎样</th></tr></thead>
+    <tbody>
+      <tr><td>炉管</td><td>高纯石英（SiO₂）</td><td>耐 1200 ℃、不含金属离子、热膨胀小</td><td>析晶、变形 → 颗粒脱落 → 针孔</td></tr>
+      <tr><td>晶舟</td><td>SiC 或石英</td><td>高温强度高、不变形、不释放杂质</td><td>变形 → 片间距不均 → 厚度不均</td></tr>
+      <tr><td>加热丝</td><td>Fe-Cr-Al 合金（Kanthal）</td><td>高温抗氧化、寿命长</td><td>局部烧断 → 温区失衡 → 片内偏差</td></tr>
+      <tr><td>气体管路</td><td>316L 不锈钢（电解抛光）</td><td>防腐蚀、内壁光滑不起颗粒</td><td>腐蚀 → 金属污染 → 击穿电压低</td></tr>
+      <tr><td>密封圈</td><td>氟橡胶 / 金属</td><td>耐温、耐腐蚀</td><td>漏气 → 氧分压不足 → 膜薄</td></tr>
+    </tbody>
+  </table>
+
+  <h3>RTP：单片、秒级</h3>
+
+  <figure>
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- 腔体 -->
+      <rect x="150" y="70" width="600" height="150" rx="12" fill="#f2f4f8" stroke="#c8d2e0"/>
+      <!-- 灯阵（上） -->
+      <g fill="#f6c26b" stroke="#d8a060">
+        <rect x="200" y="84" width="26" height="14" rx="7"/>
+        <rect x="250" y="84" width="26" height="14" rx="7"/>
+        <rect x="300" y="84" width="26" height="14" rx="7"/>
+        <rect x="350" y="84" width="26" height="14" rx="7"/>
+        <rect x="400" y="84" width="26" height="14" rx="7"/>
+        <rect x="450" y="84" width="26" height="14" rx="7"/>
+        <rect x="500" y="84" width="26" height="14" rx="7"/>
+        <rect x="550" y="84" width="26" height="14" rx="7"/>
+        <rect x="600" y="84" width="26" height="14" rx="7"/>
+        <rect x="650" y="84" width="26" height="14" rx="7"/>
+      </g>
+      <text x="450" y="66" text-anchor="middle" font-size="12" fill="#b8752c">钨丝灯阵列（上）</text>
+      <!-- 光 -->
+      <g stroke="#f0c080" stroke-width="1.2" opacity=".7">
+        <line x1="213" y1="98" x2="213" y2="130"/><line x1="263" y1="98" x2="263" y2="130"/>
+        <line x1="313" y1="98" x2="313" y2="130"/><line x1="363" y1="98" x2="363" y2="130"/>
+        <line x1="413" y1="98" x2="413" y2="130"/><line x1="463" y1="98" x2="463" y2="130"/>
+        <line x1="513" y1="98" x2="513" y2="130"/><line x1="563" y1="98" x2="563" y2="130"/>
+        <line x1="613" y1="98" x2="613" y2="130"/><line x1="663" y1="98" x2="663" y2="130"/>
+      </g>
+      <!-- 硅片 -->
+      <rect x="280" y="150" width="340" height="10" fill="#8c99ad" stroke="#5a6478"/>
+      <text x="450" y="142" text-anchor="middle" font-size="11" fill="#4a5262">单片硅片</text>
+      <!-- 支撑 -->
+      <g fill="#c8d2e0">
+        <rect x="300" y="160" width="8" height="30"/><rect x="440" y="160" width="8" height="30"/>
+        <rect x="590" y="160" width="8" height="30"/>
+      </g>
+      <!-- 灯阵（下） -->
+      <g fill="#f6c26b" stroke="#d8a060">
+        <rect x="250" y="196" width="26" height="14" rx="7"/>
+        <rect x="320" y="196" width="26" height="14" rx="7"/>
+        <rect x="390" y="196" width="26" height="14" rx="7"/>
+        <rect x="460" y="196" width="26" height="14" rx="7"/>
+        <rect x="530" y="196" width="26" height="14" rx="7"/>
+        <rect x="600" y="196" width="26" height="14" rx="7"/>
+      </g>
+      <text x="450" y="232" text-anchor="middle" font-size="12" fill="#b8752c">钨丝灯阵列（下）</text>
+
+      <!-- 气体 -->
+      <text x="130" y="150" font-size="12" fill="#3b6ea5">N₂ / O₂</text>
+      <line x1="130" y1="158" x2="175" y2="158" stroke="#3b6ea5" stroke-width="2"/>
+
+      <!-- 温度曲线 -->
+      <text x="450" y="272" text-anchor="middle" font-size="13" fill="#4a5262">
+        升温 50–200 ℃/s　·　快到"还没扩散就已经做完了"
+      </text>
+    </svg>
+    <figcaption><b>图 6</b> RTP 用上下两组钨丝灯直接辐射加热，单片处理。
+    升温和降温都是秒级，所以<b>热预算</b>极小——这是 90 nm 以下做超薄栅氧的唯一选择。</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <h4>RTP 的代价</h4>
+    <p>温度均匀性比炉子差（灯管老化、片边缘散热快），所以有 <b>片内温差</b>。
+    温度差 10 ℃，氧化厚度可能差 5%。这就是为什么 RTP 之后要测多点厚度。</p>
+  </div>
+</section>
+
+<!-- ============ 参数 ============ -->
+<section id="par">
+  <h2><span class="no">08</span>参数：四个旋钮，各管一摊</h2>
+  <p class="sub">氧化炉上能调的其实就四个东西。</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>① 温度</h4>
+      <p><b>范围</b>：干氧 800–1100 ℃，湿氧 900–1100 ℃<br>
+      <b>管什么</b>：反应速率，<b>指数关系</b>（每升 10 ℃，速率约快 1.3 倍）<br>
+      <b>调大</b>：快，但膜缺陷多、掺杂扩散加剧<br>
+      <b>调小</b>：慢，产能低，可能长不到目标厚度</p>
+    </div>
+    <div class="box">
+      <h4>② 时间</h4>
+      <p><b>范围</b>：10–300 min<br>
+      <b>管什么</b>：厚度，但<b>不是线性</b>（抛物线区按 √t）<br>
+      <b>调大</b>：厚，但超过一定值后几乎不长<br>
+      <b>调小</b>：薄，可能不足</p>
+    </div>
+    <div class="box">
+      <h4>③ 气体流量</h4>
+      <p><b>范围</b>：O₂ 5–20 slm；H₂ 与 O₂ 比例控制湿度<br>
+      <b>管什么</b>：供氧是否充分、气流是否均匀<br>
+      <b>调大</b>：浪费，且流速过快会导致片内不均<br>
+      <b>调小</b>：供氧不足，膜薄、发雾</p>
+    </div>
+    <div class="box">
+      <h4>④ 压力</h4>
+      <p><b>范围</b>：常压（1 atm）或减压（0.1–0.5 atm）<br>
+      <b>管什么</b>：气体扩散系数<br>
+      <b>减压</b>：扩散更快、均匀性更好，但设备复杂<br>
+      <b>常压</b>：简单，主流</p>
+    </div>
+  </div>
+
+  <h3>参数之间是耦合的</h3>
+
+  <p>四个旋钮不能单独调。举个实际例子：</p>
+
+  <table>
+    <thead><tr><th>想要</th><th>怎么调</th><th>副作用</th></tr></thead>
+    <tbody>
+      <tr><td>膜更致密</td><td>降温 + 延长时间</td><td>产能下降；时间长反而让膜更粗糙</td></tr>
+      <tr><td>更快出片</td><td>升温 + 湿氧</td><td>膜疏松、缺陷多；只适合场氧</td></tr>
+      <tr><td>片内更均匀</td><td>降流量 + 减压 + 慢升温</td><td>全都要时间；且慢升温让掺杂扩散更多</td></tr>
+      <tr><td>超薄栅氧（&lt;3 nm）</td><td>RTP + 干氧 + 低温</td><td>均匀性差，必须多点测</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>工艺窗口</h4>
+    <p>每个参数都有一个<b>能做出合格片的区间</b>，叫工艺窗口（process window）。
+    温度 ±10 ℃、流量 ±20%、时间 ±5%，超出就可能不合格。</p>
+    <p>工程上的难点不是"找到中心值"，而是<b>让整批 150 片都落在窗口内</b>——
+    这就是为什么炉子要三段控温、为什么片要在舟上等间距排。</p>
+  </div>
+</section>
+
+<!-- ============ 缺陷 ============ -->
+<section id="def">
+  <h2><span class="no">09</span>缺陷：四种最常见的翻车</h2>
+  <p class="sub">每个都有特征、都有成因、都有对策。</p>
+
+  <table>
+    <thead><tr><th>缺陷</th><th>长什么样</th><th>成因</th><th>怎么发现</th><th>对策</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>针孔</b> Pinhole</td>
+        <td>氧化层局部穿孔，显微镜下是黑点</td>
+        <td>颗粒落在表面、石英管析晶脱落、划伤</td>
+        <td>击穿电压测试（低击穿点多）、KLA 表面扫描</td>
+        <td>加强清洗、定期换管、颗粒管控</td>
+      </tr>
+      <tr>
+        <td><b>厚度不均</b></td>
+        <td>片内偏差 &gt; 5%，颜色一圈一圈</td>
+        <td>气流不均、舟上位置不同、温区失衡</td>
+        <td>椭偏仪多点测（49 点或 121 点）</td>
+        <td>调气流挡板、调整舟位、校准温区</td>
+      </tr>
+      <tr>
+        <td><b>鸟嘴</b> Bird's Beak</td>
+        <td>有源区边缘被氧化层"啃"进去，剖面像鸟嘴</td>
+        <td>LOCOS 工艺中氧横向扩散到氮化硅下面</td>
+        <td>SEM 剖面测量</td>
+        <td>改 STI（浅槽隔离），或用氮化硅侧墙</td>
+      </tr>
+      <tr>
+        <td><b>金属沾污</b></td>
+        <td>外观看不出，电性异常：漏电大、击穿低</td>
+        <td>炉管、舟、气体管路带入 Fe/Cu/Ni</td>
+        <td>少子寿命测试、TXRF 表面分析</td>
+        <td>换管、气体纯化、清洗流程加 HCl 洗</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>为什么"金属沾污"最可怕</h4>
+    <p>因为它<b>看不出来</b>。前三种都能在显微镜或测厚仪上发现，
+    金属沾污要等电测才知道——那时候已经做完几百道工序，整批报废。
+    所以炉管的金属离子管控比什么都严。</p>
+  </div>
+</section>
+
+<!-- ============ 量测 ============ -->
+<section id="met">
+  <h2><span class="no">10</span>量测：怎么知道做对了</h2>
+  <p class="sub">三种手段，管三个不同的东西。</p>
+
+  <table>
+    <thead><tr><th>测什么</th><th>用什么</th><th>原理</th><th>规格例</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>厚度</b></td><td>椭偏仪 Ellipsometer</td>
+        <td>偏振光在薄膜上下表面反射后相位变化，反推厚度和折射率</td>
+        <td>目标 ±3%，片内 ≤ 2%</td>
+      </tr>
+      <tr>
+        <td><b>电学质量</b></td><td>MOS 电容 C-V / I-V</td>
+        <td>测电容-电压曲线，反推氧化层厚度、界面态密度、平带电压</td>
+        <td>击穿场强 &gt; 8 MV/cm</td>
+      </tr>
+      <tr>
+        <td><b>缺陷</b></td><td>表面扫描 + SEM</td>
+        <td>激光散射找颗粒/划伤，电子显微镜看剖面</td>
+        <td>≥ 0.1 μm 颗粒 &lt; 10 颗/片</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>为什么厚度用"光学"测，不用"电学"测</h4>
+    <p>光学测厚是<b>非接触、不破坏</b>，几秒钟出结果，可以全片多点测。
+    电学测要长电极、要接触，做完这片就废了——只能抽测。</p>
+    <p>所以产线上 99% 的厚度数据来自椭偏仪，电学测试只在监控片（monitor wafer）上做。</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="no">11</span>工程接口：氧化前为什么必须洗</h2>
+  <p class="sub">氧化不干净，等于把脏东西封在膜底下。</p>
+
+  <p>氧化是<b>「消耗表面」</b>的反应——硅表面有什么，就氧化什么。
+  如果表面有金属离子、有机残留、自然氧化层，它们要么进入氧化层变成陷阱，
+  要么留在界面处降低击穿电压。</p>
+
+  <p>所以氧化前必做三步：</p>
+
+  <div class="grid g3">
+    <div class="box">
+      <h4>① SPM 洗</h4>
+      <p>H₂SO₄ + H₂O₂，去有机物。也叫「piranha」，能吃掉光刻胶残留。</p>
+    </div>
+    <div class="box">
+      <h4>② HF 漂</h4>
+      <p>稀 HF 去掉自然氧化层，把硅表面重新露出来。这一步之后表面是<b>疏水</b>的。</p>
+    </div>
+    <div class="box">
+      <h4>③ 去离子水冲 + 甩干</h4>
+      <p>N₂ 吹干，立刻进炉。暴露在空气里超过几分钟，
+      自然氧化层就长回来了（约 1 nm/小时）。</p>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <h4>Q-Time 从这里来</h4>
+    <p>08 章讲过 Q-Time（两站之间最长的等待时间）。最经典的 Q-Time 就是
+    <b>「HF 洗完到进炉」</b>——超过时限，自然氧化层长厚，栅氧质量直接废掉，
+    货只能重做。</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="no">12</span>速记与自测</h2>
+
+  <div class="box key">
+    <h4>一页纸</h4>
+    <ul>
+      <li><b>本质</b>：消耗式生长。硅被吃掉，表面抬高。</li>
+      <li><b>0.44</b>：1 nm SiO₂ 消耗 0.44 nm Si。表面抬高 0.56 nm。</li>
+      <li><b>2.26</b>：体积膨胀比。</li>
+      <li><b>Deal-Grove</b>：x² + Ax = B(t+τ)。薄→线性（B/A），厚→抛物线（√Bt）。</li>
+      <li><b>干氧</b>：慢、致密、栅氧用。<b>湿氧</b>：快 10–20×、疏松、场氧用。</li>
+      <li><b>五种用途</b>：栅氧 / 场氧 / 掩模氧 / 牺牲氧 / 钝化层。</li>
+      <li><b>Q-Time</b>：HF 洗完到进炉，超时重做。</li>
+    </ul>
+  </div>
+
+  <h3>自测（点开看答案）</h3>
+  <div class="qa">
+    <details>
+      <summary>长 100 nm 氧化层，硅面下降多少？</summary>
+      <div class="ans">44 nm。剩下 56 nm 是往外凸的。所以「长 100 nm 氧化层」不等于「硅变浅 100 nm」。</div>
+    </details>
+    <details>
+      <summary>为什么氧化两小时不是一小时的 2 倍厚？</summary>
+      <div class="ans">因为进入抛物线区后，厚度按 √t 增长。<b>氧要穿过越来越厚的膜</b>，路变长了，速率持续下降。两小时大约是一小时的 1.4 倍（√2）。</div>
+    </details>
+    <details>
+      <summary>栅氧为什么不用湿氧？省时间不好吗？</summary>
+      <div class="ans">湿氧膜里残留 Si–OH，形成界面陷阱，击穿电压掉一个量级。栅氧要的是低缺陷密度和耐压，宁可慢。</div>
+    </details>
+    <details>
+      <summary>LOCOS 的「鸟嘴」是什么原理？</summary>
+      <div class="ans">氮化硅做掩模，边缘处氧会横向扩散进去，在掩模下面也长出氧化层，把有源区「啃」掉一块。形状像鸟嘴。这就是为什么后来换成 STI（浅槽隔离）。</div>
+    </details>
+    <details>
+      <summary>为什么先进节点栅氧只有 1–2 nm 还能用？</summary>
+      <div class="ans">1–2 nm 只有 5–10 个原子层，直接隧穿漏电已经很大。所以 45 nm 之后改用高 k 介质（HfO₂），用更厚的物理厚度换同样的等效氧化层厚度 EOT。</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="no">13</span>视频分镜</h2>
+  <p class="sub">约 5 分钟。给下一集用。</p>
+
+  <div class="shots">
+    <div class="shot"><div class="n">01</div><div>
+      <div class="t">开场：一块硅，先长玻璃</div>
+      <div class="d">晶圆放进炉管，通氧气。画面从光亮的硅面慢慢变成彩色（氧化层干涉色）。
+      <em>旁白：芯片不是画上去的，是养出来的。</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">02</div><div>
+      <div class="t">消耗式生长</div>
+      <div class="d">剖面动画：氧从上方扩散下来，撞到硅面，长出新层；硅面同时往下退。
+      标尺显示 0.44 和 0.56。<em>「不是涂上去，是吃进去。」</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">03</div><div>
+      <div class="t">0.44 的推导</div>
+      <div class="d">数字滚动：2.2 g/cm³ → 60 g/mol → 2.21×10¹⁵ → 0.442 nm。
+      <em>「这个数不用背，两分钟能推。」</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">04</div><div>
+      <div class="t">两条线</div>
+      <div class="d">坐标系里先画直线，再画抛物线，转折点点亮。
+      <em>「薄的时候看反应，厚的时候看扩散。」</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">05</div><div>
+      <div class="t">干与湿</div>
+      <div class="d">左右分屏，左边 O₂（大分子，慢），右边 H₂O（小分子，快）。
+      两条膜同时生长，右边先到顶。<em>「快 10 到 20 倍，但膜松。」</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">06</div><div>
+      <div class="t">五种用途</div>
+      <div class="d">一张剖面图，四个位置依次高亮：栅氧、场氧、掩模氧、牺牲氧。
+      厚度数字跳动对比，最后转到全片覆盖的钝化层。<em>「同一层玻璃，干五种活。」</em></div>
+    </div></div>
+
+    <div class="shot"><div class="n">07</div><div>
+      <div class="t">收尾：Q-Time 的由来</div>
+      <div class="d">HF 槽 → 计时器开始跑 → 超时变红 → 货被划掉。
+      <em>「洗完不马上进炉，这货就废了。这就是 Q-Time。」</em></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="no">14</span>参考资料</h2>
+  <ul>
+    <li>Deal, B. E.; Grove, A. S. <i>General Relationship for the Thermal Oxidation of Silicon</i>.
+      J. Appl. Phys. 36, 3770 (1965). —— 原始论文</li>
+    <li>Plummer, J. D.; Deal, M. D.; Griffin, P. B. <i>Silicon VLSI Technology</i>.
+      Prentice Hall. —— 第 3 章 氧化</li>
+    <li>Sze, S. M. <i>Semiconductor Devices: Physics and Technology</i>. —— 氧化与界面</li>
+    <li>国家半导体照明工程研发及产业联盟公开资料（SiO₂ 密度、介电常数）</li>
+    <li>IRDS 2022/2023 路线图（栅氧 EOT 趋势）</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    半导体基础 · 第 09 章　|　下一章：10 光刻
+  </div>
+</footer>
+
+</body>
+</html>

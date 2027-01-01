@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <defs>
+        <pattern id="lat1" width="34" height="34" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="5.2" fill="#2e5aac"/><circle cx="25" cy="8" r="5.2" fill="#2e5aac"/>
+          <circle cx="8" cy="25" r="5.2" fill="#2e5aac"/><circle cx="25" cy="25" r="5.2" fill="#2e5aac"/>
+        </pattern>
+      </defs>
+      <!-- 单晶 -->
+      <g>
+        <rect x="40" y="46" width="200" height="160" fill="url(#lat1)" stroke="#c9d3e0" stroke-width="1"/>
+        <text x="140" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">单晶</text>
+        <text x="140" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">整块只有一个取向，长程有序</text>
+      </g>
+      <!-- 多晶 -->
+      <g>
+        <rect x="330" y="46" width="200" height="160" fill="#fff" stroke="#c9d3e0"/>
+        <g>
+          <rect x="330" y="46" width="100" height="80" fill="#eaf1fa"/>
+          <g transform="translate(330,46)"><g stroke="#2e5aac" stroke-width="1.4">
+            <line x1="10" y1="0" x2="10" y2="80"/><line x1="35" y1="0" x2="35" y2="80"/><line x1="60" y1="0" x2="60" y2="80"/><line x1="85" y1="0" x2="85" y2="80"/>
+            <line x1="0" y1="18" x2="100" y2="18"/><line x1="0" y1="40" x2="100" y2="40"/><line x1="0" y1="62" x2="100" y2="62"/></g></g>
+          <rect x="430" y="46" width="100" height="80" fill="#f4f8ec"/>
+          <g transform="translate(430,46)"><g stroke="#5c8a2e" stroke-width="1.4">
+            <line x1="0" y1="0" x2="100" y2="80"/><line x1="25" y1="0" x2="100" y2="60"/><line x1="0" y1="25" x2="75" y2="80"/>
+            <line x1="100" y1="0" x2="0" y2="80"/><line x1="75" y1="0" x2="0" y2="60"/><line x1="100" y1="25" x2="25" y2="80"/></g></g>
+          <rect x="330" y="126" width="100" height="80" fill="#fdf6e3"/>
+          <g transform="translate(330,126)"><g stroke="#9a6a00" stroke-width="1.4">
+            <line x1="0" y1="15" x2="100" y2="15"/><line x1="0" y1="40" x2="100" y2="40"/><line x1="0" y1="65" x2="100" y2="65"/>
+            <line x1="15" y1="0" x2="15" y2="80" stroke-dasharray="4 4"/><line x1="50" y1="0" x2="50" y2="80" stroke-dasharray="4 4"/><line x1="85" y1="0" x2="85" y2="80" stroke-dasharray="4 4"/></g></g>
+          <rect x="430" y="126" width="100" height="80" fill="#fdecea"/>
+          <g transform="translate(430,126)"><g stroke="#b3261e" stroke-width="1.4">
+            <line x1="0" y1="0" x2="100" y2="30"/><line x1="0" y1="25" x2="100" y2="55"/><line x1="0" y1="50" x2="100" y2="80"/>
+          </g></g>
+        </g>
+        <text x="430" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">多晶</text>
+        <text x="430" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">许多小晶粒拼接，晶界处断开</text>
+      </g>
+      <!-- 非晶 -->
+      <g>
+        <rect x="620" y="46" width="200" height="160" fill="#f7f8fa" stroke="#c9d3e0"/>
+        <g fill="#8b98a8">
+          <circle cx="650" cy="70" r="6"/><circle cx="676" cy="62" r="6"/><circle cx="700" cy="78" r="6"/><circle cx="726" cy="64" r="6"/><circle cx="752" cy="80" r="6"/><circle cx="780" cy="66" r="6"/><circle cx="800" cy="86" r="6"/>
+          <circle cx="640" cy="98" r="6"/><circle cx="668" cy="104" r="6"/><circle cx="694" cy="92" r="6"/><circle cx="722" cy="110" r="6"/><circle cx="748" cy="96" r="6"/><circle cx="776" cy="112" r="6"/><circle cx="804" cy="100" r="6"/>
+          <circle cx="654" cy="132" r="6"/><circle cx="682" cy="126" r="6"/><circle cx="708" cy="140" r="6"/><circle cx="736" cy="128" r="6"/><circle cx="762" cy="144" r="6"/><circle cx="790" cy="132" r="6"/>
+          <circle cx="644" cy="164" r="6"/><circle cx="672" cy="172" r="6"/><circle cx="700" cy="158" r="6"/><circle cx="728" cy="176" r="6"/><circle cx="756" cy="162" r="6"/><circle cx="784" cy="180" r="6"/><circle cx="806" cy="160" r="6"/>
+          <circle cx="660" cy="192" r="6"/><circle cx="690" cy="188" r="6"/><circle cx="718" cy="196" r="6"/><circle cx="746" cy="186" r="6"/><circle cx="774" cy="194" r="6"/><circle cx="800" cy="188" r="6"/>
+        </g>
+        <text x="720" y="34" font-size="15" font-weight="bold" fill="#1f4e8c" text-anchor="middle">非晶</text>
+        <text x="720" y="236" font-size="12.5" fill="#4a5563" text-anchor="middle">短程有配位、长程无序（SiO₂、光刻胶）</text>
+      </g>
+    </svg>

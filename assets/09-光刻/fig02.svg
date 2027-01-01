@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 720" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g2-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#e3eaf3"/>
+      <stop offset="70%" stop-color="#b9c6d6"/><stop offset="100%" stop-color="#8d9cb0"/>
+    </linearGradient>
+    <linearGradient id="g2-steelSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aab7c8"/><stop offset="100%" stop-color="#6f7f93"/>
+    </linearGradient>
+    <linearGradient id="g2-disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbff"/><stop offset="45%" stop-color="#cfdbe9"/>
+      <stop offset="60%" stop-color="#aab9cd"/><stop offset="100%" stop-color="#dbe5f0"/>
+    </linearGradient>
+    <linearGradient id="g2-wafer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8eef6"/><stop offset="35%" stop-color="#aebdd0"/>
+      <stop offset="55%" stop-color="#d9e3ef"/><stop offset="100%" stop-color="#7f8fa4"/>
+    </linearGradient>
+    <linearGradient id="g2-resist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="45%" stop-color="#eabf63"/>
+      <stop offset="100%" stop-color="#c69335"/>
+    </linearGradient>
+    <linearGradient id="g2-resistSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8a94a"/><stop offset="100%" stop-color="#a97c28"/>
+    </linearGradient>
+    <linearGradient id="g2-hot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd9a0" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#ff8a4a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="g2-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d9ff" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#a678e8" stop-opacity=".72"/>
+      <stop offset="100%" stop-color="#7b4fc4" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="g2-dev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f5fc"/><stop offset="100%" stop-color="#8fc7e6"/>
+    </linearGradient>
+    <linearGradient id="g2-mask" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f9fc"/><stop offset="100%" stop-color="#b9cade"/>
+    </linearGradient>
+    <filter id="g2-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#22304a" flood-opacity=".20"/>
+    </filter>
+    <filter id="g2-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="g2-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" fill="url(#g2-bg)"/>
+
+  <text x="40" y="50" font-size="26" font-weight="800" fill="#1f2937">一遍光刻，五步——只有第 ③ 步叫「光刻」</text>
+  <text x="40" y="76" font-size="13" fill="#6b7a8d">涂胶 · 前烘 · 曝光 · 后烘 · 显影：备纸 → 写 → 显字</text>
+
+  <!-- ================= ① 涂胶 ================= -->
+  <g>
+    <rect x="24" y="100" width="246" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="52" cy="128" r="15" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="52" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">1</text>
+    <text x="76" y="134" font-size="15.5" font-weight="700" fill="#2d3a4d">涂胶</text>
+    <text x="76" y="150" font-size="9" fill="#9aa6b6">SPIN COAT</text>
+
+    <!-- 旋涂台 -->
+    <g filter="url(#g2-sh2)">
+      <ellipse cx="147" cy="262" rx="78" ry="30" fill="#c0cddd" stroke="#7f8fa4"/>
+      <ellipse cx="147" cy="248" rx="78" ry="30" fill="url(#g2-disc)" stroke="#8b9bb0"/>
+    </g>
+    <ellipse cx="147" cy="246" rx="54" ry="21" fill="url(#g2-resist)" stroke="#b8893a"/>
+    <ellipse cx="147" cy="241" rx="36" ry="12" fill="#fff3d0" opacity=".7"/>
+    <!-- 胶滴 -->
+    <path d="M147,178 q18,28 0,46 q-18,-18 0,-46 z" fill="#f8cc48" stroke="#b8891f" stroke-width="1.4"/>
+    <ellipse cx="141" cy="198" rx="4.5" ry="8" fill="#fff8dc" opacity=".9"/>
+    <!-- 柱 + 座 -->
+    <rect x="139" y="278" width="16" height="30" fill="url(#g2-steelSide)"/>
+    <ellipse cx="147" cy="310" rx="30" ry="10" fill="#7f8fa4"/>
+    <!-- 旋转箭头 -->
+    <path d="M206,294 q30,12 26,-28" fill="none" stroke="#7fa8d4" stroke-width="3" stroke-linecap="round"/>
+    <path d="M232,258 l-9,7 l11,6 z" fill="#7fa8d4"/>
+
+    <text x="147" y="346" text-anchor="middle" font-size="10.5" fill="#5b6b80">旋转涂胶 · 胶液铺满甩匀</text>
+
+    <!-- 小剖面 -->
+    <g transform="translate(56,362)">
+      <text x="158" y="2" text-anchor="end" font-size="9" fill="#8a97a8">膜厚 30–100 nm</text>
+      <rect x="0" y="26" width="158" height="16" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <rect x="0" y="16" width="158" height="10" rx="2" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <line x1="118" y1="6" x2="118" y2="18" stroke="#a85c55" stroke-width="1.4"/>
+      <path d="M114,8 l4,-5 l4,5 z" fill="#a85c55"/>
+      <line x1="0" y1="26" x2="158" y2="26" stroke="#7f8fa4"/>
+    </g>
+  </g>
+
+  <!-- ================= ② 前烘 ================= -->
+  <g>
+    <rect x="282" y="100" width="246" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="310" cy="128" r="15" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="310" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">2</text>
+    <text x="334" y="134" font-size="15.5" font-weight="700" fill="#2d3a4d">前烘</text>
+    <text x="334" y="150" font-size="9" fill="#9aa6b6">SOFT BAKE · 95 ℃</text>
+
+    <!-- 热板 -->
+    <g filter="url(#g2-sh2)">
+      <path d="M308,318 L308,292 L500,292 L500,318 Z" fill="#a9b6c7" stroke="#7f8fa4"/>
+      <ellipse cx="404" cy="292" rx="84" ry="30" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <ellipse cx="404" cy="286" rx="84" ry="30" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <!-- 晶圆 -->
+    <ellipse cx="404" cy="284" rx="58" ry="20" fill="url(#g2-wafer)" stroke="#8b9bb0"/>
+    <ellipse cx="404" cy="282" rx="58" ry="20" fill="url(#g2-resist)" stroke="#b8893a" opacity=".92"/>
+    <ellipse cx="390" cy="276" rx="22" ry="7" fill="#fff3d0" opacity=".55"/>
+    <!-- 热浪 -->
+    <g stroke="#ff9a5c" stroke-width="2.4" fill="none" opacity=".85" stroke-linecap="round">
+      <path d="M352,250 q-7,-10 0,-20 q7,-9 0,-19"/>
+      <path d="M404,242 q-7,-10 0,-20 q7,-9 0,-19"/>
+      <path d="M456,250 q-7,-10 0,-20 q7,-9 0,-19"/>
+    </g>
+    <g fill="#f4a261" opacity=".65">
+      <circle cx="372" cy="198" r="3"/><circle cx="430" cy="192" r="3.4"/><circle cx="470" cy="214" r="2.6"/>
+    </g>
+
+    <text x="404" y="340" text-anchor="middle" font-size="10.5" fill="#5b6b80">热板加热 · 去溶剂、贴牢</text>
+
+    <g transform="translate(314,358)">
+      <text x="158" y="2" text-anchor="end" font-size="9" fill="#8a97a8">溶剂逸出 5–10%</text>
+      <rect x="0" y="26" width="158" height="16" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <rect x="0" y="16" width="158" height="10" rx="2" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <g stroke="#f09a5c" stroke-width="1.6" fill="none">
+        <path d="M18,14 q4,-6 9,-3"/><path d="M44,14 q4,-6 9,-3"/>
+        <path d="M70,14 q4,-6 9,-3"/><path d="M96,14 q4,-6 9,-3"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= ③ 曝光（大卡片） ================= -->
+  <g>
+    <rect x="540" y="88" width="392" height="440" rx="16" fill="#ffffff" stroke="#8a6fb0" stroke-width="1.8" filter="url(#g2-sh)"/>
+    <circle cx="570" cy="118" r="16" fill="#efe4fb" stroke="#8a6fb0"/>
+    <text x="570" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3f9a">3</text>
+    <text x="597" y="124" font-size="17" font-weight="800" fill="#3f2f73">曝光</text>
+    <text x="597" y="140" font-size="9.5" fill="#8a7aa8">EXPOSE · 光刻的本体</text>
+
+    <!-- 掩模（等距） -->
+    <g filter="url(#g2-sh2)">
+      <path d="M590,214 L690,184 L794,214 L694,244 Z" fill="url(#g2-mask)" stroke="#5b7fa6" stroke-width="1.4"/>
+      <path d="M590,214 L694,244 L694,255 L590,225 Z" fill="#9fb6cf" stroke="#5b7fa6"/>
+      <path d="M694,244 L794,214 L794,225 L694,255 Z" fill="#7f9cbf" stroke="#5b7fa6"/>
+    </g>
+    <!-- 掩模图案（开口） -->
+    <g fill="#3b6ea5" opacity=".5">
+      <path d="M626,210 L648,203 L648,218 L626,225 Z"/>
+      <path d="M672,196 L698,189 L698,204 L672,211 Z"/>
+      <path d="M716,210 L742,203 L742,218 L716,225 Z"/>
+    </g>
+    <text x="560" y="176" font-size="10.5" fill="#5b6b80">掩模（图形 4×）</text>
+    <path d="M604,170 Q600,188 598,204" fill="none" stroke="#9aa6b6" stroke-width="1"/>
+    <circle cx="598" cy="206" r="2.4" fill="#9aa6b6"/>
+
+    <!-- 光柱 -->
+    <g>
+      <path d="M626,225 L648,218 L648,302 L626,309 Z" fill="url(#g2-beam)"/>
+      <path d="M672,211 L698,204 L698,298 L672,305 Z" fill="url(#g2-beam)"/>
+      <path d="M716,225 L742,218 L742,302 L716,309 Z" fill="url(#g2-beam)"/>
+    </g>
+    <g stroke="#b893f0" stroke-width="2" opacity=".85">
+      <line x1="637" y1="222" x2="637" y2="306"/><line x1="685" y1="208" x2="685" y2="302"/>
+      <line x1="729" y1="222" x2="729" y2="306"/>
+    </g>
+
+    <!-- 硅片 + 胶（等距斜板） -->
+    <g filter="url(#g2-sh2)">
+      <path d="M580,316 L690,284 L800,316 L690,348 Z" fill="url(#g2-steel)" stroke="#7f8fa4"/>
+      <path d="M580,316 L690,348 L690,376 L580,344 Z" fill="#9fb0c6" stroke="#7f8fa4"/>
+      <path d="M690,348 L800,316 L800,344 L690,376 Z" fill="#7f92aa" stroke="#7f8fa4"/>
+      <path d="M586,312 L690,280 L794,312 L690,344 Z" fill="url(#g2-resist)" stroke="#b8893a"/>
+      <path d="M586,312 L690,344 L690,352 L586,320 Z" fill="url(#g2-resistSide)"/>
+      <path d="M690,344 L794,312 L794,320 L690,352 Z" fill="#a97c28"/>
+    </g>
+    <!-- 潜像虚线 -->
+    <g fill="none" stroke="#5a2fb0" stroke-width="2.4" stroke-dasharray="6 4">
+      <path d="M628,306 L646,301 L646,318 L628,323 Z"/>
+      <path d="M674,305 L696,299 L696,316 L674,322 Z"/>
+      <path d="M718,306 L736,301 L736,318 L718,323 Z"/>
+    </g>
+
+    <text x="690" y="398" text-anchor="middle" font-size="10.5" fill="#5b6b80">硅片 + 光刻胶</text>
+    <text x="690" y="420" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5a3f9a">潜像：虚线圈处化学性质变了，形状没变</text>
+
+    <!-- 说明 -->
+    <rect x="560" y="438" width="352" height="72" rx="9" fill="#faf7ff" stroke="#d9c9f0"/>
+    <text x="576" y="460" font-size="10.5" fill="#4a3a6a">光照处 → 溶解度改变；但图形还看不见</text>
+    <text x="576" y="480" font-size="10.5" fill="#4a3a6a">必须等显影，潜像才变成实体图形</text>
+    <text x="576" y="500" font-size="9.5" fill="#9a8ab8">曝光只负责「写」，不负责「显」</text>
+  </g>
+
+  <!-- ================= ④ 后烘 ================= -->
+  <g>
+    <rect x="946" y="100" width="112" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="970" cy="128" r="14" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="970" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#3b6ea5">4</text>
+    <text x="966" y="158" font-size="13.5" font-weight="700" fill="#2d3a4d" text-anchor="middle">后烘</text>
+    <text x="1002" y="158" font-size="8.5" fill="#9aa6b6">PEB</text>
+
+    <g filter="url(#g2-sh2)">
+      <ellipse cx="1002" cy="262" rx="42" ry="17" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <ellipse cx="1002" cy="257" rx="42" ry="17" fill="#eef3f9" stroke="#a9b9cc"/>
+    </g>
+    <ellipse cx="1002" cy="255" rx="30" ry="12" fill="url(#g2-resist)" stroke="#b8893a"/>
+    <ellipse cx="1002" cy="228" rx="40" ry="22" fill="url(#g2-hot)" filter="url(#g2-soft)"/>
+    <g fill="#c96a4a" opacity=".85">
+      <circle cx="990" cy="250" r="2"/><circle cx="1002" cy="245" r="2"/><circle cx="1014" cy="250" r="2"/>
+      <circle cx="996" cy="260" r="2"/><circle cx="1010" cy="260" r="2"/>
+    </g>
+    <text x="1002" y="302" text-anchor="middle" font-size="9.5" fill="#5b6b80">110 ℃</text>
+    <text x="1002" y="320" text-anchor="middle" font-size="9.5" fill="#5b6b80">酸扩散</text>
+    <text x="1002" y="338" text-anchor="middle" font-size="9.5" fill="#8a7aa8">仍不可见</text>
+    <text x="1002" y="370" text-anchor="middle" font-size="9" fill="#9aa6b6">详见第 11 节</text>
+  </g>
+
+  <!-- ================= ⑤ 显影 ================= -->
+  <g>
+    <rect x="1070" y="100" width="108" height="384" rx="14" fill="#ffffff" stroke="#d7e2ee" filter="url(#g2-sh)"/>
+    <circle cx="1094" cy="128" r="14" fill="#e8eff8" stroke="#7f9dc0"/>
+    <text x="1094" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#3b6ea5">5</text>
+    <text x="1124" y="134" font-size="13.5" font-weight="700" fill="#2d3a4d" text-anchor="middle">显影</text>
+    <text x="1124" y="152" font-size="8.5" fill="#9aa6b6" text-anchor="middle">DEVELOP</text>
+
+    <!-- 显影槽 -->
+    <g filter="url(#g2-sh2)">
+      <path d="M1078,226 L1170,226 L1160,296 L1088,296 Z" fill="#eef6fc" stroke="#7fb3d0" stroke-width="1.6"/>
+      <path d="M1083,244 L1165,244 L1156,292 L1092,292 Z" fill="url(#g2-dev)" opacity=".92"/>
+    </g>
+    <ellipse cx="1124" cy="264" rx="30" ry="11" fill="url(#g2-wafer)" stroke="#7fb3d0"/>
+    <g fill="#c99a3f" stroke="#a07a24">
+      <rect x="1106" y="258" width="6" height="10"/><rect x="1120" y="256" width="6" height="10"/>
+      <rect x="1134" y="258" width="6" height="10"/>
+    </g>
+    <g fill="#9fd0ec">
+      <circle cx="1096" cy="236" r="2.6"/><circle cx="1114" cy="232" r="2.2"/><circle cx="1140" cy="236" r="2.6"/>
+    </g>
+    <text x="1124" y="320" text-anchor="middle" font-size="9.5" fill="#5b6b80">该溶的溶掉</text>
+    <text x="1124" y="338" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4f7f5a">图形出现</text>
+    <g transform="translate(1082,362)">
+      <rect x="0" y="20" width="88" height="13" rx="2" fill="url(#g2-steel)" stroke="#9aa6b6"/>
+      <g fill="url(#g2-resist)" stroke="#b8893a">
+        <rect x="8" y="11" width="10" height="9"/><rect x="30" y="11" width="10" height="9"/>
+        <rect x="52" y="11" width="10" height="9"/><rect x="74" y="11" width="10" height="9"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 底部说明 ================= -->
+  <g>
+    <rect x="24" y="536" width="1154" height="164" rx="14" fill="#ffffff" stroke="#dbe6f0" filter="url(#g2-sh2)"/>
+    <text x="52" y="572" font-size="13.5" font-weight="800" fill="#2d3a4d">五步分工：备纸 → 写 → 显字</text>
+    <g font-size="12.5" fill="#3d4b5e">
+      <text x="52" y="602"><tspan font-weight="800" fill="#3b6ea5">① ② 备纸</tspan>　把胶铺成均匀薄层，去溶剂、贴牢——这张「纸」的质量决定能写多细。</text>
+      <text x="52" y="630"><tspan font-weight="800" fill="#6b3fb8">③ 写</tspan>　光穿过掩模，在胶里写出看不见的潜像。只有这一步属于光刻本体。</text>
+      <text x="52" y="658"><tspan font-weight="800" fill="#5a8f6a">④ ⑤ 显字</tspan>　化学变化走完，显影把「照过 / 没照过」分开——图形才出现。</text>
+    </g>
+    <rect x="740" y="552" width="420" height="132" rx="10" fill="#f7fafd" stroke="#dbe6f0"/>
+    <text x="760" y="576" font-size="11" font-weight="700" fill="#2d3a4d">一句话记法</text>
+    <g font-size="11" fill="#4a5262">
+      <text x="760" y="600">曝光 = 快门　掩模 = 底片　胶 = 相纸</text>
+      <text x="760" y="622">前烘去溶剂　后烘放化学　显影出图形</text>
+      <text x="760" y="644">线宽 → 剂量 / 焦距　　k₁ → 照明形状</text>
+      <text x="760" y="666" fill="#8a7aa8">看图形要等显影：潜像 ≠ 图形</text>
+    </g>
+  </g>
+</svg>

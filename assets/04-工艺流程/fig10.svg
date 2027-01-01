@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g font-size="11">
+        <!-- 1 挖沟 -->
+        <g transform="translate(30,50)">
+          <rect x="0" y="40" width="150" height="70" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="45" y="40" width="60" height="46" fill="#fff" stroke="#b3261e" stroke-dasharray="4 3"/>
+          <text x="75" y="132" fill="#4a5563" text-anchor="middle">① 刻沟槽</text>
+        </g>
+        <!-- 2 阻挡层 -->
+        <g transform="translate(205,50)">
+          <rect x="0" y="40" width="150" height="70" fill="#eef2f7" stroke="#b9c3d0"/>
+          <path d="M45,40 L45,86 L105,86 L105,40" fill="none" stroke="#0f766e" stroke-width="4"/>
+          <text x="75" y="132" fill="#4a5563" text-anchor="middle">② 阻挡层 TaN</text>
+        </g>
+        <!-- 3 种子层 -->
+        <g transform="translate(380,50)">
+          <rect x="0" y="40" width="150" height="70" fill="#eef2f7" stroke="#b9c3d0"/>
+          <path d="M45,40 L45,86 L105,86 L105,40" fill="none" stroke="#0f766e" stroke-width="4"/>
+          <path d="M51,40 L51,80 L99,80 L99,40" fill="none" stroke="#c9a227" stroke-width="3"/>
+          <text x="75" y="132" fill="#4a5563" text-anchor="middle">③ 种子层 Cu</text>
+        </g>
+        <!-- 4 电镀 -->
+        <g transform="translate(555,50)">
+          <rect x="0" y="40" width="150" height="70" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="45" y="40" width="60" height="46" fill="#c98a4b"/>
+          <rect x="45" y="14" width="60" height="26" fill="#c98a4b"/>
+          <text x="75" y="132" fill="#4a5563" text-anchor="middle">④ 电镀填铜</text>
+        </g>
+        <!-- 5 CMP -->
+        <g transform="translate(730,50)">
+          <rect x="0" y="40" width="150" height="70" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="45" y="40" width="60" height="46" fill="#c98a4b"/>
+          <line x1="0" y1="40" x2="150" y2="40" stroke="#0f766e" stroke-width="3"/>
+          <text x="75" y="132" fill="#4a5563" text-anchor="middle">⑤ CMP 磨平</text>
+        </g>
+      </g>
+      <text x="454" y="34" font-size="13" fill="#4a5563" text-anchor="middle">大马士革：先挖沟，再填铜，最后磨平</text>
+      <text x="454" y="210" font-size="11.5" fill="#7a8797" text-anchor="middle">铜没法刻蚀，所以整个流程是"反着来"的——这是被材料性质逼出来的工艺</text>
+    </svg>

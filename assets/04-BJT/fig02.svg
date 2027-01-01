@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 尺度对比条 -->
+    <g transform="translate(60,40)">
+      <text x="0" y="0" font-size="13" fill="#4a5563">同一比例下，三层厚度的对比</text>
+
+      <!-- 发射区 -->
+      <rect x="0" y="24" width="120" height="40" fill="#2c7aa8"/>
+      <text x="60" y="50" text-anchor="middle" font-size="13" fill="#fff">发射区 0.3 μm</text>
+
+      <!-- 基区（极薄） -->
+      <rect x="0" y="64" width="20" height="6" fill="#b3261e"/>
+      <text x="28" y="70" font-size="13" fill="#b3261e" font-weight="700">基区 0.1 μm</text>
+      <text x="150" y="70" font-size="12" fill="#7a8797">← 极薄，这是整个器件的关键</text>
+
+      <!-- 集电区 -->
+      <rect x="0" y="70" width="140" height="46" fill="#4a8ab0"/>
+      <text x="70" y="98" text-anchor="middle" font-size="13" fill="#fff">集电区 0.4 μm</text>
+    </g>
+
+    <!-- 实际剖面（按真实比例画，基区几乎是线） -->
+    <g transform="translate(60,180)">
+      <text x="0" y="0" font-size="13" fill="#4a5563">按真实比例画出来是这样</text>
+      <rect x="0" y="16" width="380" height="26" fill="#2c7aa8"/>
+      <rect x="0" y="42" width="380" height="7" fill="#b3261e"/>
+      <rect x="0" y="49" width="380" height="34" fill="#4a8ab0"/>
+
+      <!-- 引线标注 -->
+      <line x1="390" y1="45" x2="440" y2="45" stroke="#b3261e" stroke-width="1.2"/>
+      <text x="448" y="49" font-size="12" fill="#b3261e">基区：一条线</text>
+      <text x="448" y="68" font-size="11" fill="#7a8797">按真实比例，肉眼几乎看不见</text>
+    </g>
+  </g>
+</svg>

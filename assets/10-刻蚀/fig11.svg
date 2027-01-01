@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="640" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f12si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f12ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f12pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f12pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f12sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="46" font-size="24" fill="#1f2937" text-anchor="start" font-weight="800" >深宽比依赖（ARDE）：同一个腔、同一分钟，窄孔就是刻得慢</text>
+<text x="40" y="74" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >越深、越窄，自由基越难到底、产物越难出来、离子越容易被侧壁挡掉。结果：宽槽刻穿了，窄孔还差一半——这叫 RIE lag。</text>
+<rect x="48" y="96" width="500" height="420" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="66" y="124" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >同一片、同一时间：宽槽 vs 窄孔</text>
+<rect x="74" y="204" width="448" height="214" fill="url(#f12si)" stroke="#55637a" stroke-width="1.2" rx="4" />
+<rect x="122" y="188" width="128" height="16" fill="#c9a36a" stroke="#94713a" stroke-width="1" />
+<rect x="134" y="204" width="104" height="176" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.2" />
+<text x="186.0" y="296" font-size="13" fill="#2b5c8f" text-anchor="middle" font-weight="800" >AR 4:1</text>
+<text x="186.0" y="318" font-size="11.5" fill="#2b5c8f" text-anchor="middle" font-weight="700" >刻到底</text>
+<rect x="352" y="188" width="50" height="16" fill="#c9a36a" stroke="#94713a" stroke-width="1" />
+<rect x="364" y="204" width="26" height="92" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.2" />
+<text x="404" y="252" font-size="13" fill="#ffffff" text-anchor="start" font-weight="800" >AR 20:1</text>
+<text x="404" y="272" font-size="11.5" fill="#ffe0db" text-anchor="start" font-weight="700" >只刻到一半</text>
+<text x="404" y="292" font-size="10.5" fill="#ffffff" text-anchor="start" font-weight="normal" >同时间 → RIE lag</text>
+<circle cx="148" cy="167.61903642807854" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="163" cy="168.47817908864397" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="178" cy="171.39368467218983" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="193" cy="167.72520056079819" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="208" cy="168.06273018449818" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<circle cx="223" cy="168.69907863079916" r="2.4" fill="#2f8fb3" stroke="none" stroke-width="1" />
+<line x1="152.0" y1="174.0" x2="152.0" y2="222.0" stroke="#2f8fb3" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ar-b)"/>
+<line x1="176.0" y1="174.0" x2="176.0" y2="222.0" stroke="#2f8fb3" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ar-b)"/>
+<line x1="200.0" y1="174.0" x2="200.0" y2="222.0" stroke="#2f8fb3" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ar-b)"/>
+<line x1="224.0" y1="174.0" x2="224.0" y2="222.0" stroke="#2f8fb3" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ar-b)"/>
+<line x1="377.0" y1="174.0" x2="377.0" y2="220.0" stroke="#2f8fb3" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ar-b)"/>
+<text x="68" y="446" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >三件事同时变坏：① 自由基到底通量 ↓  ② 产物排出 ↓  ③ 离子被侧壁截掉。</text>
+<text x="68" y="466" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >到达底部的比例：10:1 约 19%，20:1 约 11%，50:1 约 5%（见右图）。</text>
+<text x="68" y="486" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >还有负载效应：开口率 5%→50%，速率整体掉 10–30%；片内密/疏差 5–20%。</text>
+<rect x="572" y="96" width="580" height="420" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="592" y="124" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >Clausing 透射概率：进入圆管的粒子，有多少能直接到达底部</text>
+<line x1="638.0" y1="158" x2="638.0" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="638.0" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="714.6666666666666" y1="158" x2="714.6666666666666" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="714.6666666666666" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10</text>
+<line x1="791.3333333333333" y1="158" x2="791.3333333333333" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="791.3333333333333" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >20</text>
+<line x1="868.0" y1="158" x2="868.0" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="868.0" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >30</text>
+<line x1="944.6666666666666" y1="158" x2="944.6666666666666" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="944.6666666666666" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >40</text>
+<line x1="1021.3333333333334" y1="158" x2="1021.3333333333334" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="1021.3333333333334" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >50</text>
+<line x1="1098.0" y1="158" x2="1098.0" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="1098.0" y="420" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >60</text>
+<line x1="638" y1="402" x2="1098" y2="402" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="406" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.0</text>
+<line x1="638" y1="353.20000000000005" x2="1098" y2="353.20000000000005" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="357.20000000000005" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.2</text>
+<line x1="638" y1="304.4" x2="1098" y2="304.4" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="308.4" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.4</text>
+<line x1="638" y1="255.60000000000002" x2="1098" y2="255.60000000000002" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="259.6" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.6</text>
+<line x1="638" y1="206.79999999999998" x2="1098" y2="206.79999999999998" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="210.79999999999998" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.8</text>
+<line x1="638" y1="158.0" x2="1098" y2="158.0" stroke="#e2e8f0" stroke-width="1" />
+<text x="630" y="162.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >1.0</text>
+<rect x="638" y="158" width="460" height="244" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+<path d="M645.7,238.5 L653.3,277.6 L661.0,302.0 L668.7,314.2 L676.3,326.4 L691.7,343.4 L714.7,355.6 L753.0,367.8 L791.3,375.2 L868.0,382.5 L944.7,386.9 L1021.3,389.8 L1098.0,391.5" fill="none" stroke="#b8752c" stroke-width="2.6" />
+<circle cx="676.3333333333334" cy="326.36" r="4.2" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="682.3333333333334" y="318.36" font-size="10.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >5:1 → 31%</text>
+<circle cx="714.6666666666666" cy="355.64" r="4.2" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="720.6666666666666" y="347.64" font-size="10.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >10:1 → 19%</text>
+<circle cx="791.3333333333333" cy="375.15999999999997" r="4.2" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="797.3333333333333" y="367.15999999999997" font-size="10.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >20:1 → 11%</text>
+<circle cx="1021.3333333333334" cy="389.79999999999995" r="4.2" fill="#b8752c" stroke="none" stroke-width="1" />
+<text x="1027.3333333333335" y="381.79999999999995" font-size="10.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >50:1 → 5%</text>
+<text x="868.0" y="440" font-size="12" fill="#475569" text-anchor="middle" font-weight="700" >深宽比 AR = 深度 / 开口宽度</text>
+<text x="596" y="280.0" font-size="12" fill="#475569" font-weight="700" text-anchor="middle" transform="rotate(-90 596 280.0)">透射概率 T</text>
+<text x="592" y="468" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="normal" >只算几何遮挡（圆管、漫反射壁）。真实刻蚀还有表面复合与聚合物消耗，</text>
+<text x="592" y="486" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="normal" >所以 50:1 的实际速率往往掉到开口区域的 5–15%——3D NAND 的沟道孔要刻很久。</text>
+<rect x="48" y="536" width="1104" height="80" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1.2" rx="10" />
+<text x="66" y="560" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >工程上怎么对付 ARDE（一起上）</text>
+<text x="66" y="580" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >① 硬掩模 + 高选择比（SiO₂ : Si 150–450:1）  ② 脉冲 / 循环（Bosch）：给自由基时间回填  ③ 低压 + 高密度等离子体</text>
+<text x="66" y="598" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >④ 终点 + 过刻 10–30% 清残  ⑤ 设计端做尺寸补偿（窄孔版图加宽）—— 工艺解决不了的，交给版图。</text>
+
+</svg>

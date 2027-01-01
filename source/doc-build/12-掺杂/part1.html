@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>掺杂：把杂质精确打进硅里</title>
+<style>
+  :root{
+    --ink:#1a1f26; --ink2:#4a5262; --ink3:#7a8797;
+    --bg:#fbfcfe; --card:#fff; --line:#e3e9f2;
+    --acc:#b8752c; --acc2:#d8a060; --acc3:#f0c080;
+    --teal:#0f766e; --teal2:#5f9aa5; --teal3:#8fc4cc;
+    --si:#5a6478; --o:#3b6ea5; --uv:#6b5b95; --uv2:#9b8ac4;
+    --bad:#a85c55; --ok:#5f8f6a; --warn:#c08a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#fbf5ee 100%)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--acc);
+    text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.22;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:19px;color:var(--ink2);max-width:820px;margin:0}
+  .meta{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  nav.toc{margin:56px 0;padding:28px 32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px}
+  nav.toc h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  nav.toc li{margin:7px 0;font-size:15px}
+  nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  section{margin:76px 0}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800;
+    display:flex;align-items:baseline;gap:14px}
+  h2 .no{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:.1em;
+    padding:3px 10px;border:1.5px solid var(--acc2);border-radius:999px;flex:none}
+  .sub{color:var(--ink2);font-size:17px;margin:0 0 30px;max-width:850px}
+
+  h3{font-size:21px;margin:40px 0 14px;font-weight:700}
+  h3 .en{font-size:14px;color:var(--ink3);font-weight:400;margin-left:8px;font-family:Consolas,monospace}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:980px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  figure{margin:38px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:24px 24px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:14px;font-size:14px;color:var(--ink3);line-height:1.7}
+  figcaption b{color:var(--acc);font-weight:700}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 26px;margin:26px 0}
+  .box.key{border-left:3px solid var(--acc2);background:linear-gradient(90deg,#fffdf8,#fff)}
+  .box.warn{border-left:3px solid var(--warn);background:#fffdf6}
+  .box.bad{border-left:3px solid var(--bad);background:#fdf7f6}
+  .box h4{margin:0 0 10px;font-size:17px;font-weight:700}
+  .box p:last-child{margin-bottom:0}
+
+  .formula{background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:20px 24px;margin:22px 0;font-family:"Cambria Math",Georgia,serif;
+    font-size:19px;text-align:center;line-height:2.1}
+  .formula .note{display:block;font-family:inherit;font-size:14px;
+    color:var(--ink3);margin-top:10px;text-align:left}
+
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f9fd;font-weight:700;color:var(--ink2);font-size:14px}
+  td b{color:var(--acc);font-weight:700}
+  tbody tr:hover{background:#fafcfe}
+  .tbl-sm{font-size:14px}
+
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:5px;
+    background:#f0f4f9;color:var(--ink2);margin-right:6px;font-family:Consolas,monospace}
+  .tag.g{background:#eef7f1;color:var(--ok)}
+  .tag.r{background:#fbf0ef;color:var(--bad)}
+
+  ul{padding-left:22px}
+  li{margin:7px 0}
+
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;overflow:hidden;margin:24px 0}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{padding:15px 22px;cursor:pointer;font-weight:600;font-size:15px;
+    list-style:none;position:relative;padding-right:44px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:after{content:"+";position:absolute;right:22px;top:14px;
+    color:var(--acc);font-size:19px;font-weight:400}
+  .qa details[open] summary:after{content:"−"}
+  .qa details[open] summary{background:#fafcfe}
+  .qa .ans{padding:0 22px 18px;color:var(--ink2);font-size:15px}
+
+  .shots{counter-reset:s}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:16px 20px;margin:12px 0;display:grid;
+    grid-template-columns:56px 1fr;gap:16px;align-items:start}
+  .shot .n{font-family:Consolas,monospace;font-size:13px;color:var(--acc);
+    font-weight:700;padding-top:2px}
+  .shot .t{font-weight:700;margin-bottom:4px}
+  .shot .d{font-size:14px;color:var(--ink2);line-height:1.7}
+  .shot .d em{font-style:normal;color:var(--teal);font-size:13px}
+
+  footer{margin-top:100px;padding:48px 0 64px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--ink3)}
+  footer a{color:var(--ink2)}
+  section a{color:var(--uv);text-decoration:none;border-bottom:1px solid #cbbfe0}
+  section a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  @media(max-width:720px){
+    .wrap{padding:0 22px} h1{font-size:36px} h2{font-size:25px}
+    header{padding:56px 0 40px} nav.toc ol{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">半导体基础 · 第 12 章</div>
+    <h1>掺杂：把杂质<br><em>精确打进硅里</em></h1>
+    <p class="lede">
+      刻蚀结束，沟槽和栅极已经刻进材料，但硅还是硅——本征硅几乎不导电，做不出 PN 结。掺杂要做的事只有一句：
+      <b>把 B、P、As 按「定量、定深、定位置」送进硅里</b>。现代工艺不用高温扩散，而是用电场把离子加速到 keV–MeV，像「打靶」一样注进去。
+      离子注入机也因此成了前道里结构最像「加速器」的一台设备：源 → 分析磁铁 → 加速管 → 扫描 → 端站。
+    </p>
+    <div class="meta">
+      <span><b>上一章</b> 11 刻蚀</span>
+      <span><b>下一章</b> 13 退火</span>
+      <span><b>核心关系</b> 剂量 Q × 能量 E × 角度 θ</span>
+      <span><b>编号说明</b> 即 07 章分章表里的「掺杂」一环</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">为什么必须掺杂：电阻率被调低 6–7 个数量级</a></li>
+    <li><a href="#s2">两条路：热扩散退场，离子注入接棒</a></li>
+    <li><a href="#s3">物理：一个离子怎么停下来</a></li>
+    <li><a href="#s4">分布：一条高斯，两个参数，一个算例</a></li>
+    <li><a href="#s5">设备总览：一台离子注入机长什么样</a></li>
+    <li><a href="#s6">束线：离子源、引出与质量分析</a></li>
+    <li><a href="#s7">剂量、束流与产能：剂量是「数」出来的</a></li>
+    <li><a href="#s8">端站：7° 倾角、法拉第杯与电子淋浴</a></li>
+    <li><a href="#s9">沟道效应：0° 的那条深尾与四招抑制</a></li>
+    <li><a href="#s10">损伤、激活与退火：热预算的窗口</a></li>
+    <li><a href="#s11">CMOS 里的注入地图：七八次注入各管什么</a></li>
+    <li><a href="#s12">缺陷与量测：翻车图鉴与五件量测</a></li>
+    <li><a href="#s13">先进与前沿：冷、热、团簇、PIII 与超固溶度</a></li>
+    <li><a href="#s14">速记与自测</a></li>
+    <li><a href="#s15">视频分镜（EP12）</a></li>
+    <li><a href="#s16">素材库：图与 3D 模型</a></li>
+    <li><a href="#s17">参考资料</a></li>
+    <li><a href="#s18">本章口径说明</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ 01 -->
+<section id="s1">
+  <h2><span class="no">01</span>为什么必须掺杂：电阻率被调低 6–7 个数量级</h2>
+  <p class="sub">本征硅的载流子浓度只有 10¹⁰ cm⁻³ 量级——比掺杂后低 6–10 个数量级。没有掺杂，硅既导不了电，也关不住电。</p>
+
+  <p>室温下，本征硅的电子和空穴浓度都等于本征载流子浓度 nᵢ ≈ 1×10¹⁰ cm⁻³。代入 σ = q(nμₙ + pμₚ)，电导率只有 10⁻⁶ S/cm 量级，
+  电阻率 10⁵ Ω·cm 量级——和绝缘体差不多。要让器件「导得动、关得住」，必须往硅里掺入能提供电子（施主，P、As）或接受电子（受主，B）的杂质原子。</p>
+
+  <p>掺到 10¹⁶ cm⁻³，n 型硅电阻率降到 ≈ 0.46 Ω·cm；掺到 10¹⁸ cm⁻³，只有 ≈ 0.02 Ω·cm。更关键的是：<b>掺杂浓度和分布决定的是器件参数本身</b>——
+  阈值电压 V<sub>t</sub>、结深 x<sub>j</sub>、源漏方块电阻 R<sub>s</sub>、漏电、击穿电压，全部是「掺了多少、掺到多深、掺在哪里」的直接结果。</p>
+
+  {{FIG01}}
+
+  <div class="box key">
+    <h4>掺杂要回答的四个问题（后面的所有内容都挂在上面）</h4>
+    <p><b>掺什么</b>（B → p 型；P / As → n 型）· <b>掺多少</b>（剂量 Q，cm⁻²，10¹¹–10¹⁶）· <b>掺多深</b>（能量 E，0.2 keV–MeV，决定 Rp）·
+    <b>掺到哪</b>（光刻胶 / SiO₂ / 多晶硅做掩模，只在开口处注入）。</p>
+  </div>
+
+  <p>还有一个容易被忽略的事实：<b>剂量是面密度（cm⁻²），不是体浓度（cm⁻³）</b>。同样 1×10¹⁵ cm⁻² 的剂量，打进 20 nm 深就是 5×10²⁰ cm⁻³ 量级，打进 500 nm 深只有 2×10¹⁹ cm⁻³ 量级。
+  所以「Q 定总量、E 定形状」，体浓度是这两者算出来的结果（第 04 节的高斯公式）。</p>
+</section>
+
+<!-- ============================================================ 02 -->
+<section id="s2">
+  <h2><span class="no">02</span>两条路：热扩散退场，离子注入接棒</h2>
+  <p class="sub">同样是往硅里送杂质，热扩散是「靠温度渗进去」，离子注入是「靠电场打进去」。一个受热力学约束，一个几乎只受设备能力约束。</p>
+
+  <p>1950–70 年代的掺杂靠<b>高温热扩散</b>：在 1000–1100 ℃ 下让杂质从表面往里渗。它有三个天然缺陷——</p>
+  <ul>
+    <li><b>各向同性</b>：掩模开口边缘的杂质会往两侧「钻」进去（横向 ≈ 0.8–1× 纵向），器件一缩小，横向扩散就吃掉沟道长度；</li>
+    <li><b>浓度被固溶度封顶</b>：表面浓度最多到该温度下的固溶度（~10²⁰ cm⁻³），再想高也不行；</li>
+    <li><b>深度靠「时间 × 温度」推</b>：想深就要长时间高温，热预算巨大，浅结根本做不出来。</li>
+  </ul>
+
+  <p><b>离子注入</b>把问题换了个维度：先用电场把杂质电离、加速成离子束，再让它们「打」进硅片。因为是带电粒子的弹道过程，它有三个手上的旋钮——
+  离子种类（质量分析器挑）、能量（加速电压）、剂量（束流 × 时间）。<b>室温、真空、无需热扩散，深度和浓度互相独立。</b></p>
+
+  {{FIG02}}
+
+  <div class="box warn">
+    <h4>代价：注入不是「免费的精确」</h4>
+    <p>高能离子撞进晶格，会把硅原子撞离格点——<b>产生间隙原子、空位、甚至整层非晶化</b>；杂质原子也大多停在间隙位置，<b>不提供载流子</b>。
+    所以每次注入之后都必须跟一次退火（第 10 节、第 13 章）：修复晶格 + 把杂质推到替位实现电激活，同时还要尽量不让它扩散。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section id="s3">
+  <h2><span class="no">03</span>物理：一个离子怎么停下来</h2>
+  <p class="sub">离子在硅里减速只有两种方式：和电子「摩擦」（电子阻止），和原子核「硬碰」（核阻止）。前者让它慢慢变慢，后者让它一脚下车。</p>
+
+  <p>离子进入硅以后，每走一段距离都在损失能量。描述这件事的量叫<b>阻止本领</b>（stopping power）：</p>
+  <div class="formula">
+    −dE/dx = N·[ S<sub>n</sub>(E) + S<sub>e</sub>(E) ]　　（N = 5.00×10²² cm⁻³，Si 的原子数密度）
+    <span class="note">S<sub>n</sub>：核阻止本领——离子与硅原子核的弹性碰撞（Thomas–Fermi 屏蔽势的两体碰撞），每次碰撞能传走一大块能量、方向也会大变；
+    S<sub>e</sub>：电子阻止本领——离子与硅中电子气的非弹性作用，S<sub>e</sub> ∝ √E，每次只损失一点，方向几乎不变。</span>
+  </div>
+
+  <p>两者随能量的变化趋势不同：<b>低能段核阻止占优，高能段电子阻止占优</b>。注入用的能量段（keV–MeV）大致落在两者交叠或者电子阻止渐强的区域，
+  所以离子轨迹是一条「一路小折线、偶尔大拐弯、最后停在某处」的路径，终点周围还带一片被撞出来的��联（recoil + 次级碰撞）。</p>
+
+  {{FIG03}}
+
+  <p>把所有离子的终点统计起来，得到两个参数：<b>平均投影射程 R<sub>p</sub></b>（平均停多深）和 <b>纵向标准差 ΔR<sub>p</sub></b>（停得多分散）。它们只由「离子种类 + 能量 + 靶材料」决定。
+  经验规律在表里一眼可见：<b>同能量下，轻的 B 最深最散，重的 As 最浅最集中</b>（B 的 Rp 是 As 的约 5 倍，ΔRp 也约 5 倍）。</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>能量</th><th>B⁺ Rp / ΔRp</th><th>P⁺ Rp / ΔRp</th><th>As⁺ Rp / ΔRp</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>10 keV</td><td>47.3 / 24.9 nm</td><td>19.9 / 6.4 nm</td><td>8.4 / 4.3 nm</td><td>超浅结 / LDD 段</td></tr>
+      <tr><td>30 keV</td><td>114 / 48.3 nm</td><td>47.3 / 17.9 nm</td><td>22.6 / 10.2 nm</td><td>源漏 / V<sub>t</sub> 段</td></tr>
+      <tr><td>100 keV</td><td>296 / 85.7 nm</td><td>127 / 46.1 nm</td><td>69.2 / 26.1 nm</td><td>中束流段</td></tr>
+      <tr><td>200 keV</td><td>509 / 110 nm</td><td>229 / 72.3 nm</td><td>133 / 44.6 nm</td><td>高能 / 深阱段</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:14px;color:var(--ink3)">表：常用教材表（非晶 Si、正入射、无沟道）。不同来源（LSS 解析 / Gibbons–Johnson–Mylroie / SRIM）可差 10–30%，本章统一用上表口径。</p>
+
+  <div class="box key">
+    <h4>为什么重离子更浅？</h4>
+    <p>质量大的离子（As，75 u）和硅原子核（28 u）质量接近，一次碰撞就能把大部分能量交出去；轻的 B（11 u）像「乒乓球撞保龄球」，一次只能交出一小部分，只能靠很多次碰撞慢慢减速——所以走得更远、也更散。</p>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section id="s4">
+  <h2><span class="no">04</span>分布：一条高斯，两个参数，一个算例</h2>
+  <p class="sub">忽略沟道时，注入剖面就是一条高斯：面积 = 剂量 Q，中心 = Rp，宽度 = ΔRp，峰值 = 0.4 Q / ΔRp。</p>
+
+  <div class="formula">
+    C(x) = Q / (√(2π)·ΔR<sub>p</sub>) · exp[ −(x − R<sub>p</sub>)² / (2ΔR<sub>p</sub>²) ]　　→　　N<sub>p</sub> = C(R<sub>p</sub>) = 0.4·Q / ΔR<sub>p</sub>
+    <span class="note">x 从硅表面往下量。Q 单位 cm⁻²，ΔR<sub>p</sub> 用 cm 代入，N<sub>p</sub> 就是 cm⁻³。结深 x<sub>j</sub> 由 C(x<sub>j</sub>) = 衬底掺杂 N<sub>B</sub> 解出：x<sub>j</sub> = R<sub>p</sub> + ΔR<sub>p</sub>·√(2 ln(N<sub>p</sub>/N<sub>B</sub>))。</span>
+  </div>
+
+  <p>公式里的两个推论最常用：<b>① 峰值浓度和 ΔR<sub>p</sub> 成反比</b>——同样剂量，重离子（ΔR<sub>p</sub> 小）打出来的峰更高更集中；
+  <b>② 结深由峰值和衬底浓度之比决定</b>——峰值比衬底高四个数量级时，x<sub>j</sub> ≈ R<sub>p</sub> + 4.3 ΔR<sub>p</sub>。</p>
+
+  {{FIG04}}
+
+  <div class="box key">
+    <h4>把数代进去看一眼（B⁺ 30 keV、Q = 1×10¹⁵ cm⁻²、衬底 N<sub>B</sub> = 1×10¹⁶ cm⁻³）</h4>
+    <p>N<sub>p</sub> = 0.4×10¹⁵ / (48.3×10⁻⁷ cm) = <b>8.3×10¹⁹ cm⁻³</b>；x<sub>j</sub> = 114 + 48.3×√(2 ln 8300) = 114 + 205 = <b>319 nm</b>。</p>
+    <p>换成同样 30 keV、同样 1×10¹⁵ 的 As⁺：ΔR<sub>p</sub> = 10.2 nm → N<sub>p</sub> = <b>3.9×10²⁰ cm⁻³</b>，已经顶到固溶度上限（As 约 3×10²⁰）——多出来的不会激活。</p>
+  </div>
+
+  <p>几个细节别漏掉：</p>
+  <ul>
+    <li><b>BF₂⁺ 技巧</b>：BF₂⁺ 质量 49 u，49 keV 的 BF₂⁺ 打到硅里裂开后，B 只分到 11/49 的能量（≈ 11 keV）、F 分到 38/49。用「重分子带轻原子」既做得出浅结，又能保住低能端的束流——所以 PMOS 的浅 p 结常用 BF₂⁺。</li>
+    <li><b>横向展宽</b>：离子在掩模边缘下面也会停下，横向展宽大约是 0.3–0.5×ΔR<sub>p</sub>（比热扩散的 0.8–1× 小得多，但别当成零）。掩模厚度按 R<sub>p</sub> + 数倍 ΔR<sub>p</sub> 设计。</li>
+    <li><b>真实剖面不是纯高斯</b>：轻离子有沟道尾（第 09 节），高剂量有非晶化后的拖尾，工程上用 Pearson IV 或蒙特卡洛（SRIM）修正。</li>
+  </ul>
+</section>

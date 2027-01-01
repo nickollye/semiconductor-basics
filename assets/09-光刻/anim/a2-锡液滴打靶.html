@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>动画稿 2 · 锡液滴打靶</title>
+<style>
+  :root{--ink:#1a1f26;--ink2:#4a5262;--ink3:#7a8797;--bg:#fbfcfe;--line:#e3e9f2;
+        --uv:#6b5b95;--uv2:#9b8ac4;--acc:#b8752c;--bad:#a85c55;--ok:#5f8f6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px}
+  .bar{max-width:940px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;gap:14px}
+  .bar h1{font-size:16px;margin:0;font-weight:800}
+  .bar .tag{font-size:12px;color:var(--uv);border:1px solid #cfc3e2;border-radius:999px;padding:2px 9px}
+  .bar .sp{flex:1}
+  button{font:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);
+         background:#fff;border-radius:7px;cursor:pointer;color:var(--ink2)}
+  button:hover{border-color:var(--uv2);color:var(--uv)}
+  .stage{max-width:940px;margin:0 auto;padding:0 20px}
+  svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .tl{max-width:940px;margin:10px auto 26px;padding:0 20px;display:flex;align-items:center;gap:10px;
+      font-size:12px;color:var(--ink3)}
+  .track{flex:1;height:6px;background:#eef2f7;border-radius:3px;position:relative;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#f0c080,#b8752c);width:0}
+  .note{max-width:940px;margin:0 auto 30px;padding:0 20px;font-size:12.5px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>锡液滴打靶</h1>
+  <span class="tag">幕 5 · 6.0 s · 循环</span>
+  <span class="sp"></span>
+  <button id="btn">暂停</button>
+  <button id="rst">重播</button>
+</div>
+
+<div class="stage">
+<svg id="s" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="a2-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#39404e"/><stop offset="10%" stop-color="#727d8f"/>
+      <stop offset="34%" stop-color="#b6c1d0"/><stop offset="60%" stop-color="#8b97a9"/>
+      <stop offset="88%" stop-color="#485060"/><stop offset="100%" stop-color="#22262f"/>
+    </linearGradient>
+    <linearGradient id="a2-inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161a22"/><stop offset="45%" stop-color="#2b3240"/>
+      <stop offset="100%" stop-color="#0e1218"/>
+    </linearGradient>
+    <linearGradient id="a2-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbfd"/><stop offset="20%" stop-color="#c9d3e0"/>
+      <stop offset="46%" stop-color="#f0f5fa"/><stop offset="70%" stop-color="#8d9aab"/>
+      <stop offset="100%" stop-color="#dde5ee"/>
+    </linearGradient>
+    <linearGradient id="a2-chrome2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8d9aab"/><stop offset="30%" stop-color="#e6edf5"/>
+      <stop offset="58%" stop-color="#aab6c5"/><stop offset="100%" stop-color="#5d6878"/>
+    </linearGradient>
+    <radialGradient id="a2-plasma" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="16%" stop-color="#f6e8ff"/>
+      <stop offset="38%" stop-color="#c29af5" stop-opacity=".96"/>
+      <stop offset="68%" stop-color="#6a3fb0" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#3b1f6e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="a2-if" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#d9b8ff"/>
+      <stop offset="100%" stop-color="#8a54c8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="a2-sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b1020" flood-opacity=".26"/>
+    </filter>
+  </defs>
+
+  <text id="phase" x="30" y="32" font-size="15.5" font-weight="700" fill="#1a1f26">① 液滴下落</text>
+  <text id="sub" x="30" y="50" font-size="11" fill="#9aa6b8">每秒 50,000 滴，25–30 μm，70–100 m/s</text>
+
+  <!-- 腔体 -->
+  <g filter="url(#a2-sh)">
+    <ellipse cx="146" cy="330" rx="36" ry="150" fill="url(#a2-chrome2)" stroke="#3d4553" stroke-width="1.6"/>
+    <rect x="146" y="180" width="620" height="300" fill="url(#a2-shell)" stroke="#2a2f39" stroke-width="2"/>
+    <rect x="140" y="170" width="26" height="320" rx="4" fill="url(#a2-chrome)" stroke="#4a5362" stroke-width="1.4"/>
+    <rect x="740" y="170" width="26" height="320" rx="4" fill="url(#a2-chrome)" stroke="#4a5362" stroke-width="1.4"/>
+    <g fill="#d9e2ec" stroke="#4a5362" stroke-width="1">
+      <circle cx="153" cy="192" r="4"/><circle cx="153" cy="230" r="4"/><circle cx="153" cy="268" r="4"/>
+      <circle cx="153" cy="306" r="4"/><circle cx="153" cy="344" r="4"/><circle cx="153" cy="382" r="4"/>
+      <circle cx="153" cy="420" r="4"/><circle cx="153" cy="458" r="4"/>
+      <circle cx="753" cy="192" r="4"/><circle cx="753" cy="230" r="4"/><circle cx="753" cy="268" r="4"/>
+      <circle cx="753" cy="306" r="4"/><circle cx="753" cy="344" r="4"/><circle cx="753" cy="382" r="4"/>
+      <circle cx="753" cy="420" r="4"/><circle cx="753" cy="458" r="4"/>
+    </g>
+  </g>
+  <rect x="176" y="206" width="558" height="248" rx="6" fill="url(#a2-inside)" stroke="#0b0e14" stroke-width="1.4"/>
+
+  <!-- 收集镜 -->
+  <g>
+    <path d="M300,222 C250,240 232,272 232,310 L262,310 C262,284 274,258 300,242 Z"
+          fill="url(#a2-chrome)" stroke="#5d6878" stroke-width="1.3"/>
+    <path d="M300,398 C250,380 232,348 232,310 L262,310 C262,336 274,362 300,378 Z"
+          fill="url(#a2-chrome)" stroke="#5d6878" stroke-width="1.3"/>
+    <path d="M292,228 C252,246 240,276 240,310" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".65"/>
+    <path d="M292,392 C252,374 240,344 240,310" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>
+  </g>
+
+  <!-- 液滴发生器 -->
+  <g>
+    <rect x="330" y="156" width="44" height="30" fill="url(#a2-chrome)" stroke="#4a5362" stroke-width="1.2"/>
+    <rect x="340" y="186" width="24" height="20" fill="url(#a2-chrome2)" stroke="#4a5362" stroke-width="1"/>
+    <path d="M340,206 L364,206 L358,226 L346,226 Z" fill="url(#a2-chrome)" stroke="#4a5362" stroke-width="1"/>
+  </g>
+
+  <!-- 等离子体闪光 + 液滴 -->
+  <circle id="burst" cx="352" cy="310" r="0" fill="#c9a0ff" opacity="0"/>
+  <circle id="flash" cx="352" cy="310" r="0" fill="url(#a2-plasma)"/>
+  <ellipse id="drop" cx="352" cy="236" rx="7" ry="7" fill="#e6d4ff" stroke="#8a54c8" stroke-width="1.2"/>
+  <!-- 液滴列（下落中的队列，细点） -->
+  <g id="train" fill="#e6d4ff" stroke="#8a54c8" stroke-width=".8">
+    <circle cx="352" cy="204" r="4.4"/><circle cx="352" cy="214" r="4.4"/>
+    <circle cx="352" cy="224" r="4.4"/><circle cx="352" cy="234" r="4.4"/>
+  </g>
+
+  <!-- 爆炸射线（主脉冲瞬间） -->
+  <g id="pop" opacity="0" stroke="#f0d8ff" stroke-width="2" stroke-linecap="round">
+    <line x1="352" y1="310" x2="300" y2="278"/><line x1="352" y1="310" x2="408" y2="282"/>
+    <line x1="352" y1="310" x2="300" y2="344"/><line x1="352" y1="310" x2="404" y2="346"/>
+    <line x1="352" y1="310" x2="352" y2="252"/><line x1="352" y1="310" x2="352" y2="364"/>
+  </g>
+
+  <!-- 饼形高亮 -->
+  <ellipse id="pancake" cx="352" cy="310" rx="0" ry="0" fill="#efe0ff" stroke="#8a54c8" stroke-width="1.2" opacity="0"/>
+
+  <!-- 光路 -->
+  <g id="rays" opacity="0">
+    <g stroke="#d9b8ff" stroke-width="1.6" opacity=".8">
+      <line x1="352" y1="310" x2="262" y2="252"/>
+      <line x1="352" y1="310" x2="252" y2="286"/>
+      <line x1="352" y1="310" x2="252" y2="334"/>
+      <line x1="352" y1="310" x2="262" y2="368"/>
+    </g>
+  </g>
+  <g id="focus" opacity="0">
+    <line x1="262" y1="252" x2="820" y2="308" stroke="#c9a0ff" stroke-width="1.8" opacity=".85"/>
+    <line x1="252" y1="286" x2="820" y2="310" stroke="#c9a0ff" stroke-width="1.8" opacity=".85"/>
+    <line x1="252" y1="334" x2="820" y2="312" stroke="#c9a0ff" stroke-width="1.8" opacity=".85"/>
+    <line x1="262" y1="368" x2="820" y2="314" stroke="#c9a0ff" stroke-width="1.8" opacity=".85"/>
+    <line x1="820" y1="308" x2="928" y2="282" stroke="#c9a0ff" stroke-width="1.5" opacity=".55"/>
+    <line x1="820" y1="314" x2="928" y2="344" stroke="#c9a0ff" stroke-width="1.5" opacity=".55"/>
+  </g>
+
+  <!-- 中间焦点 -->
+  <circle id="ifg" cx="820" cy="311" r="26" fill="url(#a2-if)" opacity="0"/>
+  <circle id="ifp" cx="820" cy="311" r="5" fill="#e6d4ff" opacity=".25"/>
+
+  <!-- 激光 -->
+  <line id="laser" x1="96" y1="310" x2="330" y2="310" stroke="#e2b04a" stroke-width="2.6" stroke-dasharray="8 5" opacity="0"/>
+
+  <!-- 废锡收集 -->
+  <path d="M330,414 L374,414 L366,434 L338,434 Z" fill="url(#a2-chrome2)" stroke="#4a5362" stroke-width="1.2" opacity=".9"/>
+
+  <!-- 数值 -->
+  <text id="temp" x="404" y="270" font-size="11.5" font-weight="700" fill="#f0e4ff" opacity="0">22 万 ℃</text>
+  <g id="flat" opacity="0">
+    <text x="380" y="262" font-size="10.5" font-weight="700" fill="#f0c080">受光面积 ↑</text>
+  </g>
+
+  <!-- 标签 -->
+  <g font-size="10" fill="#8d9aab">
+    <text x="30" y="120" font-size="10.5" font-weight="700" fill="#4f4a7a">收集镜（椭球面）</text>
+    <text x="30" y="134" font-size="9.5" fill="#7a8797">Mo/Si 多层膜</text>
+    <text x="382" y="120" font-size="10.5" font-weight="700" fill="#4f4a7a">液滴发生器</text>
+    <text x="382" y="134" font-size="9.5" fill="#7a8797">50,000 滴/秒</text>
+    <text x="842" y="288" font-size="10.5" font-weight="700" fill="#4f4a7a">中间焦点 IF</text>
+    <text x="842" y="302" font-size="9.5" fill="#7a8797">→ 照明系统</text>
+  </g>
+</svg>
+</div>
+
+<div class="tl">
+  <span>0s</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span>6s</span>
+</div>
+
+<div class="note">
+  时间轴：0–1.0 s 液滴下落 ｜ 1.0–1.7 s 预脉冲拍扁（球 → 饼）｜ 1.7 s 主脉冲引爆 ｜
+  2.0–4.2 s EUV 辐射、镜面收集、穿孔汇聚 ｜ 4.2–6.0 s 中间焦点亮起。<br>
+  动画要点：<b>「拍扁」是全场最反直觉的一帧</b>，必须停住至少 0.5 s 再引爆；引爆的闪光不要拖尾太久（真实是纳秒级）。
+</div>
+
+<script>
+const D = 6.0;
+const $ = id => document.getElementById(id);
+const drop = $("drop"), flash = $("flash"), rays = $("rays"), focus = $("focus"),
+      ifg = $("ifg"), ifp = $("ifp"), laser = $("laser"),
+      phase = $("phase"), sub = $("sub"), temp = $("temp"), flat = $("flat"), fill = $("fill");
+
+let t0 = performance.now(), paused = false, elapsed = 0;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+function render(t) {
+  const fall = seg(t, 0.05, 0.95);
+  const cy = 236 + fall * 74;
+  const squash = seg(t, 1.0, 1.55);
+  const boom = t >= 1.7;
+
+  const train = $("train"), burst = $("burst"), pop = $("pop");
+  if (boom) {
+    drop.setAttribute("opacity", 0);
+    const pkx = $("pancake"); if (pkx) { pkx.setAttribute("opacity", 0); }
+    train.setAttribute("opacity", 0);
+    const k = seg(t, 1.7, 2.5);
+    flash.setAttribute("r", 10 + k * 110);
+    flash.setAttribute("opacity", (1 - k) * .98);
+    burst.setAttribute("r", 20 + k * 150);
+    burst.setAttribute("opacity", (1 - k) * .38);
+    // 爆炸射线：只闪 0.2s
+    const pp = seg(t, 1.7, 1.95);
+    pop.setAttribute("opacity", pp > 0 && t < 2.1 ? (1 - seg(t, 1.85, 2.1)) : 0);
+  } else {
+    const pk = $("pancake");
+    pk.setAttribute("rx", squash * 40);
+    pk.setAttribute("ry", Math.max(squash * 5.5, 1.6));
+    pk.setAttribute("opacity", squash > .5 ? 1 : 0);
+    drop.setAttribute("opacity", 1);
+    const rx = 7 + squash * 34;
+    const ry = 7 - squash * 5.2;
+    drop.setAttribute("rx", rx);
+    drop.setAttribute("ry", Math.max(ry, 1.6));
+    drop.setAttribute("cy", cy);
+    train.setAttribute("opacity", t > 0.4 ? 1 : 0);
+    train.setAttribute("transform", `translate(0,${(cy - 236) * 0.9})`);
+  }
+
+  laser.setAttribute("opacity", (t > 0.95 && t < 1.75) ? 1 : 0);
+  rays.setAttribute("opacity", seg(t, 1.9, 2.6) * .9);
+  focus.setAttribute("opacity", seg(t, 2.5, 3.6) * .9);
+
+  const p5 = seg(t, 3.5, 4.3);
+  ifg.setAttribute("opacity", p5);
+  ifp.setAttribute("r", 5 + p5 * 5);
+  ifp.setAttribute("opacity", .25 + p5 * .75);
+
+  temp.setAttribute("opacity", (t > 1.7 && t < 3.0) ? 1 : 0);
+  flat.setAttribute("opacity", (t > 1.05 && t < 1.75) ? 1 : 0);
+
+  if (t < 1.0) { phase.textContent = "① 液滴下落"; sub.textContent = "每秒 50,000 滴，25–30 μm，70–100 m/s"; }
+  else if (t < 1.7) { phase.textContent = "② 预脉冲：把球拍成饼"; sub.textContent = "只为增大受光面积——不引爆"; }
+  else if (t < 2.6) { phase.textContent = "③ 主脉冲引爆"; sub.textContent = "锡被电离成等离子体，22 万 ℃"; }
+  else if (t < 4.2) { phase.textContent = "④ 辐射 13.5 nm，被镜面收拢"; sub.textContent = "全向辐射 → 椭球面 → 穿孔汇聚"; }
+  else { phase.textContent = "⑤ 汇聚到中间焦点"; sub.textContent = "送进照明系统"; }
+
+  fill.style.width = (t / D * 100) + "%";
+}
+
+function loop(now) {
+  if (!paused) { elapsed = ((now - t0) / 1000) % D; render(elapsed); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const fixT = new URLSearchParams(location.search).get("t");
+if (fixT !== null) { paused = true; elapsed = parseFloat(fixT); render(elapsed); $("btn").textContent = "播放"; }
+
+$("btn").onclick = e => {
+  paused = !paused; e.target.textContent = paused ? "播放" : "暂停";
+  if (!paused) t0 = performance.now() - elapsed * 1000;
+};
+$("rst").onclick = () => { t0 = performance.now(); };
+</script>
+</body>
+</html>

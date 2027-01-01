@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width:1080px; height:1440px; overflow:hidden;
+    background:#05090f;
+    font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+    position:relative;
+  }
+  .glow1 {
+    position:absolute; width:1400px; height:1400px; left:-500px; top:-600px;
+    background:radial-gradient(circle, rgba(78,168,255,0.20) 0%, rgba(78,168,255,0.06) 42%, transparent 70%);
+  }
+  .glow2 {
+    position:absolute; width:1200px; height:1200px; right:-480px; bottom:-560px;
+    background:radial-gradient(circle, rgba(46,230,168,0.14) 0%, rgba(46,230,168,0.04) 45%, transparent 72%);
+  }
+  .grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(120,170,230,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,170,230,0.07) 1px, transparent 1px);
+    background-size:90px 90px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0.9), transparent 76%);
+  }
+  .tag {
+    position:absolute; left:84px; top:190px;
+    font-size:30px; letter-spacing:8px; color:#2ee6a8;
+  }
+  .rule {
+    position:absolute; left:84px; top:252px; width:120px; height:5px;
+    background:linear-gradient(90deg,#4ea8ff,#2ee6a8);
+  }
+  h1 {
+    position:absolute; left:84px; top:300px; width:920px;
+    font-size:104px; line-height:1.22; font-weight:800; color:#eaf2ff;
+    letter-spacing:-2px;
+  }
+  h1 em { font-style:normal; color:#4ea8ff; }
+  .svg-wrap {
+    position:absolute; left:84px; top:660px; width:912px; height:520px;
+  }
+  .bottom {
+    position:absolute; left:84px; bottom:150px;
+    font-size:30px; color:#8ea3bd; letter-spacing:2px;
+  }
+  .bottom b { color:#eaf2ff; font-weight:700; }
+  .len {
+    position:absolute; right:84px; bottom:150px;
+    font-size:28px; color:#4ea8ff; letter-spacing:2px;
+  }
+</style>
+</head>
+<body>
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="grid"></div>
+
+  <div class="tag">半导体基础 · 第一讲</div>
+  <div class="rule"></div>
+
+  <h1>一块芯片里<br>5 万亿亿个原子<br><em>为什么必须排整齐？</em></h1>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 912 520" xmlns="http://www.w3.org/2000/svg">
+      <!-- 芯片外框 -->
+      <rect x="230" y="70" width="452" height="380" rx="14" fill="rgba(78,168,255,0.05)" stroke="#4ea8ff" stroke-width="3" opacity="0.65"/>
+      <!-- 引脚 -->
+      <g stroke="#2c5d88" stroke-width="5" opacity="0.9">
+        <line x1="230" y1="130" x2="176" y2="130"/><line x1="230" y1="212" x2="176" y2="212"/>
+        <line x1="230" y1="294" x2="176" y2="294"/><line x1="230" y1="376" x2="176" y2="376"/>
+        <line x1="682" y1="130" x2="736" y2="130"/><line x1="682" y1="212" x2="736" y2="212"/>
+        <line x1="682" y1="294" x2="736" y2="294"/><line x1="682" y1="376" x2="736" y2="376"/>
+        <line x1="292" y1="70" x2="292" y2="16"/><line x1="380" y1="70" x2="380" y2="16"/>
+        <line x1="468" y1="70" x2="468" y2="16"/><line x1="556" y1="70" x2="556" y2="16"/>
+        <line x1="292" y1="450" x2="292" y2="504"/><line x1="380" y1="450" x2="380" y2="504"/>
+        <line x1="468" y1="450" x2="468" y2="504"/><line x1="556" y1="450" x2="556" y2="504"/>
+      </g>
+      <!-- 点阵 -->
+      <g fill="#4ea8ff">
+        <circle cx="292" cy="140" r="7"/><circle cx="352" cy="140" r="7"/><circle cx="412" cy="140" r="7"/><circle cx="472" cy="140" r="7"/><circle cx="532" cy="140" r="7"/><circle cx="592" cy="140" r="7"/>
+        <circle cx="292" cy="200" r="7"/><circle cx="352" cy="200" r="7"/><circle cx="412" cy="200" r="7"/><circle cx="472" cy="200" r="7"/><circle cx="532" cy="200" r="7"/><circle cx="592" cy="200" r="7"/>
+        <circle cx="292" cy="260" r="7"/><circle cx="352" cy="260" r="7"/><circle cx="412" cy="260" r="7"/><circle cx="472" cy="260" r="7"/><circle cx="532" cy="260" r="7"/><circle cx="592" cy="260" r="7"/>
+        <circle cx="292" cy="320" r="7"/><circle cx="352" cy="320" r="7"/><circle cx="412" cy="320" r="7"/><circle cx="472" cy="320" r="7"/><circle cx="532" cy="320" r="7"/><circle cx="592" cy="320" r="7"/>
+        <circle cx="292" cy="380" r="7"/><circle cx="352" cy="380" r="7"/><circle cx="412" cy="380" r="7"/><circle cx="472" cy="380" r="7"/><circle cx="532" cy="380" r="7"/><circle cx="592" cy="380" r="7"/>
+      </g>
+      <!-- 高亮一个格点 -->
+      <circle cx="472" cy="260" r="20" fill="none" stroke="#2ee6a8" stroke-width="3"/>
+      <circle cx="472" cy="260" r="7" fill="#2ee6a8"/>
+    </svg>
+  </div>
+
+  <div class="bottom"><b>晶体与晶格</b>　·　单晶 / 点阵 / 密勒指数 / 晶向</div>
+  <div class="len">3 分 12 秒</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 左：MOS 正反馈抑制 -->
+    <g transform="translate(40,30)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">MOS：负反馈，自动分散</text>
+      <rect x="20" y="30" width="260" height="60" fill="#c8e8f4" stroke="#4a9ab8" stroke-width="1.5"/>
+      <text x="150" y="66" text-anchor="middle" font-size="12" fill="#1a4a5c">沟道（均匀）</text>
+      <!-- 热点 -->
+      <circle cx="150" cy="60" r="12" fill="#b3261e" opacity="0.5"/>
+      <text x="150" y="112" text-anchor="middle" font-size="11" fill="#0f766e">热点处电阻↑ → 电流↓</text>
+      <text x="150" y="132" text-anchor="middle" font-size="11" fill="#0f766e">自己抑制住了</text>
+    </g>
+
+    <!-- 右：BJT 正反馈 -->
+    <g transform="translate(460,30)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">BJT：正反馈，越烧越集中</text>
+      <rect x="20" y="30" width="260" height="60" fill="#f0c8cc" stroke="#a85a6a" stroke-width="1.5"/>
+      <text x="150" y="66" text-anchor="middle" font-size="12" fill="#5c1a24">基区（电流集中）</text>
+      <!-- 越来越窄的热斑 -->
+      <ellipse cx="150" cy="60" rx="8" ry="26" fill="#b3261e" opacity="0.75"/>
+      <text x="150" y="112" text-anchor="middle" font-size="11" fill="#b3261e">热点处 V_BE↓ → 电流↑</text>
+      <text x="150" y="132" text-anchor="middle" font-size="11" fill="#b3261e">越热越集中 → 熔毁</text>
+    </g>
+
+    <text x="410" y="220" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      同样是局部过热，一个是负反馈（自愈），一个是正反馈（失控）
+    </text>
+    <text x="410" y="248" text-anchor="middle" font-size="12" fill="#7a8797">
+      这就是功率器件从 BJT 转向 MOS / IGBT 的根本原因
+    </text>
+  </g>
+</svg>

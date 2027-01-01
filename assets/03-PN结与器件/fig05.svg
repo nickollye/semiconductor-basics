@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="120" y1="250" x2="820" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="120" y1="40" x2="120" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="470" y="282" font-size="12" fill="#4a5563" text-anchor="middle">V_F（线性刻度）</text>
+      <text x="56" y="150" font-size="12" fill="#4a5563">log I</text>
+
+      <!-- 三段 -->
+      <path d="M150,215 L300,178" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+      <path d="M300,178 L480,120" fill="none" stroke="#1f4e8c" stroke-width="3.5"/>
+      <path d="M480,120 Q600,66 700,58" fill="none" stroke="#b3261e" stroke-width="3.5"/>
+
+      <text x="152" y="234" font-size="12" fill="#0f766e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">① 复合电流</text>
+      <text x="158" y="252" font-size="11" fill="#0f766e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">n ≈ 2</text>
+      <text x="330" y="172" font-size="12" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">② 扩散电流（理想）</text>
+      <text x="336" y="190" font-size="11" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">n ≈ 1，60 mV/dec</text>
+      <text x="536" y="90" font-size="12" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">③ 串联电阻主导</text>
+      <text x="542" y="108" font-size="11" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">斜率变缓，趋于线性</text>
+
+      <!-- 分区线 -->
+      <line x1="300" y1="40" x2="300" y2="250" stroke="#e6ebf1" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="480" y1="40" x2="480" y2="250" stroke="#e6ebf1" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="210" y="46" font-size="11" fill="#7a8797" text-anchor="middle">低注入</text>
+      <text x="390" y="46" font-size="11" fill="#7a8797" text-anchor="middle">中注入</text>
+      <text x="610" y="46" font-size="11" fill="#7a8797" text-anchor="middle">大注入 / 大电流</text>
+    </svg>

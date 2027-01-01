@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 五格 -->
+      <g font-size="11.5">
+        <!-- 1 涂胶 -->
+        <g transform="translate(20,50)">
+          <rect x="0" y="70" width="150" height="50" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="0" y="52" width="150" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <text x="75" y="150" fill="#4a5563" text-anchor="middle">① 涂胶</text>
+        </g>
+        <!-- 2 曝光 -->
+        <g transform="translate(196,50)">
+          <rect x="0" y="70" width="150" height="50" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="0" y="52" width="150" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <!-- 掩模 -->
+          <rect x="-6" y="18" width="162" height="14" fill="#dfe4ea" stroke="#9aa7b6"/>
+          <rect x="52" y="18" width="46" height="14" fill="#fff"/>
+          <text x="75" y="10" fill="#7a8797" text-anchor="middle">掩模版</text>
+          <!-- 光 -->
+          <g stroke="#ffcc4d" stroke-width="2">
+            <line x1="60" y1="34" x2="60" y2="50"/><line x1="75" y1="34" x2="75" y2="50"/><line x1="90" y1="34" x2="90" y2="50"/>
+          </g>
+          <text x="75" y="150" fill="#4a5563" text-anchor="middle">② 曝光</text>
+        </g>
+        <!-- 3 显影 -->
+        <g transform="translate(372,50)">
+          <rect x="0" y="70" width="150" height="50" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="0" y="52" width="52" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <rect x="98" y="52" width="52" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <text x="75" y="150" fill="#4a5563" text-anchor="middle">③ 显影</text>
+        </g>
+        <!-- 4 刻蚀 -->
+        <g transform="translate(548,50)">
+          <rect x="0" y="70" width="150" height="50" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="52" y="70" width="46" height="26" fill="#fff" stroke="#b3261e" stroke-dasharray="4 3"/>
+          <rect x="0" y="52" width="52" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <rect x="98" y="52" width="52" height="18" fill="#ffe9a8" stroke="#d9a600"/>
+          <text x="75" y="150" fill="#4a5563" text-anchor="middle">④ 刻蚀 / 注入</text>
+        </g>
+        <!-- 5 去胶 -->
+        <g transform="translate(724,50)">
+          <rect x="0" y="70" width="150" height="50" fill="#eef2f7" stroke="#b9c3d0"/>
+          <rect x="52" y="70" width="46" height="26" fill="#fff" stroke="#b3261e" stroke-dasharray="4 3"/>
+          <text x="75" y="150" fill="#4a5563" text-anchor="middle">⑤ 去胶</text>
+        </g>
+      </g>
+
+      <text x="454" y="230" font-size="12" fill="#7a8797" text-anchor="middle">每一步都要重复 20–40 次，先进逻辑全片光刻层数 60–80 层</text>
+    </svg>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Doping 3D · three.js r187</title>
+<style>
+  html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#f4f7fb; }
+  canvas { display:block; }
+  #hud { position:fixed; left:14px; bottom:12px; font:12px/1.5 Consolas,monospace; color:#64748b; background:rgba(255,255,255,.72); padding:4px 9px; border-radius:6px; pointer-events:none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+/* =====================================================================
+   Doping · 掺杂（第 12 章）3D 场景库
+   ?s=implanter | beam | end | lattice | rtp        （默认 implanter）
+   &shot=1  单帧截图模式（配合 shot.py）；&cam=x,y,z&look=x,y,z&fov=28 调试机位
+   场景函数都只建静态模型；锚点写入 A{}，shot 模式导出像素坐标（1600×1000）。
+   ===================================================================== */
+const qs = new URLSearchParams(location.search);
+const SCENE = qs.get('s') || 'implanter';
+const SHOT = qs.has('shot');
+const W = 1600, H = 1000;
+
+/* ---------------- renderer ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(SHOT ? 1 : Math.min(devicePixelRatio, 2));
+renderer.setSize(SHOT ? W : innerWidth, SHOT ? H : innerHeight);
+renderer.setClearColor(0xf4f7fb, 1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, (SHOT ? W : innerWidth) / (SHOT ? H : innerHeight), 0.05, 120);
+
+/* ---------------- studio environment (canvas equirect -> PMREM) ---------------- */
+(function makeEnv(){
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0.00, '#ffffff');
+  grd.addColorStop(0.30, '#e9f0fb');
+  grd.addColorStop(0.47, '#cfdaea');
+  grd.addColorStop(0.52, '#9aa8bc');
+  grd.addColorStop(0.70, '#6c7a8e');
+  grd.addColorStop(1.00, '#4a5568');
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+  const soft = [
+    [ 90, 46, 210, 120, '#ffffff', 0.95],
+    [ 470, 30, 280, 110, '#fff4e4', 0.95],
+    [ 820, 70, 170, 100, '#dfeaff', 0.90],
+    [ 300, 190, 260, 70, '#ffffff', 0.70],
+    [ 700, 200, 200, 60, '#f2f7ff', 0.60],
+  ];
+  for (const [x, y, w, h, col, a] of soft) { g.globalAlpha = a; g.fillStyle = col; g.fillRect(x, y, w, h); }
+  g.globalAlpha = 1;
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromEquirectangular(tex).texture;
+  scene.environmentIntensity = 0.85;
+})();
+
+/* ---------------- lights ---------------- */
+const hemi = new THREE.HemisphereLight(0xf4f9ff, 0x93a2b8, 0.85);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff3e2, 2.35);
+key.position.set(-4.2, 8.4, 6.0);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.near = 2;
+key.shadow.camera.far = 26;
+key.shadow.camera.left = -7; key.shadow.camera.right = 7;
+key.shadow.camera.top = 7; key.shadow.camera.bottom = -7;
+key.shadow.radius = 6; key.shadow.blurSamples = 20;
+key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xbfd8ff, 1.25);
+rim.position.set(6.2, 4.2, -5.2);
+scene.add(rim);
+const fill = new THREE.DirectionalLight(0xdbe8ff, 0.55);
+fill.position.set(3.6, 1.4, 5.0);
+scene.add(fill);
+
+/* ---------------- materials ---------------- */
+function mat(o){ return new THREE.MeshStandardMaterial(o); }
+const M = {
+  shell:    mat({ color:0xdbe3ee, metalness:0.35, roughness:0.40 }),
+  shell2:   mat({ color:0xcbd6e4, metalness:0.32, roughness:0.46 }),
+  panel:    mat({ color:0xbcc9da, metalness:0.28, roughness:0.52 }),
+  dark:     mat({ color:0x3a4454, metalness:0.30, roughness:0.52 }),
+  graphite: mat({ color:0x2a3340, metalness:0.20, roughness:0.62 }),
+  steel:    mat({ color:0xaeb9c9, metalness:0.72, roughness:0.28 }),
+  steelD:   mat({ color:0x7d8b9e, metalness:0.65, roughness:0.36 }),
+  copper:   mat({ color:0xc77c45, metalness:0.85, roughness:0.26 }),
+  gold:     mat({ color:0xd9a65a, metalness:0.80, roughness:0.30 }),
+  ceramic:  mat({ color:0xe8e1d2, metalness:0.02, roughness:0.58 }),
+  ceramic2: mat({ color:0xd9d2c2, metalness:0.02, roughness:0.62 }),
+  wafer:    mat({ color:0x9db4d8, metalness:0.55, roughness:0.34 }),
+  waferTop: mat({ color:0x9db4d8, metalness:0.50, roughness:0.32 }),
+  glassD:   mat({ color:0x1d2532, metalness:0.55, roughness:0.15 }),
+  accent:   mat({ color:0xb8752c, metalness:0.30, roughness:0.45 }),
+  bf3:      mat({ color:0xd99a55, metalness:0.45, roughness:0.35 }),
+  ph3:      mat({ color:0x6fa98a, metalness:0.45, roughness:0.35 }),
+  ash3:     mat({ color:0x8f7fc0, metalness:0.45, roughness:0.35 }),
+  glass:    new THREE.MeshPhysicalMaterial({ color:0x9fc4e8, metalness:0.0, roughness:0.08, transparent:true, opacity:0.30, depthWrite:false, side:THREE.DoubleSide }),
+  glass2:   new THREE.MeshPhysicalMaterial({ color:0xb9d2ee, metalness:0.0, roughness:0.10, transparent:true, opacity:0.20, depthWrite:false, side:THREE.DoubleSide }),
+  // glow / beam
+  beam:     new THREE.MeshBasicMaterial({ color:0x7c5cf0, transparent:true, opacity:0.95 }),
+  beamSoft: new THREE.MeshBasicMaterial({ color:0x8b74f4, transparent:true, opacity:0.30, depthWrite:false }),
+  plasma:   new THREE.MeshBasicMaterial({ color:0x7d6ae0, transparent:true, opacity:0.85 }),
+  plasmaSoft: new THREE.MeshBasicMaterial({ color:0x9a8cf2, transparent:true, opacity:0.30, depthWrite:false }),
+  b10:      new THREE.MeshBasicMaterial({ color:0x2aa8c8 }),
+  b11:      new THREE.MeshBasicMaterial({ color:0x7c5cf0 }),
+  c12:      new THREE.MeshBasicMaterial({ color:0xd9832f }),
+  bf2:      new THREE.MeshBasicMaterial({ color:0xc0564f }),
+  amberGlow:new THREE.MeshBasicMaterial({ color:0xf0a14a }),
+  amberSoft:new THREE.MeshBasicMaterial({ color:0xffb866, transparent:true, opacity:0.22, depthWrite:false }),
+  cyanGlow: new THREE.MeshBasicMaterial({ color:0x52c2e4 }),
+  cyanSoft: new THREE.MeshBasicMaterial({ color:0x7ad4ee, transparent:true, opacity:0.25, depthWrite:false }),
+  greenGlow:new THREE.MeshBasicMaterial({ color:0x63d68f }),
+  redGlow:  new THREE.MeshBasicMaterial({ color:0xe06a62 }),
+  inv:      new THREE.MeshBasicMaterial({ color:0x6f7f96 }),
+};
+
+/* ---------------- geometry helpers ---------------- */
+function rBoxGeo(w, h, d, r=0.04){
+  r = Math.min(r, w/2, d/2, h/2);
+  const sh = new THREE.Shape();
+  const x = -w/2, y = -d/2;
+  sh.moveTo(x+r, y);
+  sh.lineTo(x+w-r, y); sh.quadraticCurveTo(x+w, y, x+w, y+r);
+  sh.lineTo(x+w, y+d-r); sh.quadraticCurveTo(x+w, y+d, x+w-r, y+d);
+  sh.lineTo(x+r, y+d); sh.quadraticCurveTo(x, y+d, x, y+d-r);
+  sh.lineTo(x, y+r); sh.quadraticCurveTo(x, y, x+r, y);
+  const g = new THREE.ExtrudeGeometry(sh, { depth:h-2*r*0.5, bevelEnabled:true, bevelSize:r*0.5, bevelThickness:r*0.5, bevelSegments:2, curveSegments:6 });
+  g.rotateX(-Math.PI/2);
+  g.translate(0, -(h-2*r*0.5)/2, 0);
+  g.computeVertexNormals();
+  return g;
+}
+function rBox(w,h,d,r,m,x=0,y=0,z=0){ const me=new THREE.Mesh(rBoxGeo(w,h,d,r), m); me.castShadow=true; me.receiveShadow=true; me.position.set(x,y,z); scene.add(me); return me; }
+
+function cyl(rt, rb, h, m, x=0, y=0, z=0, seg=48, open=false){
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg, 1, open), m);
+  me.castShadow = true; me.receiveShadow = true; me.position.set(x,y,z); scene.add(me); return me;
+}
+/* ring / disc with axis: 'x' | 'y' | 'z' */
+function ringMesh(rOut, rIn, h, m, seg=64){
+  const sh = new THREE.Shape();
+  sh.absarc(0,0,rOut,0,Math.PI*2,false);
+  const hole = new THREE.Path(); hole.absarc(0,0,rIn,0,Math.PI*2,true);
+  sh.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(sh, { depth:h, bevelEnabled:false, curveSegments:seg });
+  g.translate(0,0,-h/2);
+  const me = new THREE.Mesh(g, m); me.castShadow=true; me.receiveShadow=true; return me;
+}
+function ringAt(rOut, rIn, h, m, x, y, z, axis='y'){
+  const me = ringMesh(rOut, rIn, h, m);
+  if (axis === 'y') me.rotation.x = -Math.PI/2;
+  if (axis === 'x') me.rotation.y = Math.PI/2;
+  me.position.set(x, y, z); scene.add(me); return me;
+}
+function discAt(r, h, m, x, y, z, axis='y', seg=64){
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
+  me.castShadow = true; me.receiveShadow = true;
+  if (axis === 'z') me.rotation.x = Math.PI/2;
+  if (axis === 'x') me.rotation.z = Math.PI/2;
+  me.position.set(x, y, z); scene.add(me); return me;
+}
+/* sector annulus: shape angle a0..a1 → world (cos a, 0, -sin a) around (cx, cz); extrudes upward from yBottom */
+function sectorMesh(rOut, rIn, h, a0, a1, m, seg=72){
+  const sh = new THREE.Shape();
+  sh.absarc(0, 0, rOut, a0, a1, false);
+  sh.lineTo(rIn*Math.cos(a1), rIn*Math.sin(a1));
+  sh.absarc(0, 0, rIn, a1, a0, true);
+  sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth:h, bevelEnabled:false, curveSegments:seg });
+  g.rotateX(-Math.PI/2);
+  const me = new THREE.Mesh(g, m); me.castShadow=true; me.receiveShadow=true; return me;
+}
+function sectorAt(rOut, rIn, h, a0, a1, m, cx, yBottom, cz){
+  const me = sectorMesh(rOut, rIn, h, a0, a1, m);
+  me.position.set(cx, yBottom, cz); scene.add(me); return me;
+}
+function tubeMesh(points, radius, m, seg=8){
+  const curve = new THREE.CatmullRomCurve3(points.map(p => p.isVector3 ? p : new THREE.Vector3(...p)), false, 'catmullrom', 0.0);
+  const me = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, points.length*2), radius, seg, false), m);
+  scene.add(me); return me;
+}
+function seg2(p0, p1, r, m){   // straight cylinder between two points
+  const a = new THREE.Vector3(...p0), b = new THREE.Vector3(...p1);
+  const d = b.clone().sub(a); const len = d.length();
+  const me = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), m);
+  me.position.copy(a).addScaledVector(d, 0.5);
+  me.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
+  scene.add(me); return me;
+}
+
+/* anchors for SVG callouts */
+const A = {};
+function anchor(k, x, y, z){ A[k] = new THREE.Vector3(x,y,z); }
+
+/* floor shadow */
+function ground(radius=8, y=0){
+  const g = new THREE.Mesh(new THREE.CircleGeometry(radius, 72), new THREE.ShadowMaterial({ color:0x1d2b44, opacity:0.20 }));
+  g.rotation.x = -Math.PI/2; g.position.y = y; g.receiveShadow = true; scene.add(g);
+  const rg = new THREE.Mesh(new THREE.RingGeometry(radius*0.30, radius*0.302, 96), new THREE.MeshBasicMaterial({ color:0xb9c6d8, transparent:true, opacity:0.5 }));
+  rg.rotation.x = -Math.PI/2; rg.position.y = y+0.001; scene.add(rg);
+  return g;
+}
+
+/* helper: horizontal beam glow along axis */
+function glowBeamX(x0, x1, y, z, r=0.03, m=M.beam){ return seg2([x0,y,z],[x1,y,z], r, m); }
+function glowBeamZ(x, y, z0, z1, r=0.03, m=M.beam){ return seg2([x,y,z0],[x,y,z1], r, m); }
+
+/* ============================================================
+   SCENE 1 · IMPLANTER 整机（源 → 分析磁铁 → 加速管 → 扫描 → 端站）
+   ============================================================ */
+function buildImplanter(){
+  camera.fov = 27.5; camera.position.set(3.3, 5.9, 10.7); camera.lookAt(-4.3, 0.8, 1.15);
+  camera.updateProjectionMatrix();
+  ground(12, 0);
+  const BY = 1.05;
+  const CX = -5.1, CZ = -0.6, R = 1.7;      // analyzing magnet arc center & radius
+  const EX = CX + R;                          // = -3.4 : downstream axis x
+  const AZ = -2.3;                            // injection axis z ( = CZ - R )
+
+  // ---------- skids ----------
+  rBox(4.2, 0.22, 1.5, 0.04, M.graphite, -6.0, 0.11, AZ);
+  rBox(4.0, 0.05, 1.32, 0.02, M.dark, -6.0, 0.245, AZ);
+  rBox(2.6, 0.22, 8.0, 0.04, M.graphite, EX, 0.11, 2.1);
+  rBox(2.4, 0.05, 7.8, 0.02, M.dark, EX, 0.245, 2.1);
+  for (const [fx,fz] of [[-7.7,AZ-0.55],[-4.4,AZ+0.55],[-4.4,AZ-0.55],[EX-0.95,5.9],[EX+0.95,5.9],[EX-0.95,-1.7],[EX+0.95,-1.7]])
+    cyl(0.07,0.08,0.06,M.steelD,fx,0.03,fz,16);
+
+  // ---------- ion source (x=-7.3) ----------
+  const SX = -7.3;
+  rBox(0.95, 0.92, 0.92, 0.08, M.shell2, SX, 1.0, AZ);
+  rBox(0.80, 0.10, 0.80, 0.03, M.dark, SX, 1.49, AZ);
+  // source chamber view port (+z face)
+  const port = cyl(0.21, 0.21, 0.06, M.graphite, 0, 0, 0, 36); port.rotation.x = Math.PI/2; port.position.set(SX, 1.08, AZ + 0.47);
+  const pg = cyl(0.155, 0.155, 0.07, M.plasma, 0, 0, 0, 36); pg.rotation.x = Math.PI/2; pg.position.set(SX, 1.08, AZ + 0.475);
+  // gas feed line: top of source → up → back to gas rack
+  tubeMesh([[SX, 1.52, AZ], [SX, 1.86, AZ], [SX, 1.98, AZ - 0.55], [SX, 1.98, -3.30], [SX, 1.55, -3.55]], 0.035, M.steel);
+  // gas rack: frame + 3 cylinders (BF3 / PH3 / AsH3)
+  const GX = SX + 0.02, GZ = -3.75;
+  rBox(1.30, 0.06, 0.70, 0.02, M.dark, GX, 0.30, GZ);
+  rBox(1.30, 0.05, 0.70, 0.02, M.dark, GX, 1.42, GZ);
+  for (const px of [GX-0.60, GX+0.60]) for (const pz of [GZ-0.30, GZ+0.30]) cyl(0.03,0.03,1.12,M.steelD,px,0.86,pz,12);
+  const bottles = [[M.bf3, GX-0.38], [M.ph3, GX], [M.ash3, GX+0.38]];
+  for (const [bm, bx] of bottles){
+    cyl(0.13, 0.13, 0.92, bm, bx, 0.80, GZ, 24);
+    cyl(0.05, 0.065, 0.12, M.steel, bx, 1.32, GZ, 16);
+    rBox(0.10, 0.03, 0.03, 0.01, M.graphite, bx, 1.16, GZ+0.135);
+  }
+  anchor('gas', GX, 1.30, GZ + 0.1);
+  anchor('source', SX + 0.15, 1.42, AZ + 0.35);
+
+  // ---------- extraction electrode & injection duct ----------
+  ringAt(0.27, 0.135, 0.07, M.ceramic, SX + 0.62, BY, AZ, 'x');
+  ringAt(0.23, 0.11, 0.045, M.steel, SX + 0.70, BY, AZ, 'x');
+  // extraction insulator posts
+  rBox(0.10, 0.34, 0.10, 0.03, M.ceramic2, SX + 0.66, BY - 0.42, AZ + 0.10);
+  rBox(0.10, 0.34, 0.10, 0.03, M.ceramic2, SX + 0.66, BY - 0.42, AZ - 0.10);
+  // vacuum duct (injection)
+  seg2([SX + 0.78, BY, AZ], [CX, BY, AZ], 0.145, M.shell2);
+  // duct flanges
+  for (const fx of [SX+0.82, -6.35, -5.95, CX-0.12]) ringAt(0.19, 0.10, 0.05, M.steelD, fx, BY, AZ, 'x');
+  anchor('ext', SX + 0.68, BY + 0.30, AZ);
+
+  // ---------- analyzing magnet (90° sector, center CX,CZ) ----------
+  const a0 = -0.26, a1 = Math.PI/2 + 0.26;
+  sectorAt(2.14, 1.36, 0.30, a0, a1, M.steelD, CX, 0.13, CZ);          // bottom yoke
+  sectorAt(2.14, 1.36, 0.30, a0, 0.02, M.steelD, CX, BY + 0.62, CZ);    // top yoke：只保留两端，中间敞开看束流拐弯
+  sectorAt(2.14, 1.36, 0.30, 1.58, a1, M.steelD, CX, BY + 0.62, CZ);
+  sectorAt(2.26, 1.36, 0.14, a0, a1, M.copper, CX, 0.43, CZ);           // bottom coil
+  sectorAt(2.26, 1.36, 0.14, a0, 0.02, M.copper, CX, BY + 0.48, CZ);    // top coil（两端）
+  sectorAt(2.26, 1.36, 0.14, 1.58, a1, M.copper, CX, BY + 0.48, CZ);
+  // vacuum chamber arc (glass) + beam arc
+  {
+    const g = new THREE.TorusGeometry(R, 0.135, 12, 72, Math.PI/2);
+    g.rotateX(-Math.PI/2);
+    const me = new THREE.Mesh(g, M.glass); me.position.set(CX, BY, CZ); scene.add(me);
+    const gb = new THREE.TorusGeometry(R, 0.04, 10, 72, Math.PI/2);
+    gb.rotateX(-Math.PI/2);
+    const mb = new THREE.Mesh(gb, M.beam); mb.position.set(CX, BY, CZ); scene.add(mb);
+    const ms = new THREE.Mesh(new THREE.SphereGeometry(0.10, 16, 12), M.beamSoft);
+    ms.position.set(CX + R*Math.cos(0.78), BY, CZ - R*Math.sin(0.78)); scene.add(ms);
+  }
+  anchor('magnet', CX - 0.65, BY + 0.98, CZ - 0.55);
+  anchor('slit', EX + 0.15, BY + 0.25, CZ + 0.22);
+
+  // ---------- acceleration column (along +Z at x=EX, z -0.25..1.75) ----------
+  const AZ0 = -0.20;
+  for (let i = 0; i < 9; i++){
+    ringAt(0.34, 0.17, 0.105, M.ceramic, EX, BY, AZ0 + i*0.235, 'z');
+    ringAt(0.275, 0.16, 0.075, M.steel, EX, BY, AZ0 + i*0.235 + 0.1175, 'z');
+  }
+  for (const s of [-1, 1]) seg2([EX + s*0.43, BY, -0.18], [EX + s*0.43, BY, 1.82], 0.032, M.steelD);
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) ringAt(0.06, 0.03, 0.10, M.copper, EX + s*0.43, BY, 0.1 + i*0.5, 'z');
+  // entrance / exit flanges
+  ringAt(0.30, 0.15, 0.06, M.steelD, EX, BY, AZ0 - 0.08, 'z');
+  ringAt(0.30, 0.15, 0.06, M.steelD, EX, BY, 1.76, 'z');
+  anchor('accel', EX + 0.38, BY + 0.42, 0.72);
+
+  // ---------- quadrupole / focus lens ----------
+  ringAt(0.31, 0.15, 0.16, M.copper, EX, BY, 2.00, 'z');
+  for (let q = 0; q < 4; q++){
+    const ang = q*Math.PI/2 + Math.PI/4;
+    rBox(0.14, 0.14, 0.16, 0.03, M.steel, EX + Math.cos(ang)*0.36, BY + Math.sin(ang)*0.36, 2.00);
+  }
+  seg2([EX, BY, 1.85], [EX, BY, 2.45], 0.12, M.shell2);
+
+  // ---------- scanner (静电扫描腔) ----------
+  const SCZ = 2.78;
+  rBox(0.96, 0.72, 0.78, 0.06, M.glass2, EX, BY, SCZ);
+  // frame
+  for (const s of [-1, 1]) {
+    rBox(0.05, 0.78, 0.05, 0.015, M.steelD, EX + s*0.48, BY, SCZ - 0.39);
+    rBox(0.05, 0.78, 0.05, 0.015, M.steelD, EX + s*0.48, BY, SCZ + 0.39);
+    rBox(0.05, 0.05, 0.82, 0.015, M.steelD, EX + s*0.48, BY + 0.37, SCZ);
+  }
+  rBox(0.03, 0.50, 0.52, 0.01, M.copper, EX - 0.30, BY, SCZ);   // X plates
+  rBox(0.03, 0.50, 0.52, 0.01, M.copper, EX + 0.30, BY, SCZ);
+  rBox(0.56, 0.03, 0.52, 0.01, M.steel, EX, BY + 0.27, SCZ);    // Y plates
+  rBox(0.56, 0.03, 0.52, 0.01, M.steel, EX, BY - 0.27, SCZ);
+  anchor('scan', EX + 0.46, BY + 0.45, SCZ + 0.2);
+
+  // ---------- drift tube ----------
+  seg2([EX, BY, 3.18], [EX, BY, 3.86], 0.17, M.shell2);
+  ringAt(0.23, 0.15, 0.05, M.steelD, EX, BY, 3.20, 'z');
+  ringAt(0.23, 0.15, 0.05, M.steelD, EX, BY, 3.84, 'z');
+
+  // ---------- endstation ----------
+  const EZ = 4.52;
+  rBox(1.95, 1.62, 1.62, 0.12, M.shell, EX, 1.05, EZ);
+  rBox(2.00, 0.10, 1.67, 0.03, M.panel, EX, 0.26, EZ);          // base trim
+  rBox(1.6, 0.08, 1.3, 0.03, M.shell2, EX, 1.89, EZ);            // top cover
+  // viewport on +Z face（面向镜头的主面；rBox 实际外形 = w+r, h, d+r → 面在 EZ+0.87）
+  rBox(0.80, 0.56, 0.05, 0.02, M.glassD, EX - 0.12, 1.20, EZ + 0.875);
+  discAt(0.20, 0.03, M.wafer, EX - 0.12, 1.20, EZ + 0.905, 'z', 40);
+  rBox(0.86, 0.05, 0.04, 0.015, M.steel, EX - 0.12, 1.505, EZ + 0.878);
+  rBox(0.86, 0.05, 0.04, 0.015, M.steel, EX - 0.12, 0.895, EZ + 0.878);
+  // 分隔线、踢脚线、铭牌、散热槽
+  rBox(0.03, 1.20, 0.03, 0.01, M.panel, EX - 0.70, 1.12, EZ + 0.874);
+  rBox(1.72, 0.045, 0.04, 0.012, M.panel, EX, 0.545, EZ + 0.875);
+  rBox(0.60, 0.10, 0.04, 0.02, M.accent, EX + 0.42, 1.60, EZ + 0.872);
+  for (let i = 0; i < 4; i++) rBox(0.44, 0.028, 0.03, 0.01, M.graphite, EX + 0.42, 0.92 + i*0.075, EZ + 0.878);
+  rBox(0.03, 1.05, 0.03, 0.01, M.panel, EX + 1.04, 1.10, EZ + 0.20);
+  rBox(0.03, 0.045, 1.40, 0.012, M.panel, EX + 1.04, 0.545, EZ);
+  // load lock + FOUP on +X side（靠 +Z 一侧）
+  rBox(0.52, 0.66, 0.80, 0.06, M.shell2, EX + 1.26, 0.92, EZ + 0.62);
+  rBox(0.44, 0.60, 0.44, 0.06, new THREE.MeshPhysicalMaterial({ color:0x7e8ea3, metalness:0.12, roughness:0.34, transparent:true, opacity:0.86, depthWrite:false }), EX + 1.26, 0.92, EZ + 1.30);
+  rBox(0.48, 0.06, 0.48, 0.03, M.dark, EX + 1.26, 1.25, EZ + 1.30);
+  for (let i = 0; i < 4; i++) rBox(0.30, 0.012, 0.02, 0.004, M.wafer, EX + 1.26, 0.78 + i*0.09, EZ + 1.51);
+  anchor('end', EX - 0.12, 1.52, EZ + 0.88);
+  anchor('foup2', EX + 1.26, 1.30, EZ + 1.30);
+
+  // ---------- gas cabinet (open rack, 3 bottles) + control console ----------
+  const GX2 = EX + 2.45, GZ2 = 0.95;
+  rBox(0.92, 0.06, 1.10, 0.02, M.dark, GX2, 0.32, GZ2);
+  rBox(0.92, 0.06, 1.10, 0.02, M.dark, GX2, 1.62, GZ2);
+  for (const sx of [-0.42, 0.42]) for (const sz of [-0.50, 0.50]) cyl(0.03,0.03,1.30,M.steelD, GX2+sx, 0.97, GZ2+sz, 12);
+  [[M.bf3, -0.30], [M.ph3, 0], [M.ash3, 0.30]].forEach(([bm, dz]) => {
+    cyl(0.13, 0.13, 1.06, bm, GX2, 0.90, GZ2 + dz, 24);
+    cyl(0.05, 0.065, 0.12, M.steel, GX2, 1.49, GZ2 + dz, 16);
+  });
+  anchor('gascab', GX2 + 0.1, 1.72, GZ2);
+  // control console
+  const CZ2 = 3.25;
+  rBox(0.86, 1.42, 2.10, 0.07, M.shell, GX2, 0.98, CZ2);
+  rBox(0.04, 0.56, 1.10, 0.02, M.glassD, GX2 + 0.44, 1.24, CZ2);
+  rBox(0.02, 0.05, 0.60, 0.01, M.cyanGlow, GX2 + 0.465, 1.38, CZ2 - 0.15);
+  rBox(0.02, 0.02, 0.44, 0.006, M.greenGlow, GX2 + 0.465, 1.22, CZ2 - 0.22);
+  rBox(0.02, 0.02, 0.30, 0.006, M.amberGlow, GX2 + 0.465, 1.12, CZ2 - 0.28);
+  rBox(0.86, 0.05, 2.10, 0.02, M.panel, GX2, 1.71, CZ2);
+  anchor('ctrl', GX2 + 0.44, 1.30, CZ2);
+
+  // ---------- beam glow path ----------
+  glowBeamX(SX + 0.55, CX, BY, AZ, 0.032);
+  glowBeamZ(EX, BY, CZ, 4.05, 0.032);
+  // fan after scanner (5 rays)
+  for (let i = -2; i <= 2; i++){
+    const tx = EX + i * 0.145, tz = 4.04;
+    seg2([EX, BY, 3.12], [tx, BY, tz], 0.012, M.beamSoft);
+  }
+  // glow at wafer port
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), M.beamSoft); sp.position.set(EX, BY, 4.06); scene.add(sp);
+}
+
+/* ============================================================
+   SCENE 2 · BEAM 质量分析放大：BF3 混合离子 → 90° 磁铁按 m/q 分开 → 狭缝只放 11B+
+   ============================================================ */
+function buildBeam(){
+  camera.fov = 30; camera.position.set(1.1, 9.2, 3.9); camera.lookAt(0.72, 0.90, -0.28);
+  camera.updateProjectionMatrix();
+  ground(7, 0);
+  const BY = 1.05, R0 = 1.7;
+  const P0 = new THREE.Vector3(0, BY, -1.7);       // magnet entrance (heading +X)
+  const C  = new THREE.Vector3(0, BY, 0);          // sector center
+  const ARC = Math.PI/2;
+
+  // ---- magnet bottom yoke + coils (top yoke removed for clarity) ----
+  sectorAt(2.16, 1.36, 0.30, -0.30, ARC + 0.30, M.graphite, C.x, 0.15, C.z);
+  sectorAt(2.28, 1.36, 0.14, -0.30, ARC + 0.30, M.copper, C.x, 0.45, C.z);
+  // rim posts
+  for (const a of [-0.26, ARC + 0.26]){
+    const px = C.x + 2.02*Math.cos(a), pz = C.z - 2.02*Math.sin(a);
+    rBox(0.24, 0.60, 0.24, 0.05, M.steelD, px, 0.75, pz);
+  }
+  // magnet gap pole-edge highlight ring (glass, shows the 90° bend region)
+  {
+    const g = new THREE.TorusGeometry(R0, 0.42, 10, 72, ARC);
+    g.rotateX(-Math.PI/2);
+    const me = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color:0xcfe0f5, transparent:true, opacity:0.10, depthWrite:false }));
+    me.position.set(C.x, BY, C.z); scene.add(me);
+  }
+  anchor('magnet', 0.25, 0.55, 0.9);
+
+  // ---- ion source + extraction (left) ----
+  const SX = -2.55, SZ = -1.7;
+  rBox(0.80, 0.80, 0.80, 0.08, M.shell2, SX, BY, SZ);
+  ringAt(0.30, 0.12, 0.06, M.ceramic, SX + 0.50, BY, SZ, 'x');
+  ringAt(0.24, 0.10, 0.05, M.steel, SX + 0.60, BY, SZ, 'x');
+  const w = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 14), M.plasmaSoft); w.position.set(SX + 0.41, BY, SZ); scene.add(w);
+  // gas feed into source
+  tubeMesh([[SX, BY + 0.40, SZ], [SX, BY + 0.72, SZ], [SX - 0.3, BY + 0.82, SZ - 0.3]], 0.03, M.steel);
+  anchor('source', SX + 0.1, BY + 0.40, SZ + 0.3);
+  anchor('ext', SX + 0.56, BY + 0.28, SZ + 0.1);
+
+  // ---- extracted mixed beam (thick soft ribbon) to entrance ----
+  seg2([SX + 0.68, BY, SZ], [P0.x, BY, SZ], 0.055, M.beamSoft);
+  seg2([SX + 0.68, BY, SZ], [P0.x, BY, SZ], 0.022, new THREE.MeshBasicMaterial({ color:0xdfe4ff }));
+
+  // ---- trajectories: P(θ) = P0 + (r sinθ, 0, r(1-cosθ)) ----
+  const traj = (r, thMax, step=0.02) => {
+    const pts = [];
+    for (let th = 0; th <= thMax + 1e-6; th += step){
+      pts.push(new THREE.Vector3(P0.x + r*Math.sin(th), BY, P0.z + r*(1 - Math.cos(th))));
+    }
+    return pts;
+  };
+  // radius until the trajectory reaches the exit plane z = 0.20 (slit plane)
+  const thAtZ = (r, zp) => Math.acos(Math.max(-1, 1 - (zp - P0.z)/r));
+  const zSlit = 0.24;
+  const species = [
+    { m:10, r: R0*Math.sqrt(10/11), col: M.b10, name:'10B' },
+    { m:11, r: R0,                  col: M.b11, name:'11B' },
+    { m:12, r: R0*Math.sqrt(12/11), col: M.c12, name:'12C' },
+  ];
+  for (const s of species){
+    const th = thAtZ(s.r, zSlit);
+    const me = tubeMesh(traj(s.r, th), 0.035, s.col, 10);
+    me.castShadow = false;
+    // endpoint marker
+    const ex = P0.x + s.r*Math.sin(th), ez = P0.z + s.r*(1 - Math.cos(th));
+    const sp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 10), s.col); sp.position.set(ex, BY, ez); scene.add(sp);
+    s.end = [ex, ez];
+  }
+  // BF2+ (m=49): much larger radius → hits outer wall
+  {
+    const r = R0*Math.sqrt(49/11);        // 3.59
+    const pts = [];
+    for (let th = 0; th <= 0.62; th += 0.02) pts.push(new THREE.Vector3(P0.x + r*Math.sin(th), BY, P0.z + r*(1 - Math.cos(th))));
+    const me = tubeMesh(pts, 0.042, M.bf2, 10); me.castShadow = false;
+    const last = pts[pts.length-1];
+    const sp = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), M.bf2); sp.position.copy(last); scene.add(sp);
+    // wall hit spot
+    discAt(0.09, 0.03, M.bf2, last.x, 0.47, last.z, 'y', 24);
+  }
+  anchor('m10', species[0].end[0] - 0.02, BY + 0.20, species[0].end[1]);
+  anchor('m11', species[1].end[0] + 0.02, BY + 0.20, species[1].end[1]);
+  anchor('m12', species[2].end[0] + 0.04, BY + 0.20, species[2].end[1]);
+  anchor('mbf2', P0.x + 3.59*Math.sin(0.60), BY + 0.22, P0.z + 3.59*(1 - Math.cos(0.60)));
+
+  // ---- resolving slit plate (at z = zSlit + 0.02), aperture 11B only ----
+  const x11 = species[1].end[0];
+  rBox(0.52, 0.74, 0.05, 0.02, M.steelD, x11 - 0.33, BY, zSlit + 0.04);
+  rBox(0.52, 0.74, 0.05, 0.02, M.steelD, x11 + 0.33, BY, zSlit + 0.04);
+  rBox(0.12, 0.05, 0.06, 0.015, M.accent, x11, BY + 0.44, zSlit + 0.04);
+  anchor('slit', x11 + 0.45, BY - 0.12, zSlit + 0.1);
+
+  // ---- after slit: 11B only → accelerator stub → wafer ----
+  const zW = 1.26;
+  tubeMesh([[x11, BY, zSlit + 0.10], [x11, BY, 0.58], [x11, BY, zW - 0.05]], 0.035, M.b11, 10);
+  // accelerator rings (stub)
+  for (let i = 0; i < 4; i++) ringAt(0.30, 0.15, 0.07, i%2 ? M.steel : M.ceramic, x11, BY, 0.60 + i*0.105, 'z');
+  // wafer + glow spot
+  discAt(0.44, 0.05, M.wafer, x11, BY, zW, 'z', 48);
+  ringAt(0.47, 0.42, 0.05, M.steelD, x11, BY, zW, 'z');
+  const spot = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), M.beamSoft); spot.position.set(x11, BY, zW - 0.06); scene.add(spot);
+  anchor('wafer', x11 + 0.10, BY + 0.36, zW);
+}
+
+/* ============================================================
+   SCENE 3 · ENDSTATION 端站剖切：7° 倾角 · 晶圆 · 法拉第杯 · 电子淋浴
+   ============================================================ */
+function buildEnd(){
+  camera.fov = 30; camera.position.set(2.55, 2.15, -3.05); camera.lookAt(-0.05, 1.02, 0.18);
+  camera.updateProjectionMatrix();
+  ground(5.0, 0);
+  const BY = 1.05;
+
+  // ---------- chamber: half shell (opening faces +X/+Y/+Z camera side) ----------
+  const shellMat = new THREE.MeshStandardMaterial({ color:0xdbe3ee, metalness:0.38, roughness:0.42, side:THREE.DoubleSide });
+  {
+    const g = new THREE.CylinderGeometry(1.02, 1.02, 1.52, 56, 1, true, Math.PI, Math.PI*1.5);
+    g.rotateX(Math.PI/2);     // axis → Z ; theta 0 → bottom(-Y), π/2 → +X, π → +Y
+    const me = new THREE.Mesh(g, shellMat); me.castShadow = true; me.receiveShadow = true; me.position.set(0, BY, 0); scene.add(me);
+  }
+  // end flanges (torus rings at z=±0.76) and front partial (back) plate
+  for (const zz of [-0.76, 0.76]){
+    const t = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.055, 12, 64), M.steelD); t.position.set(0, BY, zz); scene.add(t);
+  }
+  // rear wall with wafer-handler port
+  const back = discAt(1.02, 0.06, M.shell2, 0, BY, 0.80, 'z', 64);
+  ringAt(0.30, 0.16, 0.08, M.steelD, 0, BY, 0.84, 'z');
+  // pedestal
+  rBox(1.5, 0.26, 1.5, 0.06, M.graphite, 0, 0.13, 0);
+  rBox(1.3, 0.05, 1.3, 0.02, M.dark, 0, 0.285, 0);
+  rBox(0.5, 0.22, 0.42, 0.05, M.panel, 0, 0.42, 0.42);
+  anchor('chamber', -0.98, BY + 0.62, -0.15);
+
+  // ---------- beam inlet pipe (from -Z) ----------
+  seg2([0, BY, -2.15], [0, BY, -0.92], 0.16, M.shell2);
+  ringAt(0.23, 0.14, 0.06, M.steelD, 0, BY, -0.90, 'z');
+  // beam
+  seg2([0, BY, -2.10], [0, BY, -0.10], 0.038, M.beam);
+  const bglow = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 20), M.beamSoft); bglow.position.set(0, BY, -0.08); scene.add(bglow);
+
+  // ---------- platen group (tilted 7° about X, facing -Z) ----------
+  const TILT = 7 * Math.PI/180;
+  const pg = new THREE.Group(); pg.position.set(0, BY, 0.16); pg.rotation.x = TILT; scene.add(pg);
+  const addP = (me) => { me.castShadow = true; me.receiveShadow = true; pg.add(me); return me; };
+  const platen = addP(new THREE.Mesh(new THREE.CylinderGeometry(0.80, 0.80, 0.10, 64), M.steel)); platen.rotation.x = Math.PI/2; platen.position.z = 0.05;
+  const platEdge = addP(new THREE.Mesh(new THREE.TorusGeometry(0.80, 0.035, 12, 64), M.steelD)); platEdge.position.z = 0.0;
+  const esc = addP(new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.74, 0.03, 64), M.ceramic)); esc.rotation.x = Math.PI/2; esc.position.z = -0.01;
+  const wafer = addP(new THREE.Mesh(new THREE.CylinderGeometry(0.70, 0.70, 0.025, 64), M.wafer)); wafer.rotation.x = Math.PI/2; wafer.position.z = -0.04;
+  const ringF = addP(new THREE.Mesh(new THREE.TorusGeometry(0.725, 0.02, 10, 64), M.graphite)); ringF.position.z = -0.045;
+  // stem + tilt actuator behind
+  const stem = addP(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.34, 24), M.steelD)); stem.rotation.x = Math.PI/2; stem.position.z = 0.27;
+  const act = addP(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.26), M.panel)); act.position.z = 0.52;
+  // wafer normal indicator (line) & tilt arc in world space
+  const nrm = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(1,0,0), TILT);
+  seg2([0, BY, -0.03], [nrm.x*0.78, BY + nrm.y*0.78, -0.03 + nrm.z*0.78], 0.016, M.accent);
+  // 7° arc between -Z axis and normal (in YZ plane at x=0.32 offset)
+  {
+    const pts = [];
+    for (let i = 0; i <= 12; i++){ const a = TILT * i/12; pts.push(new THREE.Vector3(0.34, BY - Math.sin(a)*0.70, -0.03 - Math.cos(a)*0.70)); }
+    tubeMesh(pts, 0.016, M.accent, 6);
+    seg2([0.34, BY, -0.03], [0.34, BY, -0.76], 0.008, M.steelD);
+  }
+  anchor('platen', 0.72, BY - 0.66, 0.16);
+  anchor('wafer', -0.34, BY + 0.36, 0.06);
+  anchor('tilt', 0.36, BY - 0.12, -0.42);
+
+  // ---------- Faraday cup (dose monitor) on swing arm, parked low-left ----------
+  const cupG = new THREE.Group(); cupG.position.set(-0.66, 0.62, -0.30); cupG.rotation.set(0.1, 0.35, 0); scene.add(cupG);
+  const cupBody = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.30, 36, 1, true), M.copper); cupBody.material = new THREE.MeshStandardMaterial({ color:0xc77c45, metalness:0.85, roughness:0.26, side:THREE.DoubleSide }); cupBody.rotation.x = Math.PI/2; cupG.add(cupBody);
+  const cupBack = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.03, 36), M.dark); cupBack.rotation.x = Math.PI/2; cupBack.position.z = 0.16; cupG.add(cupBack);
+  const cupArm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.42, 16), M.steelD); cupArm.rotation.z = Math.PI/2; cupArm.position.set(-0.28, 0.0, 0.12); cupG.add(cupArm);
+  anchor('cup', -0.78, 0.76, -0.28);
+
+  // ---------- plasma flood gun (electron shower) ring near wafer, bottom-right ----------
+  const pf = new THREE.Group(); pf.position.set(0.58, 0.52, -0.36); pf.rotation.set(0.55, -0.5, 0); scene.add(pf);
+  const pfTube = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 10, 32), M.steelD); pf.add(pfTube);
+  const pfGlow = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), M.cyanGlow); pfGlow.position.set(0, 0, -0.03); pf.add(pfGlow);
+  // electron path: 几颗青色小点从喷枪飘向晶圆边缘（代替大锥面，避免遮住晶圆）
+  for (let i = 0; i < 5; i++){
+    const t = 0.18 + i*0.17;
+    const p = new THREE.Vector3(0.56 + (0.18 - 0.56)*t*1.0 - 0.05*t, 0.56 + (1.02 - 0.56)*t, -0.34 + (-0.02 + 0.34)*t);
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.028 - i*0.002, 12, 10), new THREE.MeshBasicMaterial({ color:0x52c2e4, transparent:true, opacity:0.85 - i*0.1 }));
+    d.position.copy(p); scene.add(d);
+  }
+  anchor('flood', 0.62, 0.60, -0.34);
+
+  // ---------- beam stop (far right-bottom inside chamber) ----------
+  discAt(0.20, 0.05, M.graphite, 0.84, 0.50, 0.42, 'z', 32);
+  anchor('stop', 0.86, 0.58, 0.42);
+
+  // ---------- load-lock door outline on rear wall ----------
+  rBox(0.62, 0.62, 0.05, 0.04, M.panel, 0, BY + 0.02, 0.845);
+  rBox(0.40, 0.40, 0.03, 0.02, M.glassD, 0, BY + 0.02, 0.875);
+}
+
+/* ============================================================
+   SCENE 4 · LATTICE 3D 硅金刚石晶格：0° 沟道 vs 7° 倾角
+   ============================================================ */
+function buildLattice(){
+  camera.fov = 28; camera.position.set(0.35, 2.85, 6.45); camera.lookAt(0, 0.56, 0.05);
+  camera.updateProjectionMatrix();
+  ground(4.5, 0);
+
+  const A_LAT = 0.60;               // lattice constant in scene units
+  const BOND2 = A_LAT*A_LAT*3/16;   // nearest-neighbour distance^2 = (√3/4 a)^2
+
+  function slab(cx, tintB){
+    const g = new THREE.Group(); scene.add(g);
+    const base = { x: cx - A_LAT, y: 0.16, z: -A_LAT };   // 2×2×2 cells → spans 2a
+    const pts = [];
+    const fcc = [[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]];
+    const keys = new Set();
+    for (let i=0;i<2;i++) for (let j=0;j<2;j++) for (let k=0;k<2;k++){
+      for (const [a,b,c] of fcc){
+        for (const s of [0, .25]){
+          const px = i + a + s, py = j + b + s, pz = k + c + s;
+          if (px > 2.001 || py > 2.001 || pz > 2.001) continue;
+          const key = [px,py,pz].join(',');
+          if (keys.has(key)) continue; keys.add(key);
+          pts.push({ p: new THREE.Vector3(base.x + px*A_LAT, base.y + py*A_LAT, base.z + pz*A_LAT), s: (s === 0 ? 0 : 1) });
+        }
+      }
+    }
+    const matA = new THREE.MeshStandardMaterial({ color:0x7b90b0, metalness:0.45, roughness:0.35 });
+    const matB = new THREE.MeshStandardMaterial({ color: tintB ? 0xa9bdd8 : 0x9fb4d2, metalness:0.45, roughness:0.35 });
+    const sph = new THREE.SphereGeometry(0.075, 18, 14);
+    for (const q of pts){
+      const me = new THREE.Mesh(sph, q.s ? matB : matA); me.position.copy(q.p); me.castShadow = true; me.receiveShadow = true; g.add(me);
+    }
+    // bonds
+    const bg = new THREE.CylinderGeometry(0.016, 0.016, 1, 8);
+    const bm = new THREE.MeshStandardMaterial({ color:0x8ea2bd, metalness:0.4, roughness:0.45 });
+    const inst = new THREE.InstancedMesh(bg, bm, 600); let n = 0;
+    const dummy = new THREE.Object3D(), up = new THREE.Vector3(0,1,0);
+    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++){
+      const d = pts[i].p.distanceToSquared(pts[j].p);
+      if (Math.abs(d - BOND2) < 1e-4){
+        const a = pts[i].p, b = pts[j].p;
+        dummy.position.copy(a).add(b).multiplyScalar(0.5);
+        const dir = b.clone().sub(a); dummy.scale.set(1, dir.length(), 1);
+        dummy.quaternion.setFromUnitVectors(up, dir.clone().normalize());
+        dummy.updateMatrix(); inst.setMatrixAt(n++, dummy.matrix);
+      }
+    }
+    inst.count = n; g.add(inst);
+    return { g, cx, top: base.y + 2*A_LAT };
+  }
+
+  // ---------- left: 0° (beam along [100], straight down the channel) ----------
+  const L = slab(-1.42, false);
+  // beam: vertical thin tube from above into the open channel, passes deep
+  const bx = -1.42 + 0.10;   // channel sits slightly off column centre
+  seg2([bx, 2.15, 0.0], [bx, 0.24, 0.0], 0.020, M.beam);
+  const bh = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), M.beam); bh.position.set(bx, 0.22, 0.0); scene.add(bh);
+  // tracer dots along channel
+  for (let i=0;i<7;i++){ const d = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), M.beam); d.position.set(bx, 1.9 - i*0.26, 0.0); scene.add(d); }
+  anchor('beam0', bx, 2.02, 0.0);
+  anchor('slabL', -1.42 - 0.55, 0.85, 0.0);
+  anchor('chan', bx + 0.25, 1.15, 0.0);
+
+  // ---------- right: 7° tilt (hits atom rows near the surface) ----------
+  const Rr = slab(1.42, true);
+  const T = 7*Math.PI/180;
+  const top = Rr.top;                      // y of surface
+  const ix = 1.42, iz = 0.0;
+  const dir = new THREE.Vector3(Math.sin(T), -Math.cos(T), 0);
+  const hit = new THREE.Vector3(ix, top - 0.10, iz);
+  const start = hit.clone().addScaledVector(dir, -1.05);
+  seg2([start.x, start.y, start.z], [hit.x, hit.y, hit.z], 0.020, M.beam);
+  const hb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), M.beam); hb.position.copy(hit); scene.add(hb);
+  // scatter burst: a few knocked atoms + short scatter rays
+  const km = new THREE.MeshStandardMaterial({ color:0xe08a3c, metalness:0.35, roughness:0.4 });
+  for (let i=0;i<6;i++){
+    const a = i/6*Math.PI*2 + 0.4;
+    const k = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), km);
+    k.position.set(hit.x + Math.cos(a)*0.16, hit.y - 0.02 - (i%2)*0.10, hit.z + Math.sin(a)*0.14); scene.add(k);
+    const r = new THREE.Vector3(Math.cos(a)*0.24, -0.05 - (i%3)*0.12, Math.sin(a)*0.22);
+    seg2([hit.x + Math.cos(a)*0.07, hit.y, hit.z + Math.sin(a)*0.05], [hit.x + r.x, hit.y + r.y, hit.z + r.z], 0.009, km);
+  }
+  // tilt arc (between vertical & 7° direction)
+  {
+    const pts = [];
+    for (let i=0;i<=10;i++){ const a = T*i/10; pts.push(new THREE.Vector3(ix - 0.30 - Math.sin(a)*0.42, top + 0.42 - Math.cos(a)*0.42 + 0.0, iz)); }
+    // draw small arc around the hit point instead: simple wedge lines
+    seg2([ix, top + 0.50, iz], [ix, top + 0.02, iz], 0.007, M.accent);
+  }
+  anchor('beam7', hit.x - 0.115, hit.y + 0.64, 0.0);
+  anchor('slabR', 1.42 + 0.55, 0.95, 0.0);
+  anchor('hit', hit.x + 0.12, hit.y - 0.12, 0.0);
+
+  // slab base plates
+  rBox(1.5, 0.10, 1.5, 0.03, M.panel, -1.42, 0.11, 0);
+  rBox(1.5, 0.10, 1.5, 0.03, M.panel, 1.42, 0.11, 0);
+}
+
+/* ============================================================
+   SCENE 5 · RTP 快速热退火腔（灯阵 + 石英窗 + 晶圆 + 高温计）— 第 13 章可复用
+   ============================================================ */
+function buildRtp(){
+  camera.fov = 30; camera.position.set(3.35, 2.65, 4.55); camera.lookAt(0, 1.0, 0.02);
+  camera.updateProjectionMatrix();
+  ground(5.5, 0);
+  const CY = 0.95;
+
+  // ---------- chamber shell (open toward camera: theta from 1.95 rad over 3.9 rad) ----------
+  {
+    const g = new THREE.CylinderGeometry(1.42, 1.42, 1.18, 56, 1, true, 1.92, 3.95);
+    const me = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color:0xdbe3ee, metalness:0.38, roughness:0.42, side:THREE.DoubleSide }));
+    me.position.set(0, CY, 0); me.castShadow = true; me.receiveShadow = true; scene.add(me);
+  }
+  ringAt(1.46, 1.36, 0.10, M.steelD, 0, CY + 0.59, 0, 'y');
+  ringAt(1.46, 1.34, 0.10, M.steelD, 0, CY - 0.59, 0, 'y');
+  // base & pedestal
+  discAt(1.46, 0.10, M.panel, 0, CY - 0.64, 0, 'y', 56);
+  rBox(1.5, 0.30, 1.5, 0.06, M.graphite, 0, 0.17, 0);
+  rBox(1.1, 0.06, 1.1, 0.02, M.dark, 0, 0.36, 0);
+
+  // ---------- wafer on quartz support ring ----------
+  const wy = CY - 0.10;
+  ringAt(0.86, 0.76, 0.06, M.ceramic2, 0, wy, 0, 'y');
+  discAt(0.74, 0.035, M.wafer, 0, wy + 0.04, 0, 'y', 64);
+  for (let i=0;i<3;i++){ const a = i*Math.PI*2/3 + 0.5; cyl(0.03,0.03,0.30,M.ceramic, Math.cos(a)*0.60, wy - 0.16, Math.sin(a)*0.60, 12); }
+  rBox(0.16, 0.16, 0.16, 0.03, M.steelD, 0, wy - 0.42, 0);       // rotation spindle
+  anchor('wafer', 0.30, wy + 0.08, 0.35);
+
+  // ---------- quartz window plate ----------
+  discAt(1.30, 0.035, M.glass, 0, CY + 0.30, 0, 'y', 56);
+  ringAt(1.34, 1.18, 0.05, M.steelD, 0, CY + 0.30, 0, 'y');
+
+  // ---------- lamp array: 7 halogen tubes (hex packed) ----------
+  const lampMat = new THREE.MeshBasicMaterial({ color:0xffb454 });
+  const lampHousing = new THREE.MeshStandardMaterial({ color:0x9aa8bc, metalness:0.7, roughness:0.32 });
+  const hexPos = [[0,0],[0.44,0],[-0.44,0],[0.22,0.38],[-0.22,0.38],[0.22,-0.38],[-0.22,-0.38]];
+  for (const [hx, hz] of hexPos){
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.86, 20), lampMat);
+    t.rotation.z = Math.PI/2; t.position.set(hx, CY + 0.62, hz + 0.02); scene.add(t);
+    for (const s of [-1, 1]){
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.10, 20), lampHousing);
+      cap.rotation.z = Math.PI/2; cap.position.set(hx + s*0.46, CY + 0.62, hz + 0.02); scene.add(cap);
+    }
+    // gold reflector strip above each tube
+    // 反射罩：只在灯管背面放一片贴顶的金色薄板（不挡住从上方看灯管）
+    const ref = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.02, 0.30), M.gold); ref.position.set(hx, CY + 0.705, hz + 0.02); scene.add(ref);
+  }
+  rBox(1.36, 0.06, 1.10, 0.03, M.panel, 0, CY + 0.79, 0.02);
+  rBox(1.24, 0.03, 0.98, 0.02, M.gold, 0, CY + 0.745, 0.02);
+  anchor('lamps', 0.36, CY + 0.66, 0.30);
+  anchor('lampRef', -0.22, CY + 0.74, -0.34);
+
+  // ---------- radiation glow between lamps and wafer ----------
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.80, 0.42, 40, 1, true), M.amberSoft);
+  cone.position.set(0, CY + 0.08, 0); scene.add(cone);
+  const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.02, 48), M.amberSoft); hl.position.set(0, wy + 0.07, 0); scene.add(hl);
+
+  // ---------- pyrometer below ----------
+  cyl(0.09, 0.11, 0.16, M.dark, 0, 0.42, 0.0, 24);
+  seg2([0.0, 0.50, 0.0], [0.0, wy - 0.02, 0.0], 0.012, M.greenGlow);
+  ringAt(0.07, 0.03, 0.02, M.greenGlow, 0, wy - 0.06, 0, 'y');
+  anchor('pyro', 0.10, 0.46, 0.10);
+
+  // ---------- gas in / exhaust ----------
+  seg2([1.24, CY + 0.10, -0.55], [1.80, CY + 0.10, -0.55], 0.055, M.steel);
+  ringAt(0.10, 0.05, 0.05, M.steelD, 1.80, CY + 0.10, -0.55, 'x');
+  seg2([-1.15, CY - 0.30, 0.55], [-1.70, CY - 0.42, 0.55], 0.06, M.steelD);
+  anchor('gas', 1.62, CY + 0.26, -0.55);
+  anchor('exh', -1.55, CY - 0.22, 0.55);
+}
+
+/* ---------------- build & camera override ---------------- */
+if (SCENE === 'implanter') buildImplanter();
+else if (SCENE === 'beam') buildBeam();
+else if (SCENE === 'end') buildEnd();
+else if (SCENE === 'lattice') buildLattice();
+else if (SCENE === 'rtp') buildRtp();
+
+// scene-specific shadow camera extents
+key.target.position.set(0, 0.9, 0); scene.add(key.target);
+if (SCENE === 'implanter'){ key.position.set(-6.5, 11, 8); key.shadow.camera.left = -11; key.shadow.camera.right = 11; key.shadow.camera.top = 11; key.shadow.camera.bottom = -11; key.target.position.set(-4.2, 0.6, 1.0); key.target.updateMatrixWorld(); }
+
+if (qs.has('cam')) { const [x,y,z] = qs.get('cam').split(',').map(Number); camera.position.set(x,y,z); }
+if (qs.has('look')) { const [x,y,z] = qs.get('look').split(',').map(Number); camera.lookAt(x,y,z); }
+if (qs.has('fov')) { camera.fov = +qs.get('fov'); camera.updateProjectionMatrix(); }
+
+/* ---------------- render ---------------- */
+if (SHOT) {
+  renderer.render(scene, camera);
+  const out = {};
+  for (const k in A) {
+    const v = A[k].clone().project(camera);
+    out[k] = [ Math.round((v.x*0.5+0.5)*W), Math.round((0.5 - v.y*0.5)*H) ];
+  }
+  const pre = document.createElement('pre');
+  pre.id = 'anchors'; pre.style.display = 'none'; pre.textContent = JSON.stringify(out);
+  document.body.appendChild(pre);
+  window.__READY__ = true;
+  document.title = 'READY';
+} else {
+  const target = new THREE.Vector3(0, 1.0, 0);
+  let down = false, px = 0, py = 0, yaw = Math.atan2(camera.position.x, camera.position.z), dist = camera.position.length();
+  const ty = camera.position.y;
+  addEventListener('pointerdown', e => { down = true; px = e.clientX; py = e.clientY; });
+  addEventListener('pointerup', () => down = false);
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    yaw -= (e.clientX - px) * 0.006;
+    const ny = Math.max(0.4, Math.min(14, ty + (e.clientY - py) * 0.01));
+    camera.position.set(Math.sin(yaw)*dist, ny, Math.cos(yaw)*dist); camera.lookAt(target);
+    px = e.clientX; py = e.clientY;
+  });
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+  const hud = document.createElement('div'); hud.id = 'hud';
+  hud.textContent = '3D 模型 · ' + SCENE + ' · 拖动旋转';
+  document.body.appendChild(hud);
+  renderer.setAnimationLoop(() => { renderer.render(scene, camera); });
+}
+</script>
+</body>
+</html>

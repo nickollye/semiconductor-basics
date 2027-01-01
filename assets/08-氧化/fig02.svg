@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- 坐标轴 -->
+      <line x1="90" y1="350" x2="840" y2="350" stroke="#7a8797" stroke-width="1.8"/>
+      <line x1="90" y1="350" x2="90" y2="50" stroke="#7a8797" stroke-width="1.8"/>
+      <text x="845" y="356" font-size="13" fill="#4a5262">时间 t</text>
+      <text x="60" y="48" font-size="13" fill="#4a5262">厚度 x</text>
+
+      <!-- 网格 -->
+      <g stroke="#eef2f7" stroke-width="1">
+        <line x1="90" y1="290" x2="840" y2="290"/><line x1="90" y1="230" x2="840" y2="230"/>
+        <line x1="90" y1="170" x2="840" y2="170"/><line x1="90" y1="110" x2="840" y2="110"/>
+        <line x1="240" y1="50" x2="240" y2="350"/><line x1="390" y1="50" x2="390" y2="350"/>
+        <line x1="540" y1="50" x2="540" y2="350"/><line x1="690" y1="50" x2="690" y2="350"/>
+      </g>
+
+      <!-- 线性区（0~t1） -->
+      <line x1="90" y1="350" x2="330" y2="200" stroke="#b8752c" stroke-width="3"/>
+      <!-- 抛物线区 -->
+      <path d="M330,200 Q430,120 560,88 T820,62" fill="none" stroke="#3b6ea5" stroke-width="3"/>
+
+      <!-- 分区标注 -->
+      <line x1="330" y1="200" x2="330" y2="350" stroke="#b8752c" stroke-width="1.2" stroke-dasharray="5 5"/>
+      <text x="200" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#b8752c">线性区</text>
+      <text x="200" y="320" text-anchor="middle" font-size="12" fill="#7a8797">反应控制 · 斜率 = B/A</text>
+
+      <text x="620" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#3b6ea5">抛物线区</text>
+      <text x="620" y="170" text-anchor="middle" font-size="12" fill="#7a8797">扩散控制 · x ≈ √(Bt)</text>
+
+      <!-- 转折点 -->
+      <circle cx="330" cy="200" r="5" fill="#fff" stroke="#b8752c" stroke-width="2.5"/>
+      <text x="345" y="196" font-size="12" fill="#4a5262">转折（x ≈ A）</text>
+
+      <!-- 说明 -->
+      <text x="465" y="395" text-anchor="middle" font-size="13" fill="#4a5262">
+        转折点处 x ≈ A。A 越小，越早进入抛物线区
+      </text>
+    </svg>

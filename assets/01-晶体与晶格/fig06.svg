@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g stroke="#2e5aac" stroke-width="1.5" fill="none">
+        <g transform="translate(70,60)">
+          <path d="M0,40 L110,40 L110,150 L0,150 Z"/><path d="M0,40 L40,0 L150,0 L110,40"/><path d="M110,40 L150,0 L150,110 L110,150"/>
+          <line x1="0" y1="150" x2="0" y2="40" stroke="#7a8797" stroke-width="1"/><text x="-14" y="150" font-size="12" fill="#4a5563">x</text>
+          <text x="-8" y="34" font-size="12" fill="#4a5563">y</text>
+          <polygon points="110,40 110,150 40,150 40,80" fill="rgba(179,38,30,.18)" stroke="#b3261e" stroke-width="2"/>
+          <text x="75" y="176" font-size="12.5" fill="#b3261e" text-anchor="middle">截距 (1, 1, ∞)</text>
+          <text x="75" y="196" font-size="12.5" fill="#4a5563" text-anchor="middle">倒数 (1, 1, 0)</text>
+          <text x="75" y="216" font-size="13" font-weight="bold" fill="#1f4e8c" text-anchor="middle">→ (110)</text>
+          <text x="75" y="240" font-size="12" fill="#7a8797" text-anchor="middle">① 取截距 → ② 取倒数 → ③ 化最简</text>
+        </g>
+      </g>
+      <g font-size="12.5" fill="#4a5563">
+        <text x="300" y="70" font-size="13.5" font-weight="bold" fill="#1f4e8c">三个易错点</text>
+        <text x="300" y="100">① 晶面与坐标轴平行时，截距为 ∞，倒数为 0</text>
+        <text x="300" y="130">② 截距在负半轴时，指数上加一横，如 (1̄00)</text>
+        <text x="300" y="160">③ 截距若是 1/2，倒数是 2，不必再除；只化到互质为止</text>
+        <text x="300" y="200" font-size="13.5" font-weight="bold" fill="#1f4e8c">立方晶系的三条捷径</text>
+        <text x="300" y="230">(100) ⊥ x 轴　｜　(110) 是"斜切一刀"　｜　(111) 是"切掉一个角"</text>
+        <text x="300" y="258">同指数的晶向与晶面互相垂直：[100] ⊥ (100)、[111] ⊥ (111)</text>
+        <text x="300" y="286" fill="#b3261e">注意：这条"垂直"只在立方晶系成立，六方晶系不成立</text>
+      </g>
+    </svg>

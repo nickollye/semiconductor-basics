@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刻蚀：把图形刻进材料里</title>
+<style>
+  :root{
+    --ink:#1a1f26; --ink2:#4a5262; --ink3:#7a8797;
+    --bg:#fbfcfe; --card:#fff; --line:#e3e9f2;
+    --acc:#b8752c; --acc2:#d8a060; --acc3:#f0c080;
+    --teal:#0f766e; --teal2:#5f9aa5; --teal3:#8fc4cc;
+    --si:#5a6478; --o:#3b6ea5; --uv:#6b5b95; --uv2:#9b8ac4;
+    --bad:#a85c55; --ok:#5f8f6a; --warn:#c08a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#fbf6ef 100%)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--acc);
+    text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.22;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:19px;color:var(--ink2);max-width:800px;margin:0}
+  .meta{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  nav.toc{margin:56px 0;padding:28px 32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px}
+  nav.toc h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  nav.toc li{margin:7px 0;font-size:15px}
+  nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  section{margin:76px 0}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800;
+    display:flex;align-items:baseline;gap:14px}
+  h2 .no{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:.1em;
+    padding:3px 10px;border:1.5px solid var(--acc2);border-radius:999px;flex:none}
+  .sub{color:var(--ink2);font-size:17px;margin:0 0 30px;max-width:850px}
+
+  h3{font-size:21px;margin:40px 0 14px;font-weight:700}
+  h3 .en{font-size:14px;color:var(--ink3);font-weight:400;margin-left:8px;font-family:Consolas,monospace}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:980px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  figure{margin:38px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:24px 24px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{margin-top:14px;font-size:14px;color:var(--ink3);line-height:1.7}
+  figcaption b{color:var(--acc);font-weight:700}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 26px;margin:26px 0}
+  .box.key{border-left:3px solid var(--acc2);background:linear-gradient(90deg,#fffdf8,#fff)}
+  .box.warn{border-left:3px solid var(--warn);background:#fffdf6}
+  .box.bad{border-left:3px solid var(--bad);background:#fdf7f6}
+  .box h4{margin:0 0 10px;font-size:17px;font-weight:700}
+  .box p:last-child{margin-bottom:0}
+
+  .formula{background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:20px 24px;margin:22px 0;font-family:"Cambria Math",Georgia,serif;
+    font-size:19px;text-align:center;line-height:2.1}
+  .formula .note{display:block;font-family:inherit;font-size:14px;
+    color:var(--ink3);margin-top:10px;text-align:left}
+
+  table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f9fd;font-weight:700;color:var(--ink2);font-size:14px}
+  td b{color:var(--acc);font-weight:700}
+  tbody tr:hover{background:#fafcfe}
+  .tbl-sm{font-size:14px}
+
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:5px;
+    background:#f0f4f9;color:var(--ink2);margin-right:6px;font-family:Consolas,monospace}
+  .tag.g{background:#eef7f1;color:var(--ok)}
+  .tag.r{background:#fbf0ef;color:var(--bad)}
+
+  ul{padding-left:22px}
+  li{margin:7px 0}
+
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0;overflow:hidden;margin:24px 0}
+  .qa details{border-bottom:1px solid var(--line)}
+  .qa details:last-child{border-bottom:none}
+  .qa summary{padding:15px 22px;cursor:pointer;font-weight:600;font-size:15px;
+    list-style:none;position:relative;padding-right:44px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:after{content:"+";position:absolute;right:22px;top:14px;
+    color:var(--acc);font-size:19px;font-weight:400}
+  .qa details[open] summary:after{content:"−"}
+  .qa details[open] summary{background:#fafcfe}
+  .qa .ans{padding:0 22px 18px;color:var(--ink2);font-size:15px}
+
+  .shots{counter-reset:s}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:11px;
+    padding:16px 20px;margin:12px 0;display:grid;
+    grid-template-columns:56px 1fr;gap:16px;align-items:start}
+  .shot .n{font-family:Consolas,monospace;font-size:13px;color:var(--acc);
+    font-weight:700;padding-top:2px}
+  .shot .t{font-weight:700;margin-bottom:4px}
+  .shot .d{font-size:14px;color:var(--ink2);line-height:1.7}
+  .shot .d em{font-style:normal;color:var(--teal);font-size:13px}
+
+  footer{margin-top:100px;padding:48px 0 64px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--ink3)}
+  footer a{color:var(--ink2)}
+  section a{color:var(--uv);text-decoration:none;border-bottom:1px solid #cbbfe0}
+  section a:hover{color:var(--acc);border-bottom-color:var(--acc2)}
+
+  @media(max-width:720px){
+    .wrap{padding:0 22px} h1{font-size:36px} h2{font-size:25px}
+    header{padding:56px 0 40px} nav.toc ol{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">半导体基础 · 第 11 章</div>
+    <h1>刻蚀：把图形<br><em>刻进材料里</em></h1>
+    <p class="lede">
+      光刻只在胶上画了一张图，图形还没进材料。真正把图形变成沟槽、接触孔、栅极的，是刻蚀。
+      它要同时做四件互相拉扯的事：<b>离子往下砸、自由基四处反应、聚合物护住侧壁、产物及时被抽走</b>。
+      四件事配平了，图形才「原样、垂直、干净」地进到材料里；任何一件过头，就变成开路、短路或漏电。
+    </p>
+    <div class="meta">
+      <span><b>上一章</b> 10 光刻</span>
+      <span><b>下一章</b> 12 掺杂</span>
+      <span><b>核心关系</b> 方向性 × 选择比 × 终点</span>
+      <span><b>编号说明</b> 即 07 章分章表里的 7.3 刻蚀</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s1">为什么刻蚀决定良率上限</a></li>
+    <li><a href="#s2">机理：腔里同时发生的四件事</a></li>
+    <li><a href="#s3">鞘层：为什么离子是垂直的</a></li>
+    <li><a href="#s4">设备总览：一台刻蚀机长什么样</a></li>
+    <li><a href="#s5">设备一：CCP 介质刻蚀腔</a></li>
+    <li><a href="#s6">设备二：ICP 导体刻蚀腔</a></li>
+    <li><a href="#s7">设备三：静电吸盘、聚焦环与耗材</a></li>
+    <li><a href="#s8">设备四：气路、真空与终点检测</a></li>
+    <li><a href="#s9">参数：五个旋钮</a></li>
+    <li><a href="#s10">工艺窗口：钝化—刻蚀平衡</a></li>
+    <li><a href="#s11">深宽比：ARDE 与 Bosch</a></li>
+    <li><a href="#s12">缺陷：刻蚀翻车图鉴</a></li>
+    <li><a href="#s13">量测与判定：怎么知道刻对了</a></li>
+    <li><a href="#s14">原子层刻蚀与下一代</a></li>
+    <li><a href="#s15">速记与自测</a></li>
+    <li><a href="#s16">视频分镜</a></li>
+    <li><a href="#lib">素材库：图与 3D 模型</a></li>
+    <li><a href="#s18">参考资料</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2><span class="no">01</span>为什么刻蚀决定良率上限</h2>
+  <p class="sub">光刻决定「能画多细」，刻蚀决定「能搬多直、多准、多干净」。两个上限相乘，才是工艺节点真正的能力。</p>
+
+  <p>09 章结尾，硅片上是一层完好的 SiO₂，上面有一层光刻胶做的图形。胶下面还是整片完整的膜——
+  <b>图形还没有进到材料里</b>。刻蚀（etch）要做的只有一件事：以胶（或硬掩模）为模子，
+  把没有被保护的那部分材料有选择地去掉，让图形变成材料里的沟槽、孔或线条。</p>
+
+  <p>刻蚀的定义要抓住三个限定：<b>有选择地</b>（只吃目标膜，不动掩模和下层）、
+  <b>有方向地</b>（尽量只往下，不往旁边）、<b>有终点地</b>（到下一层就停）。
+  湿法腐蚀（HF、KOH、热磷酸）也属于刻蚀，但它是各向同性的：溶液会向侧壁下面钻，
+  做不出 100 nm 以下的垂直线条；所以前道图形转移的主体是<b>干法等离子体刻蚀</b>，
+  湿法更多用于整面去除、清洗和特殊结构（01 章的 KOH 各向异性腐蚀、09 章的 BOE 去氧化层）。</p>
+
+  <div class="box key">
+    <h4>一句话定位</h4>
+    <p>光刻是<b>图形的来源</b>，刻蚀是<b>图形的执行</b>。刻蚀的质量由三个量共同决定：
+    <b>各向异性</b>（刻得直不直）、<b>选择比</b>（伤不伤掩模和下层）、<b>终点与均匀性</b>（该停时停、全片一致）。
+    这三者互相拉扯，所以工程上永远在「速率—形貌—选择比」之间找窗口。</p>
+  </div>
+
+  <h3>它凭什么和光刻平起平坐</h3>
+
+  <p>一条先进逻辑晶圆有 1000 多道工序，其中<b>刻蚀是百道量级</b>——栅极、侧墙、接触孔、沟槽、通孔、TSV，
+  每一层图形化后都至少有一刀。2023 年全球刻蚀设备市场约 <b>180 亿美元</b>，占前道设备投资约 <b>18%</b>；
+  Lam Research、东京电子、应用材料三家合计占约 85%（第三方行业口径，随年份波动）。</p>
+
+  <p>比钱更要命的是：<b>刻蚀不可返工</b>。光刻之后发现线宽不对，可以把胶剥掉重涂重曝；
+  刻蚀之后图形已经进了材料，下层被打穿、线被刻细，这片晶圆基本只能报废。
+  一片 300 mm 晶圆有 <b>706.9 cm²</b> 面积、约 <b>80 个曝光场</b>；刻蚀要在这 706.9 cm² 上做到：
+  片内速率均匀性 ±3–5%、线宽 3σ ≤ 2 nm、侧壁角 88–90°、颗粒 < 10 颗/片。</p>
+
+  <h3>逐原子算一遍：刻蚀到底在去掉什么</h3>
+
+  <div class="formula">
+    1 nm 厚的硅 = 5.00×10<sup>22</sup> cm<sup>−3</sup> × 10<sup>−7</sup> cm = 5.0×10<sup>15</sup> 个原子/cm²
+    <span class="note">其中 N = 5.00×10<sup>22</sup> cm<sup>−3</sup> 来自 01 章的金刚石结构口径。<br>
+    一片 300 mm 晶圆整面去掉 1 nm 硅，就是 5.0×10<sup>15</sup> × 706.9 ≈ 3.5×10<sup>18</sup> 个原子。</span>
+  </div>
+
+  <p>这些原子不会「自己消失」：每一个被去掉的硅原子，要么和 F、Cl、Br 反应成挥发性气体被抽走，
+  要么被高能离子直接打出来。按每个入射离子平均去掉 0.5–1 个硅原子估算，要 1 分钟去掉 100 nm，
+  就需要 <b>10<sup>16</sup> 个离子/(cm²·s) 量级</b>的离子流——这正好是 10<sup>11</sup> cm<sup>−3</sup> 等离子体
+  通过鞘层能提供的量级（下一节算）。所以「刻得快」不是靠「浓度高」，是靠<b>等离子体密度 + 离子能量 + 鞘层方向性</b>。</p>
+
+  {{FIG01}}
+
+  <h3>为什么它是「百道工序、刀刀要命」</h3>
+
+  <p>把前道循环里需要刻蚀的层拉一张清单，后面每一节都会回到这张表：</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>刻什么</th><th>典型材料</th><th>工艺类型</th><th>要守住的指标</th></tr></thead>
+    <tbody>
+      <tr><td>栅极（gate）</td><td>多晶硅 / 金属栅</td><td>ICP，Cl₂ + HBr + O₂</td><td>侧壁垂直、栅长 CD、对栅氧选择比 ≥100:1</td></tr>
+      <tr><td>侧墙（spacer）</td><td>SiN / SiO₂ / low-k</td><td>CCP 或 ICP，氟碳</td><td>横向尺寸精确、对底膜选择比、不伤栅极</td></tr>
+      <tr><td>接触孔 / 通孔</td><td>SiO₂、SiCOH（low-k）</td><td>CCP 双频 / 多频，C₄F₈ + Ar + O₂</td><td>高深宽比、底部通、对 SiN 停止层选择比、CD 均匀</td></tr>
+      <tr><td>浅沟槽隔离 STI</td><td>Si</td><td>ICP，HBr/Cl₂ 或 SF₆/O₂</td><td>沟槽深度与圆角、无残留、衬垫氧化质量</td></tr>
+      <tr><td>金属互连</td><td>Al、TiN、W、Cu</td><td>ICP，Cl₂/BCl₃（Al）、SF₆/NF₃（W）</td><td>腐蚀副产物、侧壁倾角、不能刻 Cu → 改大马士革</td></tr>
+      <tr><td>深硅 / TSV</td><td>Si</td><td>ICP，Bosch（SF₆ / C₄F₈ 交替）</td><td>深宽比、扇贝、选择比、钻蚀</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>口径说明：这一章说的「刻蚀」</h4>
+    <p>除非特别说明，本章的「刻蚀」都指<b>等离子体干法刻蚀</b>（RIE 机制）。
+    湿法（各向同性）只在 01 章的 KOH 和 09 章的 BOE 里出现；两者是不同尺度的工具，不互相替代。
+    另外：<b>RIE（反应离子刻蚀）是机制名</b>——「离子辅助化学反应」——不是等离子体源的名字；
+    CCP 和 ICP 两种源都可以做 RIE（第 05、06 节）。</p>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2><span class="no">02</span>机理：腔里同时发生的四件事</h2>
+  <p class="sub">刻蚀不是「药水把材料溶掉」。在同一个表面上，有四个过程在同时拉锯：离子砸、自由基反应、聚合物护、产物走。刻蚀的所有成败都从这四件事里长出来。</p>
+
+  <p>先把四个角色认清楚（图 3）：</p>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>① 离子轰击：唯一「垂直」的力量</h4>
+      <p>正离子穿过晶圆上方的鞘层被加速，几乎垂直砸向表面，能量 100–500 eV。
+      它做三件事：<b>打掉底部的聚合物</b>、<b>给化学反应供能</b>、<b>把产物打离表面</b>。
+      没有离子，下面的化学反应会往四面八方走。</p>
+    </div>
+    <div class="box">
+      <h4>② 自由基化学：快，但四面八方</h4>
+      <p>F*、Cl*、CF<sub>x</sub>* 是电中性粒子，靠浓度差扩散，各向同性。
+      它们与 Si、SiO₂、Si₃N₄ 反应生成挥发性产物（SiF₄、CO 等）。
+      <b>选择比主要来自这一步的化学差异</b>；<b>侧蚀也主要来自这一步</b>。</p>
+    </div>
+    <div class="box">
+      <h4>③ 聚合物钝化：护住侧壁</h4>
+      <p>氟碳气体（C₄F₈、CHF₃、CH₂F₂）在表面沉积一层碳氟链（几 nm）。侧壁几乎不受垂直离子轰击，
+      这层膜就留下来挡住自由基——<b>横向刻蚀被抑制，各向异性才成立</b>。代价是底部也盖上了膜，
+      必须靠离子打通。</p>
+    </div>
+    <div class="box">
+      <h4>④ 产物脱附：走不掉就停</h4>
+      <p>反应产物必须挥发、脱附、被真空抽走。SiF₄、SiCl₄、CO、WF₆ 是易挥发产物；
+      Cu 的卤化物不挥发，所以<b>铜不能干法刻蚀</b>，只能先挖沟再填铜（大马士革，第 16 章）。
+      深孔底部产物排不出，刻蚀就会停在那里——这就是下一节之后的 ARDE。</p>
+    </div>
+  </div>
+
+  {{FIG03}}
+
+  <h3>为什么氟基常常各向同性，氯/溴基可以各向异性</h3>
+
+  <p>把这四件事放到具体材料上，规律就出来了：</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>被刻材料</th><th>常用气体</th><th>产物（↗ 挥发）</th><th>机理要点</th></tr></thead>
+    <tbody>
+      <tr><td><b>Si</b></td><td>SF₆ / NF₃（F 基）</td><td>SiF₄↗</td><td>F 与 Si 自发反应放热、速率快但各向同性 → 适合「整面去除 / 深硅 Bosch 的刻蚀步」，不适合精细栅极</td></tr>
+      <tr><td><b>Si / 多晶硅</b></td><td>Cl₂ + HBr（+ O₂）</td><td>SiCl₄↗、SiBr₄↗</td><td>Cl/Br 与 Si 的反应需要离子供能，侧壁又靠 SiBr<sub>x</sub>O<sub>y</sub> 钝化 → <b>各向异性强</b>，且 HBr 对栅氧选择比高（≥100:1）</td></tr>
+      <tr><td><b>SiO₂</b></td><td>C₄F₈ / CHF₃ / CF₄ + Ar + O₂</td><td>SiF₄↗ + CO↗</td><td>Si–O 键强，必须靠离子 + 氟碳聚合物协同：侧壁留聚合物、底部被离子打通</td></tr>
+      <tr><td><b>Si₃N₄</b></td><td>CH₂F₂ / CHF₃ / SF₆ + O₂</td><td>SiF₄↗ + CN↗</td><td>氮化物比氧化硅好刻；CH₂F₂ 提高对氧化硅选择比（侧墙、掩模常用）</td></tr>
+      <tr><td><b>Al</b></td><td>Cl₂ + BCl₃（+ Ar）</td><td>AlCl₃↗（升华 ~180 ℃）</td><td>BCl₃ 夺走表面氧、去掉自然氧化层；刻完要立即漂洗/钝化，防 AlCl₃ 吸潮腐蚀</td></tr>
+      <tr><td><b>W</b></td><td>SF₆ / NF₃</td><td>WF₆↗（沸点 17 ℃）</td><td>钨插塞回刻常用；对 SiO₂ / TiN 需高选择比</td></tr>
+      <tr><td><b>Cu</b></td><td>—（无易挥发卤化物）</td><td>—</td><td>不能干刻；后道铜互连全部改成「先刻沟槽/通孔，再电镀填铜 + CMP」（15、16 章）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>离子 + 化学不是加法，是乘法</h3>
+
+  <p>1979 年 Coburn 和 Winters 的经典实验说明了这台机器的本质：用 XeF₂ 化学刻 Si 很慢，
+  用 Ar⁺ 溅射 Si 也很慢；但两者<b>同时</b>进行时，刻蚀速率比各自单独之和高出 <b>10 倍以上</b>。
+  原因是：F 自由基先把表面化成一层「氟化硅」，离子一来，这层被轻易打掉并让新鲜表面暴露出继续反应——
+  两者互相「打下手」。</p>
+
+  <p>这就是 RIE 的协同效应：<b>离子决定方向和速率，化学决定选择比</b>。抓住这句，后面所有参数调节都是在调这两者的比例。
+  图 2 给出同一张胶图形在三种条件下的结局：欠刻、刚好、过刻加侧蚀。</p>
+
+  {{FIG02}}
+
+  <h3>两个必须会算的指标：各向异性与选择比</h3>
+
+  <div class="formula">
+    各向异性 A = 1 − R<sub>横向</sub> / R<sub>纵向</sub>
+    <span class="note">A = 1：只往下走（理想）；A = 0：各方向同速（湿法 / 纯化学）。工程上侧壁 88–90° 已经算很好。</span>
+  </div>
+
+  <div class="formula">
+    选择比 S = ER<sub>目标</sub> / ER<sub>掩模或下层</sub>
+    <span class="note">ER = etch rate（刻蚀速率）。S = 100:1 表示刻 100 nm 目标，掩模只掉 1 nm。</span>
+  </div>
+
+  <p><b>算一遍，验证「选择比 100:1」到底够不够：</b>栅极多晶硅厚 100 nm，刻到栅氧（2 nm）时，
+  主刻蚀还剩最后一点残膜，工程上会再加 <b>10% 过刻</b>（多走 10 nm 的量）。
+  若多晶硅 : 栅氧 = 100:1，栅氧损失只有 10 nm / 100 = <b>0.1 nm</b>——栅氧还剩 1.9 nm，安全。
+  若选择比只有 10:1，过刻 10 nm 就会吃掉 1 nm 栅氧，剩下一半——漏电、击穿，一片报废。
+  <b>过刻本身不杀人，选择比不够才杀人。</b></p>
+
+  <p>反过来，过刻也压不住欠刻：为了清掉窄孔里最后一点残膜，往往需要 20–50% 的过刻；
+  这时选择比必须更高。选择比 100:1、过刻 30% 意味着<u>任何下层膜最多只能被允许损失目标膜厚度的 0.3%</u>——
+  100 nm 的多晶硅对应 0.3 nm 栅氧，刚好卡在极限上。这也是为什么栅极刻蚀要配两步：
+  主刻用高速率条件，过刻切到高选择比条件（降压、降能、加 HBr）。</p>
+
+  <div class="box warn">
+    <h4>常见误区：把「刻得快」当目标</h4>
+    <p>刻蚀速率快当然好，但速率上去了，掩模消耗、侧壁粗糙度、选择比往往同时变差。
+    产线要的是<b>窗口</b>：在这一片、下一片、这个腔、那个腔，都能稳定落在同一个窗口里。
+    「快」是最后才考虑的指标。</p>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2><span class="no">03</span>鞘层：为什么离子是垂直的</h2>
+  <p class="sub">等离子体内部是「乱」的：电子和离子到处撞。但晶圆前面那 0.2–0.4 mm 的薄层里，电场把所有正离子拉成垂直入射——这就是各向异性的物理来源。</p>
+
+  <p>让化学反应变直，靠的不是化学，是<b>鞘层（sheath）</b>。等离子体整体比腔壁、电极电位高约 10–30 V，
+  而晶圆所坐的下电极被 RF 偏压成负电位（−100 到 −500 V）。这个电压差不会均匀摊在整个腔里，
+  而是几乎全部降在紧贴晶圆的一层几毫米以内的「暗区」里——这就是鞘层。鞘层内的电场
+  E ≈ V<sub>s</sub> / s：500 V / 0.2 mm = <b>2.5×10⁶ V/m</b>。</p>
+
+  <p>正离子一旦跨进鞘层边界，就被这个电场一路向下加速，以几乎垂直于晶圆的角度砸到表面。
+  电中性的自由基不受电场影响，仍然各向同性扩散。于是同一时刻：<b>离子只打底部、自由基到处钻</b>——
+  配合侧壁上的聚合物膜，钻不进去的自由基只能待在底部反应，这就是「各向异性」的全部秘密。</p>
+
+  {{FIG04}}
+
+  <h3>四个数把这层薄膜说清楚</h3>
+
+  <div class="formula">
+    λ<sub>D</sub> = √( ε₀ k<sub>B</sub> T<sub>e</sub> / n e² )
+    <span class="note">德拜长度：等离子体能「屏蔽」电场的尺度。取 T<sub>e</sub> = 3 eV、n = 10<sup>11</sup> cm<sup>−3</sup> = 10<sup>17</sup> m<sup>−3</sup>：
+    √(8.85×10<sup>−12</sup> × 4.8×10<sup>−19</sup> / (10<sup>17</sup> × 2.57×10<sup>−38</sup>)) ≈ 4.1×10<sup>−5</sup> m = <b>41 μm</b>。</span>
+  </div>
+
+  <ul>
+    <li><b>鞘层厚度 s ≈ 5–10 λ<sub>D</sub> ≈ 0.2–0.4 mm。</b>（高压鞘层可按 Child 定律估算，这里只用量级。）</li>
+    <li><b>平均自由程：</b>5 mTorr（0.67 Pa）下，Ar 离子电荷交换的平均自由程约 <b>1 cm</b>；鞘层只有 0.3 mm，
+    所以 s / λ ≈ <b>0.03</b>——只有约 3% 的离子在鞘层里发生一次碰撞，绝大多数离子直接加速到底，
+    方向几乎不散。</li>
+    <li><b>离子能量：</b>E = e·V<sub>s</sub>，单电荷离子就是 100–500 eV。这正是离子能把底部聚合物打掉、
+    又不足以把侧壁轰塌的能量区间。</li>
+    <li><b>离子流（Bohm 判据）：</b>Γ = 0.61 n √(k<sub>B</sub>T<sub>e</sub>/M)。
+    n = 10<sup>11</sup> cm<sup>−3</sup>、T<sub>e</sub> = 3 eV、M = 40 u（Ar⁺）时：
+    u<sub>B</sub> = √(3×1.6×10<sup>−19</sup> / 6.6×10<sup>−26</sup>) ≈ 2.7×10<sup>3</sup> m/s，
+    Γ ≈ <b>1.6×10<sup>16</sup> cm<sup>−2</sup> s<sup>−1</sup></b>。</li>
+  </ul>
+
+  <p>把最后两个数接起来：1.6×10<sup>16</sup> 个离子/(cm²·s)，每个离子平均打掉 1 个 Si 原子（1.6×10<sup>16</sup> 个原子/(cm²·s)），
+  除以体密度 5×10<sup>22</sup> cm<sup>−3</sup>，就是 3.2×10<sup>−7</sup> cm/s ≈ <b>3.2 nm/s ≈ 190 nm/min</b>。
+  实测多晶硅刻蚀速率 100–300 nm/min，正好落在这个量级——说明「离子供给决定速率上限」这个图像是自洽的。
+  实际每个离子未必都能打掉 1 个原子（产额 0.3–1），所以速率会再低一些。</p>
+
+  <h3>压力为什么不能随便升</h3>
+
+  <p>压力升到 50 mTorr，平均自由程缩短 10 倍（约 1 mm），它已经和鞘层厚度一个量级：
+  离子在鞘层内撞到中性分子，方向被随机化，到晶圆时变成 ±10° 甚至更大的角度分布。
+  后果立刻出现：侧壁被斜着轰击 → 弓形（bowing）、侧壁角变斜；掩模边缘被削；选择比下降。
+  这就是为什么高密度等离子体一定要<b>低气压 + 高密度</b>同时成立，而不是只把功率开大。</p>
+
+  <table class="tbl-sm">
+    <thead><tr><th>源</th><th>典型压力</th><th>典型密度</th><th>鞘层内碰撞</th><th>方向性</th></tr></thead>
+    <tbody>
+      <tr><td>CCP（单频）</td><td>50–200 mTorr</td><td>10<sup>9</sup>–10<sup>10</sup> cm<sup>−3</sup></td><td>较多</td><td>中（靠高鞘层电压硬拉）</td></tr>
+      <tr><td>CCP（双频 / 多频）</td><td>10–50 mTorr</td><td>10<sup>10</sup>–10<sup>11</sup> cm<sup>−3</sup></td><td>少–中</td><td>好（高频管密度、低频管能量）</td></tr>
+      <tr><td>ICP</td><td>1–20 mTorr</td><td>10<sup>11</sup>–10<sup>12</sup> cm<sup>−3</sup></td><td>很少（s/λ ≈ 0.03）</td><td>很好（偏压独立微调）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <h4>为什么晶圆一定要贴在「下电极」上</h4>
+    <p>因为鞘层只贴着电极长出来。晶圆放在下电极（ESC）上，正好「泡」在自己的鞘层里，
+    离子经过这层 0.3 mm 的加速区就垂直打上来。如果晶圆离开电极悬在等离子体中间，
+    它周围就是各向同性的等离子体，离子方向乱、能量低——刻出来的侧壁会像湿法一样斜着塌。
+    这也是「刻蚀腔为什么是一个高度工程化的平行板/线圈 + 卡盘系统」的根本原因。</p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2><span class="no">04</span>设备总览：一台刻蚀机长什么样</h2>
+  <p class="sub">刻蚀机不是一台「带等离子体的炉子」，而是一座小型工厂：常压前端负责「装卸 + 对准」，中央真空腔负责「分发」，4–6 个工艺腔各自独立刻蚀，后面还有气柜、真空泵和尾气处理。</p>
+
+  <p>前道 300 mm 刻蚀机的主流形态是<b>簇团式设备（Cluster Tool）</b>。图 5 是一台典型布局的 3D 渲染，
+  从前往后走一遍：</p>
+
+  <ol>
+    <li><b>FOUP 装载口（3 个）</b>：晶圆盒 FOUP 卡在常压前端（EFEM），一次可挂 3 盒，共 75 片。</li>
+    <li><b>EFEM（前端模块）</b>：大气机械手 + 片盒、对准器。负责开盒、取片、找缺口（notch）、送进 Load Lock。</li>
+    <li><b>Load Lock（进样互锁，2 个）</b>：一片进、抽真空、等下一片。它是常压与真空之间的「单扇门」——
+    一边开时另一边一定关。两个 Load Lock 交替工作，保证 VTM 里永远有片可送。</li>
+    <li><b>VTM（真空传输模块）</b>：中央八边形腔，真空机械手（双叉）把片子分发到各个工艺腔；底压 10<sup>−6</sup> Torr 量级。</li>
+    <li><b>工艺腔（4–6 个）</b>：每个都是完整的小实验室——自己的 RF 电源、气路、ESC、真空泵。腔间独立控制配方，但要求「匹配」：</li>
+    <li><b>气柜 / 尾气处理</b>：MFC 混气柜在设备后侧；尾气经干泵、燃烧/水洗/等离子体处理后排走。</li>
+  </ol>
+
+  {{FIG05}}
+
+  <h3>为什么是「多腔并联」而不是「一个大腔」</h3>
+
+  <p>因为刻蚀速率被「一切一停」的物理过程锁住了。一片片子在一个腔里待 60–120 秒（主刻蚀 + 过刻），
+  其中真正产生等离子体的时间才几十秒；如果只有一个大腔，换气、抽真空、进出片的时间会把产能全部吃掉。
+  簇团式设备把 4–6 个独立小腔挂在同一个真空传输腔上：<b>一片在刻，一片在传，一片在抽</b>，产能可以叠加。</p>
+
+  <div class="formula">
+    单片腔节拍 = 等离子体时间 + 传输/稳定时间 ≈ 60 s + 20 s = 80 s
+    <span class="note">→ 单腔理想产能 3600 / 80 = 45 片/小时；4 腔并联 = 180 片/小时；按 80% 可用率 ≈ <b>145 片/小时</b>。<br>
+    若是 120 s 的深孔刻蚀 + 20 s 辅助 = 140 s → 单腔 25.7 片/小时，4 腔 ≈ 82 片/小时；这就是为什么深孔层是产能瓶颈。</span>
+  </div>
+
+  <p>「并联」也带来一个隐形难题：<b>腔间匹配（chamber matching）</b>。同一个配方在 A 腔和 B 腔上刻出来，
+  线宽 / 深度差必须 ≤ 0.2–0.3 nm 量级。不同腔的壁面沉积量、耗材磨损、气体管路阻力、ESC 温度都会漂；
+  所以每个腔有独立的温度/压力/RF 闭环，加上「seasoning 配方」在换件或清腔之后把腔壁状态拉回同一个起点。</p>
+
+  <h3>整套设备贵在哪</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>模块</th><th>大致成本量级</th><th>为什么贵</th></tr></thead>
+    <tbody>
+      <tr><td>单个工艺腔</td><td>300–500 万美元</td><td>RF 电源 + 匹配器、ESC、喷淋头、真空、温度控制、颗粒级洁净</td></tr>
+      <tr><td>4–6 腔簇团整机</td><td>1500–2500 万美元</td><td>多腔 + VTM + EFEM + 气柜 + 尾气 + 传输机械手 + 软件</td></tr>
+      <tr><td>单片晶圆目标</td><td>≈ 每片几美元到十几美元（折旧摊薄）</td><td>设备投资按片、按层摊；先进节点一层刻蚀成本可到美元级</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note" style="color:var(--ink3);font-size:13.5px">（以上为行业公开口径的量级，随机型、配置、年份变化；不构成报价。）</p>
+
+  <div class="box key">
+    <h4>看懂刻蚀机的顺序</h4>
+    <p><b>先看整机（本节）→ 再看腔体（05 CCP / 06 ICP）→ 再看腔体里最难造的三个耗材级部件（07 ESC、聚焦环、喷淋头）→ 最后看气路、真空和终点（08）。</b>
+    每一层都回答同一个问题：「如果这个部件坏了 / 漂了，片子上会出什么缺陷？」</p>
+  </div>
+</section>

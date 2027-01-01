@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 电源轨 -->
+    <line x1="140" y1="60" x2="500" y2="60" stroke="#ffd166" stroke-width="4"/>
+    <text x="512" y="66" font-size="13" fill="#9a6a00" font-weight="700">VDD</text>
+
+    <!-- PMOS -->
+    <rect x="280" y="120" width="120" height="70" fill="#4a6a80"/>
+    <rect x="280" y="120" width="40" height="28" fill="#c85868"/>
+    <rect x="360" y="120" width="40" height="28" fill="#c85868"/>
+    <rect x="305" y="190" width="70" height="12" fill="#a8d8e8"/>
+    <rect x="315" y="210" width="50" height="34" rx="4" fill="#ffd98a" stroke="#c47a18"/>
+    <text x="340" y="232" text-anchor="middle" font-size="11" fill="#3d2000">P</text>
+
+    <!-- 引线：源漏到 VDD -->
+    <line x1="300" y1="120" x2="300" y2="60" stroke="#ffd166" stroke-width="2.4"/>
+    <line x1="380" y1="120" x2="380" y2="60" stroke="#ffd166" stroke-width="2.4"/>
+
+    <!-- 输出点 -->
+    <line x1="380" y1="244" x2="380" y2="300" stroke="#0f766e" stroke-width="2.4"/>
+    <circle cx="380" cy="272" r="5" fill="#0f766e"/>
+    <line x1="380" y1="272" x2="520" y2="272" stroke="#0f766e" stroke-width="2.4"/>
+    <text x="532" y="278" font-size="13" fill="#0f766e" font-weight="700">OUT</text>
+
+    <!-- NMOS -->
+    <rect x="280" y="300" width="120" height="70" fill="#5c5c72"/>
+    <rect x="280" y="300" width="40" height="28" fill="#2f8fb5"/>
+    <rect x="360" y="300" width="40" height="28" fill="#2f8fb5"/>
+    <rect x="305" y="290" width="70" height="12" fill="#a8d8e8"/>
+    <rect x="315" y="256" width="50" height="34" rx="4" fill="#ffd98a" stroke="#c47a18"/>
+    <text x="340" y="278" text-anchor="middle" font-size="11" fill="#3d2000">N</text>
+
+    <!-- NMOS 引线 -->
+    <line x1="300" y1="370" x2="300" y2="410" stroke="#8b95a8" stroke-width="2.4"/>
+    <line x1="380" y1="370" x2="380" y2="410" stroke="#8b95a8" stroke-width="2.4"/>
+    <line x1="140" y1="410" x2="500" y2="410" stroke="#8b95a8" stroke-width="4"/>
+    <text x="512" y="416" font-size="13" fill="#7a8797" font-weight="700">GND</text>
+
+    <!-- 共用栅 -->
+    <line x1="300" y1="227" x2="200" y2="227" stroke="#1a1f26" stroke-width="2.4"/>
+    <line x1="200" y1="227" x2="200" y2="273" stroke="#1a1f26" stroke-width="2.4"/>
+    <line x1="200" y1="273" x2="300" y2="273" stroke="#1a1f26" stroke-width="2.4"/>
+    <text x="188" y="254" text-anchor="end" font-size="13" fill="#1a1f26" font-weight="700">IN</text>
+
+    <!-- 说明 -->
+    <text x="200" y="120" font-size="12" fill="#c85868">V_GS 低时导通</text>
+    <text x="200" y="316" font-size="12" fill="#2f8fb5">V_GS 高时导通</text>
+
+    <text x="320" y="440" text-anchor="middle" font-size="12" fill="#7a8797">
+      输入高 → 下通上断 → OUT 接地；输入低 → 上通下断 → OUT 接电源
+    </text>
+  </g>
+</svg>

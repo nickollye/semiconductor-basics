@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 三层 -->
+    <rect x="100" y="100" width="200" height="70" fill="#2c7aa8"/>
+    <text x="200" y="142" text-anchor="middle" font-size="14" fill="#fff">发射区</text>
+
+    <rect x="300" y="100" width="140" height="70" fill="#a85a6a"/>
+    <text x="370" y="142" text-anchor="middle" font-size="14" fill="#fff">基区</text>
+
+    <rect x="440" y="100" width="240" height="70" fill="#4a8ab0"/>
+    <text x="560" y="142" text-anchor="middle" font-size="14" fill="#fff">集电区</text>
+
+    <!-- 电流流线 -->
+    <!-- 大电流：发射极 → 集电极 -->
+    <path d="M100,120 L440,120 L680,120" stroke="#ffd166" stroke-width="8" opacity="0.85"/>
+    <text x="60" y="126" text-anchor="end" font-size="13" fill="#9a6a00" font-weight="700">I_E</text>
+    <text x="700" y="126" font-size="13" fill="#9a6a00" font-weight="700">I_C</text>
+
+    <!-- 小电流：基极注入 -->
+    <path d="M370,170 L370,240" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="370" y="262" text-anchor="middle" font-size="13" fill="#b3261e" font-weight="700">I_B（约 1/100）</text>
+
+    <!-- 复合标记 -->
+    <circle cx="330" cy="120" r="6" fill="none" stroke="#b3261e" stroke-width="2"/>
+    <circle cx="400" cy="120" r="6" fill="none" stroke="#b3261e" stroke-width="2"/>
+
+    <!-- 比例说明 -->
+    <g transform="translate(100,290)">
+      <text x="0" y="0" font-size="13" fill="#5f5e5a">
+        I_E = I_B + I_C　　α = I_C/I_E ≈ 0.99　　β = I_C/I_B ≈ 100
+      </text>
+    </g>
+  </g>
+</svg>

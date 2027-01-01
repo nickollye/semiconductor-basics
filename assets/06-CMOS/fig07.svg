@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="c8well" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#1f4e8c" opacity="0.22"/>
+    </pattern>
+    <pattern id="c8diff" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="none"/>
+      <circle cx="5" cy="5" r="1.3" fill="#0f766e" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="420" fill="#f7f9fc"/>
+
+  <!-- n-well -->
+  <rect x="90" y="60" width="700" height="130" rx="4" fill="#eaf1fa" stroke="#1f4e8c" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="90" y="60" width="700" height="130" fill="url(#c8well)"/>
+  <text x="106" y="80" font-size="13" fill="#1f4e8c" font-family="monospace">n-well（PMOS 体）</text>
+
+  <!-- 有源区 -->
+  <rect x="150" y="96" width="120" height="62" rx="3" fill="#cfe7f3" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="150" y="96" width="120" height="62" fill="url(#c8diff)"/>
+  <rect x="440" y="96" width="120" height="62" rx="3" fill="#cfe7f3" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="440" y="96" width="120" height="62" fill="url(#c8diff)"/>
+  <text x="150" y="176" font-size="12" fill="#0f766e" font-family="monospace">p+ 有源</text>
+  <text x="440" y="176" font-size="12" fill="#0f766e" font-family="monospace">p+ 有源</text>
+
+  <!-- 多晶硅 -->
+  <rect x="316" y="74" width="34" height="200" fill="#ffd166" opacity="0.9" rx="2"/>
+  <rect x="330" y="60" width="8" height="30" fill="#e0b030"/>
+  <text x="356" y="70" font-size="12" fill="#9a6a00" font-family="monospace">poly（栅）</text>
+
+  <!-- 下方 NMOS 有源 -->
+  <rect x="200" y="240" width="120" height="62" rx="3" fill="#dff3fb" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="450" y="240" width="120" height="62" rx="3" fill="#dff3fb" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="200" y="322" font-size="12" fill="#0f766e" font-family="monospace">n+ 有源</text>
+  <text x="450" y="322" font-size="12" fill="#0f766e" font-family="monospace">n+ 有源</text>
+
+  <!-- 接触孔 -->
+  <g fill="#4a5563">
+    <rect x="200" y="120" width="16" height="16"/>
+    <rect x="204" y="264" width="16" height="16"/>
+    <rect x="494" y="120" width="16" height="16"/>
+    <rect x="498" y="264" width="16" height="16"/>
+  </g>
+
+  <!-- 金属 1 -->
+  <g stroke="#8a5a12" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M208,128 L208,200 L380,200 L380,272 L212,272"/>
+    <path d="M502,128 L600,128 L600,190"/>
+    <path d="M506,272 L600,272 L600,220"/>
+  </g>
+
+  <!-- 尺寸标注 -->
+  <g font-family="monospace" font-size="12" fill="#b3261e">
+    <line x1="316" y1="292" x2="350" y2="292" stroke="#b3261e" stroke-width="1.4"/>
+    <line x1="316" y1="286" x2="316" y2="298" stroke="#b3261e" stroke-width="1.4"/>
+    <line x1="350" y1="286" x2="350" y2="298" stroke="#b3261e" stroke-width="1.4"/>
+    <text x="333" y="312" text-anchor="middle">L</text>
+    <line x1="270" y1="96" x2="270" y2="158" stroke="#b3261e" stroke-width="1.4"/>
+    <text x="278" y="130" fill="#b3261e">W</text>
+  </g>
+
+  <text x="450" y="392" font-size="13" fill="#7a8797" text-anchor="middle">红字标出的是两个最关键的尺寸：栅长 L（决定速度）与栅宽 W（决定驱动能力）</text>
+</svg>

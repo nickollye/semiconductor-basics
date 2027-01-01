@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>动画稿 4 · 把地球磨成一面镜子</title>
+<style>
+  :root{--ink:#1a1f26;--ink2:#4a5262;--ink3:#7a8797;--bg:#fbfcfe;--line:#e3e9f2;
+        --uv:#6b5b95;--uv2:#9b8ac4;--acc:#b8752c;--bad:#a85c55;--ok:#5f8f6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px}
+  .bar{max-width:940px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;gap:14px}
+  .bar h1{font-size:16px;margin:0;font-weight:800}
+  .bar .tag{font-size:12px;color:var(--uv);border:1px solid #cfc3e2;border-radius:999px;padding:2px 9px}
+  .bar .sp{flex:1}
+  button{font:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);
+         background:#fff;border-radius:7px;cursor:pointer;color:var(--ink2)}
+  button:hover{border-color:var(--uv2);color:var(--uv)}
+  .stage{max-width:940px;margin:0 auto;padding:0 20px}
+  svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .tl{max-width:940px;margin:10px auto 26px;padding:0 20px;display:flex;align-items:center;gap:10px;
+      font-size:12px;color:var(--ink3)}
+  .track{flex:1;height:6px;background:#eef2f7;border-radius:3px;position:relative;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5b7fa8,#9bb6c9);width:0}
+  .note{max-width:940px;margin:0 auto 30px;padding:0 20px;font-size:12.5px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>把地球磨成一面镜子</h1>
+  <span class="tag">幕 6 · 8.0 s · 循环</span>
+  <span class="sp"></span>
+  <button id="btn">暂停</button>
+  <button id="rst">重播</button>
+</div>
+
+<div class="stage">
+<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <radialGradient id="earth" cx="34%" cy="28%">
+      <stop offset="0%" stop-color="#b8e6f5"/>
+      <stop offset="28%" stop-color="#4f97c4"/>
+      <stop offset="62%" stop-color="#215a86"/>
+      <stop offset="88%" stop-color="#0d2a42"/>
+      <stop offset="100%" stop-color="#071a2c"/>
+    </radialGradient>
+    <radialGradient id="earthAtmo" cx="50%" cy="50%" r="50%">
+      <stop offset="78%" stop-color="#7fc8ff" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#6fbfff" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#3f9fe0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mirror" cx="35%" cy="28%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#dfe6ef"/>
+      <stop offset="100%" stop-color="#8b98ab"/>
+    </radialGradient>
+    <clipPath id="cEarth"><circle id="clipC" cx="450" cy="230" r="130"/></clipPath>
+  </defs>
+
+  <!-- 星空底 -->
+  <rect x="0" y="0" width="900" height="500" fill="#0b1020"/>
+  <g fill="#ffffff">
+    <circle cx="90" cy="60" r="1.2" opacity=".7"/><circle cx="200" cy="120" r="1" opacity=".5"/>
+    <circle cx="760" cy="80" r="1.4" opacity=".8"/><circle cx="830" cy="260" r="1" opacity=".5"/>
+    <circle cx="120" cy="380" r="1.1" opacity=".6"/><circle cx="680" cy="430" r="1.3" opacity=".7"/>
+    <circle cx="320" cy="440" r="1" opacity=".5"/><circle cx="520" cy="70" r="1" opacity=".55"/>
+    <circle cx="60" cy="250" r="1.2" opacity=".6"/><circle cx="860" cy="150" r="1" opacity=".6"/>
+  </g>
+
+  <text id="title" x="450" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#e8eef8">地球：直径 12 742 km</text>
+  <text id="sub" x="450" y="76" text-anchor="middle" font-size="12" fill="#7f8ea6">镜面：口径 0.5 m，粗糙度 0.3 nm</text>
+
+  <!-- 地球体 -->
+  <circle id="globeAtmo" cx="450" cy="230" r="142" fill="url(#earthAtmo)"/>
+  <circle id="globe" cx="450" cy="230" r="130" fill="url(#earth)"/>
+  <!-- 大陆（会随镜面化消失） -->
+  <g id="land" clip-path="url(#cEarth)" opacity=".9">
+    <path d="M340,138 q34,-22 72,-8 q24,10 16,34 q-10,22 -40,24 q-30,2 -46,-14 q-12,-20 -2,-36 z" fill="#3f8a56"/>
+    <path d="M352,150 q24,-14 50,-6 q14,6 8,20 q-8,14 -28,14 q-22,0 -32,-10 q-6,-10 2,-18 z" fill="#57a068" opacity=".7"/>
+    <path d="M460,238 q40,-12 68,8 q20,16 6,40 q-18,24 -48,16 q-28,-8 -32,-30 q-2,-20 6,-34 z" fill="#4a8a58"/>
+    <path d="M480,252 q26,-8 44,4 q14,10 4,24 q-14,16 -34,10 q-18,-6 -22,-18 q-2,-12 8,-20 z" fill="#5da26f" opacity=".7"/>
+    <path d="M386,320 q30,-8 46,8 q12,14 -2,28 q-18,12 -38,4 q-14,-8 -12,-22 q0,-12 6,-18 z" fill="#3f8a56"/>
+    <path d="M556,120 q28,-4 36,12 q6,14 -10,20 q-18,6 -30,-4 q-6,-10 4,-28 z" fill="#4a8a58" opacity=".8"/>
+  </g>
+  <!-- 云 -->
+  <g id="cloud" clip-path="url(#cEarth)" opacity=".55">
+    <ellipse cx="392" cy="164" rx="60" ry="9" fill="#ffffff" opacity=".55"/>
+    <ellipse cx="470" cy="196" rx="44" ry="7" fill="#ffffff" opacity=".42"/>
+    <ellipse cx="512" cy="296" rx="72" ry="11" fill="#ffffff" opacity=".42"/>
+    <ellipse cx="410" cy="318" rx="48" ry="8" fill="#ffffff" opacity=".35"/>
+  </g>
+  <!-- 昼夜线（右下暗部） -->
+  <g clip-path="url(#cEarth)">
+    <path id="night" d="M450,100 A130 130 0 0 1 580,230 L580,360 L450,360 Z" fill="#04101c" opacity=".28"/>
+  </g>
+  <!-- 镜面高光 -->
+  <ellipse id="spec" cx="408" cy="182" rx="30" ry="16" fill="#ffffff" opacity="0" clip-path="url(#cEarth)"/>
+
+  <!-- 表面凸起（夸张示意） -->
+  <g id="bump" opacity="0">
+    <path id="bumpArc" d="M368,180 q82,-46 164,0" fill="none" stroke="#f0c080" stroke-width="5"/>
+    <line x1="368" y1="180" x2="532" y2="180" stroke="#7f8ea6" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line id="hLine" x1="486" y1="180" x2="486" y2="146" stroke="#a85c55" stroke-width="2"/>
+    <text id="hText" x="560" y="176" font-size="12" font-weight="700" fill="#f0c080">7.6 mm</text>
+  </g>
+
+  <!-- 尺子 -->
+  <g id="ruler" opacity="0">
+    <line x1="330" y1="400" x2="570" y2="400" stroke="#9bb6c9" stroke-width="1.6"/>
+    <g stroke="#9bb6c9" stroke-width="1.2">
+      <line x1="330" y1="394" x2="330" y2="406"/><line x1="378" y1="396" x2="378" y2="404"/>
+      <line x1="426" y1="394" x2="426" y2="406"/><line x1="474" y1="396" x2="474" y2="404"/>
+      <line x1="522" y1="394" x2="522" y2="406"/><line x1="570" y1="394" x2="570" y2="406"/>
+    </g>
+    <text x="450" y="424" text-anchor="middle" font-size="11" fill="#9bb6c9">允许起伏 7.6 mm（不到 1 cm）</text>
+  </g>
+
+  <!-- 结论文案 -->
+  <g id="concl" opacity="0">
+    <text x="450" y="452" text-anchor="middle" font-size="16" font-weight="700" fill="#f0c080">把地球磨成一面镜子，表面高低差不能超过 7.6 毫米</text>
+    <text x="450" y="476" text-anchor="middle" font-size="11.5" fill="#7f8ea6">0.3 nm ÷ 0.5 m = 6×10⁻¹⁰ 等比放大 → 1.27×10⁷ m × 6×10⁻¹⁰ ≈ 7.6 mm</text>
+  </g>
+</svg>
+</div>
+
+<div class="tl">
+  <span>0s</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span>8s</span>
+</div>
+
+<div class="note">
+  时间轴：0–2.0 s 地球原样 ｜ 2.0–4.0 s 缩成球、镜面化（大陆与云消失）｜
+  4.0–6.0 s 夸张凸起被压平，标尺出现 ｜ 6.0–8.0 s 定格出结论文案。<br>
+  🔴 <b>口径提醒</b>：不要写「起伏不超过一根头发」。按 0.3 nm / 0.5 m 等比放大到地球，允许起伏是
+  <b>7.6 mm</b>；若真按一根头发（70 μm）反推，镜面粗糙度只有 0.003 nm，等于把要求夸大约 100 倍。
+</div>
+
+<script>
+const D = 8.0;
+const $ = id => document.getElementById(id);
+const globe = $("globe"), globeAtmo = $("globeAtmo"), land = $("land"), cloud = $("cloud"), spec = $("spec"),
+      bump = $("bump"), hLine = $("hLine"), hText = $("hText"),
+      ruler = $("ruler"), concl = $("concl"), title = $("title"), sub = $("sub"),
+      clipC = $("clipC"), fill = $("fill");
+
+let t0 = performance.now(), paused = false, elapsed = 0;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+function render(t) {
+  // 2.0–4.0 缩小 + 镜面化
+  const k = ease(seg(t, 2.0, 4.0));
+  const r = 130 - k * 34;                    // 130 → 96
+  const cy = 230 + k * 40;                   // 230 → 270
+  globe.setAttribute("r", r);
+  globe.setAttribute("cy", cy);
+  globeAtmo.setAttribute("r", r + 12);
+  globeAtmo.setAttribute("cy", cy);
+  clipC.setAttribute("r", r);
+  clipC.setAttribute("cy", cy);
+  globe.setAttribute("fill", k > .45 ? "url(#mirror)" : "url(#earth)");
+  land.setAttribute("opacity", .85 * (1 - seg(t, 2.2, 3.4)));
+  cloud.setAttribute("opacity", .5 * (1 - seg(t, 2.2, 3.4)));
+  spec.setAttribute("opacity", seg(t, 2.8, 3.8) * .75);
+  spec.setAttribute("cy", 182 + k * 40);
+
+  // 4.0–6.0 凸起压平
+  bump.setAttribute("opacity", t > 3.8 ? 1 : 0);
+  const flat = ease(seg(t, 4.4, 5.9));
+  const hgt = 34 * (1 - flat);
+  hLine.setAttribute("y2", 180 - hgt);
+  hText.setAttribute("y", 176 - hgt * .5);
+  hText.setAttribute("opacity", .55 + flat * .25);
+  $("bumpArc").setAttribute("d", `M368,180 q82,${-46 * (1 - flat)} 164,0`);
+
+  // 5.4 起尺子
+  ruler.setAttribute("opacity", seg(t, 5.2, 6.0));
+
+  // 6.0 起结论
+  concl.setAttribute("opacity", seg(t, 6.0, 6.8));
+
+  // 文案
+  if (t < 2.0) { title.textContent = "地球：直径 12 742 km"; sub.textContent = "镜面：口径 0.5 m，粗糙度 0.3 nm"; }
+  else if (t < 4.0) { title.textContent = "等比缩到一个球"; sub.textContent = "同样的比例：镜面 0.5 m 对 0.3 nm"; }
+  else { title.textContent = "允许的表面起伏：7.6 mm"; sub.textContent = "不到一厘米——但要铺满整个地球"; }
+
+  fill.style.width = (t / D * 100) + "%";
+}
+
+function loop(now) {
+  if (!paused) { elapsed = ((now - t0) / 1000) % D; render(elapsed); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+const fixT = new URLSearchParams(location.search).get("t");
+if (fixT !== null) { paused = true; elapsed = parseFloat(fixT); render(elapsed); $("btn").textContent = "播放"; }
+
+$("btn").onclick = e => {
+  paused = !paused; e.target.textContent = paused ? "播放" : "暂停";
+  if (!paused) t0 = performance.now() - elapsed * 1000;
+};
+$("rst").onclick = () => { t0 = performance.now(); };
+</script>
+</body>
+</html>

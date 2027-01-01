@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="640" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f14si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f14ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f14pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f14pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f14sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="46" font-size="24" fill="#1f2937" text-anchor="start" font-weight="800" >怎么知道刻到位了：先抓终点，再量剖面</text>
+<text x="40" y="74" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >主刻蚀靠 OES 看副产物谱线跌落；孔太小信号弱就上激光干涉/反射；刻完用 CD-SEM、截面 SEM 和电测收尾。</text>
+<rect x="48" y="96" width="560" height="270" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="66" y="122" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >OES 终点：盯住一条「刻蚀产物」的谱线</text>
+<text x="94" y="150" font-size="11.5" fill="#334155" text-anchor="start" font-weight="700" >刻 SiO₂：看 CO 483 nm</text>
+<line x1="94" y1="158" x2="94" y2="288" stroke="#94a3b8" stroke-width="1.1" />
+<line x1="94" y1="288" x2="314" y2="288" stroke="#94a3b8" stroke-width="1.1" />
+<path d="M94.0,181.4 L99.5,177.2 L105.0,175.0 L110.5,175.8 L116.0,179.2 L121.5,183.7 L127.0,187.1 L132.5,187.8 L138.0,185.5 L143.5,181.3 L149.0,177.1 L154.5,175.0 L160.0,175.8 L165.5,179.3 L171.0,183.8 L176.5,187.1 L182.0,187.8 L187.5,185.4 L193.0,181.2 L198.5,177.0 L204.0,175.0 L209.5,175.9 L215.0,179.4 L220.5,201.5 L226.0,235.1 L231.5,262.3 L237.0,260.4 L242.5,258.9 L248.0,258.1 L253.5,258.4 L259.0,259.5 L264.5,261.2 L270.0,263.1 L275.5,264.8 L281.0,265.7 L286.5,265.8 L292.0,264.9 L297.5,263.3 L303.0,261.4 L308.5,259.6 L314.0,258.4" fill="none" stroke="#3b6ea5" stroke-width="2.4" />
+<line x1="230.4" y1="160" x2="230.4" y2="288" stroke="#a85c55" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="235.4" y="173" font-size="10.3" fill="#a85c55" text-anchor="start" font-weight="700" >终点 t₀</text>
+<text x="98" y="170.0" font-size="10.5" fill="#3b6ea5" text-anchor="start" font-weight="700" >CO 483 nm 强度</text>
+<rect x="230.4" y="276" width="70.39999999999999" height="12" fill="#e8f6ee" stroke="none" stroke-width="0" />
+<text x="265.6" y="286" font-size="9.3" fill="#2f6b4b" text-anchor="middle" font-weight="700" >过刻 10–20%</text>
+<text x="378" y="150" font-size="11.5" fill="#334155" text-anchor="start" font-weight="700" >刻 Si₃N₄：看 CN 387 nm</text>
+<line x1="378" y1="158" x2="378" y2="288" stroke="#94a3b8" stroke-width="1.1" />
+<line x1="378" y1="288" x2="578" y2="288" stroke="#94a3b8" stroke-width="1.1" />
+<path d="M378.0,181.4 L383.0,177.2 L388.0,175.0 L393.0,175.8 L398.0,179.2 L403.0,183.7 L408.0,187.1 L413.0,187.8 L418.0,185.5 L423.0,181.3 L428.0,177.1 L433.0,175.0 L438.0,175.8 L443.0,179.3 L448.0,183.8 L453.0,187.1 L458.0,187.8 L463.0,185.4 L468.0,181.2 L473.0,177.0 L478.0,175.0 L483.0,188.1 L488.0,221.7 L493.0,255.3 L498.0,264.1 L503.0,262.3 L508.0,260.4 L513.0,258.9 L518.0,258.1 L523.0,258.4 L528.0,259.5 L533.0,261.2 L538.0,263.1 L543.0,264.8 L548.0,265.7 L553.0,265.8 L558.0,264.9 L563.0,263.3 L568.0,261.4 L573.0,259.6 L578.0,258.4" fill="none" stroke="#0f766e" stroke-width="2.4" />
+<line x1="494.0" y1="160" x2="494.0" y2="288" stroke="#a85c55" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="499.0" y="173" font-size="10.3" fill="#a85c55" text-anchor="start" font-weight="700" >终点 t₀</text>
+<text x="382" y="170.0" font-size="10.5" fill="#0f766e" text-anchor="start" font-weight="700" >CN 387 nm 强度</text>
+<rect x="494.0" y="276" width="72.0" height="12" fill="#e8f6ee" stroke="none" stroke-width="0" />
+<text x="530.0" y="286" font-size="9.3" fill="#2f6b4b" text-anchor="middle" font-weight="700" >过刻 →停</text>
+<text x="66" y="346" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="normal" >膜被刻穿 → 副产物变少 → 谱线跌落。OES 响应 &lt; 1 s；开口率越小信号越弱。</text>
+<rect x="48" y="380" width="560" height="230" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="66" y="406" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >激光干涉：数条纹直接测剩余膜厚</text>
+<line x1="100" y1="436" x2="100" y2="556" stroke="#94a3b8" stroke-width="1.1" />
+<line x1="100" y1="556" x2="400" y2="556" stroke="#94a3b8" stroke-width="1.1" />
+<path d="M100.0,496.0 L102.5,485.5 L105.0,475.6 L107.5,466.6 L110.0,458.9 L112.5,452.9 L115.0,448.8 L117.5,446.7 L120.0,446.9 L122.5,449.1 L125.0,453.4 L127.5,459.6 L130.0,467.3 L132.5,476.2 L135.0,485.9 L137.5,496.0 L140.0,506.1 L142.5,515.6 L145.0,524.3 L147.5,531.7 L150.0,537.5 L152.5,541.5 L155.0,543.4 L157.5,543.3 L160.0,541.1 L162.5,537.0 L165.0,531.1 L167.5,523.7 L170.0,515.1 L172.5,505.7 L175.0,496.0 L177.5,486.3 L180.0,477.1 L182.5,468.7 L185.0,461.6 L187.5,456.0 L190.0,452.2 L192.5,450.3 L195.0,450.4 L197.5,452.5 L200.0,456.5 L202.5,462.2 L205.0,469.3 L207.5,477.6 L210.0,486.6 L212.5,496.0 L215.0,505.3 L217.5,514.2 L220.0,522.3 L222.5,529.1 L225.0,534.5 L227.5,538.2 L230.0,540.0 L232.5,539.9 L235.0,537.9 L237.5,534.0 L240.0,528.6 L242.5,521.7 L245.0,513.7 L247.5,505.0 L250.0,496.0 L252.5,487.0 L255.0,478.4 L257.5,470.7 L260.0,464.1 L262.5,458.9 L265.0,455.4 L267.5,453.6 L270.0,453.7 L272.5,455.7 L275.0,459.4 L277.5,464.6 L280.0,471.3 L282.5,478.9 L285.0,487.3 L287.5,496.0 L290.0,504.7 L292.5,512.9 L295.0,520.4 L297.5,526.7 L300.0,531.7 L302.5,535.1 L305.0,536.8 L307.5,536.7 L310.0,534.9 L312.5,531.3 L315.0,526.2 L317.5,519.8 L320.0,512.5 L322.5,504.4 L325.0,496.0 L327.5,487.7 L330.0,479.7 L332.5,472.5 L335.0,466.4 L337.5,461.6 L340.0,458.3 L342.5,456.7 L345.0,456.8 L347.5,458.6 L350.0,462.0 L352.5,466.9 L355.0,473.0 L357.5,480.2 L360.0,487.9 L362.5,496.0 L365.0,504.0 L367.5,511.7 L370.0,518.6 L372.5,524.5 L375.0,529.2 L377.5,532.3 L380.0,533.9 L382.5,533.8 L385.0,532.0 L387.5,528.7 L390.0,524.0 L392.5,518.1 L395.0,511.3 L397.5,503.8 L400.0,496.0" fill="none" stroke="#6b5b95" stroke-width="2.4" />
+<text x="250.0" y="576" font-size="10.3" fill="#64748b" text-anchor="middle" font-weight="normal" >时间 →（每一条正弦 = 膜厚变化半个波长）</text>
+<text x="100" y="430" font-size="10.3" fill="#64748b" text-anchor="start" font-weight="normal" >反射光强</text>
+<rect x="420" y="430" width="170" height="120" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="434" y="454" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal" >一个条纹 =</text>
+<text x="434" y="478" font-size="17" fill="#5b4a95" text-anchor="start" font-weight="800" >λ / 2n</text>
+<text x="434" y="500" font-size="10.8" fill="#475569" text-anchor="start" font-weight="normal" >= 670 / (2×1.46)</text>
+<text x="434" y="518" font-size="12.5" fill="#5b4a95" text-anchor="start" font-weight="800" >≈ 229 nm</text>
+<text x="434" y="538" font-size="9.3" fill="#94a3b8" text-anchor="start" font-weight="normal" >（λ 取 670 nm，n = 1.46）</text>
+<text x="66" y="590" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="normal" >什么时候用：接触孔开口率 &lt; 1–2%、OES 信号被噪声埋掉、或要停在某个中间深度（3D NAND 台阶）。</text>
+<rect x="632" y="96" width="520" height="514" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="650" y="126" font-size="14" fill="#1f2937" text-anchor="start" font-weight="700" >刻完量什么：五件套</text>
+<line x1="650" y1="138" x2="1134" y2="138" stroke="#e8eef6" stroke-width="1" />
+<text x="652" y="157" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="700" >CD-SEM</text>
+<text x="744" y="157" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >线宽（AEI CD）、CD bias</text>
+<text x="1132" y="157" font-size="10.5" fill="#2f6b4b" text-anchor="end" font-weight="600" >每批抽 1–2 片；3σ ≤ 2 nm</text>
+<line x1="650" y1="172" x2="1134" y2="172" stroke="#e8eef6" stroke-width="1" />
+<text x="652" y="191" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="700" >截面 SEM</text>
+<text x="744" y="191" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >侧壁角、深度、底切/弓形</text>
+<text x="1132" y="191" font-size="10.5" fill="#2f6b4b" text-anchor="end" font-weight="600" >破坏性；88–90° 合格</text>
+<line x1="650" y1="206" x2="1134" y2="206" stroke="#e8eef6" stroke-width="1" />
+<text x="652" y="225" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="700" >OCD 散射</text>
+<text x="744" y="225" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >线宽/深度趋势，快</text>
+<text x="1132" y="225" font-size="10.5" fill="#2f6b4b" text-anchor="end" font-weight="600" >监控用，不单独判死</text>
+<line x1="650" y1="240" x2="1134" y2="240" stroke="#e8eef6" stroke-width="1" />
+<text x="652" y="259" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="700" >AFM / 轮廓仪</text>
+<text x="744" y="259" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >表面粗糙度、扇贝幅度</text>
+<text x="1132" y="259" font-size="10.5" fill="#2f6b4b" text-anchor="end" font-weight="600" >Ra &lt; 1–2 nm（按层）</text>
+<line x1="650" y1="274" x2="1134" y2="274" stroke="#e8eef6" stroke-width="1" />
+<text x="652" y="293" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="700" >缺陷检测</text>
+<text x="744" y="293" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >颗粒、残留、划伤</text>
+<text x="1132" y="293" font-size="10.5" fill="#2f6b4b" text-anchor="end" font-weight="600" >≥45 nm 颗粒 &lt; 10 颗/片</text>
+<text x="650" y="346" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >判定口径（先进逻辑 / 存储）</text>
+<rect x="650" y="358" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="660" y="373" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >CD 均匀性</text>
+<text x="660" y="387" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >3σ ≤ 2 nm</text>
+<rect x="814" y="358" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="824" y="373" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >深度均匀性</text>
+<text x="824" y="387" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >±3–5%</text>
+<rect x="978" y="358" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="988" y="373" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >侧壁角</text>
+<text x="988" y="387" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >88–90°</text>
+<rect x="650" y="402" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="660" y="417" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >选择比</text>
+<text x="660" y="431" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >按层，poly:ox ≥100:1</text>
+<rect x="814" y="402" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="824" y="417" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >过刻</text>
+<text x="824" y="431" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >10–30%</text>
+<rect x="978" y="402" width="154" height="36" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="8" />
+<text x="988" y="417" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >CD bias</text>
+<text x="988" y="431" font-size="11" fill="#1f2937" text-anchor="start" font-weight="700" >ADI→AEI 记录</text>
+<text x="650" y="466" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >三道判定线：越往后越贵</text>
+<rect x="650" y="478" width="154" height="44" fill="#ffffff" stroke="#3f7a55" stroke-width="1.3" rx="8" />
+<text x="660" y="495" font-size="11" fill="#3f7a55" text-anchor="start" font-weight="800" >ADI 显影后</text>
+<text x="660" y="511" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >可剥胶重做</text>
+<line x1="802.0" y1="500.0" x2="806.0" y2="500.0" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<rect x="814" y="478" width="154" height="44" fill="#ffffff" stroke="#b8752c" stroke-width="1.3" rx="8" />
+<text x="824" y="495" font-size="11" fill="#b8752c" text-anchor="start" font-weight="800" >AEI 刻蚀后</text>
+<text x="824" y="511" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >已进材料，不可返工</text>
+<line x1="966.0" y1="500.0" x2="970.0" y2="500.0" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<rect x="978" y="478" width="154" height="44" fill="#ffffff" stroke="#a85c55" stroke-width="1.3" rx="8" />
+<text x="988" y="495" font-size="11" fill="#a85c55" text-anchor="start" font-weight="800" >电测 WAT/CP</text>
+<text x="988" y="511" font-size="9.8" fill="#64748b" text-anchor="start" font-weight="normal" >前几十道全废</text>
+<text x="650" y="548" font-size="10.8" fill="#475569" text-anchor="start" font-weight="normal" >终点只是「下层刚露出来」；真正的停止点 = 换高选择比条件再过刻 10–30%，把残膜清干净又不动下层。</text>
+<text x="650" y="570" font-size="10.8" fill="#475569" text-anchor="start" font-weight="600" >所以每层有两套条件：主刻蚀（速率 + 形貌）与过刻（选择比）。</text>
+<text x="650" y="590" font-size="10.3" fill="#94a3b8" text-anchor="start" font-weight="normal" >AEI 的剖面一旦打穿，前道光刻与沉积的几十道全白做——量测是保险，不是成本。</text>
+
+</svg>

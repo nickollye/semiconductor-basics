@@ -1,0 +1,434 @@
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="no">13</span>量测与判定：怎么知道刻对了</h2>
+  <p class="sub">刻蚀之后没有「返工」选项。所以要在刻的过程中抓终点（OES / 干涉），刻完立刻量线宽、剖面、深度和颗粒；三道判定线，越往后越贵。</p>
+
+  <h3>终点：先停对，再过刻</h3>
+
+  <p>终点检测的两套方法（OES / 激光干涉）在第 08 节已经出现，这里把「怎么用」说完整：</p>
+
+  {{FIG14}}
+
+  <ul>
+    <li><b>OES（看副产物谱线）</b>：SiO₂ 看 CO 483 nm 下跌；Si₃N₄ 看 CN 387 nm 下跌；Si 看 SiF 440 nm 或 SiCl 288 nm。
+    响应 &lt; 1 s。缺点是开口率很小时（如 1% 以下的接触孔阵列）信号变化被背景噪声淹没。</li>
+    <li><b>激光干涉 / 光谱反射（直接测厚）</b>：一束激光垂直照到晶圆上，薄膜上表面和膜 / 衬底界面的两束反射光干涉。
+    每变化一个条纹，膜厚变化 λ/(2n)。取 λ = 670 nm（红光）、SiO₂ 折射率 n ≈ 1.46：<b>1 条纹 = 670 / (2×1.46) ≈ 229 nm</b>。
+    数条纹或拟合反射谱，就能实时知道刻到哪；对开口率不敏感，适合接触孔、3D NAND 台阶等「小开口」场景。</li>
+    <li><b>过刻策略</b>：终点只是「最先进的区域刚刻穿」，不是全部刻完。主刻蚀到终点后，
+    切到高选择比条件（低偏压、高 HBr / 高聚合物）再过刻 10–30%，把慢区域的残膜清干净，同时保护下层。</li>
+  </ul>
+
+  <h3>刻完量什么：五件套</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>测什么</th><th>设备</th><th>原理</th><th>速度</th><th>判定口径（先进节点量级）</th></tr></thead>
+    <tbody>
+      <tr><td><b>线宽 / CD</b></td><td>CD-SEM</td><td>电子束扫图形，二次电子强度跳变定边缘</td><td>慢（每点秒级）</td><td>目标 ±10%；片内 3σ ≤ 2 nm</td></tr>
+      <tr><td><b>剖面（侧壁角、深度、底切）</b></td><td>截面 SEM（X-SEM）</td><td>劈裂 / 切片后看截面</td><td>破坏性，极慢</td><td>侧壁 88–90°；深度 ±3–5%；底切 &lt; 5 nm</td></tr>
+      <tr><td><b>线宽 / 深度（快）</b></td><td>OCD 光学散射（光谱椭偏 / 反射）</td><td>宽波段反射谱拟合光栅结构</td><td>快（&lt;1 s/点）</td><td>用于趋势监控，不单独判死</td></tr>
+      <tr><td><b>表面粗糙 / 扇贝</b></td><td>AFM / 高分辨 SEM</td><td>探针扫表面 / 侧壁放大</td><td>抽检</td><td>Ra &lt; 1–2 nm；扇贝按层定</td></tr>
+      <tr><td><b>颗粒 / 残留 / 划伤</b></td><td>明场 / 暗场光学缺陷检测</td><td>与参考片比对亮度差</td><td>全片扫描，快</td><td>≥45 nm 颗粒 &lt; 10 颗/片；残留 0</td></tr>
+      <tr><td><b>电学（最终）</b></td><td>WAT / CP 测试</td><td>开短路、漏电、阈值、栅氧击穿</td><td>批次抽测</td><td>由器件规格定；刻蚀问题在此集中暴露</td></tr>
+    </tbody>
+  </table>
+
+  <p><b>CD bias（ADI → AEI）</b>是刻蚀工程师每天看的数：显影后（ADI）量到的线宽，与刻蚀后（AEI）量到的线宽之差。
+  理想是「原样转移」，bias = 0；实际总会有几纳米的偏移（侧壁倾角、胶消耗、聚合物厚度都会贡献）。
+  配方调得对不对，看的是 bias 的均值与片内 3σ，而不是单个 CD 绝对值。</p>
+
+  <h3>三道判定线：越往后越贵</h3>
+
+  <div class="grid g3">
+    <div class="box">
+      <h4>① ADI（显影后检查）</h4>
+      <p>测胶图形 CD、看胶缺陷。<b>发现问题还能剥胶重做</b>，代价最小。刻蚀前的最后一道保险。</p>
+    </div>
+    <div class="box">
+      <h4>② AEI（刻蚀后检查）</h4>
+      <p>测最终 CD、看剖面 / 深度 / 残留。<b>图形已经进了材料，不能返工</b>。出问题只能报废或降级。</p>
+    </div>
+    <div class="box">
+      <h4>③ 电测（WAT / CP）</h4>
+      <p>开短路、漏电、击穿。<b>到这一步才发现问题，前面几十道工序全废</b>——最贵的一道。</p>
+    </div>
+  </div>
+
+  <div class="box key">
+    <h4>为什么「机台稳定」比「量测精度」更重要</h4>
+    <p>CD-SEM 测一个点要几秒，一片 80 个场每场 5 个点就是 400 个点、20 分钟以上。产线不可能每片全测。
+    所以实际做法是：<b>每批抽 1–2 片做 CD-SEM / 截面判定，其余靠 OCD 快速监控 + 机台自身稳定性</b>。
+    你不能靠「测出来」发现问题，只能靠「机台不出问题」。这就是为什么刻蚀区把大量精力花在腔体匹配、耗材寿命、seasoning 和 SPC 上。</p>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="no">14</span>原子层刻蚀与下一代</h2>
+  <p class="sub">当器件只剩几个原子厚，连续刻蚀「按时间停」就不够了。ALE 把刻蚀拆成两个自限制的表面反应，每循环只去掉 1–2 层原子。</p>
+
+  <p><b>ALE（Atomic Layer Etching，原子层刻蚀）</b>的思路和 ALD（原子层沉积）是一对镜像：
+  ALD 每个循环只长一层，ALE 每个循环只去一层。它把「刻多少」从「时间 × 速率」变成「循环数 × 每循环去除量」。</p>
+
+  {{FIG15}}
+
+  <h3>一个循环四步</h3>
+
+  <ol>
+    <li><b>Cl₂ 吸附（自限制）</b>：通 Cl₂，只在最表层化学吸附，铺满一层就饱和——再多通也不会吸附更多。</li>
+    <li><b>吹扫（Purge）</b>：抽走多余的 Cl₂，只留表面那一层氯化物。</li>
+    <li><b>Ar⁺ 低能轰击（20–50 eV）</b>：能量刚好够把「表面氯化层」打掉，又低于体相硅的溅射阈值（数十 eV），所以不会伤到下面的晶格。</li>
+    <li><b>吹扫</b>：抽走产物，回到第 ① 步。每个循环去掉 0.1–0.5 nm（1–2 个原子层）。</li>
+  </ol>
+
+  <div class="formula">
+    去掉 10 nm 需要多少循环？ 10 nm ÷ 0.3 nm/循环 ≈ 33 个循环
+    <span class="note">若每循环 10 s（吸附 + 吹扫 + 轰击 + 吹扫）→ 330 s = 5.5 min；速率约 1.8 nm/min。<br>
+    对比连续 RIE 的 100–500 nm/min，ALE 慢两个数量级——所以它只用来「修最后几纳米」，不拿来挖 100 nm 的孔。</span>
+  </div>
+
+  <h3>ALE 强在哪、用在哪</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>维度</th><th>ALE（原子层刻蚀）</th><th>连续 RIE</th></tr></thead>
+    <tbody>
+      <tr><td>去掉多少</td><td>自限制：每循环 0.1–0.5 nm，厚度 = 循环数 × 每循环去除量</td><td>看时间 × 速率，连续去除</td></tr>
+      <tr><td>离子能量</td><td>20–50 eV（低于溅射阈值）</td><td>100–500 eV</td></tr>
+      <tr><td>选择比</td><td>极高（可 &gt;100:1，因为只反应最表层）</td><td>高（20–100:1）</td></tr>
+      <tr><td>损伤</td><td>几乎无（不伤晶格 / 下层，无电荷积累）</td><td>有：电荷、溅射损伤、紫外</td></tr>
+      <tr><td>速率</td><td>约 1–3 nm/min</td><td>100–500 nm/min</td></tr>
+      <tr><td>用在哪</td><td>GAA 纳米片沟道修整、侧墙/接触孔的最后几纳米、三维器件表面清理、栅极临界尺寸微调</td><td>主刻蚀（绝大部分深度）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>刻蚀的下一个十年：五个方向</h3>
+
+  <div class="grid g2">
+    <div class="box">
+      <h4>① 更「原子级」的控制</h4>
+      <p>ALE、低能脉冲等离子体、原子层沉积 / 刻蚀组合；目标是把厚度和形貌控制到 1–2 个原子层。
+      越往 2 nm 以下走，拼的是「表面化学」而不是「机器功率」。</p>
+    </div>
+    <div class="box">
+      <h4>② 更高深宽比、更小开口</h4>
+      <p>3D NAND（AR 100:1 以上）、GAA 的沟道释放、背面供电的深通孔；靠超低频高能偏压、脉冲 RF、多区 ESC、边缘鞘层调节。</p>
+    </div>
+    <div class="box">
+      <h4>③ 材料与腔壁：更耐腐蚀</h4>
+      <p>Y₂O₃ / YOF / 陶瓷涂层、抗等离子体内衬、可更换 liners；目标是把「腔壁颗粒」和「腔间匹配」压到 < 0.2 nm。</p>
+    </div>
+    <div class="box">
+      <h4>④ 原位监测 + AI 控制</h4>
+      <p>OES / 干涉 / 质谱多传感器融合；用机器学习做终点预测、漂移补偿、缺陷指纹识别（哪片 / 哪腔 / 哪个部件）。</p>
+    </div>
+    <div class="box">
+      <h4>⑤ 绿色与成本</h4>
+      <p>减少高 GWP（全球变暖潜势）气体（CF₄、NF₃、SF₆）用量；尾气处理、气体回收、循环；低功耗 RF 与脉冲优化。</p>
+    </div>
+    <div class="box">
+      <h4>⑥ 国产化</h4>
+      <p>中微公司（AMEC）的 CCP / ICP 刻蚀机（Primo 系列）、北方华创的深硅刻蚀机（PSE 系列）已进入量产产线；
+      设备国产化率在刻蚀这一环相对较高，但高深宽比介质刻蚀、关键耗材（ESC、喷淋头、陶瓷窗）仍是攻坚点。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <h2><span class="no">15</span>速记与自测</h2>
+
+  <div class="box key">
+    <h4>一页纸</h4>
+    <ul>
+      <li><b>三件事：</b>各向异性（刻得直）、选择比（不伤掩模/下层）、终点（该停就停）。</li>
+      <li><b>四件事：</b>离子轰击（垂直）、自由基化学（各向同性）、聚合物钝化（护侧壁）、产物脱附（走不掉就停）。</li>
+      <li><b>鞘层：</b>λ<sub>D</sub> ≈ 41 μm（3 eV、10¹¹ cm⁻³）；鞘层 0.2–0.4 mm；5 mTorr 下 s/λ ≈ 0.03；离子能量 100–500 eV。</li>
+      <li><b>算速率：</b>Γ = 0.61 n√(kT<sub>e</sub>/M) ≈ 1.6×10¹⁶ cm⁻² s⁻¹；1 原子/离子 → 3.2 nm/s ≈ 190 nm/min。</li>
+      <li><b>选择比：</b>100 nm 多晶硅刻完，过刻 10%、S=100:1 → 栅氧只掉 0.1 nm；S=10:1 就掉 1 nm（废）。</li>
+      <li><b>CCP vs ICP：</b>CCP 密度 10⁹–10¹⁰、压力 10–100 mTorr、能量高（介质膜）；ICP 密度 10¹¹–10¹²、压力 1–20 mTorr、能量独立（硅/金属/深硅）。</li>
+      <li><b>ESC：</b>AlN 陶瓷（170–200 W/mK）、双极 ±kV、背面 He 5–30 Torr、控温 ±0.2 ℃；聚焦环是耗材。</li>
+      <li><b>终点：</b>SiO₂ 看 CO 483 nm 下跌；Si₃N₄ 看 CN 387 nm；干涉 1 条纹 = λ/2n ≈ 229 nm（670 nm，n=1.46）。</li>
+      <li><b>ARDE：</b>Clausing T：10:1 ≈ 19%，20:1 ≈ 11%，50:1 ≈ 5%；对策 = 硬掩模 + 高选择比 + 脉冲/循环 + 过刻 + 版图补偿。</li>
+      <li><b>Bosch：</b>SF₆ 刻蚀 / C₄F₈ 钝化交替；h = ER×T<sub>cycle</sub>（6 μm/min × 3 s → 300 nm）；扇贝 20–100 nm；快切 10 Hz → &lt;10 nm。</li>
+      <li><b>ALE：</b>Cl₂ 自限制吸附 → 吹扫 → Ar⁺ 20–50 eV 脱附 → 吹扫；每循环 0.1–0.5 nm，速率 ~2 nm/min，选择比极高、损伤近零。</li>
+    </ul>
+  </div>
+
+  <h3>自测（点开看答案）</h3>
+
+  <div class="qa">
+    <details><summary>1. 为什么细线条不能用湿法腐蚀做？</summary><div class="ans">
+      湿法是化学溶液反应，反应速率与方向无关 → 各向同性，溶液会向掩模下方横向钻蚀（undercut）。
+      线宽越小，钻蚀占的比例越大，图形直接失真。等离子体刻蚀靠鞘层把离子加速成垂直方向，
+      再配合侧壁聚合物保护，才能做到 88–90° 的垂直侧壁（各向异性 A ≈ 1）。</div></details>
+    <details><summary>2. 用 1.6×10¹⁶ cm⁻² s⁻¹ 的离子流刻硅，为什么估算速率约 200 nm/min？</summary><div class="ans">
+      若每个离子平均去掉 1 个 Si 原子，每秒每平方厘米去掉 1.6×10¹⁶ 个原子；
+      除以硅体密度 5.0×10²² cm⁻³，得到 3.2×10⁻⁷ cm/s = 3.2 nm/s ≈ 190–200 nm/min。
+      实测每个离子的产额通常 0.3–1，所以实际速率落在这个量级的下半段（100–200 nm/min）。</div></details>
+    <details><summary>3. 多晶硅栅极 100 nm，过刻 30%，poly : 栅氧 = 100:1，栅氧（2 nm）还剩多少？</summary><div class="ans">
+      过刻相当于多刻 100 nm × 30% = 30 nm 的多晶硅量。按 100:1 选择比，栅氧损失 30 / 100 = 0.3 nm。
+      栅氧剩 2 − 0.3 = 1.7 nm。若选择比只有 10:1，栅氧损失 3 nm——已经把 2 nm 的栅氧打穿，器件报废。
+      所以「高选择比 + 两步刻蚀（主刻 + 高选择比过刻）」是栅极的标准做法。</div></details>
+    <details><summary>4. 腔压从 5 mTorr 升到 50 mTorr，三个直接后果是什么？</summary><div class="ans">
+      ① 平均自由程缩短约 10 倍（约 1 mm），鞘层内碰撞概率从 3% 升到 20% 以上，离子角度发散 → 侧壁变斜、弓形；
+      ② 自由基与聚合物前驱体浓度升高 → 等效 F/C 比上升 → 侧蚀风险、选择比下降；
+      ③ 速率可能上升（供气多），但方向性和形貌先崩。所以不是「压力越大越快越好」。</div></details>
+    <details><summary>5. 一块 50:1 的深孔：按 Clausing 透射概率，自由基只剩多少？工程师能做什么？</summary><div class="ans">
+      AR 50:1 的圆柱管透射概率约 5%——只有约 5% 的自由基能「直接到达底部」（还没算壁面复合和产物抑制）。
+      对策：① 硬掩模 + 高选择比（Si : SiO₂ 150–450:1）；② 低压 + 高密度等离子体；
+      ③ 脉冲 / 循环刻蚀给自由基回填时间；④ 终点 + 过刻 10–30% 清残；⑤ 版图上给窄孔加宽（尺寸补偿）。</div></details>
+    <details><summary>6. Bosch 工艺里为什么第二步只通 C₄F₈、不开大偏压？</summary><div class="ans">
+      C₄F₈ 的作用是「把侧壁和底部都盖上聚合物膜」，纯化学沉积，不需要离子；如果开大偏压，
+      离子会把底部（甚至侧壁）的膜打薄，钝化不完整，下一轮刻蚀就会在该保护的地方被钻蚀。
+      偏压/离子只在刻蚀步（以及打通底部膜）时打开——这就是「时间复用」的核心。</div></details>
+    <details><summary>7. 6 μm/min、循环 3 s 的 Bosch，100 μm 深的 TSV 要多少循环、多少时间？扇贝呢？</summary><div class="ans">
+      每循环前进 h = 6000 nm/min × (3/60) min = 300 nm。100 μm / 0.3 μm = 333 个循环；
+      333 × 3 s = 1000 s ≈ 16.7 min。横向扇贝一般 20–100 nm（约 h 的 10–30%）。
+      若把循环缩短到 0.1 s（10 Hz），h = 20 nm/循环，扇贝 &lt; 10 nm。</div></details>
+    <details><summary>8. CCP 为什么需要「双频 / 多频」？</summary><div class="ans">
+      单频时，提高射频功率会同时提高等离子体密度和离子能量——想刻快就控制不住选择比，想温柔就刻不动。
+      双频把两件事拆开：高频（27–60 MHz）主要加热电子、提高密度；低频（2 MHz）主导鞘层电压、决定离子能量。
+      两个旋钮分开，工艺窗口才做得出来。</div></details>
+    <details><summary>9. ESC 没有背面氦气会怎样？为什么 He 要 5–30 Torr？</summary><div class="ans">
+      晶圆和陶瓷表面都不是绝对平的，真正接触的只有凸台那一小部分面积。没有 He 时热量只能从接触点走，
+      等效热阻很大，晶圆温度可升高几十度：胶碳化、刻蚀速率漂、CD 失控。
+      He 填满微米级缝隙形成连续导热层；压力太低导热不够，太高又会把晶圆顶起（必须小于吸附力对应的压差），
+      所以取 5–30 Torr。</div></details>
+    <details><summary>10. 刻 SiO₂ 接触孔时，OES 看哪条谱线？它怎么变？如果开口率只有 1% 怎么办？</summary><div class="ans">
+      看 CO 483 nm（常配 520 nm）。SiO₂ 被刻时生成 CO 产物，谱线强；膜刻穿后 CO 减少，强度下跌 → 抓终点。
+      开口率 1% 时 CO 的变化被背景淹没，OES 信噪比不够 → 改用激光干涉 / 光谱反射直接测剩余膜厚
+      （1 条纹 = λ/2n ≈ 229 nm），或用多波长强度比 / 统计算法增强。</div></details>
+    <details><summary>11. notching 和 bowing 有什么区别？分别怎么修？</summary><div class="ans">
+      bowing 是侧壁「中段鼓出来」，因为侧壁聚合物不足 + 离子角度分布太宽（压力高 / 偏压高）；
+      修法：加聚合物（C₄F₈ / CHF₃）、降压、脉冲 RF、降偏压。<br>
+      notching 是刻到绝缘层（如 SOI 埋氧）界面时，底部两角出现横向「缺口」；
+      原因是绝缘层充电让离子偏转、侧壁被横向轰击；修法：脉冲 / 低频偏压、降压、改善侧壁钝化 / 导电。</div></details>
+    <details><summary>12. ALE 每循环 0.3 nm、10 s/循环，速率是多少？为什么不用它刻 100 nm 深的孔？</summary><div class="ans">
+      速率 = 0.3 nm / (10/60 min) = 1.8 nm/min。刻 100 nm 要 100 / 0.3 ≈ 333 个循环 ≈ 55 min——太慢。
+      所以 ALE 只用于最后几纳米的修整、极高选择比 / 零损伤的场景（GAA、三维器件、接触界面）；
+      主刻蚀仍然交给连续 RIE（100–500 nm/min）。</div></details>
+  </div>
+
+  <h3>术语对照</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>中文</th><th>英文</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>刻蚀</td><td>Etch</td><td>有选择地去除材料，把图形转移到膜 / 衬底里</td></tr>
+      <tr><td>反应离子刻蚀</td><td>RIE (Reactive Ion Etching)</td><td>离子辅助化学反应的机制名，不是源类型</td></tr>
+      <tr><td>电容耦合等离子体</td><td>CCP</td><td>平行板电极，高能、大面积，介质刻蚀主力</td></tr>
+      <tr><td>电感耦合等离子体</td><td>ICP / TCP</td><td>窗外线圈，高密度、独立偏压，硅 / 金属 / 深硅主力</td></tr>
+      <tr><td>静电吸盘</td><td>ESC (Electrostatic Chuck)</td><td>静电力吸住晶圆 + 控温；AlN 双极 J-R 型常见</td></tr>
+      <tr><td>喷淋头</td><td>Showerhead</td><td>布气 + 上电极；上千个微孔</td></tr>
+      <tr><td>聚焦环</td><td>Focus ring</td><td>补平晶圆边缘鞘层的耗材环</td></tr>
+      <tr><td>选择比</td><td>Selectivity</td><td>目标材料速率 / 掩模或下层速率</td></tr>
+      <tr><td>各向异性</td><td>Anisotropy</td><td>1 − 横向速率 / 纵向速率</td></tr>
+      <tr><td>过刻</td><td>Over-etch</td><td>终点之后再刻 10–30%，高选择比条件清残</td></tr>
+      <tr><td>终点检测</td><td>Endpoint detection (EPD)</td><td>OES / 干涉判断「到层了」</td></tr>
+      <tr><td>深宽比依赖刻蚀</td><td>ARDE / RIE lag</td><td>窄孔 / 深孔刻得慢</td></tr>
+      <tr><td>负载效应</td><td>Loading effect</td><td>开口率 / 图形密度不同导致速率不同</td></tr>
+      <tr><td>缺口 / 弓形 / 微沟槽</td><td>Notching / Bowing / Microtrenching</td><td>三种典型剖面缺陷</td></tr>
+      <tr><td>扇贝</td><td>Scallop</td><td>Bosch 循环在侧壁留下的周期波纹</td></tr>
+      <tr><td>博世工艺 / 深硅刻蚀</td><td>Bosch process / DRIE</td><td>SF₆ 刻蚀 / C₄F₈ 钝化交替，高深宽比硅刻蚀</td></tr>
+      <tr><td>原子层刻蚀</td><td>ALE</td><td>自限制表面反应，每循环 1–2 原子层</td></tr>
+      <tr><td>腔体 seasoning</td><td>Seasoning</td><td>清腔 / 换件后把腔壁状态「跑回」一致</td></tr>
+      <tr><td>质量流量控制器</td><td>MFC</td><td>气体流量闭环控制，±0.5%</td></tr>
+      <tr><td>节流阀</td><td>APC / throttle valve</td><td>自动调节开度稳定腔压</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="s16">
+  <h2><span class="no">16</span>视频分镜</h2>
+  <p class="sub">约 8 分 30 秒，12 幕、122 句。设备占近一半篇幅——这一集的看点在机器。完整旁白见 <code>video/大纲.md</code> 与 <code>video/配音稿.md</code>（唯一源 <code>video/script.json</code>）。</p>
+
+  <div class="shots">
+    <div class="shot"><div class="n">01</div><div><div class="t">开场：胶只是模子（24s · 5 句）</div>
+      <div class="d">剖面：Si / SiO₂ / 胶图形；标尺从 100 nm 缩到 13 nm；紫色离子悬在图形上方（停住，还没落下）。
+      <em>旁白：光刻结束的时候，图形其实还没有进到材料里。</em></div></div></div>
+    <div class="shot"><div class="n">02</div><div><div class="t">四件事：同一表面上拉锯（52s · 13 句）</div>
+      <div class="d">一个刻蚀腔剖面：离子（紫↓）/ 自由基（青四周）/ 聚合物（橙贴壁）/ 产物（灰↑）依次点亮；右下三根柱「纯化学 1× / 纯物理 1× / 离子+化学 14×」。
+      <em>旁白：四件事不是相加，是相乘。离子加化学，速率翻十倍。</em></div></div></div>
+    <div class="shot"><div class="n">03</div><div><div class="t">鞘层：0.3 mm 里的加速（42s · 10 句）</div>
+      <div class="d">平行板 + 等离子体 + 鞘层 + 电势曲线；数字依次滚出：41 μm → 0.2–0.4 mm → 1 cm → s/λ 0.03 → 1.6×10¹⁶ cm⁻² s⁻¹ → 190 nm/min；最后压力拉到 50 mTorr，离子轨迹开始拐弯。
+      <em>旁白：五百伏的压降，几乎全部落在这零点几毫米里。</em></div></div></div>
+    <div class="shot"><div class="n">04</div><div><div class="t">整机：4–6 个腔并联（38s · 9 句）</div>
+      <div class="d">three.js 整机旋转 + 片路径：FOUP ×3 → EFEM → Load Lock ×2 → VTM → 工艺腔；节拍：60 s + 20 s = 80 s → 45 片/h/腔 × 4 = 180 片/h。
+      <em>旁白：刻蚀机不是一台炉子，是一座小工厂。</em></div></div></div>
+    <div class="shot"><div class="n">05</div><div><div class="t">CCP 腔：两块电极、一张吸盘 ★（56s · 14 句）</div>
+      <div class="d">three.js CCP 剖切逐件点亮：喷淋头（SiC，上千微孔）→ 等离子体 → 晶圆 / 胶图形 → 聚焦环 → ESC（AlN + He）→ 波纹管 → RF 匹配盒 → 涡轮泵；右侧双频波形：HF 管密度、LF 管能量。
+      <em>旁白：高频管密度，低频管能量——介质刻蚀靠这两只手。</em></div></div></div>
+    <div class="shot"><div class="n">06</div><div><div class="t">ICP 腔：线圈在窗外，偏压单独管 ★（50s · 12 句）</div>
+      <div class="d">three.js ICP 剖切：平面线圈（13.56 MHz）→ Al₂O₃ 陶瓷窗 → 喷淋环 → 高密度等离子体 → 晶圆 / ESC / 独立偏压；两个滑块分别拖：线圈功率只改密度（离子数量），偏压只改能量（离子长度）；底部三步条 breakthrough → 主刻 → 过刻。
+      <em>旁白：它不管密度，只负责把离子拉下来。</em></div></div></div>
+    <div class="shot"><div class="n">07</div><div><div class="t">ESC 与耗材：0.2 ℃ 的执念 ★（40s · 9 句）</div>
+      <div class="d">three.js ESC 剖切：晶圆 / 背面 He（青，在缝隙里流）/ AlN 陶瓷（埋入电极、沟槽凸台）/ 基座冷却腔 / 顶针孔；对比「有 He 40 ℃ 稳」vs「无 He 90 ℃ 胶碳化」；聚焦环磨薄 → 边缘 CD 从 20.0 偏到 21.5 nm；seasoning 假片。
+      <em>旁白：卡盘控温要到零点二摄氏度，刻蚀速率才稳。</em></div></div></div>
+    <div class="shot"><div class="n">08</div><div><div class="t">气路、真空与终点（44s · 11 句）</div>
+      <div class="d">气柜 → MFC → 腔 → 涡轮泵 → 干泵（τ ≈ 0.1 s）；OES 曲线 CO 483 nm 在 62 s 陡降 → 终点 → 过刻带 10–30%；开口率 1% 时 OES 被噪声淹没 → 干涉正弦，1 条纹 = 229 nm。
+      <em>旁白：抓到终点不是马上停，而是换高选择比条件，再过刻百分之十到三十。</em></div></div></div>
+    <div class="shot"><div class="n">09</div><div><div class="t">五个旋钮与工艺窗口（42s · 10 句）</div>
+      <div class="d">五个旋钮依次亮（源功率 / 偏压 / 压力 / F/C / 温度）；切 F/C × 离子能量 窗口图，四个角各闪一种坏剖面；工作点从「刻不动」沿虚线被调进绿色窗口（先调 F/C → 再调偏压）。
+      <em>旁白：四个角都是坏法，中间那块绿色区域才是工艺窗口。</em></div></div></div>
+    <div class="shot"><div class="n">10</div><div><div class="t">深宽比：ARDE 与博世工艺 ★（64s · 16 句）</div>
+      <div class="d">宽槽 vs 窄孔同屏；Clausing 曲线：10:1 → 19%、20:1 → 11%、50:1 → 5%；Bosch 时序（3 循环加速 ×0.333）：C₄F₈ 橙 / SF₆ 蓝 / 偏压紫 + 剖面同步，扇贝生长；h = 6 μm/min × 3 s = 300 nm/循环；100 μm → 333 循环 ≈ 16.7 min；快切 10 Hz → 扇贝 &lt;10 nm。
+      <em>旁白：不让它连续刻——一秒多换一次气体，每次只往下挖一点点。</em></div></div></div>
+    <div class="shot"><div class="n">11</div><div><div class="t">缺陷与量测：刻歪了怎么看出来（44s · 9 句）</div>
+      <div class="d">八格剖面各 3.5 s：欠刻 / 过刻 / 侧蚀 / 弓形 / 缺口 / 微沟槽 / 锥形 / 扇贝，配红字成因；三张 wafer map（随机颗粒 / 同心环温度 / 密疏微负载）；OES + 干涉 + 三道判定线 ADI → AEI → 电测；红字「刻蚀不可返工」留白 1.5 s。
+      <em>旁白：最贵的是电测。到那里才发现刻歪，前面几十道全废。</em></div></div></div>
+    <div class="shot"><div class="n">12</div><div><div class="t">收尾：图形进材料，电性还没来（18s · 4 句）</div>
+      <div class="d">回到开场剖面：沟槽已刻进材料；离子淡出，橙色掺杂粒子从上方落下（悬停）；右下角小字「12 掺杂」。
+      <em>旁白：图形管形状，掺杂管电性。两样凑齐，器件才成立。</em></div></div></div>
+  </div>
+
+  <div class="box">
+    <h4>时长分配（暂定，按 122 句 × 4.1 s 估算）</h4>
+    <table class="tbl-sm">
+      <thead><tr><th>幕</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr></thead>
+      <tbody><tr><th>秒</th><td>24</td><td>52</td><td>42</td><td>38</td><td>56</td><td>50</td><td>40</td><td>44</td><td>42</td><td>64</td><td>44</td><td>18</td></tr></tbody>
+      <tfoot><tr><th>合计</th><td colspan="12">514 s ≈ 8 分 34 秒（含转场余量；按实测配音时长微调，目标 8:20–8:45）</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 17 素材库 ============ -->
+<section id="lib">
+  <h2><span class="no">17</span>素材库：图与 3D 模型</h2>
+  <p class="sub">本章 15 张图全部原创：11 张矢量 SVG + 4 张 three.js 实时渲染的 3D 设备图（PNG 内嵌 + 矢量标注层）。可直接改字改色，也可单独取出复用。</p>
+
+  <div class="box key">
+    <h4>三个位置，各管一段</h4>
+    <p><b>文档内联 SVG</b>：就在上面每一节里，改文字改色直接改 HTML。<br>
+    <b><code>assets/10-刻蚀/figNN.svg</code></b>：同一张图的独立文件，进 Illustrator / Inkscape 可逐元素编辑（3D 图的 PNG 已以 data URI 内嵌在 SVG 里）。<br>
+    <b><code>assets/10-刻蚀/png/figNN.png</code></b>：2× 分辨率（2400 px 宽），直接拖进剪辑软件。<br>
+    <b><code>assets/10-刻蚀/3d/</code></b>：three.js 场景源码（<code>index.html</code> + 本地 vendor）；<code>out/</code> 是 1600×1000 的原始渲染图。</p>
+  </div>
+
+  <table class="tbl-sm">
+    <thead><tr><th>图</th><th>内容</th><th>类型</th><th>用在哪一幕</th><th>文件</th></tr></thead>
+    <tbody>
+      <tr><td>图 1</td><td>前道循环里的刻蚀 + 刻蚀前后剖面对比</td><td>SVG</td><td>幕 1</td><td><a href="../../assets/10-刻蚀/fig01.svg">fig01</a></td></tr>
+      <tr><td>图 2</td><td>同样胶图形，刻蚀的三种结局（欠刻 / 正常 / 过刻侧蚀）</td><td>SVG</td><td>幕 11</td><td><a href="../../assets/10-刻蚀/fig02.svg">fig02</a></td></tr>
+      <tr><td>图 3</td><td>腔里同时发生的四件事 + 协同效应</td><td>SVG</td><td>幕 2</td><td><a href="../../assets/10-刻蚀/fig03.svg">fig03</a></td></tr>
+      <tr><td>图 4</td><td>鞘层与离子定向（含 5 个推导数）</td><td>SVG</td><td>幕 3</td><td><a href="../../assets/10-刻蚀/fig04.svg">fig04</a></td></tr>
+      <tr><td>图 5</td><td>300 mm 刻蚀机 Cluster Tool 整机</td><td><b>three.js 3D</b></td><td>幕 4</td><td><a href="../../assets/10-刻蚀/fig05.svg">fig05</a></td></tr>
+      <tr><td>图 6</td><td>CCP 介质刻蚀腔剖切</td><td><b>three.js 3D</b></td><td>幕 5</td><td><a href="../../assets/10-刻蚀/fig06.svg">fig06</a></td></tr>
+      <tr><td>图 7</td><td>CCP 与 ICP 对照（结构 + 参数 + 应用）</td><td>SVG</td><td>幕 6</td><td><a href="../../assets/10-刻蚀/fig07.svg">fig07</a></td></tr>
+      <tr><td>图 8</td><td>ICP 导体刻蚀腔剖切</td><td><b>three.js 3D</b></td><td>幕 6</td><td><a href="../../assets/10-刻蚀/fig08.svg">fig08</a></td></tr>
+      <tr><td>图 9</td><td>ESC + 聚焦环 1/4 剖切特写</td><td><b>three.js 3D</b></td><td>幕 7</td><td><a href="../../assets/10-刻蚀/fig09.svg">fig09</a></td></tr>
+      <tr><td>图 10</td><td>工艺窗口：F/C 比 × 离子能量 + 六张参数卡</td><td>SVG</td><td>幕 9</td><td><a href="../../assets/10-刻蚀/fig10.svg">fig10</a></td></tr>
+      <tr><td>图 11</td><td>Bosch 气脉冲时序 + 四步剖面 + 扇贝推导</td><td>SVG</td><td>幕 10</td><td><a href="../../assets/10-刻蚀/fig11.svg">fig11</a></td></tr>
+      <tr><td>图 12</td><td>ARDE 宽槽 vs 窄孔 + Clausing 透射概率曲线</td><td>SVG</td><td>幕 10</td><td><a href="../../assets/10-刻蚀/fig12.svg">fig12</a></td></tr>
+      <tr><td>图 13</td><td>八种刻蚀缺陷剖面图鉴</td><td>SVG</td><td>幕 11</td><td><a href="../../assets/10-刻蚀/fig13.svg">fig13</a></td></tr>
+      <tr><td>图 14</td><td>OES 终点曲线 + 激光干涉 + 量测判定</td><td>SVG</td><td>幕 8、11</td><td><a href="../../assets/10-刻蚀/fig14.svg">fig14</a></td></tr>
+      <tr><td>图 15</td><td>ALE 四步循环 + 与 RIE 对照</td><td>SVG</td><td>幕 12（可选）</td><td><a href="../../assets/10-刻蚀/fig15.svg">fig15</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3D 设备图怎么来的</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>场景</th><th>three.js 场景 key</th><th>内容</th><th>源图</th></tr></thead>
+    <tbody>
+      <tr><td>Cluster Tool</td><td><code>s=cluster</code></td><td>3 FOUP + EFEM + 2 Load Lock + VTM（八边形）+ 5 工艺腔 + 气柜 / 尾气</td><td><code>3d/out/cluster.png</code></td></tr>
+      <tr><td>CCP 腔</td><td><code>s=ccp</code></td><td>腔体剖切 + 喷淋头（带孔）+ 等离子体 + 晶圆 / 胶图形 + 聚焦环 + ESC + 波纹管 + RF 匹配器 + 泵</td><td><code>3d/out/ccp.png</code></td></tr>
+      <tr><td>ICP 腔</td><td><code>s=icp</code></td><td>腔体剖切 + Al₂O₃ 陶瓷窗 + 平面螺旋线圈 + 喷淋环 + 等离子体 + ESC / 偏压 + 匹配器 + 泵</td><td><code>3d/out/icp.png</code></td></tr>
+      <tr><td>ESC 特写</td><td><code>s=esc</code></td><td>扇形剖切：AlN 陶瓷 / 埋入电极 / 粘结层 / Al 基座（冷却腔）/ 沟槽与凸台 / 顶针孔 / He 气膜 / 晶圆 / 聚焦环</td><td><code>3d/out/esc.png</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>3D 页面用 three.js r187（本地 vendor，不依赖外网）：画布 1600×1000，Studio 环境光用 canvas 生成的等距柱状图经 PMREM 处理；
+  材质为 MeshStandard / MeshPhysical；阴影用 VSMShadowMap；截图用无头 Chrome 的 swiftshader 软渲染。
+  页面在 <code>?shot=1</code> 模式下渲染后，会把关键锚点的屏幕坐标写进 <code>&lt;pre id="anchors"&gt;</code>，
+  <code>_build/compose3d.py</code> 据此把标注芯片与引线叠加到 PNG 上，输出内嵌 PNG 的 SVG（图 5 / 6 / 8 / 9）。</p>
+
+  <pre style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-size:13px;overflow:auto"><code># 重新渲染四张 3D 图（在项目根目录 D:/workspace/Learning 下）
+bash D:/WorkBuddyHome/skills/threejs-visual/scripts/shot.sh \
+  "assets/10-刻蚀/3d" "assets/10-刻蚀/3d/out/ccp.png" 1600 1000 "s=ccp"
+# 重新合成标注 SVG、重渲 15 张预览并组装 HTML
+python lessons/10-刻蚀/_build/compose3d.py
+python lessons/10-刻蚀/_build/figs_a.py && python lessons/10-刻蚀/_build/figs_b.py
+python lessons/10-刻蚀/_build/build_doc.py      # 注入 HTML + 导出 assets/10-刻蚀/figNN.svg + png 2×</code></pre>
+
+  <div class="box warn">
+    <h4>动画稿（animatic）还没做——等脚本确认后再做</h4>
+    <p>09 章在写文档时同步做了 5 段动画稿；本章只到「知识文档 + 视频大纲 + 配音稿」，按 SOP 先让用户审脚本。
+    脚本确认后，建议补做 5 段动画稿（HTML，<code>assets/10-刻蚀/anim/</code>）：</p>
+    <ul>
+      <li>A1 四件事同时发生（幕 2）：离子垂直 / 自由基四周 / 聚合物护壁 / 产物上升</li>
+      <li>A2 鞘层与电势（幕 3）：粒子进鞘层被拉直、电势曲线同步</li>
+      <li>A3 Bosch 循环（幕 10）：C₄F₈/SF₆ 切换 + 扇贝生长，10 秒内 3 个循环</li>
+      <li>A4 ARDE（幕 10）：宽槽已穿、窄孔差一半，Clausing 曲线同步画</li>
+      <li>A5 OES 终点（幕 11）：483 nm 曲线跌落 → 过刻 → 停</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 18 参考 ============ -->
+<section id="s18">
+  <h2><span class="no">18</span>参考资料</h2>
+
+  <h3>教材与经典论文</h3>
+  <ul>
+    <li>Plummer, J. D.; Deal, M. D.; Griffin, P. B. <i>Silicon VLSI Technology: Fundamentals, Practice, and Modeling</i>. Prentice Hall, 2000. —— 第 10 章「Etching」：RIE 机制、各向异性、选择比、负载效应、设备。</li>
+    <li>Sze, S. M. (ed). <i>VLSI Technology</i>, 2nd ed. McGraw-Hill, 1988. —— 干法刻蚀与等离子体化学章节。</li>
+    <li>Campbell, S. A. <i>Fabrication Engineering at the Micro- and Nanoscale</i>. Oxford University Press. —— 刻蚀与工艺集成。</li>
+    <li>Madou, M. J. <i>Fundamentals of Microfabrication and Nanotechnology</i>. CRC Press. —— 深硅刻蚀、Bosch 工艺、cryo DRIE 与 MEMS 结构。</li>
+    <li>Lieberman, M. A.; Lichtenberg, A. J. <i>Principles of Plasma Discharges and Materials Processing</i>, 2nd ed. Wiley, 2005. —— 鞘层、Bohm 判据、德拜长度、CCP/ICP 放电。</li>
+    <li>Coburn, J. W.; Winters, H. F. <i>Ion- and electron-assisted gas-surface chemistry—An important effect in plasma etching</i>. J. Appl. Phys. 50, 3189 (1979). —— 离子 + 化学协同效应的经典实验。</li>
+    <li>Laermer, F.; Schilp, A. <i>Method of anisotropically etching silicon</i>. US Patent 5,501,893 (1996)；Bosch 工艺原始专利（Robert Bosch GmbH，1993 年提出）。</li>
+    <li>Clausing, P. <i>Über die Strahlformung bei der Molekularströmung</i>. Z. Phys. 66, 131 (1930)；Oatley, C. W. <i>The flow of gas through composite systems at very low pressures</i>. Br. J. Appl. Phys. 8, 15 (1957). —— 圆管透射概率（Clausing 因子）。</li>
+    <li>Kanarik, K. J.; Lill, T.; Vahedi, V.; et al. <i>Overview of atomic layer etching in the semiconductor industry</i>. J. Vac. Sci. Technol. A 33, 020802 (2015). —— ALE 的工业综述。</li>
+    <li>Coburn, J. W. <i>Plasma etching and reactive ion etching</i>. American Vacuum Society Monograph, 1982. —— RIE 的经典小册子。</li>
+  </ul>
+
+  <h3>设备与行业资料（取自厂商公开资料 / 行业公开报道）</h3>
+  <ul>
+    <li>Lam Research 产品与技术页：<i>Flex</i>（介质刻蚀）、<i>Kiyo</i>（导体刻蚀）、<i>Syndion</i>（深硅 / TSV）、<i>Sense.i</i> 平台 —— CCP / ICP 腔体架构与 ALE 应用。</li>
+    <li>Applied Materials：<i>Sym3</i> 刻蚀系统、<i>Centura</i> 平台 —— 高深宽比介质刻蚀与导体刻蚀。</li>
+    <li>Tokyo Electron（TEL）：<i>Tactras</i> 系列介质刻蚀系统 —— 单片刻蚀与高深宽比工艺。</li>
+    <li>中微公司（AMEC）公开产品页：<i>Primo AD-RIE / UD-RIE</i>（CCP 高深宽比介质刻蚀）、<i>Primo nanova</i>（ICP，低容性 3D 线圈、多区温控 ESC）、<i>Primo Twin-Star</i>（双反应台 ICP）。</li>
+    <li>北方华创（NAURA）：<i>PSE V300</i> 12 英寸深硅刻蚀机（Bosch / TSV，公开报道 50:1 级高深宽比）。</li>
+    <li>Oxford Instruments / SPTS（KLA）：<i>PlasmaPro</i>、<i>Omega / Rapier</i> 系列 —— DRIE、Bosch、终点检测（OES / 激光干涉）公开手册。</li>
+    <li>行业市场口径（2023）：全球刻蚀设备市场约 180 亿美元，占 WFE 约 18%；Lam / TEL / AMAT 合计约 85%。第三方机构口径，随年份波动。</li>
+  </ul>
+
+  <h3>本章口径说明（所有数字都能在正文里找到推导）</h3>
+
+  <table class="tbl-sm">
+    <thead><tr><th>量</th><th>本章取值</th><th>怎么来的 / 说明</th></tr></thead>
+    <tbody>
+      <tr><td>1 nm 硅的原子数</td><td>5.0×10<sup>15</sup> cm<sup>−2</sup></td><td>N = 5.00×10<sup>22</sup> cm<sup>−3</sup>（01 章口径）× 10<sup>−7</sup> cm</td></tr>
+      <tr><td>德拜长度 λ<sub>D</sub></td><td>41 μm</td><td>√(ε₀kT<sub>e</sub>/ne²)，T<sub>e</sub>=3 eV、n=10<sup>11</sup> cm<sup>−3</sup></td></tr>
+      <tr><td>鞘层厚度 / 离子能量</td><td>0.2–0.4 mm / 100–500 eV</td><td>s ≈ 5–10 λ<sub>D</sub>；E = e·V<sub>s</sub></td></tr>
+      <tr><td>离子流 / 估算速率</td><td>1.6×10<sup>16</sup> cm<sup>−2</sup> s<sup>−1</sup> / ≈ 190 nm/min</td><td>Γ = 0.61 n√(kT<sub>e</sub>/M)（Ar⁺）；1 原子/离子 ÷ N</td></tr>
+      <tr><td>Clausing 透射概率</td><td>10:1→0.19；20:1→0.11；50:1→0.05</td><td>圆柱管 Clausing / Oatley 近似；真实速率还受复合与产物抑制影响，会更低</td></tr>
+      <tr><td>Bosch 每循环前进</td><td>300 nm（6 μm/min，3 s）</td><td>h = ER × T<sub>cycle</sub>；100 μm → 333 循环 ≈ 16.7 min</td></tr>
+      <tr><td>干涉每条纹</td><td>229 nm</td><td>λ/(2n) = 670 nm / (2×1.46)</td></tr>
+      <tr><td>选择比算例</td><td>100 nm poly、过刻 10%、S=100:1 → 栅氧损失 0.1 nm</td><td>10 nm ÷ 100 = 0.1 nm；S=10:1 时 1 nm</td></tr>
+      <tr><td>过刻范围</td><td>10–30%（高深宽比可到 50%）</td><td>由 ARDE / 最慢区域残膜时间决定，选择比给出上限</td></tr>
+      <tr><td>典型工艺数值（压力 / 功率 / 流量 / 速率 / 扇贝）</td><td>见各节表格</td><td>厂商公开资料与教材范围的量级，随材料、机型、图形变化；不是单一机台保证值</td></tr>
+      <tr><td>设备价格 / 产能 / 市场份额</td><td>见 04 节</td><td>行业公开口径的量级估算，随年份、配置波动</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <h4>待下一章衔接</h4>
+    <p>本章结束时，沟槽 / 栅极已经刻进材料，但<b>硅还是硅</b>——本征硅几乎不导电，也做不出 PN 结。
+    第 12 章「掺杂」接手的问题：<b>怎么把杂质（B、P、As）精确送进指定深度、指定区域</b>，
+    以及注入之后晶格被打伤怎么修（退火，第 13 章）。
+    刻蚀决定了「形状」，掺杂决定「电性」——两者合起来，器件才真正成立。</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    半导体基础 · 第 11 章　|　下一章：12 掺杂　|　本章 15 张图（11 张 SVG + 4 张 three.js 3D 渲染图），全部原创，可直接改色改字复用
+  </div>
+</footer>
+
+</body>
+</html>

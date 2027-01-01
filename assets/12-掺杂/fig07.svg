@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 610" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="610" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f7si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f7ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f7pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f7pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f7sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<marker id="ar-g" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#94a3b8"/></marker>
+<marker id="ar-v" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#6b5b95"/></marker>
+<text x="40" y="44" font-size="23" fill="#1f2937" text-anchor="start" font-weight="800" >分析磁铁：让不同质量的离子走不同的圆，只留下要的那一种</text>
+<text x="40" y="70" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="normal" >洛伦兹力当向心力：q v B = m v² / r  →  r = √(2 m V / q) / B；磁刚度 Bρ = 1.442×10⁻⁴·√(M[amu]·E[eV]) / z（T·m）</text>
+<rect x="40" y="100" width="640" height="430" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="62" y="130" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >同一入口、同一能量（示意，半径差已放大）：r ∝ √(m/q)</text>
+<path d="M340.5,377.0 A186.0,186.0 0 0 0 134.1,147.8 L145.8,231.0 A102.0,102.0 0 0 1 259.0,356.7 Z" fill="#f6d9b4" stroke="#c98a45" stroke-width="1.5" opacity="0.9"/>
+<line x1="66" y1="478" x2="160" y2="478" stroke="#475569" stroke-width="3" />
+<line x1="66.0" y1="478.0" x2="156.0" y2="478.0" stroke="#475569" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-g)"/>
+<text x="68" y="498" font-size="11" fill="#475569" text-anchor="start" font-weight="600" >混合离子束：BF₂⁺、¹⁰B⁺、¹¹B⁺、¹²C⁺…</text>
+<path d="M160.0,478.0 L164.1,477.9 L168.1,477.7 L172.2,477.4 L176.2,476.9 L180.2,476.3 L184.2,475.6 L188.2,474.7 L192.1,473.7 L196.0,472.6 L199.9,471.3 L203.7,469.9 L207.5,468.4 L211.2,466.7 L214.9,465.0 L218.5,463.1 L222.0,461.1 L225.5,458.9 L228.9,456.7 L232.2,454.4 L235.4,451.9 L238.6,449.3 L241.6,446.7 L244.6,443.9 L247.5,441.0 L250.3,438.1 L253.0,435.0 L255.5,431.9 L258.0,428.6 L260.4,425.3 L262.6,422.0 L264.8,418.5 L266.8,415.0 L268.7,411.4 L270.5,407.7 L272.1,404.0 L273.7,400.3 L275.1,396.5 L276.4,392.6 L277.5,388.7 L278.6,384.8 L279.5,380.8 L280.2,376.8 L280.8,372.8 L281.3,368.8" fill="none" stroke="#1f93b3" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M160.0,478.0 L165.0,477.9 L170.0,477.7 L175.0,477.3 L179.9,476.8 L184.9,476.2 L189.8,475.4 L194.7,474.4 L199.6,473.3 L204.4,472.1 L209.2,470.7 L213.9,469.2 L218.7,467.6 L223.3,465.8 L227.9,463.8 L232.5,461.8 L236.9,459.6 L241.4,457.3 L245.7,454.8 L250.0,452.2 L254.2,449.5 L258.3,446.7 L262.3,443.8 L266.2,440.7 L270.1,437.5 L273.9,434.2 L277.5,430.8 L281.1,427.3 L284.5,423.7 L287.9,420.0 L291.1,416.2 L294.2,412.3 L297.2,408.4 L300.1,404.3 L302.9,400.1 L305.5,395.9 L308.0,391.6 L310.4,387.2 L312.7,382.8 L314.8,378.3 L316.8,373.7 L318.7,369.0 L320.4,364.4 L322.0,359.6 L323.4,354.9" fill="none" stroke="#c0792a" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M160.0,478.0 L164.2,478.0 L168.4,477.9 L172.6,477.7 L176.8,477.4 L181.1,477.1 L185.2,476.7 L189.4,476.2 L193.6,475.7 L197.8,475.1 L201.9,474.4 L206.1,473.6 L210.2,472.8 L214.3,471.9 L218.5,471.0 L222.5,469.9 L226.6,468.8 L230.7,467.6 L234.7,466.4 L238.7,465.1 L242.7,463.7 L246.6,462.2 L250.6,460.7 L254.5,459.1 L258.3,457.5 L262.2,455.8 L266.0,454.0 L269.8,452.1 L273.6,450.2 L277.3,448.2 L281.0,446.2 L284.6,444.1 L288.2,441.9 L291.8,439.7 L295.4,437.4 L298.9,435.1 L302.3,432.7 L305.7,430.2 L309.1,427.7 L312.4,425.1 L315.7,422.4 L319.0,419.7 L322.2,417.0 L325.3,414.2 L328.4,411.3" fill="none" stroke="#b0473f" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M160.0,478.0 L165.2,477.9 L170.4,477.6 L175.6,477.2 L180.8,476.5 L185.9,475.7 L191.0,474.7 L196.1,473.5 L201.1,472.1 L206.1,470.5 L211.0,468.8 L215.9,466.9 L220.7,464.8 L225.4,462.6 L230.0,460.1 L234.5,457.6 L238.9,454.8 L243.3,451.9 L247.5,448.9 L251.6,445.7 L255.6,442.3 L259.5,438.9 L263.2,435.2 L266.9,431.5 L270.3,427.6 L273.7,423.6 L276.9,419.5 L279.9,415.3 L282.8,410.9 L285.6,406.5 L288.1,402.0 L290.6,397.4 L292.8,392.7 L294.9,387.9 L296.8,383.0 L298.5,378.1 L300.1,373.1 L301.5,368.1 L302.7,363.0 L303.7,357.9 L304.5,352.8 L305.2,347.6 L305.6,342.4 L305.9,337.2 L306.0,332.0" fill="none" stroke="#6b5b95" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="281.33167123492933" cy="368.7524725186537" r="5" fill="#1f93b3" stroke="#fff" stroke-width="1.4" />
+<circle cx="323.41448830951424" cy="354.85835048888987" r="5" fill="#c0792a" stroke="#fff" stroke-width="1.4" />
+<circle cx="328.39858805845745" cy="411.3262823456672" r="5" fill="#b0473f" stroke="#fff" stroke-width="1.4" />
+<circle cx="306.0" cy="332.0" r="5" fill="#6b5b95" stroke="#fff" stroke-width="1.4" />
+<rect x="244.0" y="326.0" width="56" height="6" fill="#1f2937" stroke="none" stroke-width="0" rx="2" />
+<rect x="312.0" y="326.0" width="56" height="6" fill="#1f2937" stroke="none" stroke-width="0" rx="2" />
+<line x1="306.0" y1="328.0" x2="306.0" y2="248.0" stroke="#6b5b95" stroke-width="3.6" />
+<line x1="306.0" y1="282.0" x2="306.0" y2="252.0" stroke="#6b5b95" stroke-width="3.6" stroke-linecap="round" marker-end="url(#ar-v)"/>
+<text x="320.0" y="236.0" font-size="12" fill="#4c3a86" text-anchor="start" font-weight="800" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">¹¹B⁺ 穿过狭缝 → 加速管</text>
+<text x="376.0" y="356.0" font-size="10.5" fill="#1f2937" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">狭缝 ±2 mm</text>
+<text x="68" y="242" font-size="11" fill="#1f93b3" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">① ¹⁰B⁺：r 偏小 → 撞内壁</text>
+<text x="68" y="260" font-size="10.5" fill="#1f93b3" text-anchor="start" font-weight="normal" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">（被挡）</text>
+<text x="68" y="368" font-size="11" fill="#c0792a" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">② ¹²C⁺：r 偏大 → 撞外壁</text>
+<text x="68" y="386" font-size="10.5" fill="#c0792a" text-anchor="start" font-weight="normal" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">（被挡）</text>
+<text x="346" y="414" font-size="11" fill="#b0473f" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">③ BF₂⁺（m/z=49）：r 太大，撞外壁</text>
+<line x1="226" y1="250" x2="281.33167123492933" y2="368.7524725186537" stroke="#1f93b3" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="240" y1="376" x2="323.41448830951424" y2="354.85835048888987" stroke="#c0792a" stroke-width="1.2" stroke-dasharray="3,3"/>
+<text x="62" y="514" font-size="10.5" fill="#94a3b8" text-anchor="start" font-weight="normal" >（示意；实际磁铁半径 ~0.3–0.5 m，扫磁场 B 就能切换要注入的离子）</text>
+<rect x="700" y="100" width="460" height="196" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="720" y="130" font-size="14" fill="#1f2937" text-anchor="start" font-weight="800" >算例：¹¹B⁺ 30 keV，B = 0.25 T</text>
+<text x="720" y="156" font-size="12" fill="#0f766e" text-anchor="start" font-weight="700" >Bρ = 1.442×10⁻⁴ × √(11 × 30000) = 0.0828 T·m</text>
+<text x="720" y="181" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >r = Bρ / B = 0.0828 / 0.25 = 0.331 m = 331 mm</text>
+<text x="720" y="206" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >¹⁰B⁺：× √(10/11) = 0.953 → 316 mm（−15 mm）</text>
+<text x="720" y="231" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >¹²C⁺：× √(12/11) = 1.044 → 346 mm（+15 mm）</text>
+<text x="720" y="256" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >BF₂⁺(49)：× √(49/11) = 2.111 → 698 mm（出界）</text>
+<rect x="700" y="308" width="460" height="222" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="720" y="338" font-size="14" fill="#1f2937" text-anchor="start" font-weight="800" >质量分辨：Δr/r = ½·Δm/m  →  m/Δm = r / (2Δr)</text>
+<text x="720" y="366" font-size="12" fill="#334155" text-anchor="start" font-weight="normal" >r = 500 mm、狭缝半宽 Δr = 2 mm：</text>
+<text x="720" y="394" font-size="14" fill="#0f766e" text-anchor="start" font-weight="800" >m/Δm = 500 / (2×2) = 125</text>
+<line x1="736" y1="442" x2="1124" y2="442" stroke="#94a3b8" stroke-width="1.4" />
+<line x1="800.6666666666666" y1="430" x2="800.6666666666666" y2="454" stroke="#1f93b3" stroke-width="3.5" />
+<text x="800.6666666666666" y="470" font-size="11" fill="#1f93b3" text-anchor="middle" font-weight="700" >¹⁰B</text>
+<line x1="930.0" y1="430" x2="930.0" y2="454" stroke="#6b5b95" stroke-width="3.5" />
+<text x="930.0" y="470" font-size="11" fill="#6b5b95" text-anchor="middle" font-weight="700" >¹¹B</text>
+<line x1="1059.3333333333333" y1="430" x2="1059.3333333333333" y2="454" stroke="#c0792a" stroke-width="3.5" />
+<text x="1059.3333333333333" y="470" font-size="11" fill="#c0792a" text-anchor="middle" font-weight="700" >¹²C</text>
+<rect x="912.0" y="426" width="36" height="32" fill="none" stroke="#6b5b95" stroke-width="1.2" rx="4" stroke-dasharray="3,2"/>
+<text x="720" y="496" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" >分辨本领 ≥ 11.5 才分得开 ¹¹B 与 ¹²C：半径大、狭缝窄 → 挑得干净。</text>
+<text x="720" y="516" font-size="10.8" fill="#64748b" text-anchor="start" font-weight="normal" >除了 ¹⁰B/¹²C，还要挡掉金属沾污（Fe、Cu…）——纯度靠磁铁 + 狭缝。</text>
+
+</svg>

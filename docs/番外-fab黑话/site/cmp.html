@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMP · 平坦化</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.scene{height:420px;background:linear-gradient(180deg,#111820 0%,#0b1017 55%,#080b10 100%)}
+/* 抛光台 */
+/* 抛光台（侧视长条） */
+.platen{position:absolute;left:16%;top:58%;width:52%;height:9%;
+  background:linear-gradient(180deg,#33455c,#1e2a38);
+  border-radius:4px;border:1px solid #3d5169;
+  box-shadow:0 14px 34px rgba(0,0,0,.6)}
+/* 晶圆（薄片，压在台上） */
+.wfr{position:absolute;left:30%;top:55.6%;width:22%;height:2.6%;
+  background:linear-gradient(180deg,#5f7f96,#3d5169);border-radius:2px}
+/* 磨盘：侧视椭圆 */
+@keyframes padSpin2{to{transform:rotate(-360deg)}}
+.padBig{position:absolute;left:29%;top:44%;width:24%;height:9.5%;
+  border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#4d657e,#27364a);
+  border:1.5px solid #5f7d9a;
+  box-shadow:0 6px 18px rgba(0,0,0,.55);overflow:hidden}
+.padBig .sp{position:absolute;left:15%;top:46%;width:70%;height:2px;
+  background:#8fc4cc;border-radius:1px;box-shadow:0 0 6px rgba(143,196,204,.55);
+  transform-origin:50% 50%}
+.padBig .sp2{position:absolute;left:15%;top:46%;width:70%;height:2px;
+  background:#8fc4cc;border-radius:1px;box-shadow:0 0 6px rgba(143,196,204,.55);
+  transform-origin:50% 50%;transform:rotate(60deg)}
+.padBig .sp3{position:absolute;left:15%;top:46%;width:70%;height:2px;
+  background:#8fc4cc;border-radius:1px;box-shadow:0 0 6px rgba(143,196,204,.55);
+  transform-origin:50% 50%;transform:rotate(-60deg)}
+/* 主轴 */
+.spindle{position:absolute;left:40.4%;top:24%;width:1.1%;height:20%;
+  background:linear-gradient(180deg,rgba(70,90,112,.2),#46586e);border-radius:1px}
+@keyframes spindleGlow{0%,100%{opacity:.7}50%{opacity:1}}
+.spindle{animation:spindleGlow 2.8s ease-in-out infinite}
+/* 研磨液 */
+@keyframes drip2{0%{transform:translateY(0);opacity:0}18%{opacity:.9}100%{transform:translateY(96px);opacity:0}}
+.drp{position:absolute;width:2.5px;height:7px;border-radius:2px;
+  background:linear-gradient(180deg,#c8dce8,#8fa8bd);animation:drip2 1.5s linear infinite}
+/* 火花 */
+@keyframes spOut2{0%{transform:translate(0,0) scale(.3);opacity:0}40%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.sp2{position:absolute;left:41%;top:57%;width:3px;height:3px;border-radius:50%;
+  background:#f0c080;animation:spOut2 1.7s ease-out infinite}
+/* 读数 */
+.rd{position:absolute;right:5%;top:12%;font-family:Consolas,monospace;font-size:11px;
+  color:#5a8f7a;line-height:2}
+.rd b{color:#e8cc84;font-weight:400}
+.rd .warn{color:#c08a3a}
+.scene .fig{width:108px}
+</style></head>
+<body>
+<div class="page">
+  <div class="crumb"><a href="index.html">FAB MAP</a> &nbsp;/&nbsp; <b>CMP</b> &nbsp;/&nbsp; 现场</div>
+  <div class="head">
+    <h1>CMP <span>化学机械平坦化</span></h1>
+    <div class="meta">磨盘压着晶圆转，一边化学腐蚀一边机械磨<br>每堆几层就要磨一次，不然光刻对不上焦</div>
+  </div>
+
+  <div class="scene">
+    <div class="rd">
+      压力 <b>3.2 psi</b><br>
+      转速 <b>93 rpm</b><br>
+      研磨液 <span class="warn">0.28 L/min</span><br>
+      <span style="font-size:9.5px;color:#3a4f66">去除速率 210 nm/min</span>
+    </div>
+
+    <div class="spindle"></div>
+    <div class="padBig">
+      <div class="sp"></div><div class="sp2"></div><div class="sp3"></div>
+    </div>
+
+    <div class="drp" style="left:33%;top:26%"></div>
+    <div class="drp" style="left:38%;top:26%;animation-delay:.35s"></div>
+    <div class="drp" style="left:44%;top:26%;animation-delay:.7s"></div>
+    <div class="drp" style="left:49%;top:26%;animation-delay:1.05s"></div>
+
+    <div class="platen"></div>
+    <div class="wfr"></div>
+
+    <div class="sp2" style="--dx:-26px;--dy:-14px"></div>
+    <div class="sp2" style="--dx:30px;--dy:-10px;animation-delay:.4s"></div>
+    <div class="sp2" style="--dx:-20px;--dy:12px;animation-delay:.85s"></div>
+    <div class="sp2" style="--dx:26px;--dy:14px;animation-delay:1.3s"></div>
+
+    <div class="fig" style="left:5%;bottom:14%">
+      <svg viewBox="0 0 100 200" class="breath">
+        <g class="lean">
+          <g class="talkHead" style="animation-delay:-2.2s">
+            <ellipse cx="50" cy="22" rx="20" ry="21" fill="#dbe5f1"/>
+            <path d="M30 20 Q50 4 70 20 L70 37 Q50 30 30 37 Z" fill="#c6d4e4"/>
+            <path d="M33 18 Q50 11 67 18 L67 33 Q50 39 33 33 Z" fill="#7ba8c4" opacity=".5"/>
+          </g>
+          <rect x="26" y="41" width="48" height="74" rx="13" fill="#eef4fb"/>
+          <rect x="26" y="86" width="48" height="7" fill="#d2dcec"/>
+          <rect x="22" y="46" width="13" height="46" rx="6" fill="#eef4fb"/>
+          <g class="armG"><rect x="65" y="46" width="13" height="46" rx="6" fill="#eef4fb"/></g>
+          <rect x="32" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="53" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="29" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+          <rect x="51" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">PE</div>
+    <div class="msg">这层铜 <span class="term">dishing</span> 有点大，中间比两边低 30 纳米。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">EE</div>
+    <div class="msg">宽线就是这样。要不要调 <span class="term">slurry</span> 的选择比？</div>
+  </div>
+  <div class="def">
+    <div class="en">Dishing / Erosion</div><div class="zh">碟形凹陷 / 侵蚀</div>
+    <p><b>Dishing</b>：宽铜线中间被磨凹，像个小碟子。<b>Erosion</b>：密集区整体下陷，比周围低一截。</p>
+    <div class="sub">这两个是 CMP 的典型缺陷，不能靠"多磨一会儿"解决——<span class="good"><b>越磨越凹</b></span>，只能从研磨液配方和图形密度上想办法。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">PE</div>
+    <div class="msg">先别动配方。我看这片 <span class="term">pattern density</span> 本来就不均，可能设计那边的问题。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">EE</div>
+    <div class="msg">那加 <span class="term">dummy fill</span> 呢？</div>
+  </div>
+  <div class="def">
+    <div class="en">Pattern Density / Dummy Fill</div><div class="zh">图形密度 / 填充图形</div>
+    <p>铜线密的地方磨得慢、疏的地方磨得快。为了"磨得一样快"，会在空白处塞一些不接线的假铜块，叫 <b>dummy fill</b>。</p>
+    <div class="sub">这是 <span class="term">DFM</span>（Design for Manufacturing）的一部分——<span class="good"><b>设计阶段就要为制造留余地</b></span>。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">PE</div>
+    <div class="msg">对，让设计加。这一版先 <span class="term">release</span>，下一版改 <span class="term">layout</span>。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">EE</div>
+    <div class="msg">那这台的 <span class="term">pad life</span> 到了，我顺手换掉。</div>
+  </div>
+  <div class="def">
+    <div class="en">Pad Life</div><div class="zh">抛光垫寿命</div>
+    <p>抛光垫磨久了会"钝"，去除速率下降。按片数或时间计数，到期就换，属于 <span class="term">PM</span> 的一部分。</p>
+    <div class="sub">黑话：<span class="good"><b>"pad 该换了"</b></span>——不换的话数据会慢慢飘，但不会突然坏，最难查。</div>
+  </div>
+
+  <div class="tail">
+    <h3>本 MODULE 会出现的其他词</h3>
+    <div class="chips">
+      <span class="chip">Slurry</span><span class="chip">Pad Conditioner</span>
+      <span class="chip">Removal Rate</span><span class="chip">Over-polish</span>
+      <span class="chip">Within-wafer NU</span><span class="chip">End-point</span>
+      <span class="chip">Cleaning / Brush</span><span class="chip">Scratch</span>
+    </div>
+  </div>
+
+  <div class="pager">
+    <a href="dep.html">← DEP</a>
+    <a href="metrology.html">下一站 METROLOGY →</a>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体基础 03 · PN 结与器件</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1a1f26; --ink2:#4a5563; --ink3:#7a8797;
+  --line:#dfe4ea; --blue:#1f4e8c; --blue-soft:#eaf1fa; --red:#b3261e; --red-soft:#fdecea;
+  --teal:#0f766e; --teal-soft:#e6f4f1; --amber:#9a6a00; --amber-soft:#fdf6e3;
+  --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:224px 1fr;gap:36px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0 16px 60px}.toc{display:none}}
+
+.hero{grid-column:1/-1;padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--blue);
+  background:var(--blue-soft);padding:4px 10px;border-radius:3px;margin-bottom:18px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;letter-spacing:-.5px}
+.hero .sub{font-size:17px;color:var(--ink2);margin:0 0 18px}
+.hero .meta{font-size:13px;color:var(--ink3)}
+.hero .meta span{margin-right:18px}
+
+.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;padding-top:28px}
+.toc h4{font-size:11px;letter-spacing:.14em;color:var(--ink3);margin:0 0 12px;font-weight:600}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:5px 10px;border-left:2px solid transparent;
+  border-radius:0 4px 4px 0;transition:.15s}
+.toc a:hover{background:#fff;color:var(--blue);border-left-color:var(--blue)}
+.toc a.on{background:#fff;color:var(--blue);border-left-color:var(--blue);font-weight:600}
+.toc .num{display:inline-block;width:22px;color:var(--ink3);font-family:var(--mono);font-size:12px}
+
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px 38px;margin-bottom:22px}
+@media(max-width:600px){section{padding:22px 18px}}
+h2{font-size:25px;margin:0 0 6px;letter-spacing:-.3px;line-height:1.4}
+h2 .idx{color:var(--blue);font-family:var(--mono);font-size:19px;margin-right:10px;opacity:.75}
+h2+.lead{color:var(--ink2);font-size:15.5px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+h3{font-size:18.5px;margin:34px 0 12px;padding-left:11px;border-left:4px solid var(--blue);line-height:1.5}
+h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+strong{color:#0d2c54}
+em{font-style:normal;background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 2px}
+code{font-family:var(--mono);font-size:13.5px;background:#f1f3f6;padding:2px 6px;border-radius:3px;color:#8a2f2a}
+
+.fig{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:18px 16px 10px;margin:22px 0}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink3);text-align:center;margin-top:10px;line-height:1.6}
+.cap b{color:var(--ink2)}
+
+.formula{background:var(--blue-soft);border-left:3px solid var(--blue);padding:12px 16px;margin:16px 0;
+  font-family:var(--mono);font-size:14.5px;line-height:2;color:#12355f;overflow-x:auto}
+.formula .fr{color:var(--ink2);font-size:13px;font-family:inherit}
+
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#0b4f49}
+.note b{color:#06403b}
+.warn{background:var(--red-soft);border-left:3px solid var(--red);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#7a1a15}
+.warn b{color:#6b120e}
+.eng{background:var(--amber-soft);border-left:3px solid var(--amber);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#6b4a00}
+.eng b{color:#573b00}
+.eng::before{content:"⚙ 与工艺 / 面试的接口";display:block;font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--amber);margin-bottom:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;overflow:hidden;border-radius:6px}
+th{background:#eef2f7;color:#22364f;text-align:left;padding:9px 11px;font-weight:600;border-bottom:2px solid #d3dbe5;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #edf0f4;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num,th.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.kcard{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.kcard .t{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.06em;margin-bottom:5px}
+.kcard .v{font-size:15px;color:var(--ink);line-height:1.65}
+.kcard .v b{font-family:var(--mono);font-size:16px;color:#8a2f2a}
+
+.script{background:#f7f8fa;border:1px dashed #c3ccd8;border-radius:8px;padding:16px 18px;margin:18px 0;font-size:14px}
+.script .row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0;border-bottom:1px dotted #dde3ea}
+.script .row:last-child{border-bottom:none}
+.script .sh{color:var(--blue);font-weight:600;font-size:13px}
+.script .sd{color:var(--ink2)}
+
+.qa{counter-reset:q}
+.qa .item{padding:12px 0;border-bottom:1px solid #eef1f5}
+.qa .item:last-child{border-bottom:none}
+.qa .q{font-weight:600;margin-bottom:5px}
+.qa .q::before{counter-increment:q;content:"Q" counter(q) "　";color:var(--blue);font-family:var(--mono);font-size:13px}
+.qa .a{color:var(--ink2);font-size:14.5px;padding-left:30px}
+.qa .a::before{content:"答　";color:var(--ink3);font-size:13px}
+
+.footer{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);padding:24px 0 0;border-top:1px solid var(--line);margin-top:10px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.pill.g{background:var(--teal-soft);color:var(--teal)}
+</style></head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">半导体基础 · 第三讲</div>
+  <h1>PN 结与器件</h1>
+  <p class="sub">把前两讲的晶体和载流子放进同一个结构里——看两个掺杂区接上以后，怎么会自己长出一个电场，又怎么变成一个开关。</p>
+  <div class="meta"><span>文档版本 v1.0</span><span>2026-10-26</span><span>配套：视频脚本 / 自测考卷</span></div>
+</header>
+
+<nav class="toc">
+  <h4>本讲目录</h4>
+  <a href="#s1"><span class="num">01</span>两块半导体接在一起</a>
+  <a href="#s2"><span class="num">02</span>耗尽区与能带弯曲</a>
+  <a href="#s3"><span class="num">03</span>内建电势</a>
+  <a href="#s4"><span class="num">04</span>正向偏置</a>
+  <a href="#s5"><span class="num">05</span>反向偏置与 I-V 曲线</a>
+  <a href="#s6"><span class="num">06</span>理想方程与三处偏离</a>
+  <a href="#s7"><span class="num">07</span>击穿：齐纳与雪崩</a>
+  <a href="#s8"><span class="num">08</span>电容与速度上限</a>
+  <a href="#s9"><span class="num">09</span>从二极管到晶体管</a>
+  <a href="#s10"><span class="num">10</span>真实器件的四个偏差</a>
+  <a href="#s11"><span class="num">11</span>工程接口：五种测试</a>
+  <a href="#s12"><span class="num">12</span>常见误区与口径</a>
+  <a href="#s13"><span class="num">13</span>速记与自测</a>
+  <a href="#s14"><span class="num">14</span>参考资料与版本</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <h2><span class="idx">01</span>两块半导体接在一起</h2>
+  <p class="lead">PN 结是半导体的"心脏"。所有二极管、三极管、MOS、太阳能电池、LED，都从这一处界面开始。</p>
+
+  <h3>1.1 先问一句：P 型和 N 型为什么各自是电中性的</h3>
+  <p>掺了杂质的硅，多了一堆自由电子（或者空穴），它带电吗？<strong>不带电</strong>。这一点必须先想清楚，否则后面"耗尽区带电"会理解错。</p>
+
+  <p>以掺磷为例，一个磷原子进到硅晶格里，发生两件事：</p>
+  <ol>
+    <li>它有 5 个价电子，其中 4 个与周围的硅成键，<strong>剩 1 个闲出来</strong>，只要 45 meV 就能脱离，变成自由电子；</li>
+    <li>这个电子一走，磷原子就<strong>少了一个电子</strong>，变成带正电的 P⁺ 离子——它被晶格锁住，动不了。</li>
+  </ol>
+  <p>所以账是这样的：<strong>多了一个自由电子（−e），也多了一个正离子（+e），加起来正好为零</strong>。掺硼反过来：硼只有 3 个价电子，从价带"抢"一个电子变成 B⁻，同时留下一个空穴（+e），也是一正一负抵平。</p>
+
+  <div class="formula">电中性方程：n + N<sub>A</sub>⁻ = p + N<sub>D</sub>⁺
+（负电荷总量 = 正电荷总量）</div>
+
+  <p>这里有个容易被忽略的要点：<strong>掺杂并没有往硅里"注入电荷"，只是把电荷从"锁在原子核附近"变成了"能自由移动"</strong>。电荷的总量从头到尾都是零，所以整块材料对外不带电——你拿万用表去量一块硅片，量不出电压。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- P 型 -->
+      <g>
+        <rect x="60" y="56" width="330" height="104" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="1.6"/>
+        <text x="225" y="40" font-size="13" fill="#b3261e" text-anchor="middle">P 型（掺硼）</text>
+
+        <g fill="#b3261e">
+          <rect x="96" y="82" width="16" height="16" rx="3"/>
+          <rect x="156" y="82" width="16" height="16" rx="3"/>
+          <rect x="216" y="82" width="16" height="16" rx="3"/>
+        </g>
+        <g fill="none" stroke="#b3261e" stroke-width="1.8">
+          <circle cx="144" cy="128" r="8"/>
+          <circle cx="204" cy="128" r="8"/>
+          <circle cx="264" cy="128" r="8"/>
+        </g>
+
+        <text x="340" y="96" font-size="11" fill="#b3261e" text-anchor="end">B⁻ 固定离子</text>
+        <text x="340" y="142" font-size="11" fill="#b3261e" text-anchor="end">空穴（可动）</text>
+        <text x="225" y="184" font-size="12.5" fill="#4a5563" text-anchor="middle">−3 +3 = 0</text>
+      </g>
+
+      <!-- N 型 -->
+      <g>
+        <rect x="510" y="56" width="330" height="104" rx="10" fill="#eaf1fa" stroke="#1f4e8c" stroke-width="1.6"/>
+        <text x="675" y="40" font-size="13" fill="#1f4e8c" text-anchor="middle">N 型（掺磷）</text>
+
+        <g fill="#1f4e8c">
+          <rect x="546" y="82" width="16" height="16" rx="3"/>
+          <rect x="606" y="82" width="16" height="16" rx="3"/>
+          <rect x="666" y="82" width="16" height="16" rx="3"/>
+        </g>
+        <g fill="#1f4e8c">
+          <circle cx="594" cy="128" r="6"/>
+          <circle cx="654" cy="128" r="6"/>
+          <circle cx="714" cy="128" r="6"/>
+        </g>
+
+        <text x="790" y="96" font-size="11" fill="#1f4e8c" text-anchor="end">P⁺ 固定离子</text>
+        <text x="790" y="142" font-size="11" fill="#1f4e8c" text-anchor="end">电子（可动）</text>
+        <text x="675" y="184" font-size="12.5" fill="#4a5563" text-anchor="middle">+3 −3 = 0</text>
+      </g>
+
+      <text x="450" y="216" font-size="12" fill="#7a8797" text-anchor="middle">掺杂只改变"电荷能不能动"，不改变电荷总量</text>
+    </svg>
+    <div class="cap"><b>图 1</b>　P 型与 N 型的电荷账本。方块是锁在晶格里的离子（B⁻ / P⁺），圆圈是可动的载流子（空穴 / 电子）。每一侧都是"一正一负刚好抵平"，所以整块材料电中性。</div>
+  </div>
+
+  <h3>1.2 贴合之后：谁还中性，谁不中性</h3>
+  <p>两块各自中性的半导体贴合，界面两侧立刻出现巨大的<strong>浓度差</strong>：N 侧电子多，P 侧空穴多。于是发生三件事：</p>
+  <ol>
+    <li><strong>扩散</strong>：电子从 N 往 P 跑，空穴从 P 往 N 跑。驱动力是浓度梯度，不是电场。</li>
+    <li><strong>留下固定电荷</strong>：电子跑掉后，N 侧剩下带正电的施主离子（P⁺、As⁺）；空穴跑掉后，P 侧剩下带负电的受主离子（B⁻）。它们被晶格锁住，动不了。</li>
+    <li><strong>建起电场</strong>：这些固定电荷在界面形成一层空间电荷，电场方向从 N 指向 P，正好<strong>阻止</strong>后续扩散。</li>
+  </ol>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- ① 分开 -->
+      <text x="160" y="32" font-size="13" fill="#4a5563" text-anchor="middle">① 各自中性</text>
+      <rect x="25" y="44" width="135" height="110" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
+      <rect x="160" y="44" width="135" height="110" fill="#eaf1fa" stroke="#1f4e8c" stroke-width="1.5"/>
+      <g fill="none" stroke="#b3261e" stroke-width="1.8">
+        <circle cx="55" cy="70" r="6"/><circle cx="105" cy="70" r="6"/><circle cx="80" cy="98" r="6"/>
+        <circle cx="130" cy="98" r="6"/><circle cx="55" cy="128" r="6"/><circle cx="100" cy="132" r="6"/>
+      </g>
+      <g fill="#1f4e8c">
+        <circle cx="190" cy="70" r="6"/><circle cx="240" cy="70" r="6"/><circle cx="215" cy="98" r="6"/>
+        <circle cx="265" cy="98" r="6"/><circle cx="190" cy="128" r="6"/><circle cx="235" cy="132" r="6"/>
+      </g>
+      <text x="92" y="176" font-size="11.5" fill="#b3261e" text-anchor="middle">P 型 · 空穴多</text>
+      <text x="228" y="176" font-size="11.5" fill="#1f4e8c" text-anchor="middle">N 型 · 电子多</text>
+
+      <!-- ② 扩散 -->
+      <text x="450" y="32" font-size="13" fill="#4a5563" text-anchor="middle">② 浓度差驱动扩散</text>
+      <rect x="315" y="44" width="135" height="110" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
+      <rect x="450" y="44" width="135" height="110" fill="#eaf1fa" stroke="#1f4e8c" stroke-width="1.5"/>
+      <path d="M445,80 L370,80" stroke="#1f4e8c" stroke-width="2.2" marker-end="url(#a1)"/>
+      <path d="M455,112 L530,112" stroke="#b3261e" stroke-width="2.2" marker-end="url(#a2)"/>
+      <text x="400" y="72" font-size="11" fill="#1f4e8c" text-anchor="middle">电子</text>
+      <text x="497" y="106" font-size="11" fill="#b3261e" text-anchor="middle">空穴</text>
+      <rect x="345" y="132" width="11" height="11" rx="2" fill="#b3261e"/>
+      <rect x="380" y="132" width="11" height="11" rx="2" fill="#b3261e"/>
+      <text x="368" y="158" font-size="10.5" fill="#b3261e" text-anchor="middle">B⁻</text>
+      <rect x="510" y="132" width="11" height="11" rx="2" fill="#1f4e8c"/>
+      <rect x="545" y="132" width="11" height="11" rx="2" fill="#1f4e8c"/>
+      <text x="533" y="158" font-size="10.5" fill="#1f4e8c" text-anchor="middle">P⁺</text>
+      <defs>
+        <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f4e8c"/></marker>
+        <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3261e"/></marker>
+      </defs>
+      <text x="450" y="176" font-size="11.5" fill="#4a5563" text-anchor="middle">跑掉载流子，留下固定离子</text>
+
+      <!-- ③ 平衡 -->
+      <text x="740" y="32" font-size="13" fill="#4a5563" text-anchor="middle">③ 平衡：自建电场</text>
+      <rect x="605" y="44" width="270" height="110" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
+      <rect x="720" y="44" width="40" height="110" fill="#e8edf3" stroke="#9aa7b6" stroke-width="1.2"/>
+      <rect x="760" y="44" width="115" height="110" fill="#eaf1fa" stroke="#1f4e8c" stroke-width="1.5"/>
+      <g stroke="#b3261e" stroke-width="2">
+        <line x1="700" y1="66" x2="714" y2="66"/><line x1="700" y1="96" x2="714" y2="96"/><line x1="700" y1="126" x2="714" y2="126"/>
+      </g>
+      <g stroke="#1f4e8c" stroke-width="2">
+        <line x1="766" y1="66" x2="780" y2="66"/><line x1="766" y1="96" x2="780" y2="96"/><line x1="766" y1="126" x2="780" y2="126"/>
+      </g>
+      <path d="M730,150 L750,150" stroke="#9a6a00" stroke-width="2" marker-end="url(#a3)"/>
+      <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9a6a00"/></marker></defs>
+      <text x="740" y="176" font-size="11.5" fill="#4a5563" text-anchor="middle">中间耗尽，电场自建</text>
+    </svg>
+    <div class="cap"><b>图 2</b>　三步形成。注意第二步跑掉的载流子并没有消失——它们扩散到对方区域被复合掉了，而原地留下的是不能动的离子。第三步的电场正是这一层离子产生的。</div>
+  </div>
+
+  <p>现在回答那个关键问题：<strong>接触之后，哪里还中性，哪里不中性？</strong></p>
+
+  <table>
+    <thead><tr><th>位置</th><th>是否电中性</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td>远离结的 P 区、N 区（中性区）</td><td><strong>是</strong></td><td>载流子浓度基本没变，离子与载流子仍然抵平</td></tr>
+      <tr><td>空间电荷区的 N 侧</td><td><strong>不是</strong>，净正电</td><td>电子跑掉了，留下的 P⁺ 离子没人中和</td></tr>
+      <tr><td>空间电荷区的 P 侧</td><td><strong>不是</strong>，净负电</td><td>空穴跑掉了，留下的 B⁻ 离子没人中和</td></tr>
+      <tr><td>整个器件（含两侧）</td><td><strong>是</strong></td><td>两侧净电荷量相等，正负相加为零</td></tr>
+    </tbody>
+  </table>
+
+  <p>最容易搞错的是第三行和第四行同时成立：<strong>局部带电，整体中性</strong>。原因是电荷守恒——开路状态下没有电荷从外界进来或出去，扩散只是把电荷从一处挪到另一处。所以</p>
+
+  <div class="formula">q · N<sub>D</sub> · x<sub>n</sub> = q · N<sub>A</sub> · x<sub>p</sub>　（两侧电荷量相等）
+⇒ x<sub>n</sub> / x<sub>p</sub> = N<sub>A</sub> / N<sub>D</sub></div>
+
+  <p>这个等式有个直接推论：<strong>轻掺杂的一侧必须延展得更远</strong>，才能凑够同样多的电荷。掺杂差 10 倍，宽度就差 10 倍——这就是"单边突变结"近似的由来（第 2 章会用到）。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 三个区 -->
+      <g>
+        <rect x="60" y="52" width="270" height="46" fill="#f4f7fb" stroke="#c9d3e0"/>
+        <rect x="330" y="52" width="60" height="46" fill="rgba(179,38,30,0.14)" stroke="#b3261e"/>
+        <rect x="390" y="52" width="120" height="46" fill="rgba(31,78,140,0.14)" stroke="#1f4e8c"/>
+        <rect x="510" y="52" width="330" height="46" fill="#f4f7fb" stroke="#c9d3e0"/>
+
+        <text x="195" y="80" font-size="12" fill="#7a8797" text-anchor="middle">中性 P 区</text>
+        <text x="360" y="44" font-size="11" fill="#b3261e" text-anchor="middle">−</text>
+        <text x="450" y="44" font-size="11" fill="#1f4e8c" text-anchor="middle">+</text>
+        <text x="675" y="80" font-size="12" fill="#7a8797" text-anchor="middle">中性 N 区</text>
+        <text x="450" y="120" font-size="11.5" fill="#4a5563" text-anchor="middle">空间电荷区</text>
+      </g>
+
+      <!-- 净电荷密度 -->
+      <g>
+        <line x1="60" y1="190" x2="850" y2="190" stroke="#9aa7b6" stroke-width="1.2"/>
+        <text x="40" y="196" font-size="11.5" fill="#4a5563" text-anchor="end">ρ</text>
+
+        <!-- P 侧负台阶：宽 60、深 40 -->
+        <rect x="330" y="190" width="60" height="40" fill="rgba(179,38,30,0.35)" stroke="#b3261e" stroke-width="1.5"/>
+        <!-- N 侧正台阶：宽 120、高 20 -->
+        <rect x="390" y="170" width="120" height="20" fill="rgba(31,78,140,0.35)" stroke="#1f4e8c" stroke-width="1.5"/>
+
+        <text x="360" y="248" font-size="10.5" fill="#b3261e" text-anchor="middle">−qN_A</text>
+        <text x="450" y="162" font-size="10.5" fill="#1f4e8c" text-anchor="middle">+qN_D</text>
+        <text x="610" y="230" font-size="11" fill="#4a5563">两侧面积相等 → 电荷量相等</text>
+      </g>
+
+      <!-- 电场 -->
+      <g>
+        <line x1="60" y1="292" x2="850" y2="292" stroke="#9aa7b6" stroke-width="1.2"/>
+        <text x="40" y="298" font-size="11.5" fill="#4a5563" text-anchor="end">E</text>
+        <path d="M330,292 L390,256 L450,292" fill="rgba(201,162,39,0.18)" stroke="#9a6a00" stroke-width="2.5"/>
+        <text x="390" y="248" font-size="10.5" fill="#9a6a00" text-anchor="middle">E_max</text>
+        <text x="640" y="272" font-size="11" fill="#7a8797">电场只在空间电荷区内非零</text>
+      </g>
+
+      <text x="450" y="28" font-size="12.5" fill="#4a5563" text-anchor="middle">接触后：中间一层带电，两边仍然中性</text>
+    </svg>
+    <div class="cap"><b>图 3</b>　接触后的电荷分布。灰色区仍电中性；中间几百纳米厚的一层失去电中性，P 侧负、N 侧正，但两块面积相等（电荷量相等）。电场只存在于这一层里——这正是"空间电荷区"这个名字的由来。</div>
+  </div>
+
+  <div class="note">
+    <b>三个名字，一个东西：</b>空间电荷区（强调带电）、耗尽区（强调载流子被耗尽）、势垒区（强调电势抬高）。<b>它们指的都是这一层</b>，只是从不同角度命名。另外"耗尽"不等于"空了"——里面还有少量载流子，只是比中性区少好几个数量级。
+  </div>
+
+  <h3>1.3 平衡的唯一判据：费米能级拉平</h3>
+  <p>两块材料接触后，只要还有净电流，就说明没平衡。平衡时<strong>整块的费米能级是一条水平直线</strong>——这正是第二讲"E<sub>F</sub> 决定占据概率"的直接推论：同一个系统只有一个化学势。</p>
+  <p>P 区原本 E<sub>F</sub> 靠近价带，N 区原本 E<sub>F</sub> 靠近导带。为了拉平，能带在界面附近<strong>弯曲</strong>：P 侧整体被抬高，N 侧整体被压低。弯曲的高度，就是内建电势 qV<sub>bi</sub>。</p>
+
+  <div class="note">
+    <b>一句话记住：</b>PN 结的所有行为，都能从"能带怎么弯"读出来。正偏 = 弯曲变小，反偏 = 弯曲变大。看图先看弯，再算数。
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="idx">02</span>耗尽区与能带弯曲</h2>
+  <p class="lead">耗尽区里只有固定离子、没有可动载流子，所以它像一个"带电的平行板"。这让电场和电势都能精确算出来。</p>
+
+  <h3>2.1 三个分布，一条泊松方程</h3>
+  <p>耗尽近似：把耗尽区内的可动载流子当作零，只剩均匀分布的离子电荷。于是</p>
+  <div class="formula">d²φ/dx² = −ρ/ε　　<span class="fr">ρ = qN<sub>D</sub>（N 侧）或 −qN<sub>A</sub>（P 侧）</span></div>
+  <p>解出来是三条曲线：<strong>电荷密度是方波、电场是三角形、电势是抛物线</strong>。记住这个"方—三角—抛物"的顺序，面试画图题基本不会错。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 电荷：P 侧窄、N 侧宽 -->
+      <text x="58" y="72" font-size="12.5" fill="#4a5563">电荷 ρ</text>
+      <line x1="150" y1="90" x2="800" y2="90" stroke="#c3ccd8" stroke-width="1"/>
+      <rect x="150" y="70" width="150" height="40" fill="#f6d5d1" stroke="#b3261e" stroke-width="1.5"/>
+      <rect x="300" y="70" width="210" height="40" fill="#dbe8f8" stroke="#1f4e8c" stroke-width="1.5"/>
+      <text x="225" y="96" font-size="12" fill="#b3261e" text-anchor="middle">−qN_A</text>
+      <text x="405" y="96" font-size="12" fill="#1f4e8c" text-anchor="middle">+qN_D</text>
+      <line x1="300" y1="46" x2="300" y2="150" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="300" y="40" font-size="11" fill="#7a8797" text-anchor="middle">x_j</text>
+      <text x="146" y="132" font-size="11" fill="#7a8797" text-anchor="end">−x_p</text>
+      <text x="516" y="132" font-size="11" fill="#7a8797">x_n</text>
+
+      <!-- 电场 -->
+      <text x="58" y="172" font-size="12.5" fill="#4a5563">电场 E</text>
+      <line x1="150" y1="190" x2="800" y2="190" stroke="#c3ccd8" stroke-width="1"/>
+      <path d="M150,190 L300,140 L510,190" fill="none" stroke="#9a6a00" stroke-width="3"/>
+      <text x="308" y="136" font-size="11.5" fill="#9a6a00">E_max</text>
+      <text x="540" y="158" font-size="11.5" fill="#4a5563">三角形面积 = V_bi</text>
+
+      <!-- 电势 -->
+      <text x="58" y="268" font-size="12.5" fill="#4a5563">电势 φ</text>
+      <line x1="150" y1="282" x2="800" y2="282" stroke="#c3ccd8" stroke-width="1"/>
+      <path d="M150,282 Q225,222 300,214 Q405,222 510,282" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="540" y="226" font-size="11.5" fill="#4a5563">顶点 = V_bi</text>
+      <text x="600" y="256" font-size="11.5" fill="#7a8797">抛物线，曲率由掺杂决定</text>
+    </svg>
+    <div class="cap"><b>图 4</b>　耗尽区的三个分布：电荷是方波（因为离子均匀分布），电场是三角形（积分一次），电势是抛物线（再积分一次）。三角形面积就是内建电势 V<sub>bi</sub>——这个关系在算击穿和电容时反复用到。</div>
+  </div>
+
+  <h3>2.2 宽度与掺杂的关系</h3>
+  <div class="formula">W = √[ 2ε(V<sub>bi</sub> − V) / q · (1/N<sub>A</sub> + 1/N<sub>D</sub>) ]</div>
+  <p>代入 N<sub>A</sub> = 10¹⁷、N<sub>D</sub> = 10¹⁶、V<sub>bi</sub> = 0.775 V（算法见下一章）、ε<sub>Si</sub> = 1.036×10⁻¹² F/cm：</p>
+  <div class="formula">W = 3.3×10⁻⁵ cm = 0.33 μm
+E<sub>max</sub> = 2V<sub>bi</sub>/W = 4.7×10⁴ V/cm</div>
+  <p>两个重要推论：</p>
+  <ul>
+    <li><strong>轻掺杂一侧承担大部分宽度。</strong>W<sub>p</sub>/W<sub>n</sub> = N<sub>D</sub>/N<sub>A</sub>。所以高阻区宽、低阻区窄——这就是"单边突变结"近似的由来。</li>
+    <li><strong>反偏时 W 变宽。</strong>V 为负，W ∝ √(V<sub>bi</sub>+|V<sub>R</sub>|)，所以反偏电压越大，耗尽区越厚、电容越小、电场越强（直到击穿）。</li>
+  </ul>
+
+  <div class="eng">
+    耗尽区宽度是器件设计的核心参数之一：<br>
+    · <b>击穿电压</b>要高压 → 漂移区要宽、掺杂要低（W 越宽，峰值电场越低）；<br>
+    · <b>开关速度</b>要快 → 耗尽区要窄、电容要小（W 越窄，C<sub>j</sub> 越大，这条是矛盾的，所以要折中）；<br>
+    · <b>CMOS 隔离</b>要看耗尽区会不会"碰头"——两个相邻的结如果耗尽区连上，就穿通了（punch-through）。
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="idx">03</span>内建电势：0.7 V 从哪来</h2>
+  <p class="lead">几乎所有人都会背"硅二极管导通电压 0.7 V"，但很少有人问：这个数是谁定的？</p>
+
+  <h3>3.1 公式与计算</h3>
+  <div class="formula">V<sub>bi</sub> = (kT/q) · ln( N<sub>A</sub>N<sub>D</sub> / n<sub>i</sub>² )</div>
+  <p>用第二讲的 n<sub>i</sub> = 1.0×10¹⁰、kT/q = 0.0259 V，N<sub>A</sub> = 10¹⁷、N<sub>D</sub> = 10¹⁶：</p>
+  <div class="formula">N<sub>A</sub>N<sub>D</sub>/n<sub>i</sub>² = 10³³/10²⁰ = 10¹³
+V<sub>bi</sub> = 0.0259 × ln(10¹³) = 0.0259 × 29.9 = 0.775 V</div>
+  <p>掺杂从 10¹⁵ 提到 10¹⁹，V<sub>bi</sub> 只从 0.72 V 涨到 0.94 V——<strong>对数关系，涨得很慢</strong>。这就是为什么"0.7 V"几乎是硅的固定标签。</p>
+
+  <table>
+    <thead><tr><th class="num">N<sub>A</sub> (cm⁻³)</th><th class="num">N<sub>D</sub> (cm⁻³)</th><th class="num">V<sub>bi</sub> (V)</th><th>场景</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1×10¹⁵</td><td class="num">1×10¹⁵</td><td class="num">0.596</td><td>轻掺杂、高压器件</td></tr>
+      <tr><td class="num">1×10¹⁶</td><td class="num">1×10¹⁶</td><td class="num">0.715</td><td>常规</td></tr>
+      <tr><td class="num">1×10¹⁷</td><td class="num">1×10¹⁶</td><td class="num">0.775</td><td>典型 pn 结</td></tr>
+      <tr><td class="num">1×10¹⁹</td><td class="num">1×10¹⁹</td><td class="num">0.954</td><td>重掺杂（源漏、接触）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 为什么它不能当电池</h3>
+  <p>这是最经典的追问：既然结两端有 0.7 V 的电势差，我接个电阻是不是就有电流了？</p>
+  <p><strong>不能。</strong>因为那 0.7 V 是<strong>靠耗尽区里的固定电荷维持的</strong>，一旦你用导线把两端连起来，导线里立刻有电流把电荷运走、把电场中和掉——但与此同时，接触电势差（金属与半导体的功函数差）会在接触点上<strong>反向抵消</strong>，两个电压串联后总和为零。热力学不允许你用一块等温的半导体凭空取出功率，这就是"第二类永动机"。</p>
+  <p>要想取出功率，必须有<strong>外部能量输入</strong>把电子往上"抬"：光照（太阳能电池）、外加偏压（LED）、或者化学反应（电池）。</p>
+
+  <div class="warn">
+    <b>口径提醒：</b>"0.7 V 导通"是<b>现象</b>，不是参数。真实的正向压降随电流对数变化，还随温度下降（约 −2 mV/℃）。大电流时主导项变成串联电阻压降，可能到 1 V 以上；小电流时可能只有 0.4 V。写规格书要注明测试电流（如 1 mA、10 mA）。
+  </div>
+
+  <div class="eng">
+    温度系数 −2 mV/℃ 有个著名用法：<b>用二极管做温度传感器</b>。恒流下测正向压降，灵敏度稳定、线性好、成本几毛钱。反过来，<b>功率器件并联时要小心</b>——温度高的那个 V<sub>f</sub> 更低，会抢更多电流，越热越抢，形成热失控。解决方法是加均流电阻或选正温度系数区工作。
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="idx">04</span>正向偏置：势垒被削掉一块</h2>
+  <p class="lead">加正压，就是把能带弯曲"压平一点"。别小看这一点，电流会以指数方式暴涨。</p>
+
+  <h3>4.1 能带怎么变</h3>
+  <p>P 接正、N 接负，外加电场与内建电场<strong>方向相反</strong>，势垒从 qV<sub>bi</sub> 降到 q(V<sub>bi</sub> − V<sub>F</sub>)。能带弯曲变缓，耗尽区变窄。</p>
+  <p>势垒一降，两侧的多数载流子就能"翻过去"：N 侧电子涌入 P 区，P 侧空穴涌入 N 区。这些跨过去的载流子，在对方地盘里是<strong>少子</strong>，会一边扩散一边复合。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 平衡态 -->
+      <g>
+        <text x="270" y="30" font-size="13" fill="#4a5563" text-anchor="middle">平衡（V = 0）</text>
+        <path d="M60,120 L150,120 Q215,120 235,180 L280,180 Q300,200 370,200 L480,200" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+        <path d="M60,180 L150,180 Q215,180 235,240 L280,240 Q300,260 370,260 L480,260" fill="none" stroke="#b3261e" stroke-width="3"/>
+        <line x1="60" y1="230" x2="480" y2="230" stroke="#9a6a00" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <text x="452" y="226" font-size="11" fill="#9a6a00">E_F</text>
+        <text x="32" y="124" font-size="11" fill="#1f4e8c">E_C</text>
+        <text x="32" y="184" font-size="11" fill="#b3261e">E_V</text>
+        <!-- 台阶标注 -->
+        <line x1="255" y1="152" x2="255" y2="208" stroke="#7a8797" stroke-width="1.2"/>
+        <path d="M255,152 l-4,7 l8,0 z" fill="#7a8797"/>
+        <path d="M255,208 l-4,-7 l8,0 z" fill="#7a8797"/>
+        <text x="264" y="184" font-size="11.5" fill="#4a5563">qV_bi</text>
+        <text x="180" y="300" font-size="11.5" fill="#7a8797">P 侧能带高、N 侧能带低</text>
+      </g>
+      <!-- 正偏 -->
+      <g>
+        <text x="715" y="30" font-size="13" fill="#4a5563" text-anchor="middle">正偏（V_F &gt; 0）</text>
+        <path d="M560,140 L640,140 Q680,140 700,162 L730,162 Q750,178 790,178 L870,178" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+        <path d="M560,200 L640,200 Q680,200 700,222 L730,222 Q750,238 790,238 L870,238" fill="none" stroke="#b3261e" stroke-width="3"/>
+        <text x="532" y="144" font-size="11" fill="#1f4e8c">E_C</text>
+        <text x="532" y="204" font-size="11" fill="#b3261e">E_V</text>
+        <!-- 台阶变小 -->
+        <line x1="712" y1="151" x2="712" y2="170" stroke="#7a8797" stroke-width="1.2"/>
+        <path d="M712,151 l-4,7 l8,0 z" fill="#7a8797"/>
+        <path d="M712,170 l-4,-7 l8,0 z" fill="#7a8797"/>
+        <text x="720" y="166" font-size="11" fill="#4a5563">q(V_bi−V_F)</text>
+        <!-- 注入 -->
+        <path d="M780,272 L850,272" stroke="#0f766e" stroke-width="2.5" marker-end="url(#ar4)"/>
+        <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f766e"/></marker></defs>
+        <text x="815" y="266" font-size="11.5" fill="#0f766e" text-anchor="middle">电子注入</text>
+        <text x="715" y="300" font-size="11.5" fill="#7a8797">势垒变矮、台阶变缓</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 5</b>　正偏把能带弯曲"压平"。势垒从 qV<sub>bi</sub> 降到 q(V<sub>bi</sub>−V<sub>F</sub>)，看起来只是矮了一点点，但势垒降低意味着翻越的载流子数量按指数增加——这是二极管非线性的全部来源。</div>
+  </div>
+
+  <h3>4.2 指数关系从哪来</h3>
+  <p>能翻过势垒的载流子数量服从玻尔兹曼分布，势垒降低 ΔE，数量乘以 exp(ΔE/kT)：</p>
+  <div class="formula">I = I<sub>S</sub> · [ exp(qV<sub>F</sub>/nkT) − 1 ]</div>
+  <p>其中 I<sub>S</sub> 是反向饱和电流，n 是理想因子（理想 1，实际 1~2）。指数项的威力：室温下 kT/q = 25.9 mV，<strong>电压每增加 60 mV，电流乘以 10</strong>。</p>
+  <div class="formula">V<sub>F</sub> = 0.6 V → exp(23.2) ≈ 1.2×10¹⁰
+V<sub>F</sub> = 0.7 V → exp(27.0) ≈ 5.3×10¹¹　（相差 44 倍）</div>
+  <p>所以"0.7 V 导通"其实是个很模糊的说法：0.6 V 已经有很大电流，0.7 V 只是比它再大 40 多倍。真正的开启点取决于你的电路在什么电流下工作。</p>
+
+  <div class="note">
+    <b>60 mV/decade 这个数很重要，记住它。</b>它出现在三个地方：二极管正向特性、BJT 的输入特性、MOSFET 的亚阈值摆幅。而且它是<b>室温下的理论极限</b>——后面讲器件时，所有"降低功耗"的努力，本质都是在跟这个 60 mV/dec 较劲。
+  </div>
+</section>
+<section id="s5">
+  <h2><span class="idx">05</span>反向偏置与 I-V 曲线</h2>
+  <p class="lead">反偏就是把能带弯得更狠。电流几乎为零——但"几乎"二字后面，藏着漏电、击穿和噪声。</p>
+
+  <h3>5.1 反偏时发生了什么</h3>
+  <p>P 接负、N 接正，外加电场与内建电场<strong>同向</strong>，势垒升到 q(V<sub>bi</sub> + V<sub>R</sub>)。两侧的多数载流子被推得更远，扩散电流基本消失。</p>
+  <p>剩下的只有<strong>少子漂移</strong>：耗尽区边缘附近的少子一旦扩散到电场区，就被"扫"过去，形成反向电流。这部分电流由少子浓度决定，与电压<strong>基本无关</strong>——这就是为什么反偏 I-V 是一条平线。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 坐标 -->
+      <line x1="450" y1="40" x2="450" y2="260" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="110" y1="180" x2="820" y2="180" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="828" y="206" font-size="12" fill="#4a5563">V</text>
+      <text x="462" y="52" font-size="12" fill="#4a5563">I</text>
+      <!-- 反向平线 -->
+      <path d="M450,182 L230,184 L185,190 L160,205 L148,232 L142,258" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="240" y="172" font-size="11.5" fill="#1f4e8c">−I_S（几乎与电压无关）</text>
+      <!-- 正向指数 -->
+      <path d="M450,180 Q520,176 560,156 Q600,116 626,48" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <line x1="540" y1="180" x2="540" y2="158" stroke="#c3ccd8" stroke-dasharray="3 3"/>
+      <text x="536" y="196" font-size="11" fill="#7a8797" text-anchor="middle">0.6</text>
+      <line x1="600" y1="180" x2="600" y2="116" stroke="#c3ccd8" stroke-dasharray="3 3"/>
+      <text x="596" y="196" font-size="11" fill="#7a8797" text-anchor="middle">0.7</text>
+      <text x="646" y="60" font-size="12" fill="#b3261e">指数上升</text>
+      <!-- 击穿 -->
+      <line x1="142" y1="212" x2="142" y2="252" stroke="#b3261e" stroke-width="1.6"/>
+      <text x="150" y="228" font-size="11" fill="#b3261e">V_BR</text>
+      <text x="106" y="270" font-size="11.5" fill="#b3261e">反向击穿</text>
+      <!-- 理想 vs 实际 -->
+      <text x="600" y="248" font-size="11.5" fill="#4a5563">实际曲线：</text>
+      <text x="600" y="266" font-size="11.5" fill="#4a5563">串联电阻使高电流段变缓</text>
+    </svg>
+    <div class="cap"><b>图 6</b>　二极管的 I-V 特性。正向是指数上升（0.6 V 到 0.7 V 电流涨 40 多倍），反向是一条几乎水平的线，到 V<sub>BR</sub> 突然塌下去——那不是"通了"，是击穿。</div>
+  </div>
+
+  <h3>5.2 反向电流由什么决定</h3>
+  <table>
+    <thead><tr><th>来源</th><th>物理机制</th><th>温度依赖</th><th>量级（硅，室温）</th></tr></thead>
+    <tbody>
+      <tr><td>少子扩散电流</td><td>耗尽区边缘少子被扫过</td><td class="num">∝ n<sub>i</sub>²（很强）</td><td class="num">10⁻¹¹ A/cm²</td></tr>
+      <tr><td>产生电流</td><td>耗尽区内缺陷热激发</td><td class="num">∝ n<sub>i</sub></td><td>低反偏时可能占主导</td></tr>
+      <tr><td>表面漏电</td><td>界面态、污染、钝化不良</td><td>弱</td><td>常是实测漏电的主因</td></tr>
+      <tr><td>隧穿漏电</td><td>重掺杂结的带间隧穿</td><td>弱</td><td>先进节点显著</td></tr>
+    </tbody>
+  </table>
+  <p>注意前两行的温度依赖不同：<strong>扩散电流 ∝ n<sub>i</sub>²，产生电流 ∝ n<sub>i</sub></strong>。所以低温下产生电流占主导，高温下扩散电流迅速反超。这就是为什么在高温测试里漏电会"突然"变差——不是器件坏了，是机制换了。</p>
+
+  <div class="eng">
+    实测漏电比理论值大 1–3 个数量级是常态。看到"漏电超标"，先别怀疑公式，按这个顺序查：<b>表面清洁度 → 钝化质量 → 结边缘（台面/沟槽侧壁）→ 金属污染</b>。结边缘的电场集中是最常见的漏电放大点，所以高压器件要做<b>场板、场限环、结终端扩展</b>——本质都是"把电场摊平"。
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="idx">06</span>理想方程与三处偏离</h2>
+  <p class="lead">教科书那条指数曲线，只在很窄的一段成立。工程上说"这条曲线"，指的是三段斜率不同的拼图。</p>
+
+  <h3>6.1 半对数图上看三段</h3>
+  <p>把 log(I) 对 V 作图，理想二极管是一条直线，斜率对应 60 mV/dec。真实器件会出现三个区段：</p>
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="120" y1="250" x2="820" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="120" y1="40" x2="120" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="470" y="282" font-size="12" fill="#4a5563" text-anchor="middle">V_F（线性刻度）</text>
+      <text x="56" y="150" font-size="12" fill="#4a5563">log I</text>
+
+      <!-- 三段 -->
+      <path d="M150,215 L300,178" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+      <path d="M300,178 L480,120" fill="none" stroke="#1f4e8c" stroke-width="3.5"/>
+      <path d="M480,120 Q600,66 700,58" fill="none" stroke="#b3261e" stroke-width="3.5"/>
+
+      <text x="152" y="234" font-size="12" fill="#0f766e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">① 复合电流</text>
+      <text x="158" y="252" font-size="11" fill="#0f766e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">n ≈ 2</text>
+      <text x="330" y="172" font-size="12" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">② 扩散电流（理想）</text>
+      <text x="336" y="190" font-size="11" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">n ≈ 1，60 mV/dec</text>
+      <text x="536" y="90" font-size="12" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">③ 串联电阻主导</text>
+      <text x="542" y="108" font-size="11" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">斜率变缓，趋于线性</text>
+
+      <!-- 分区线 -->
+      <line x1="300" y1="40" x2="300" y2="250" stroke="#e6ebf1" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="480" y1="40" x2="480" y2="250" stroke="#e6ebf1" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="210" y="46" font-size="11" fill="#7a8797" text-anchor="middle">低注入</text>
+      <text x="390" y="46" font-size="11" fill="#7a8797" text-anchor="middle">中注入</text>
+      <text x="610" y="46" font-size="11" fill="#7a8797" text-anchor="middle">大注入 / 大电流</text>
+    </svg>
+    <div class="cap"><b>图 7</b>　半对数坐标下的真实二极管。理想段只有中间一小截。低压段被耗尽区复合主导（n≈2），高压段被串联电阻主导。写模型时如果只用一个 n，仿真和实测会在两端都对不上。</div>
+  </div>
+
+  <h3>6.2 三处偏离的物理</h3>
+  <table>
+    <thead><tr><th>偏离</th><th>物理原因</th><th>表现</th><th>修正</th></tr></thead>
+    <tbody>
+      <tr><td><strong>复合电流</strong></td><td>耗尽区内缺陷做复合中心，载流子"还没过界就复合掉了"</td><td>低压段 n≈2，斜率 120 mV/dec</td><td>加一项 exp(qV/2kT)</td></tr>
+      <tr><td><strong>高注入</strong></td><td>注入的少子浓度超过多数载流子，电中性条件变了</td><td>大电流下 ideality 再次变大</td><td>用高注入修正项，J ∝ exp(qV/2kT)</td></tr>
+      <tr><td><strong>串联电阻</strong></td><td>体电阻 + 接触电阻</td><td>高压段变直线，不再指数</td><td>加 I·R<sub>s</sub> 项，解隐式方程</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>仿真里的坑：</b>SPICE 二极管模型的 <code>N</code>（理想因子）如果是 1，低压漏电会被严重低估；如果设成 2，正向大电流又会偏小。正确做法是同时给 <code>IS</code>、<code>N</code>、<code>RS</code> 三个参数，并让模型覆盖实际工作区间。<b>只拟合一条曲线的一段，等于没拟合。</b>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="idx">07</span>击穿：齐纳与雪崩</h2>
+  <p class="lead">反偏电压加到某个值，电流突然暴涨。名字叫"击穿"，但分两种完全不同的机制。</p>
+
+  <h3>7.1 两种机制，两个电压段</h3>
+  <table>
+    <thead><tr><th></th><th>齐纳击穿（Zener）</th><th>雪崩击穿（Avalanche）</th></tr></thead>
+    <tbody>
+      <tr><td>物理</td><td>强电场直接把电子从价带"隧穿"到导带</td><td>载流子被加速后碰撞电离，产生链式倍增</td></tr>
+      <tr><td>发生条件</td><td>耗尽区很窄（重掺杂），电场 &gt; 10⁶ V/cm</td><td>耗尽区较宽（轻掺杂），载流子有足够距离加速</td></tr>
+      <tr><td>击穿电压</td><td>&lt; 5 V（典型 2–6 V）</td><td>&gt; 6 V，可到几千伏</td></tr>
+      <tr><td>温度系数</td><td><strong>负</strong>（约 −2 mV/℃）</td><td><strong>正</strong>（约 +1~2 mV/℃）</td></tr>
+      <tr><td>典型器件</td><td>稳压管、ESD 保护</td><td>高压二极管、TVS、功率器件</td></tr>
+    </tbody>
+  </table>
+  <p>温度系数相反这一点很实用：5–6 V 附近两种机制并存，正好互相抵消，所以<strong>稳压管选 5.6 V 左右温度漂移最小</strong>。这不是巧合，是设计上的经典折中。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="120" y1="220" x2="800" y2="220" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="490" y1="40" x2="490" y2="220" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="700" y="244" font-size="12" fill="#4a5563">V</text>
+      <text x="300" y="244" font-size="12" fill="#4a5563" text-anchor="middle">反偏</text>
+      <text x="620" y="244" font-size="12" fill="#4a5563" text-anchor="middle">正偏</text>
+
+      <!-- 反向：平缓到击穿 -->
+      <path d="M470,214 L300,216 L220,220 L190,196 L170,80" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="196" y="70" font-size="12" fill="#1f4e8c">击穿段近乎垂直</text>
+
+      <!-- 正偏 -->
+      <path d="M510,212 Q580,206 620,180 Q660,140 690,66" fill="none" stroke="#b3261e" stroke-width="3"/>
+
+      <!-- 稳压示意 -->
+      <line x1="170" y1="80" x2="170" y2="220" stroke="#9a6a00" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="176" y="108" font-size="11.5" fill="#9a6a00">V_Z</text>
+      <text x="248" y="150" font-size="11.5" fill="#4a5563" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">电流变化很大，</text>
+      <text x="248" y="170" font-size="11.5" fill="#4a5563" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">电压几乎不变 → 稳压</text>
+    </svg>
+    <div class="cap"><b>图 8</b>　击穿区的 I-V 特性。曲线在 V<sub>Z</sub> 处几乎垂直，这正是稳压管的工作区：电流大幅变化时电压基本不变。但要注意——击穿是可逆的，超过额定功率烧掉才是损坏。</div>
+  </div>
+
+  <h3>7.2 击穿电压怎么设计</h3>
+  <div class="formula">V<sub>BR</sub> ≈ 60 · (E<sub>g</sub>/1.1)<sup>1.5</sup> · (N<sub>B</sub>/10¹⁶)<sup>−0.75</sup>　（硅单边突变结经验式）</div>
+  <p>掺杂越低，击穿电压越高，但代价是<strong>导通电阻越大</strong>。这个矛盾是功率器件的核心权衡，行业用一个指标衡量它：</p>
+  <div class="formula">R<sub>on,sp</sub> ∝ V<sub>BR</sub><sup>2.4~2.6</sup>　（硅的理论极限，称为"硅极限"）</div>
+  <p>这就是为什么高压功率器件要换材料：SiC 的临界击穿场强是硅的 10 倍，同样耐压下漂移区可以薄 10 倍、掺杂高 100 倍，导通电阻降低两个数量级以上。所谓"宽禁带革命"，数学根源在这一行。</p>
+
+  <div class="eng">
+    <b>ESD 保护</b>就是这个原理的日常应用：芯片 I/O 旁边放一个反向击穿电压略高于工作电压的二极管（或 ggNMOS、SCR），平时不导通；静电来的时候它先击穿，把能量泄放掉，保护内部电路。<br>
+    标准测试：HBM（人体模型）2 kV、CDM（器件充电模型）500 V、MM（机器模型）200 V。看规格书上的 "HBM 2kV / CDM 500V" 就是这个意思。
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="idx">08</span>电容与速度上限</h2>
+  <p class="lead">pn 结不只是电阻，还是一个可变电容。这个电容决定了器件能跑多快。</p>
+
+  <h3>8.1 结电容：耗尽区就是电容的两个极板</h3>
+  <p>耗尽区两侧是带电的离子层，中间是"绝缘"的耗尽区——这就是一个平行板电容：</p>
+  <div class="formula">C<sub>j</sub> = εA / W = A · √[ qεN<sub>A</sub>N<sub>D</sub> / (2(N<sub>A</sub>+N<sub>D</sub>)(V<sub>bi</sub>−V)) ]
+C<sub>j</sub> ∝ 1/√(V<sub>bi</sub> − V)</div>
+  <p>反偏越大，W 越宽，C 越小。这种"电压控制电容"的特性，被直接拿来做<strong>变容二极管</strong>（收音机调台、VCO 压控振荡器）。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="120" y1="230" x2="800" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="120" y1="40" x2="120" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="460" y="262" font-size="12" fill="#4a5563" text-anchor="middle">反偏电压 V_R（V）</text>
+      <text x="110" y="82" font-size="12" fill="#4a5563">1/C²</text>
+      <text x="460" y="262" font-size="12" fill="#4a5563" text-anchor="middle">反偏电压 V_R（V）</text>
+
+      <!-- 上升直线 -->
+      <line x1="180" y1="215" x2="700" y2="92" stroke="#1f4e8c" stroke-width="3"/>
+      <!-- 外推虚线 -->
+      <line x1="180" y1="215" x2="132" y2="227" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <circle cx="132" cy="227" r="3.5" fill="#b3261e"/>
+      <text x="128" y="248" font-size="11" fill="#b3261e" text-anchor="middle">−V_bi</text>
+      <text x="150" y="176" font-size="11.5" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">外推截距 → V_bi</text>
+
+      <!-- 斜率 -->
+      <text x="540" y="150" font-size="11.5" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">斜率 → 掺杂浓度</text>
+
+      <!-- 坐标刻度 -->
+      <g font-size="11" fill="#7a8797" text-anchor="middle">
+        <text x="180" y="240">0</text><text x="310" y="240">5</text><text x="440" y="240">10</text>
+        <text x="570" y="240">15</text><text x="700" y="240">20</text>
+      </g>
+      <text x="560" y="286" font-size="11.5" fill="#7a8797">直线：均匀掺杂；弯折：外延 / 离子注入剖面</text>
+    </svg>
+    <div class="cap"><b>图 9</b>　1/C²–V 图。均匀掺杂时是直线，斜率给出掺杂浓度，外推截距给出内建电势。剖面不均匀时曲线会弯，弯折点就是结的位置——这就是 C-V 法测掺杂剖面的原理（第二讲第 10 章）。</div>
+  </div>
+
+  <h3>8.2 两种电容，两个时间常数</h3>
+  <table>
+    <thead><tr><th>类型</th><th>物理</th><th>何时主导</th><th>量级</th></tr></thead>
+    <tbody>
+      <tr><td>结电容 C<sub>j</sub></td><td>耗尽区电荷随电压变化</td><td>反偏 / 零偏</td><td>pF 级（1 mm² 器件约 3 pF）</td></tr>
+      <tr><td>扩散电容 C<sub>d</sub></td><td>正偏时注入的少子电荷随电压变化</td><td>正偏、大电流</td><td>可远大于 C<sub>j</sub></td></tr>
+    </tbody>
+  </table>
+  <p>器件速度由<strong>RC 时间常数</strong>和<strong>少子存储时间</strong>共同决定：</p>
+  <ul>
+    <li><strong>关断延迟（反向恢复）</strong>：正偏时注入的少子在 P/N 区存了一堆，突然反偏，这些电荷必须被"抽走"或复合掉，电流才能归零。抽走的过程就是反向恢复时间 t<sub>rr</sub>，从几十 ns 到几 μs。</li>
+    <li><strong>为什么肖特基二极管快</strong>：它是金属-半导体结，<strong>没有少子存储</strong>，只有多数载流子，所以 t<sub>rr</sub> 几乎为零。开关电源里用它做续流二极管，就是为了省掉这段恢复时间。</li>
+  </ul>
+
+  <div class="eng">
+    选型时经常被忽略的一条：<b>t<sub>rr</sub> 不只影响速度，还直接变成损耗</b>。在开关电源里，每次反向恢复都会产生一个电流尖峰 P = V·I<sub>rr</sub>·t<sub>rr</sub>·f，频率越高损耗越大。所以 100 kHz 以上的电源基本都用肖特基或 SiC 二极管，普通硅整流管根本扛不住。
+  </div>
+</section>
+
+<section id="s9">
+  <h2><span class="idx">09</span>从二极管到晶体管</h2>
+  <p class="lead">pn 结只能"单向导通"，做不了放大和开关。要控制，得再加一个结，或者换一种结构。</p>
+
+  <h3>9.1 两条技术路线</h3>
+  <table>
+    <thead><tr><th></th><th>BJT（双极型）</th><th>MOSFET（场效应）</th></tr></thead>
+    <tbody>
+      <tr><td>结构</td><td>NPN / PNP 两个背靠背的结</td><td>金属-氧化物-半导体电容 + 两个结</td></tr>
+      <tr><td>控制量</td><td>基极<strong>电流</strong> I<sub>B</sub></td><td>栅极<strong>电压</strong> V<sub>GS</sub></td></tr>
+      <tr><td>载流子</td><td>电子和空穴都参与</td><td>只有一种（多数载流子）</td></tr>
+      <tr><td>输入阻抗</td><td>低（要持续灌电流）</td><td>极高（栅极是电容，静态不耗电）</td></tr>
+      <tr><td>速度</td><td>快（ft 高），但开关有存储时间</td><td>快，且无少子存储</td></tr>
+      <tr><td>现状</td><td>模拟、射频、功率（IGBT 是复合结构）</td><td>数字电路绝对主力（99% 的芯片）</td></tr>
+    </tbody>
+  </table>
+  <p>CMOS 之所以统治数字电路，核心不是"快"，而是<strong>静态零功耗</strong>：NMOS 和 PMOS 互补，任一稳态下总有一个关断，电源到地之间没有直流通路。BJT 做不到——它需要持续基极电流。</p>
+
+  <h3>9.2 MOS 怎么"变出"一个沟道</h3>
+  <p>以 NMOS 为例：P 型衬底上做两个 N⁺ 区（源、漏），中间隔一段距离，上面盖一层薄氧化层和栅极。栅上加正压，会把衬底表面的空穴推开、把电子吸过来——表面<strong>反型</strong>成 N 型，形成一条连接源漏的沟道。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 衬底 -->
+      <rect x="120" y="150" width="660" height="110" fill="#f6e9e7" stroke="#c9a9a4" stroke-width="1.2"/>
+      <text x="700" y="242" font-size="11.5" fill="#7a6a68">P 型衬底</text>
+      <!-- 源漏 -->
+      <rect x="170" y="150" width="130" height="46" fill="#1f4e8c" opacity="0.85"/>
+      <rect x="600" y="150" width="130" height="46" fill="#1f4e8c" opacity="0.85"/>
+      <text x="235" y="180" font-size="12.5" fill="#ffffff" text-anchor="middle">N⁺ 源</text>
+      <text x="665" y="180" font-size="12.5" fill="#ffffff" text-anchor="middle">N⁺ 漏</text>
+      <!-- 氧化层 -->
+      <rect x="300" y="132" width="300" height="18" fill="#e8eef4" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="450" y="126" font-size="11" fill="#4a5563" text-anchor="middle">栅氧（SiO₂，几纳米）</text>
+      <!-- 栅 -->
+      <rect x="300" y="98" width="300" height="30" fill="#4a5563"/>
+      <text x="450" y="119" font-size="12.5" fill="#ffffff" text-anchor="middle">栅极（多晶硅 / 金属）</text>
+      <!-- 反型层 -->
+      <rect x="300" y="150" width="300" height="14" fill="#2ee6a8" opacity="0.75"/>
+      <!-- 沟道内电流 -->
+      <path d="M312,157 L588,157" stroke="#b3261e" stroke-width="2.4" marker-end="url(#ar5)"/>
+      <defs><marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b3261e"/></marker></defs>
+      <text x="610" y="162" font-size="11" fill="#b3261e">电子流</text>
+      <!-- 耗尽区 -->
+      <path d="M300,164 L300,196 Q450,232 600,196 L600,164" fill="rgba(78,168,255,0.10)" stroke="#4ea8ff" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="450" y="212" font-size="11.5" fill="#0f766e" text-anchor="middle">反型层：栅压吸来的电子</text>
+      <text x="450" y="246" font-size="11" fill="#2c6da8" text-anchor="middle">耗尽区</text>
+      <text x="450" y="60" font-size="12.5" fill="#4a5563" text-anchor="middle">V_GS &gt; V_th 时，栅下的空穴被推走、电子聚集 → 表面反型</text>
+      <text x="450" y="80" font-size="11.5" fill="#7a8797" text-anchor="middle">栅极几乎不耗电流（只是一层电容），这是 MOS 的核心优势</text>
+    </svg>
+    <div class="cap"><b>图 10</b>　NMOS 剖面。栅压通过氧化层"隔着空气"控制下方导电性——这正是 MOS 名字（Metal-Oxide-Semiconductor）的来源。注意反型层只有几纳米厚，却决定了整个芯片的开关行为。</div>
+  </div>
+
+  <h3>9.3 三个关键电压</h3>
+  <div class="formula">V<sub>th</sub> = V<sub>FB</sub> + 2φ<sub>F</sub> + Q<sub>dep</sub>/C<sub>ox</sub>
+I<sub>D,sat</sub> ≈ (1/2)·μC<sub>ox</sub>·(W/L)·(V<sub>GS</sub>−V<sub>th</sub>)²　（长沟道）</div>
+  <p>V<sub>th</sub> 里每一项都有工艺含义：平带电压 V<sub>FB</sub> 由栅金属功函数和氧化层电荷决定（→ 金属栅、功函数调谐）；2φ<sub>F</sub> 由掺杂决定（→ 沟道注入）；最后一项由氧化层厚度和耗尽电荷决定（→ 高 k 介质、超薄体）。</p>
+  <p>而 I<sub>D</sub> 公式里的 μ（迁移率）、C<sub>ox</sub>（栅电容）、W/L（尺寸）三个旋钮，正好对应工艺的三个方向：<strong>应变硅提 μ、高 k 提 C<sub>ox</sub>、光刻缩 L</strong>。整个先进制程的发展史，就是在这三项上不断加码。</p>
+
+  <div class="note">
+    <b>为什么 MOSFET 缩到几纳米就必须换结构：</b>沟道越短，栅极对沟道的控制力越弱，漏极的电场会"穿透"过来影响势垒（短沟道效应），V<sub>th</sub> 随 L 减小而下降、关不断。<b>FinFET</b> 把沟道立起来三面受栅控制，<b>GAA</b>（环绕栅）四面全包——本质都是"增加栅的控制面积，减少漏的干扰"。
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="idx">10</span>真实器件的四个偏差</h2>
+  <p class="lead">前面所有推导都建立在理想假设上。工程上真正要盯的，是这四个"跟书上不一样"的地方。</p>
+
+  <h3>10.1 亚阈值摆幅：关不断的 60 mV</h3>
+  <p>V<sub>GS</sub> 低于 V<sub>th</sub> 时，MOS 并不是"完全关断"，而是进入<strong>亚阈值区</strong>——电流按指数下降：</p>
+  <div class="formula">I<sub>D</sub> ∝ exp[ q(V<sub>GS</sub>−V<sub>th</sub>) / nkT ]
+SS = (dV<sub>GS</sub>/d log₁₀I<sub>D</sub>) ≈ 60·(1 + C<sub>dep</sub>/C<sub>ox</sub>) mV/dec</div>
+  <p>理想极限是 <strong>60 mV/dec</strong>（室温），实际器件 70–90 mV/dec。这个数决定了：
+  </p>
+  <ul>
+    <li><b>关态漏电</b>：要把电流降 4 个数量级，至少需要 240 mV 的栅压摆幅；</li>
+    <li><b>供电电压下限</b>：V<sub>DD</sub> 不能无限降，因为要保证开关比。</li>
+  </ul>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="130" y1="220" x2="780" y2="220" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="130" y1="40" x2="130" y2="220" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="252" font-size="12" fill="#4a5563" text-anchor="middle">V_GS（V）</text>
+      <text x="66" y="130" font-size="12" fill="#4a5563">log I_D</text>
+
+      <!-- 亚阈值 -->
+      <path d="M180,190 L420,96" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <!-- 开启后变平 -->
+      <path d="M420,96 Q520,86 620,80" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <line x1="420" y1="96" x2="420" y2="220" stroke="#c3ccd8" stroke-dasharray="4 3"/>
+      <text x="424" y="212" font-size="11" fill="#7a8797">V_th</text>
+
+      <!-- 斜率标注 -->
+      <line x1="300" y1="146" x2="300" y2="112" stroke="#e6ebf1" stroke-dasharray="3 3"/>
+      <line x1="380" y1="146" x2="380" y2="112" stroke="#e6ebf1" stroke-dasharray="3 3"/>
+      <text x="340" y="152" font-size="11.5" fill="#b3261e" text-anchor="middle" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">60 mV/dec</text>
+      <text x="340" y="170" font-size="11" fill="#7a8797" text-anchor="middle" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">每降 1 个数量级</text>
+
+      <text x="560" y="130" font-size="12" fill="#4a5563">开态：平方律，不再是直线</text>
+      <text x="560" y="150" font-size="11.5" fill="#7a8797">这一段的斜率，是功耗的命门</text>
+    </svg>
+    <div class="cap"><b>图 11</b>　MOSFET 的转移特性。亚阈值段在半对数图上是直线，斜率就是 SS。60 mV/dec 是室温理论极限，也是所有低功耗器件研究（隧穿 FET、负电容 FET）试图突破的那条线。</div>
+  </div>
+
+  <h3>10.2 温度、迁移率、寄生</h3>
+  <table>
+    <thead><tr><th>偏差</th><th>表现</th><th>工程后果</th></tr></thead>
+    <tbody>
+      <tr><td><b>温度</b></td><td>V<sub>f</sub> 约 −2 mV/℃；V<sub>th</sub> 约 −1~2 mV/℃；漏电随 T 指数上升</td><td>高温下漏电、热失控；并联器件要均流</td></tr>
+      <tr><td><b>迁移率退化</b></td><td>高栅压时垂直电场把载流子压在界面，散射加剧</td><td>驱动电流不按平方律涨，模型要加 μ(V<sub>GS</sub>)</td></tr>
+      <tr><td><b>串联电阻</b></td><td>源漏接触电阻、体电阻</td><td>先进节点里接触电阻已与沟道电阻同量级，成为瓶颈</td></tr>
+      <tr><td><b>寄生电容</b></td><td>栅-源、栅-漏覆盖电容</td><td>限制开关速度，增加动态功耗 P = C·V²·f</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eng">
+    <b>接触电阻为什么成了 3 nm 以下的关键：</b>沟道越短，沟道本身的电阻越小，但源漏接触的电阻几乎不随尺寸缩（受界面势垒限制）。当接触电阻占到总电阻的一半以上时，再怎么缩 L 也提不动性能。所以这几年的研究热点是<b>硅化物、金属-半导体界面工程、二维材料接触</b>——都在解决这一个问题。
+  </div>
+</section>
+<section id="s11">
+  <h2><span class="idx">11</span>工程接口：五种测试</h2>
+  <p class="lead">这一章不推导，只回答"产线上怎么验证一个结做得好不好"。</p>
+
+  <h3>11.1 静态 I-V：最基础也最有信息量</h3>
+  <p>用半导体参数分析仪（SMU）扫描电压，记录电流。一条完整的 I-V 曲线能同时暴露：</p>
+  <ul>
+    <li><b>开启电压</b>（某电流下的 V<sub>f</sub>）→ 掺杂与接触质量</li>
+    <li><b>理想因子 n</b>（半对数斜率）→ 复合中心多少</li>
+    <li><b>反向漏电</b>（某反偏下的 I<sub>R</sub>）→ 缺陷密度、表面钝化</li>
+    <li><b>击穿电压</b>（电流陡升点）→ 掺杂与结终端设计</li>
+    <li><b>串联电阻</b>（大电流段斜率）→ 接触与体电阻</li>
+  </ul>
+
+  <h3>11.2 C-V：测掺杂、测界面</h3>
+  <p>用 LCR 表在 1 MHz 下测电容随偏压的变化，画 1/C²–V：</p>
+  <div class="formula">N(W) = 2 / [ qεA² · d(1/C²)/dV ]　　<span class="fr">每个偏压点对应一个深度 W</span></div>
+  <p>优点是不破坏样品；缺点是只能测到<strong>耗尽区能到达的深度</strong>，超浅结测不到，要换 SRP。</p>
+
+  <h3>11.3 击穿与 ESD</h3>
+  <table>
+    <thead><tr><th>测试</th><th>怎么做</th><th>看什么</th></tr></thead>
+    <tbody>
+      <tr><td>击穿电压 V<sub>BR</sub></td><td>反偏扫到规定电流（如 1 mA）</td><td>击穿点是否一致、有无软化（soft breakdown）</td></tr>
+      <tr><td>漏电 I<sub>R</sub></td><td>额定反偏下测电流</td><td>是否随温度异常上升（判机制）</td></tr>
+      <tr><td>HBM / CDM</td><td>模拟人体/器件放电，几千伏脉冲</td><td>保护电路是否先动作、内部是否损伤</td></tr>
+      <tr><td>反向恢复 t<sub>rr</sub></td><td>正偏→突然反偏，测电流归零时间</td><td>开关损耗、能不能用于高频</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.4 一张表看完</h3>
+  <table>
+    <thead><tr><th>方法</th><th>测什么</th><th>破坏性</th><th>典型设备</th></tr></thead>
+    <tbody>
+      <tr><td>I-V 扫描</td><td>V<sub>f</sub>、n、I<sub>R</sub>、R<sub>s</sub>、V<sub>BR</sub></td><td>无</td><td>SMU / 参数分析仪</td></tr>
+      <tr><td>C-V</td><td>掺杂剖面、V<sub>bi</sub>、氧化层厚度</td><td>无</td><td>LCR 表</td></tr>
+      <tr><td>TLM / 传输线法</td><td>接触电阻率 ρ<sub>c</sub></td><td>需做图形</td><td>探针台</td></tr>
+      <tr><td>TLP（传输线脉冲）</td><td>ESD 窗口、触发电压</td><td>可损伤</td><td>TLP 测试仪</td></tr>
+      <tr><td>t<sub>rr</sub> 测试</td><td>反向恢复时间与电荷</td><td>无</td><td>双脉冲台</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eng">
+    面试常问"<b>怎么判断一个二极管好不好</b>"。别只答"测 I-V"，按这个顺序说：<br>
+    ① 正向看斜率（n 接近 1 说明复合少）→ ② 反向看漏电（低且不随温度暴涨）→ ③ 击穿看硬度和一致性（硬击穿、批次分散小）→ ④ 大电流看串联电阻（决定发热）→ ⑤ 动态看 t<sub>rr</sub>（决定能不能高频）。<br>
+    这五条对应五个工艺环节：材料质量、钝化、结终端、接触、少子寿命。
+  </div>
+</section>
+
+<section id="s12">
+  <h2><span class="idx">12</span>常见误区与口径</h2>
+  <p class="lead">八条，每条都在面试或实际调试里坑过人。</p>
+
+  <table>
+    <thead><tr><th style="width:30%">误区</th><th>正确说法</th></tr></thead>
+    <tbody>
+      <tr><td>"硅二极管导通电压就是 0.7 V"</td><td>0.7 V 是<b>某个电流下</b>的典型值。实际随电流对数变化、随温度 −2 mV/℃ 漂移。规格书必须注明测试电流。</td></tr>
+      <tr><td>"pn 结有 0.7 V，可以当电池"</td><td>内建电势靠固定电荷维持，一接负载就被接触电势差抵消，净输出为零。取功率必须有外部能量输入。</td></tr>
+      <tr><td>"反偏时没有电流"</td><td>有少子扩散电流 + 耗尽区产生电流 + 表面漏电，硅器件约 10⁻¹¹ A/cm² 起。温度每升 10 ℃ 大约翻倍。</td></tr>
+      <tr><td>"击穿就是坏了"</td><td>击穿是可逆的（撤压即恢复），<b>烧毁</b>才是损坏。稳压管就工作在击穿区。区别在于是否超过额定功率。</td></tr>
+      <tr><td>"理想因子 n 取 1 就行"</td><td>低压段 n≈2（复合主导），高压段受串联电阻影响。只用一个 n 拟合，两端一定对不上。</td></tr>
+      <tr><td>"结电容是寄生，越小越好"</td><td>它是器件工作原理的一部分：变容二极管靠它工作，C-V 测掺杂靠它测量。只有<b>不需要</b>时才叫寄生。</td></tr>
+      <tr><td>"掺杂越重越好"</td><td>重掺杂降低电阻，但同时降低击穿电压、增加结电容、引起带隙收缩和隧穿漏电。功率器件反而是<b>轻掺杂 + 宽漂移区</b>。</td></tr>
+      <tr><td>"MOS 栅极不耗电，所以不耗能"</td><td>静态确实几乎不耗，但每次开关都要给栅电容充放电：P = C·V²·f。频率越高，动态功耗越大——这是 CPU 主频卡在几 GHz 的根本原因之一。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <b>一个容易混的点：</b>"击穿电压越高越好"也不对。功率器件要在<b>耐压</b>和<b>导通电阻</b>之间折中（R<sub>on</sub> ∝ V<sub>BR</sub><sup>2.5</sup>）。所以 600 V 的 IGBT 不会做成 6000 V 的结构——那会让导通损耗大到无法接受。选型看的是"够用 + 损耗最低"，不是"越耐压越好"。
+  </div>
+</section>
+
+<section id="s13">
+  <h2><span class="idx">13</span>一页速记与自测</h2>
+  <p class="lead">合上文档前过一遍。</p>
+
+  <h3>13.1 数字速记（硅，300 K）</h3>
+  <div class="kgrid">
+    <div class="kcard"><div class="t">内建电势</div><div class="v">V<sub>bi</sub> ≈ <b>0.7 V</b>（10¹⁶ 掺杂）</div></div>
+    <div class="kcard"><div class="t">耗尽宽度</div><div class="v">W ≈ <b>0.33 μm</b>（10¹⁷/10¹⁶）</div></div>
+    <div class="kcard"><div class="t">峰值电场</div><div class="v">E<sub>max</sub> ≈ <b>5×10⁴ V/cm</b></div></div>
+    <div class="kcard"><div class="t">反向电流</div><div class="v">J₀ ≈ <b>10⁻¹¹ A/cm²</b></div></div>
+    <div class="kcard"><div class="t">斜率</div><div class="v"><b>60 mV/dec</b>（每十倍电流）</div></div>
+    <div class="kcard"><div class="t">温度系数</div><div class="v">V<sub>f</sub> 约 <b>−2 mV/℃</b></div></div>
+    <div class="kcard"><div class="t">结电容</div><div class="v">≈ <b>3 pF/mm²</b>（0 V）</div></div>
+    <div class="kcard"><div class="t">击穿（10¹⁶）</div><div class="v">V<sub>BR</sub> ≈ <b>60 V</b> 量级</div></div>
+    <div class="kcard"><div class="t">亚阈值摆幅</div><div class="v"><b>60–80 mV/dec</b></div></div>
+    <div class="kcard"><div class="t">功率极限</div><div class="v">R<sub>on</sub> ∝ <b>V<sub>BR</sub><sup>2.5</sup></b></div></div>
+  </div>
+
+  <h3>13.2 五个必背关系</h3>
+  <div class="formula">V<sub>bi</sub> = (kT/q)·ln(N<sub>A</sub>N<sub>D</sub>/n<sub>i</sub>²)
+W = √[ 2ε(V<sub>bi</sub>−V)/q · (1/N<sub>A</sub>+1/N<sub>D</sub>) ]
+I = I<sub>S</sub>[exp(qV/nkT) − 1]
+C<sub>j</sub> = εA/W ∝ 1/√(V<sub>bi</sub>−V)
+SS = 60·(1 + C<sub>dep</sub>/C<sub>ox</sub>) mV/dec</div>
+
+  <h3>13.3 自测（10 题）</h3>
+  <div class="qa">
+    <div class="item"><div class="q">为什么两块中性的半导体一接触就会自己形成耗尽区？</div>
+      <div class="a">浓度梯度驱动载流子互扩散，跑掉后留下不能动的离子，离子建起电场，最终与扩散达成平衡。整个过程不需要外电源。</div></div>
+    <div class="item"><div class="q">内建电势 0.7 V，为什么接上电阻没有电流？</div>
+      <div class="a">电流一旦流动就会中和耗尽区电荷、破坏电场，而金属-半导体接触处的接触电势差会反向补偿，净电压为零。热力学不允许等温器件凭空输出功率。</div></div>
+    <div class="item"><div class="q">为什么正向电流每 60 mV 涨十倍？</div>
+      <div class="a">势垒降低 ΔV，能翻越的载流子数按 exp(qV/kT) 增加；kT/q=25.9 mV，ln10×25.9≈60 mV，所以每 60 mV 正好一个数量级。</div></div>
+    <div class="item"><div class="q">反偏电流为什么不随电压明显变化？</div>
+      <div class="a">它由耗尽区边缘的少子浓度决定，少子靠热激发产生、数量固定；电压只改变电场强度，不改变可供扫过的少子数量（除非发生击穿或产生电流占比变化）。</div></div>
+    <div class="item"><div class="q">击穿以后器件还能用吗？</div>
+      <div class="a">能。击穿是可逆的电学现象，撤去电压即恢复；只有当功率超过散热能力导致结温过高，才会永久损坏。稳压管就长期工作在击穿区。</div></div>
+    <div class="item"><div class="q">为什么稳压管选 5.6 V 左右？</div>
+      <div class="a">5–6 V 附近齐纳击穿（负温度系数）与雪崩击穿（正温度系数）并存，两者相互抵消，温度漂移最小。</div></div>
+    <div class="item"><div class="q">肖特基二极管为什么比 pn 结快？</div>
+      <div class="a">它是金属-半导体结，只有多数载流子参与，没有少子存储，反向恢复时间几乎为零。</div></div>
+    <div class="item"><div class="q">反偏越大，结电容为什么越小？</div>
+      <div class="a">C=εA/W，反偏使耗尽区变宽（W∝√(V_bi+V_R)），极板间距增大，电容按 1/√V 减小。</div></div>
+    <div class="item"><div class="q">CMOS 比 BJT 省电，省在哪？</div>
+      <div class="a">CMOS 互补结构在稳态下总有一个管子关断，没有电源到地的直流通路，静态功耗接近零；BJT 需要持续基极电流维持导通。</div></div>
+    <div class="item"><div class="q">亚阈值摆幅为什么有 60 mV/dec 的下限？</div>
+      <div class="a">它来自载流子的玻尔兹曼分布：电流随栅压指数变化，斜率被 kT/q 锁死。室温下 60 mV/dec 是热力学极限，要突破只能换机制（隧穿 FET、负电容）。</div></div>
+  </div>
+</section>
+
+
+
+<section id="s14">
+  <h2><span class="idx">14</span>参考资料与版本记录</h2>
+  <p class="lead">数据以公认手册值为准，与第二讲口径一致（n<sub>i</sub>=1.0×10¹⁰，μ<sub>n</sub>=1400，μ<sub>p</sub>=450）。</p>
+  <ul>
+    <li>S. M. Sze, <em>Physics of Semiconductor Devices</em>（第 3 版）—— 结电容、击穿、理想因子偏离的经典处理。</li>
+    <li>D. A. Neamen, <em>Semiconductor Physics and Devices</em> —— 耗尽近似与内建电势推导。</li>
+    <li>B. G. Streetman, <em>Solid State Electronic Devices</em> —— 能带图与偏置的图形化讲解。</li>
+    <li>Fiore, <em>Semiconductor Devices: Theory and Application</em>（CC BY-NC-SA）—— 项目已下载，器件视角入门。</li>
+    <li>各代工厂 PDK 摘要与器件规格书 —— V<sub>f</sub>、V<sub>BR</sub>、t<sub>rr</sub>、ESD 等级的量级参考。</li>
+  </ul>
+  <table>
+    <thead><tr><th>版本</th><th>日期</th><th>变更</th></tr></thead>
+    <tbody>
+      <tr><td>v1.0</td><td>2026-10-26</td><td>初稿：15 章、9 张原创图，含三种偏离、击穿设计、五种测试</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>半导体基础 · 第三讲《PN 结与器件》　文档 v1.0　2026-10-26</p>
+</footer>
+</div>
+
+<script>
+const links = [...document.querySelectorAll('.toc a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const i = secs.indexOf(e.target);
+      links.forEach((l, k) => l.classList.toggle('on', k === i));
+    }
+  });
+}, {rootMargin: '-20% 0px -70% 0px'});
+secs.forEach(s => s && io.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 左：炉管 -->
+      <g>
+        <text x="220" y="42" font-size="13" fill="#4a5563" text-anchor="middle">炉管退火（1 小时）</text>
+        <line x1="80" y1="190" x2="380" y2="190" stroke="#9aa7b6" stroke-width="1.2"/>
+        <line x1="80" y1="70" x2="80" y2="190" stroke="#9aa7b6" stroke-width="1.2"/>
+        <path d="M110,186 Q200,160 250,90 Q300,160 370,186" fill="none" stroke="#b3261e" stroke-width="3"/>
+        <line x1="250" y1="90" x2="250" y2="190" stroke="#b3261e" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="256" y="120" font-size="11.5" fill="#b3261e">结深已被推宽</text>
+      </g>
+
+      <!-- 右：RTA -->
+      <g>
+        <text x="650" y="42" font-size="13" fill="#4a5563" text-anchor="middle">RTA（几秒）/ 激光（毫秒）</text>
+        <line x1="510" y1="190" x2="810" y2="190" stroke="#9aa7b6" stroke-width="1.2"/>
+        <line x1="510" y1="70" x2="510" y2="190" stroke="#9aa7b6" stroke-width="1.2"/>
+        <path d="M540,186 Q600,170 640,110 Q680,170 790,186" fill="none" stroke="#0f766e" stroke-width="3"/>
+        <line x1="640" y1="110" x2="640" y2="190" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="646" y="140" font-size="11.5" fill="#0f766e">杂质基本没动</text>
+      </g>
+
+      <text x="454" y="230" font-size="11.5" fill="#7a8797" text-anchor="middle">热预算 = 温度 × 时间；先进节点的超浅结只能靠"极短时间 + 极高温"</text>
+    </svg>

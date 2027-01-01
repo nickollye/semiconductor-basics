@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>METROLOGY · 量测检测</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.scene{height:420px;background:linear-gradient(180deg,#0f1620 0%,#0a0f16 60%,#080b10 100%)}
+/* 左：量测机台 */
+.mtool{position:absolute;left:3%;top:12%;width:30%;height:74%;
+  background:linear-gradient(170deg,#1b2634,#131b25);border:1px solid #26374a;
+  border-radius:6px}
+.mtool .scr{position:absolute;left:8%;top:8%;width:84%;height:44%;
+  background:#050a0f;border:1px solid #1e3a4a;border-radius:3px;overflow:hidden}
+/* SEM 图像：粗糙表面 + 线宽测量线 */
+@keyframes semScan{0%{transform:translateY(-6px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(58px);opacity:0}}
+.semline{position:absolute;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,#6ee0c0,transparent);
+  animation:semScan 2.8s ease-in-out infinite}
+@keyframes semNoise{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(-1px,1px)}
+  50%{transform:translate(1px,-1px)}
+  75%{transform:translate(1px,1px)}
+}
+.semimg{position:absolute;inset:0;animation:semNoise .6s steps(2) infinite}
+/* 测量游标 */
+@keyframes cursorBlink{0%,86%,100%{opacity:1}92%{opacity:.25}}
+.cursor{position:absolute;top:22%;height:10px;width:1.5px;background:#6ee0c0;
+  animation:cursorBlink 2.2s infinite}
+.mtool .rd{position:absolute;left:8%;top:56%;width:84%;font-family:Consolas,monospace;
+  font-size:10px;color:#4a8f7a;line-height:2}
+.mtool .rd b{color:#6ee0c0;font-weight:400}
+.mtool .rd .bad{color:#d07060}
+.mtool .tag{position:absolute;left:0;right:0;bottom:4%;text-align:center;
+  font-family:Consolas,monospace;font-size:8.5px;color:#334a60;letter-spacing:.18em}
+
+/* 右：晶圆俯瞰，缺陷点地图 */
+.wmap{position:absolute;right:8%;top:14%;width:42%;height:62%}
+.wmap .disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 42% 38%,#2f4156,#1a2532 72%);
+  border:1px solid #3d5169}
+@keyframes pingD{0%{r:2.5;opacity:.95}100%{r:9;opacity:0}}
+.dp{animation:pingD 2.6s ease-out infinite}
+/* 扫描光带 */
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sweep{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:50%;
+  overflow:hidden;pointer-events:none}
+.sweep::after{content:"";position:absolute;top:0;bottom:0;width:40%;
+  background:linear-gradient(90deg,transparent,rgba(110,224,192,.22),transparent);
+  animation:sweep 4.2s linear infinite}
+
+.scene .fig{width:104px}
+</style></head>
+<body>
+<div class="page">
+  <div class="crumb"><a href="index.html">FAB MAP</a> &nbsp;/&nbsp; <b>METROLOGY</b> &nbsp;/&nbsp; 现场</div>
+  <div class="head">
+    <h1>METROLOGY <span>量测 · 检测</span></h1>
+    <div class="meta">工程师的"眼睛" · 不看一眼不敢放货<br>量尺寸的叫 metrology，找缺陷的叫 inspection</div>
+  </div>
+
+  <div class="scene">
+    <div class="mtool">
+      <div class="scr">
+        <div class="semimg">
+          <div style="position:absolute;left:12%;top:8%;width:76%;height:12%;background:#1a3a36;opacity:.6"></div>
+          <div style="position:absolute;left:12%;top:34%;width:76%;height:22%;background:#22504a;opacity:.7"></div>
+          <div style="position:absolute;left:12%;top:66%;width:76%;height:14%;background:#1a3a36;opacity:.6"></div>
+          <div style="position:absolute;left:12%;top:82%;width:76%;height:10%;background:#14302c;opacity:.5"></div>
+        </div>
+        <div class="semline"></div>
+        <div class="cursor" style="left:26%"></div>
+        <div class="cursor" style="left:58%"></div>
+      </div>
+      <div class="rd">
+        CD = <b>42.3</b> nm &nbsp;<span style="color:#3a4f66">(spec 40–45)</span><br>
+        LER = <span class="bad">3.8</span> nm &nbsp;<span style="color:#3a4f66">(limit 3.0)</span><br>
+        <span style="color:#3a4f66">MAG ×150k &nbsp; TILT 0°</span>
+      </div>
+      <div class="tag">CD-SEM</div>
+    </div>
+
+    <div class="wmap">
+      <div class="disc"></div>
+      <div class="sweep"></div>
+      <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%">
+        <!-- 边缘环上的缺陷：和对话"集中在边缘 3 毫米的环上"一致 -->
+        <circle class="dp" cx="50.0" cy="9.5" r="2.4" fill="#d07060"/>
+        <circle class="dp" cx="72.5" cy="16.0" r="2.4" fill="#d07060" style="animation-delay:.4s"/>
+        <circle class="dp" cx="87.0" cy="35.5" r="2.4" fill="#d07060" style="animation-delay:.8s"/>
+        <circle class="dp" cx="90.5" cy="55.0" r="2.4" fill="#d07060" style="animation-delay:1.2s"/>
+        <circle class="dp" cx="79.5" cy="76.0" r="2.4" fill="#c8a24a" style="animation-delay:1.6s"/>
+        <circle class="dp" cx="60.0" cy="89.5" r="2.4" fill="#d07060" style="animation-delay:2.0s"/>
+        <circle class="dp" cx="38.0" cy="90.0" r="2.4" fill="#d07060" style="animation-delay:2.3s"/>
+        <circle class="dp" cx="17.5" cy="77.5" r="2.4" fill="#d07060" style="animation-delay:2.6s"/>
+        <circle class="dp" cx="8.5" cy="55.5" r="2.4" fill="#c8a24a" style="animation-delay:.6s"/>
+        <circle class="dp" cx="12.5" cy="33.0" r="2.4" fill="#d07060" style="animation-delay:1.0s"/>
+        <circle class="dp" cx="29.0" cy="15.0" r="2.4" fill="#d07060" style="animation-delay:1.4s"/>
+        <!-- 中间零星几颗绿点（正常） -->
+        <circle class="dp" cx="44" cy="46" r="2.0" fill="#5f9f6a" style="animation-delay:1.8s"/>
+        <circle class="dp" cx="58" cy="60" r="2.0" fill="#5f9f6a" style="animation-delay:2.2s"/>
+      </svg>
+    </div>
+
+    <div class="fig" style="left:36%;bottom:14%">
+      <svg viewBox="0 0 100 200" class="breath">
+        <g class="shiftW">
+          <g class="talkHead" style="animation-delay:-1.8s">
+            <ellipse cx="50" cy="22" rx="20" ry="21" fill="#dbe5f1"/>
+            <path d="M30 20 Q50 4 70 20 L70 37 Q50 30 30 37 Z" fill="#c6d4e4"/>
+            <path d="M33 18 Q50 11 67 18 L67 33 Q50 39 33 33 Z" fill="#7ba8c4" opacity=".5"/>
+          </g>
+          <rect x="26" y="41" width="48" height="74" rx="13" fill="#eef4fb"/>
+          <rect x="26" y="86" width="48" height="7" fill="#d2dcec"/>
+          <rect x="22" y="46" width="13" height="46" rx="6" fill="#eef4fb"/>
+          <g class="armG" style="animation-delay:-2.6s"><rect x="65" y="46" width="13" height="46" rx="6" fill="#eef4fb"/></g>
+          <rect x="32" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="53" y="115" width="15" height="52" rx="6" fill="#eef4fb"/>
+          <rect x="29" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+          <rect x="51" y="163" width="20" height="9" rx="3" fill="#b8c6d7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">YE</div>
+    <div class="msg">这批的 <span class="term">defect map</span> 有 <span class="term">pattern</span>——都集中在边缘 3 毫米的环上。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PIE</div>
+    <div class="msg">边缘环……那是 <span class="term">bevel</span> 还是 <span class="term">CMP</span> 的锅？</div>
+  </div>
+  <div class="def">
+    <div class="en">Defect Map / Pattern</div><div class="zh">缺陷分布图 / 图形</div>
+    <p>把每片上的缺陷位置点在晶圆图上。<b>散乱分布</b>通常是颗粒污染；<b>有 pattern（呈环、呈条、呈扇形）</b>说明是某个工序的系统性问题。</p>
+    <div class="sub">黑话：<span class="good"><b>"这批 defect 有 pattern"</b></span>——一听到这句，工程师就知道不是偶然事件，要顺着形状倒推是哪台设备。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">YE</div>
+    <div class="msg">边缘。而且只在 <span class="term">slot 1–5</span>，后面几片没有。</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PIE</div>
+    <div class="msg">那就是 <span class="term">first wafer effect</span>。查一下那天谁做了 <span class="term">PM</span>。</div>
+  </div>
+  <div class="def">
+    <div class="en">First Wafer Effect / Slot</div><div class="zh">首片效应 / 卡匣槽位</div>
+    <p>一批 25 片装在 FOUP 的 25 个 <b>slot</b> 里。刚 <span class="term">PM</span> 完的腔体，头几片（<b>first wafer</b>）状态不稳，数据会偏——这就是 <b>first wafer effect</b>。</p>
+    <div class="sub">这个现象说明：<span class="good"><b>"先跑几片垫底再跑产品"</b></span>不是迷信，是腔体热平衡和副产物沉积需要几片才能稳定。</div>
+  </div>
+
+  <div class="dlg">
+    <div class="who">YE</div>
+    <div class="msg">这批 <span class="term">yield</span> 掉到 87%，要开 <span class="term">MRB</span> 吗？</div>
+  </div>
+  <div class="dlg pe">
+    <div class="who">PIE</div>
+    <div class="msg">先 <span class="term">hold</span> 住，我拉 <span class="term">WAT</span> 看电性有没有跟着掉。没有就 <span class="term">release</span>。</div>
+  </div>
+  <div class="def">
+    <div class="en">WAT / MRB</div><div class="zh">晶圆允收测试 / 材料评审会</div>
+    <p><b>WAT</b>（Wafer Acceptance Test）是在晶圆上专门的测试结构上量电性：Vt、Ion、Ioff、Rs。它比 defect 更"硬"——defect 多不一定电性坏，电性坏了才是真坏。</p>
+    <div class="sub"><b>MRB</b>（Material Review Board）是跨部门会议，判定不合格品怎么处置。<span class="good"><b>开 MRB 意味着事情不小</b></span>。</div>
+  </div>
+
+  <div class="tail">
+    <h3>本 MODULE 会出现的其他词</h3>
+    <div class="chips">
+      <span class="chip">CD-SEM</span><span class="chip">OCD</span>
+      <span class="chip">Overlay Tool</span><span class="chip">Defect Inspection</span>
+      <span class="chip">Klarity / Recipe</span><span class="chip">Bin</span>
+      <span class="chip">CP / Wafer Sort</span><span class="chip">KGD</span>
+    </div>
+  </div>
+
+  <div class="pager">
+    <a href="cmp.html">← CMP</a>
+    <a href="index.html">回到地图 →</a>
+  </div>
+</div>
+</body></html>

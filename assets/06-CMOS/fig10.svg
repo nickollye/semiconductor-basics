@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="380" fill="#f7f9fc"/>
+
+  <line x1="110" y1="310" x2="800" y2="310" stroke="#6b7d9c" stroke-width="2"/>
+  <line x1="110" y1="310" x2="110" y2="60" stroke="#6b7d9c" stroke-width="2"/>
+  <text x="812" y="316" font-size="13" fill="#4a5563" font-family="monospace">V_GS</text>
+  <text x="100" y="54" font-size="13" fill="#4a5563" text-anchor="end" font-family="monospace">log I_D</text>
+
+  <!-- 长沟道 -->
+  <path d="M110,300 L300,296 Q380,286 420,220 Q448,170 460,120 L470,90"
+        fill="none" stroke="#0f766e" stroke-width="3.2"/>
+  <text x="300" y="270" font-size="12.5" fill="#0f766e">长沟道（平方律）</text>
+
+  <!-- 短沟道：更早开启、更缓 -->
+  <path d="M110,300 L250,292 Q330,280 380,215 Q420,160 460,110 L520,86"
+        fill="none" stroke="#b3261e" stroke-width="3.2" stroke-dasharray="8 5"/>
+  <text x="530" y="104" font-size="12.5" fill="#b3261e">短沟道（V_T 滚降、DIBL）</text>
+
+  <!-- 亚阈值区标注 -->
+  <rect x="110" y="60" width="240" height="250" fill="#1f4e8c" opacity="0.05"/>
+  <text x="230" y="80" font-size="12.5" fill="#1f4e8c" text-anchor="middle" font-weight="700">亚阈值区</text>
+  <text x="230" y="100" font-size="11.5" fill="#7a8797" text-anchor="middle">直线斜率 = SS</text>
+
+  <!-- SS 标注 -->
+  <line x1="160" y1="298" x2="230" y2="288" stroke="#9a6a00" stroke-width="1.6"/>
+  <text x="150" y="330" font-size="12" fill="#9a6a00" font-family="monospace">60 mV/dec</text>
+</svg>

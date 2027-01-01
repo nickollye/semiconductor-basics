@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- 腔体 -->
+      <rect x="150" y="70" width="600" height="150" rx="12" fill="#f2f4f8" stroke="#c8d2e0"/>
+      <!-- 灯阵（上） -->
+      <g fill="#f6c26b" stroke="#d8a060">
+        <rect x="200" y="84" width="26" height="14" rx="7"/>
+        <rect x="250" y="84" width="26" height="14" rx="7"/>
+        <rect x="300" y="84" width="26" height="14" rx="7"/>
+        <rect x="350" y="84" width="26" height="14" rx="7"/>
+        <rect x="400" y="84" width="26" height="14" rx="7"/>
+        <rect x="450" y="84" width="26" height="14" rx="7"/>
+        <rect x="500" y="84" width="26" height="14" rx="7"/>
+        <rect x="550" y="84" width="26" height="14" rx="7"/>
+        <rect x="600" y="84" width="26" height="14" rx="7"/>
+        <rect x="650" y="84" width="26" height="14" rx="7"/>
+      </g>
+      <text x="450" y="66" text-anchor="middle" font-size="12" fill="#b8752c">钨丝灯阵列（上）</text>
+      <!-- 光 -->
+      <g stroke="#f0c080" stroke-width="1.2" opacity=".7">
+        <line x1="213" y1="98" x2="213" y2="130"/><line x1="263" y1="98" x2="263" y2="130"/>
+        <line x1="313" y1="98" x2="313" y2="130"/><line x1="363" y1="98" x2="363" y2="130"/>
+        <line x1="413" y1="98" x2="413" y2="130"/><line x1="463" y1="98" x2="463" y2="130"/>
+        <line x1="513" y1="98" x2="513" y2="130"/><line x1="563" y1="98" x2="563" y2="130"/>
+        <line x1="613" y1="98" x2="613" y2="130"/><line x1="663" y1="98" x2="663" y2="130"/>
+      </g>
+      <!-- 硅片 -->
+      <rect x="280" y="150" width="340" height="10" fill="#8c99ad" stroke="#5a6478"/>
+      <text x="450" y="142" text-anchor="middle" font-size="11" fill="#4a5262">单片硅片</text>
+      <!-- 支撑 -->
+      <g fill="#c8d2e0">
+        <rect x="300" y="160" width="8" height="30"/><rect x="440" y="160" width="8" height="30"/>
+        <rect x="590" y="160" width="8" height="30"/>
+      </g>
+      <!-- 灯阵（下） -->
+      <g fill="#f6c26b" stroke="#d8a060">
+        <rect x="250" y="196" width="26" height="14" rx="7"/>
+        <rect x="320" y="196" width="26" height="14" rx="7"/>
+        <rect x="390" y="196" width="26" height="14" rx="7"/>
+        <rect x="460" y="196" width="26" height="14" rx="7"/>
+        <rect x="530" y="196" width="26" height="14" rx="7"/>
+        <rect x="600" y="196" width="26" height="14" rx="7"/>
+      </g>
+      <text x="450" y="232" text-anchor="middle" font-size="12" fill="#b8752c">钨丝灯阵列（下）</text>
+
+      <!-- 气体 -->
+      <text x="130" y="150" font-size="12" fill="#3b6ea5">N₂ / O₂</text>
+      <line x1="130" y1="158" x2="175" y2="158" stroke="#3b6ea5" stroke-width="2"/>
+
+      <!-- 温度曲线 -->
+      <text x="450" y="272" text-anchor="middle" font-size="13" fill="#4a5262">
+        升温 50–200 ℃/s　·　快到"还没扩散就已经做完了"
+      </text>
+    </svg>

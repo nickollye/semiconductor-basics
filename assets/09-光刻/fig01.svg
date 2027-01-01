@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 624" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="g1-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g1-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef3f9"/>
+    </linearGradient>
+    <linearGradient id="g1-hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf6ff"/><stop offset="100%" stop-color="#e3d5f7"/>
+    </linearGradient>
+    <linearGradient id="g1-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a6fb0" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#8a6fb0" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="g1-sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#22304a" flood-opacity=".18"/>
+    </filter>
+    <filter id="g1-sh2" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#4a2f86" flood-opacity=".28"/>
+    </filter>
+    <marker id="g1-ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa6b8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="620" fill="url(#g1-bg)"/>
+
+  <text x="40" y="50" font-size="26" font-weight="800" fill="#1f2937">前道五步循环 —— 光刻是每一次循环的起点</text>
+  <text x="40" y="76" font-size="13" fill="#6b7a8d">单晶硅进线，一层层往上长：氧化 → 光刻 → 刻蚀 → 掺杂 → 退火</text>
+
+  <!-- 五张卡（等距厚度） -->
+  <!-- 氧化 -->
+  <g filter="url(#g1-sh)">
+    <path d="M52,140 L212,140 L212,252 L52,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M52,252 L212,252 L212,262 L52,262 Z" fill="#c9d6e5"/>
+    <path d="M212,140 L222,132 L222,244 L212,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="132" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">氧化</text>
+  <text x="132" y="206" text-anchor="middle" font-size="11" fill="#7a8797">生长 SiO₂</text>
+  <text x="132" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">09 章</text>
+
+  <!-- 光刻（高亮） -->
+  <g filter="url(#g1-sh2)">
+    <path d="M256,128 L428,128 L428,258 L256,258 Z" fill="url(#g1-hi)" stroke="#6b5b95" stroke-width="2.4"/>
+    <path d="M256,258 L428,258 L428,270 L256,270 Z" fill="#b9a6dd" stroke="#6b5b95"/>
+    <path d="M428,128 L440,118 L440,248 L428,258 Z" fill="#9b86c8" stroke="#6b5b95"/>
+  </g>
+  <text x="342" y="178" text-anchor="middle" font-size="24" font-weight="800" fill="#3f2f73">光刻</text>
+  <text x="342" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3f9a">画图 · 本章</text>
+  <text x="342" y="226" text-anchor="middle" font-size="10" fill="#7b6a9b">决定能画多细</text>
+  <path d="M342,238 l-6,9 l12,0 z" fill="#6b5b95"/>
+
+  <!-- 刻蚀 -->
+  <g filter="url(#g1-sh)">
+    <path d="M472,140 L632,140 L632,252 L472,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M472,252 L632,252 L632,262 L472,262 Z" fill="#c9d6e5"/>
+    <path d="M632,140 L642,132 L642,244 L632,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="552" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">刻蚀</text>
+  <text x="552" y="206" text-anchor="middle" font-size="11" fill="#7a8797">挖掉不要的</text>
+  <text x="552" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">11 章</text>
+
+  <!-- 掺杂 -->
+  <g filter="url(#g1-sh)">
+    <path d="M666,140 L826,140 L826,252 L666,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M666,252 L826,252 L826,262 L666,262 Z" fill="#c9d6e5"/>
+    <path d="M826,140 L836,132 L836,244 L826,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="746" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">掺杂</text>
+  <text x="746" y="206" text-anchor="middle" font-size="11" fill="#7a8797">加料改导电</text>
+  <text x="746" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">12 章</text>
+
+  <!-- 退火 -->
+  <g filter="url(#g1-sh)">
+    <path d="M860,140 L1020,140 L1020,252 L860,252 Z" fill="url(#g1-card)" stroke="#c9d6e5"/>
+    <path d="M860,252 L1020,252 L1020,262 L860,262 Z" fill="#c9d6e5"/>
+    <path d="M1020,140 L1030,132 L1030,244 L1020,252 Z" fill="#aab8c9"/>
+  </g>
+  <text x="940" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#3d4b5e">退火</text>
+  <text x="940" y="206" text-anchor="middle" font-size="11" fill="#7a8797">激活/修复</text>
+  <text x="940" y="228" text-anchor="middle" font-size="10" fill="#9aa6b6">13 章</text>
+
+  <!-- 箭头 -->
+  <g stroke="#9aa6b8" stroke-width="2.4" marker-end="url(#g1-ar)" fill="none">
+    <path d="M216,196 L250,196"/><path d="M436,196 L468,196"/>
+    <path d="M642,196 L662,196"/><path d="M836,196 L856,196"/>
+  </g>
+
+  <!-- 回环 -->
+  <g fill="none" stroke="#b8752c" stroke-width="2.6" stroke-dasharray="9 6" opacity=".9">
+    <path d="M1020,290 L1020,356 L132,356 L132,290" marker-end="url(#g1-ar)"/>
+  </g>
+  <rect x="386" y="338" width="336" height="36" rx="18" fill="#fffdf8" stroke="#e6cfae"/>
+  <text x="554" y="361" text-anchor="middle" font-size="13" fill="#b8752c">一层做完 → 回到氧化 → 再来一遍</text>
+
+  <!-- 底部数据卡 -->
+  <g filter="url(#g1-sh)">
+    <rect x="40" y="408" width="560" height="184" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+    <rect x="620" y="408" width="540" height="184" rx="14" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <text x="66" y="444" font-size="14" font-weight="800" fill="#2d3a4d">一层 = 一次循环</text>
+  <g font-size="12.5" fill="#3d4b5e">
+    <text x="66" y="474">先进逻辑芯片：金属层 + 接触层约 <tspan font-weight="800" fill="#b8752c">15 层</tspan></text>
+    <text x="66" y="500">每层至少一次光刻；多重曝光拆分后</text>
+    <text x="66" y="526">全片光刻次数 <tspan font-weight="800" fill="#b8752c">80 次以上</tspan></text>
+    <text x="66" y="556" fill="#7a8797">所以光刻是产线上最贵、最慢、最卡脖子的一步</text>
+  </g>
+
+  <!-- 右侧阶梯 -->
+  <text x="648" y="444" font-size="14" font-weight="800" fill="#2d3a4d">每一层都长这样</text>
+  <g>
+    <!-- 层叠图 -->
+    <g transform="translate(660,470) scale(0.94)">
+      <path d="M0,40 L150,20 L300,40 L150,60 Z" fill="#cdd9e8" stroke="#8b9bb0"/>
+      <path d="M0,40 L150,60 L150,74 L0,54 Z" fill="#a9b8ca"/>
+      <path d="M150,60 L300,40 L300,54 L150,74 Z" fill="#8f9fb4"/>
+      <path d="M0,22 L150,2 L300,22 L150,42 Z" fill="#dbe5f0" stroke="#8b9bb0"/>
+      <path d="M0,22 L150,42 L150,50 L0,30 Z" fill="#b7c5d6"/>
+      <path d="M150,42 L300,22 L300,30 L150,50 Z" fill="#9fb0c5"/>
+      <!-- 高亮层 -->
+      <path d="M0,4 L150,-16 L300,4 L150,24 Z" fill="#e3d5f7" stroke="#6b5b95" stroke-width="1.6"/>
+      <path d="M0,4 L150,24 L150,30 L0,10 Z" fill="#b9a6dd"/>
+      <path d="M150,24 L300,4 L300,10 L150,30 Z" fill="#9b86c8"/>
+      <text x="362" y="4" font-size="11" fill="#5a3f9a" font-weight="700">← 这一层（光刻）</text>
+    </g>
+  </g>
+  <g font-size="11" fill="#7a8797">
+    <text x="660" y="556">· 上面的每层都要重新对准、重新曝光</text>
+    <text x="660" y="576">· 层数越多，累计套刻误差越难控</text>
+  </g>
+</svg>

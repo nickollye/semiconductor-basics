@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1600px; height: 1200px;
+    background: #060910;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    overflow: hidden;
+  }
+  .wrap {
+    position: relative;
+    width: 1600px; height: 1200px;
+    background:
+      radial-gradient(circle at 28% 40%, rgba(30, 72, 128, 0.55) 0%, rgba(6, 9, 16, 0) 62%),
+      #060910;
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: 0.42;
+    background-image:
+      linear-gradient(rgba(120, 170, 230, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 170, 230, 0.07) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .tag {
+    position: absolute; left: 80px; top: 72px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .bar { width: 7px; height: 40px; background: #5ee6a8; border-radius: 4px; }
+  .tag span {
+    font-size: 26px; color: #5ee6a8; letter-spacing: 5px;
+    font-family: Consolas, monospace;
+  }
+  h1 {
+    position: absolute; left: 80px; top: 140px;
+    font-size: 104px; line-height: 1.18; font-weight: 900;
+    letter-spacing: -1px;
+    /* 渐变打光：上缘冷白高光 → 中段亮白 → 下缘转冷蓝，模拟顶光打在金属字上 */
+    background: linear-gradient(172deg,
+      #ffffff 0%, #eaf4ff 26%, #ffffff 46%,
+      #a8c8e8 72%, #6f93b8 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter:
+      drop-shadow(0 2px 0 rgba(255,255,255,0.35))
+      drop-shadow(0 10px 26px rgba(10,30,60,0.95))
+      drop-shadow(0 0 46px rgba(90,160,230,0.35));
+  }
+  h1 em {
+    font-style: normal;
+    /* 金色段：自身再去一层暖光 */
+    background: linear-gradient(168deg,
+      #fff4c8 0%, #ffe08a 32%, #ffc247 58%,
+      #e09a1f 82%, #b8760c 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter:
+      drop-shadow(0 2px 0 rgba(255,240,190,0.45))
+      drop-shadow(0 8px 22px rgba(120,70,0,0.9))
+      drop-shadow(0 0 52px rgba(255,190,70,0.5));
+  }
+  .sub {
+    position: absolute; left: 84px; top: 420px;
+    font-size: 42px; line-height: 1.55; font-weight: 600;
+    background: linear-gradient(180deg, #dce8f6 0%, #96a9c0 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 3px 12px rgba(0,0,0,0.85));
+  }
+  .dev {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: 560px; width: 1180px;
+  }
+  .foot {
+    position: absolute; left: 80px; bottom: 72px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .foot .dot {
+    width: 12px; height: 12px; border-radius: 50%; background: #5cc8e8;
+    box-shadow: 0 0 16px #5cc8e8;
+  }
+  .foot span { font-size: 28px; color: #8fa0b8; letter-spacing: 1px; }
+  .ep {
+    position: absolute; right: 80px; bottom: 64px;
+    font-size: 30px; color: #5ee6a8; font-family: Consolas, monospace;
+    letter-spacing: 3px;
+  }
+  .ep b { font-size: 56px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="grid"></div>
+
+  <div class="tag">
+    <div class="bar"></div>
+    <span>半导体基础 · 06</span>
+  </div>
+
+  <h1>一个反相器<br>说透 <em>CMOS</em></h1>
+
+  <div class="sub">为什么不耗电，又为什么快到头了</div>
+
+  <div class="dev">
+    <svg width="1180" height="520" viewBox="0 0 1180 520">
+      <defs>
+        <linearGradient id="gSub" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5c5c72"/>
+          <stop offset="30%" stop-color="#464658"/>
+          <stop offset="100%" stop-color="#2a2a36"/>
+        </linearGradient>
+        <linearGradient id="gSubN" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4a6a80"/>
+          <stop offset="30%" stop-color="#35505f"/>
+          <stop offset="100%" stop-color="#22323d"/>
+        </linearGradient>
+        <linearGradient id="gGate" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0%" stop-color="#ffd98a"/>
+          <stop offset="45%" stop-color="#ffb340"/>
+          <stop offset="100%" stop-color="#c47a18"/>
+        </linearGradient>
+      </defs>
+
+      <!-- VDD 轨 -->
+      <line x1="300" y1="52" x2="880" y2="52" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+      <text x="902" y="62" fill="#ffd166" font-size="30" font-family="Consolas,monospace">VDD</text>
+
+      <!-- PMOS（翻转：衬底在上，栅极朝下） -->
+      <rect x="420" y="120" width="340" height="88" rx="3" fill="url(#gSubN)"/>
+      <!-- 源漏嵌在衬底底部，紧贴栅氧 -->
+      <rect x="420" y="172" width="92" height="36" fill="#c85868"/>
+      <rect x="668" y="172" width="92" height="36" fill="#c85868"/>
+      <rect x="512" y="208" width="156" height="16" fill="#a8d8e8"/>
+      <rect x="524" y="224" width="132" height="58" rx="6" fill="url(#gGate)"/>
+      <rect x="536" y="234" width="108" height="9" rx="4" fill="#fff" opacity="0.45"/>
+
+      <!-- VDD → PMOS 源漏 -->
+      <line x1="466" y1="52" x2="466" y2="120" stroke="#ffd166" stroke-width="5"/>
+      <line x1="714" y1="52" x2="714" y2="120" stroke="#ffd166" stroke-width="5"/>
+
+      <!-- NMOS -->
+      <rect x="420" y="360" width="340" height="88" rx="3" fill="url(#gSub)"/>
+      <rect x="420" y="360" width="92" height="36" fill="#2f8fb5"/>
+      <rect x="668" y="360" width="92" height="36" fill="#2f8fb5"/>
+      <rect x="512" y="344" width="156" height="16" fill="#a8d8e8"/>
+      <rect x="524" y="286" width="132" height="58" rx="6" fill="url(#gGate)"/>
+      <rect x="536" y="296" width="108" height="9" rx="4" fill="#fff" opacity="0.45"/>
+      <!-- 反型层（导通） -->
+      <rect x="512" y="360" width="156" height="12" fill="#9fe8ff" opacity="0.95"/>
+
+      <!-- 输出 -->
+      <line x1="714" y1="270" x2="714" y2="360" stroke="#5ee6a8" stroke-width="5"/>
+      <line x1="714" y1="315" x2="880" y2="315" stroke="#5ee6a8" stroke-width="5"/>
+      <circle cx="714" cy="315" r="9" fill="#5ee6a8"/>
+      <text x="902" y="326" fill="#5ee6a8" font-size="30" font-family="Consolas,monospace">VOUT</text>
+
+      <!-- VIN：连两道栅 -->
+      <line x1="470" y1="269" x2="300" y2="269" stroke="#eaf1fa" stroke-width="5"/>
+      <line x1="300" y1="269" x2="300" y2="315" stroke="#eaf1fa" stroke-width="5"/>
+      <line x1="300" y1="315" x2="470" y2="315" stroke="#eaf1fa" stroke-width="5"/>
+      <text x="286" y="300" fill="#eaf1fa" font-size="30" text-anchor="end"
+        font-family="Consolas,monospace">VIN</text>
+
+      <!-- GND 轨 -->
+      <line x1="300" y1="490" x2="880" y2="490" stroke="#8b95a8" stroke-width="6" stroke-linecap="round"/>
+      <line x1="466" y1="448" x2="466" y2="490" stroke="#eaf1fa" stroke-width="5"/>
+      <line x1="714" y1="448" x2="714" y2="490" stroke="#eaf1fa" stroke-width="5"/>
+      <text x="902" y="500" fill="#8b95a8" font-size="30" font-family="Consolas,monospace">GND</text>
+
+      <!-- 标注 -->
+      <text x="380" y="176" fill="#ff8fa0" font-size="32" text-anchor="end" font-weight="700">PMOS</text>
+      <text x="466" y="200" fill="#ffd0d8" font-size="22" text-anchor="middle" font-family="Consolas,monospace">p+</text>
+      <text x="714" y="200" fill="#ffd0d8" font-size="22" text-anchor="middle" font-family="Consolas,monospace">p+</text>
+      <text x="380" y="416" fill="#5cc8e8" font-size="32" text-anchor="end" font-weight="700">NMOS</text>
+      <text x="466" y="386" fill="#bfeeff" font-size="22" text-anchor="middle" font-family="Consolas,monospace">n+</text>
+      <text x="714" y="386" fill="#bfeeff" font-size="22" text-anchor="middle" font-family="Consolas,monospace">n+</text>
+    </svg>
+  </div>
+
+  <div class="foot">
+    <div class="dot"></div>
+    <span>半导体基础知识AI讲解</span>
+  </div>
+  <div class="ep">EP <b>06</b></div>
+</div>
+</body>
+</html>

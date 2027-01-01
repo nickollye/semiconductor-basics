@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="90" y1="210" x2="820" y2="210" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="90" y1="40" x2="90" y2="210" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="238" font-size="12" fill="#4a5563" text-anchor="middle">芯片面积（cm²）</text>
+      <text x="52" y="130" font-size="12" fill="#4a5563">良率</text>
+
+      <!-- 刻度 -->
+      <g font-size="11" fill="#7a8797" text-anchor="middle">
+        <text x="90" y="226">0</text><text x="240" y="226">2</text><text x="390" y="226">4</text>
+        <text x="540" y="226">6</text><text x="690" y="226">8</text><text x="820" y="226">10</text>
+      </g>
+      <g font-size="11" fill="#7a8797" text-anchor="end">
+        <text x="82" y="214">0</text><text x="82" y="170">25%</text><text x="82" y="128">50%</text>
+        <text x="82" y="86">75%</text><text x="82" y="44">100%</text>
+      </g>
+
+      <!-- 三条曲线：指数衰减 -->
+      <path d="M90,44 L240,58 L390,86 L540,120 L690,158 L820,186" fill="none" stroke="#0f766e" stroke-width="3"/>
+      <path d="M90,44 L240,86 L390,140 L540,178 L690,200 L820,208" fill="none" stroke="#c9a227" stroke-width="3"/>
+      <path d="M90,44 L240,140 L390,190 L540,206 L690,209 L820,210" fill="none" stroke="#b3261e" stroke-width="3"/>
+
+      <text x="700" y="176" font-size="11.5" fill="#0f766e">D₀=0.1</text>
+      <text x="700" y="196" font-size="11.5" fill="#8a6d00">0.3</text>
+      <text x="610" y="206" font-size="11.5" fill="#b3261e">1.0</text>
+
+      <text x="454" y="30" font-size="13" fill="#4a5563" text-anchor="middle">面积翻一倍，良率不是减半，是指数下降</text>
+    </svg>

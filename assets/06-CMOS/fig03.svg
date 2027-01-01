@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c3curve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1f4e8c"/>
+    </linearGradient>
+    <linearGradient id="c3band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f4e8c" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1f4e8c" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="420" fill="#f7f9fc"/>
+
+  <!-- 坐标轴 -->
+  <line x1="110" y1="340" x2="800" y2="340" stroke="#6b7d9c" stroke-width="2"/>
+  <line x1="110" y1="340" x2="110" y2="60" stroke="#6b7d9c" stroke-width="2"/>
+  <text x="812" y="346" font-size="14" fill="#4a5563" font-family="monospace">V_IN</text>
+  <text x="100" y="54" font-size="14" fill="#4a5563" text-anchor="end" font-family="monospace">V_OUT</text>
+
+  <!-- 网格刻度 -->
+  <line x1="110" y1="70" x2="800" y2="70" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="98" y="75" font-size="12.5" fill="#7a8797" text-anchor="end" font-family="monospace">V_DD</text>
+  <line x1="795" y1="340" x2="795" y2="60" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="795" y="358" font-size="12.5" fill="#7a8797" text-anchor="middle" font-family="monospace">V_DD</text>
+
+  <!-- VTC 曲线 -->
+  <path d="M110,70 L300,72 Q360,78 400,150 Q445,235 500,300 Q540,332 600,338 L795,340"
+        fill="none" stroke="url(#c3curve)" stroke-width="4.2" stroke-linecap="round"/>
+
+  <!-- 四区色带 -->
+  <rect x="110" y="60" width="190" height="280" fill="url(#c3band)"/>
+  <rect x="600" y="60" width="195" height="280" fill="url(#c3band)"/>
+
+  <text x="205" y="90" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="700">A 截止</text>
+  <text x="205" y="110" font-size="11.5" fill="#7a8797" text-anchor="middle">输出 = 高</text>
+
+  <text x="450" y="120" font-size="13" fill="#1f4e8c" text-anchor="middle" font-weight="700">B / C 转换区</text>
+  <text x="450" y="140" font-size="11.5" fill="#7a8797" text-anchor="middle">两管同时导通，增益最大</text>
+
+  <text x="697" y="90" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">D 截止</text>
+  <text x="697" y="110" font-size="11.5" fill="#7a8797" text-anchor="middle">输出 = 低</text>
+
+  <!-- V_M 标注 -->
+  <line x1="452" y1="340" x2="452" y2="205" stroke="#9a6a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="110" y1="205" x2="452" y2="205" stroke="#9a6a00" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="452" y="358" font-size="12.5" fill="#9a6a00" text-anchor="middle" font-family="monospace">V_M</text>
+  <text x="98" y="209" font-size="12.5" fill="#9a6a00" text-anchor="end" font-family="monospace">V_M</text>
+
+  <!-- 增益 -->
+  <line x1="415" y1="150" x2="490" y2="290" stroke="#b3261e" stroke-width="2" opacity="0.5"/>
+  <text x="512" y="230" font-size="12.5" fill="#b3261e">斜率 = -A_v</text>
+</svg>

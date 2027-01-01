@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOS 管：电压怎么变出一条沟道</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1a1f26; --ink2:#4a5563; --ink3:#7a8797;
+  --line:#dfe4ea; --blue:#1f4e8c; --blue-soft:#eaf1fa;
+  --red:#b3261e; --red-soft:#fdecea;
+  --teal:#0f766e; --teal-soft:#e6f4f1;
+  --amber:#9a6a00; --amber-soft:#fdf6e3;
+  --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.85}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px 120px}
+header.hero{max-width:1180px;margin:0 auto;padding:64px 32px 32px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;letter-spacing:.5px}
+.hero .sub{font-size:18px;color:var(--ink2);margin:0}
+.hero .meta{margin-top:24px;font-size:14px;color:var(--ink3)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:26px 30px;margin:28px 0 48px}
+.toc h2{margin:0 0 16px;font-size:17px;color:var(--ink3);font-weight:600;
+  letter-spacing:1px;border:none;padding:0}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+.toc li{margin:6px 0;font-size:15px}
+.toc a{color:var(--blue);text-decoration:none}
+h2{font-size:27px;margin:72px 0 8px;padding-top:18px;
+  border-top:2px solid var(--line);letter-spacing:.3px}
+h2 .num{color:var(--blue);font-family:var(--mono);font-size:19px;
+  margin-right:12px;opacity:.75}
+h3{font-size:20px;margin:38px 0 10px;color:var(--ink)}
+h4{font-size:17px;margin:26px 0 8px;color:var(--ink2)}
+p{margin:12px 0}
+ul,ol{margin:12px 0;padding-left:26px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 26px;margin:22px 0}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft)}
+.warn{border-left:4px solid var(--red);background:var(--red-soft)}
+.good{border-left:4px solid var(--teal);background:var(--teal-soft)}
+.amber{border-left:4px solid var(--amber);background:var(--amber-soft)}
+.note .t,.warn .t,.good .t,.amber .t{font-weight:700;font-size:15px;
+  letter-spacing:.5px;margin-bottom:6px;display:block}
+.note .t{color:var(--blue)} .warn .t{color:var(--red)}
+.good .t{color:var(--teal)} .amber .t{color:var(--amber)}
+figure{margin:28px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:20px 20px 12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:14px;color:var(--ink3);
+  text-align:center;line-height:1.7}
+figcaption b{color:var(--ink2)}
+table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px;
+  background:var(--card)}
+th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+th{background:#eef2f7;font-weight:600;color:var(--ink)}
+td code,p code,li code{background:#eef2f7;padding:2px 7px;border-radius:4px;
+  font-family:var(--mono);font-size:14px}
+tr:nth-child(even) td{background:#fafbfc}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:18px 24px;margin:20px 0;font-family:var(--mono);font-size:17px;
+  text-align:center;color:var(--ink);letter-spacing:.5px}
+.eq .cap{display:block;font-family:"Microsoft YaHei",sans-serif;
+  font-size:13.5px;color:var(--ink3);margin-top:10px;letter-spacing:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;
+  margin:18px 0;font-size:15px}
+.kv dt{color:var(--ink3);white-space:nowrap}
+.kv dd{margin:0}
+.step{display:flex;gap:14px;margin:16px 0;align-items:flex-start}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:14px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);margin-top:2px}
+.step .b{flex:1}
+.step .b b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>MOS 管：电压怎么变出一条沟道</h1>
+  <p class="sub">栅极不导电，靠电场穿过氧化层，把硅表面"变"成导线</p>
+  <p class="meta">半导体基础系列 · 第 5 讲 · 约 1.4 万字 · 14 节</p>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">四端结构</a></li>
+    <li><a href="#s2">绝缘栅：为什么不吃饭</a></li>
+    <li><a href="#s3">反型层：变出来的沟道</a></li>
+    <li><a href="#s4">阈值电压</a></li>
+    <li><a href="#s5">导通与单极输运</a></li>
+    <li><a href="#s6">夹断与饱和</a></li>
+    <li><a href="#s7">三个工作区</a></li>
+    <li><a href="#s8">转移特性：平方律</a></li>
+    <li><a href="#s9">跨导 g<sub>m</sub></a></li>
+    <li><a href="#s10">输出特性</a></li>
+    <li><a href="#s11">亚阈值导电</a></li>
+    <li><a href="#s12">短沟道效应</a></li>
+    <li><a href="#s13">CMOS 互补结构</a></li>
+    <li><a href="#s14">和 BJT 的分岔</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1"><span class="num">01</span>四端结构</h2>
+
+<p>MOS 管有<b>四个</b>电极，比 BJT 多一个。先认清楚这四个端。</p>
+
+<table>
+  <tr><th>端</th><th>英文</th><th>作用</th></tr>
+  <tr><td><b>源极</b> S</td><td>Source</td><td>载流子的起点</td></tr>
+  <tr><td><b>漏极</b> D</td><td>Drain</td><td>载流子的终点</td></tr>
+  <tr><td><b>栅极</b> G</td><td>Gate</td><td>控制端</td></tr>
+  <tr><td><b>衬底</b> B</td><td>Body/Bulk</td><td>提供"背景"，通常接地</td></tr>
+</table>
+
+<p>为什么叫"源"和"漏"？想象一条水流：源是水的来源，漏是水漏走的地方。载流子从源出发，经过沟道，从漏流走。</p>
+
+<figure>
+<svg viewBox="0 0 860 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sub2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c5c72"/><stop offset="100%" stop-color="#3a3a4c"/>
+    </linearGradient>
+    <linearGradient id="sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd98a"/><stop offset="100%" stop-color="#c47a18"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 衬底 -->
+    <rect x="120" y="220" width="620" height="150" fill="url(#sub2)"/>
+    <rect x="120" y="220" width="620" height="150" fill="url(#sub2)" opacity="0.3" stroke="#0a1018" stroke-width="1.5"/>
+    <text x="430" y="310" text-anchor="middle" font-size="16" fill="#c8d0dc">p 型衬底（Body）</text>
+    <text x="430" y="334" text-anchor="middle" font-size="12" fill="#8fa0b8">整个器件的"地基"</text>
+
+    <!-- 源漏 -->
+    <rect x="150" y="220" width="150" height="70" fill="#2f8fb5"/>
+    <text x="225" y="262" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">n⁺ 源极</text>
+    <text x="225" y="282" text-anchor="middle" font-size="11" fill="#cfeefa">10²⁰</text>
+
+    <rect x="560" y="220" width="150" height="70" fill="#2f8fb5"/>
+    <text x="635" y="262" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">n⁺ 漏极</text>
+
+    <!-- 栅氧 -->
+    <rect x="330" y="206" width="200" height="14" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1"/>
+    <text x="430" y="198" text-anchor="middle" font-size="12" fill="#1a4a5c">栅氧（SiO₂，1–2 nm）</text>
+
+    <!-- 栅极 -->
+    <rect x="336" y="140" width="188" height="66" rx="4" fill="url(#sm)"/>
+    <rect x="344" y="150" width="172" height="8" rx="4" fill="#fff" opacity="0.4"/>
+    <text x="430" y="182" text-anchor="middle" font-size="16" fill="#3d2000" font-weight="700">栅极</text>
+
+    <!-- 电极引线 -->
+    <line x1="225" y1="220" x2="225" y2="110" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="225" y="98" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">S</text>
+    <line x1="635" y1="220" x2="635" y2="110" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="635" y="98" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">D</text>
+    <line x1="430" y1="140" x2="430" y2="80" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="430" y="70" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">G</text>
+    <line x1="700" y1="370" x2="760" y2="395" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="772" y="400" font-size="14" fill="#1a1f26" font-weight="700">B</text>
+
+    <!-- 沟道区标注 -->
+    <g>
+      <line x1="300" y1="228" x2="300" y2="120" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="560" y1="228" x2="560" y2="120" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="430" y="112" text-anchor="middle" font-size="12" fill="#7a8797">沟道区（栅极正下方）</text>
+    </g>
+
+    <!-- 尺寸标注 -->
+    <line x1="330" y1="400" x2="530" y2="400" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="330" y1="394" x2="330" y2="406" stroke="#0f766e" stroke-width="1.6"/>
+    <line x1="530" y1="394" x2="530" y2="406" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="430" y="420" text-anchor="middle" font-size="12" fill="#0f766e">沟道长 L</text>
+  </g>
+</svg>
+<figcaption><b>图 1</b>　NMOS 的四端结构。源漏是两块重掺杂的 n⁺ 区，埋在 p 型衬底里；栅极通过一层极薄的氧化层压在两者之间的硅面上。</figcaption>
+</figure>
+
+<h3>关键的几何关系</h3>
+
+<div class="kv">
+  <dt>沟道长 L</dt><dd>源漏之间的距离，也就是栅极下方那段的长度。7 nm 工艺实际约 20–54 nm</dd>
+  <dt>沟道宽 W</dt><dd>垂直纸面方向的宽度。通常在 100 nm – 10 μm</dd>
+  <dt>栅氧厚度 t<sub>ox</sub></dt><dd>1–2 nm（先进工艺），约 5 个原子层</dd>
+  <dt>宽长比 W/L</dt><dd>决定驱动能力，电流正比于 W/L</dd>
+</div>
+
+<p>注意 L 特别小。<b>L 是定义工艺节点的那个尺寸</b>——说"7 纳米工艺"，原本指的就是沟道长 7 nm（实际现在只是营销代号，真实 L 有 20–54 nm）。</p>
+
+<h3>源和漏真的可以互换吗</h3>
+
+<p>结构上是对称的，但实际上不行。</p>
+
+<p>因为在制造时，源极通常和衬底短接（B-S 连在一起），而漏极接高电位。如果反过来用，衬底和"漏"之间就有了电位差，会产生额外的漏电。所以大多数电路里，源漏的角色是固定的。</p>
+
+<div class="card note">
+  <span class="t">NMOS 和 PMOS 的区别</span>
+  <p style="margin:0">NMOS：p 型衬底 + n⁺ 源漏，靠<b>电子</b>导电，栅极加<b>正</b>电压导通。<br>
+  PMOS：n 型衬底 + p⁺ 源漏，靠<b>空穴</b>导电，栅极加<b>负</b>电压导通。<br>
+  两者结构完全镜像，只是每处掺杂反过来。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2"><span class="num">02</span>绝缘栅：为什么不吃饭</h2>
+
+<p>这是 MOS 和 BJT 最根本的分岔点。</p>
+
+<h3>栅极下面有一层绝缘体</h3>
+
+<p>栅极不是直接压在硅上，中间隔着一层<b>二氧化硅</b>（SiO₂）。这层东西是绝缘的，电阻率约 10¹⁵ Ω·cm。</p>
+
+<p>所以栅极加多少电压，<b>几乎没有电流流进去</b>。栅极就像一个电容的一个极板，另一极板是硅表面。</p>
+
+<div class="eq">
+  I<sub>G</sub> ≈ 0
+  <span class="cap">栅极电流只有 pA 到 fA 级的漏电流</span>
+</div>
+
+<p>对比 BJT：BJT 的基极是正偏的 PN 结，必须持续供给 I<sub>B</sub>（mA 级）。这一个差别，决定了两者在数字电路里的命运。</p>
+
+<figure>
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 左：BJT -->
+    <g transform="translate(40,30)">
+      <text x="160" y="0" text-anchor="middle" font-size="14" font-weight="700" fill="#b3261e">BJT：输入端吃电流</text>
+      <rect x="40" y="40" width="240" height="100" fill="#f0c8cc" stroke="#a85a6a" stroke-width="1.5"/>
+      <text x="160" y="86" text-anchor="middle" font-size="13" fill="#5c1a24">基极 = 正偏 PN 结</text>
+      <text x="160" y="110" text-anchor="middle" font-size="12" fill="#5c1a24">像二极管，必须持续导通</text>
+      <!-- 电流箭头 -->
+      <line x1="280" y1="90" x2="330" y2="90" stroke="#b3261e" stroke-width="3"/>
+      <path d="M330,90 L318,84 L318,96 Z" fill="#b3261e"/>
+      <text x="305" y="80" text-anchor="middle" font-size="12" fill="#b3261e">I_B</text>
+      <text x="160" y="170" text-anchor="middle" font-size="12" fill="#5c1a24">mA 级，持续消耗</text>
+      <text x="160" y="192" text-anchor="middle" font-size="12" fill="#7a8797">→ 静态功耗大</text>
+    </g>
+
+    <!-- 右：MOS -->
+    <g transform="translate(460,30)">
+      <text x="160" y="0" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">MOS：输入端不吃电流</text>
+      <rect x="40" y="30" width="240" height="30" fill="#ffd98a" stroke="#c47a18" stroke-width="1.5"/>
+      <text x="160" y="52" text-anchor="middle" font-size="13" fill="#3d2000">栅极（金属）</text>
+      <rect x="40" y="60" width="240" height="16" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1.5"/>
+      <text x="160" y="72" text-anchor="middle" font-size="10" fill="#1a4a5c">SiO₂ 绝缘层</text>
+      <rect x="40" y="76" width="240" height="70" fill="#c8d0dc" stroke="#5c5c72" stroke-width="1.5"/>
+      <text x="160" y="116" text-anchor="middle" font-size="13" fill="#2c3a4c">硅表面</text>
+      <!-- 没有电流 -->
+      <text x="305" y="80" text-anchor="middle" font-size="12" fill="#0f766e">I_G ≈ 0</text>
+      <text x="160" y="170" text-anchor="middle" font-size="12" fill="#0f766e">pA 级，几乎为零</text>
+      <text x="160" y="192" text-anchor="middle" font-size="12" fill="#7a8797">→ 静态不耗电</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 2</b>　同样是"控制端"，BJT 是正偏 PN 结（必须导通），MOS 是电容器（不导通）。这一个差别，是 CMOS 能做出低功耗芯片的根本原因。</figcaption>
+</figure>
+
+<h3>栅极是电容，不是电阻</h3>
+
+<p>把栅极看成电容，很多现象就清楚了：</p>
+
+<div class="eq">
+  C<sub>ox</sub> = ε<sub>ox</sub> · A / t<sub>ox</sub>
+  <span class="cap">ε<sub>ox</sub>：SiO₂ 介电常数（3.9 ε₀）；A = W×L；t<sub>ox</sub>：氧化层厚度</span>
+</div>
+
+<p>代入先进工艺的数值（W=100 nm, L=20 nm, t<sub>ox</sub>=1.5 nm）：</p>
+
+<div class="eq">
+  C<sub>ox</sub> = 3.9 × 8.85×10⁻¹² × (100×20×10⁻¹⁸) / (1.5×10⁻⁹) ≈ <b>4.6 fF</b>
+  <span class="cap">飞法（10⁻¹⁵ F）级。一个管子只有几飞法</span>
+</div>
+
+<p>这个电容很小，但芯片上有几百亿个管子。每翻一次，都要给这个电容充电——<b>这就是动态功耗的来源</b>（第 6 讲会算）。</p>
+
+<h3>为什么用二氧化硅</h3>
+
+<p>因为它是硅自己的氧化物，可以<b>直接在硅上长出来</b>（热氧化），界面质量极好，缺陷密度低到 10¹⁰ cm⁻² 量级。</p>
+
+<p>这是硅工艺的先天优势：其他半导体（锗、砷化镓）长不出这么高质量的天然氧化物，所以做不出稳定的 MOS 器件——这是硅统治集成电路的重要原因之一。</p>
+
+<div class="card warn">
+  <span class="t">栅氧薄到 1.5 nm 会发生什么</span>
+  <p style="margin:0">电子会通过<b>量子隧穿</b>直接穿过去（不需要"翻越"势垒，因为势垒只有 5 个原子层厚）。这叫<b>栅极漏电</b>。45 nm 工艺时栅漏电已经达到 100 A/cm² 量级——一个芯片上几百亿个管子同时漏，功耗受不了。<br>
+  解决办法是换 High-k 材料（HfO₂，介电常数 25），用更厚的膜达到同样的电容。</p>
+</div>
+
+<h3>单位面积的栅电容</h3>
+
+<div class="eq">
+  C<sub>ox</sub>/A = ε<sub>ox</sub>/t<sub>ox</sub> = 3.9 × 8.85×10⁻¹² / 1.5×10⁻⁹ ≈ <b>23 fF/μm²</b>
+  <span class="cap">这是先进工艺的典型值。栅氧每薄 1 Å（0.1 nm），这个数就涨 7%</span>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3"><span class="num">03</span>反型层：变出来的沟道</h2>
+
+<p>现在给栅极加正电压。会发生什么？</p>
+
+<h3>三个阶段</h3>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><b>耗尽（depletion）</b>——V<sub>GS</sub> 较小时，正电压把 p 型衬底表面的空穴<b>赶走</b>，留下一层不能动的负离子。这层叫耗尽层。此时表面还是 p 型，只是没有载流子了。</div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><b>弱反型（weak inversion）</b>——V<sub>GS</sub> 继续升，电场把衬底里的<b>电子吸到表面</b>。表面从 p 型变成弱 n 型，有少量电子。这时有微小电流，但很小。</div>
+</div>
+<div class="step">
+  <div class="n">3</div>
+  <div class="b"><b>强反型（strong inversion）</b>——V<sub>GS</sub> 超过阈值，表面电子浓度超过原来的空穴浓度，形成一层<b>导电的 n 型薄层</b>。这就是反型层，也就是沟道。</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 阶段标签 -->
+    <text x="130" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS 小</text>
+    <text x="430" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS 接近阈值</text>
+    <text x="740" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">V_GS &gt; 阈值</text>
+
+    <!-- 阶段1：耗尽 -->
+    <g transform="translate(30,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#c8b8c8" opacity="0.85"/>
+      <text x="100" y="122" text-anchor="middle" font-size="10" fill="#5c4a5c">耗尽层</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <!-- 空穴符号 -->
+      <g fill="#b3261e">
+        <circle cx="40" cy="160" r="3"/><circle cx="80" cy="175" r="3"/>
+        <circle cx="120" cy="158" r="3"/><circle cx="160" cy="172" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#7a8797">空穴被赶走</text>
+    </g>
+
+    <!-- 阶段2：弱反型 -->
+    <g transform="translate(330,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#a8c8d8" opacity="0.9"/>
+      <text x="100" y="122" text-anchor="middle" font-size="10" fill="#1a4a5c">少量电子</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <g fill="#1f8fb5">
+        <circle cx="40" cy="116" r="3"/><circle cx="90" cy="114" r="3"/>
+        <circle cx="140" cy="117" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#7a8797">电子被吸上来，但很少</text>
+    </g>
+
+    <!-- 阶段3：强反型 -->
+    <g transform="translate(630,50)">
+      <rect x="0" y="100" width="200" height="110" fill="#8a8a9e"/>
+      <rect x="0" y="100" width="200" height="34" fill="#5ac8e8"/>
+      <text x="100" y="122" text-anchor="middle" font-size="11" fill="#04212e" font-weight="700">反型层（n 型）</text>
+      <text x="100" y="180" text-anchor="middle" font-size="11" fill="#fff">p 型</text>
+      <g fill="#04212e">
+        <circle cx="30" cy="117" r="3"/><circle cx="55" cy="114" r="3"/>
+        <circle cx="80" cy="117" r="3"/><circle cx="105" cy="115" r="3"/>
+        <circle cx="130" cy="117" r="3"/><circle cx="155" cy="114" r="3"/>
+        <circle cx="180" cy="117" r="3"/>
+      </g>
+      <text x="100" y="230" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">连成一片，能导电</text>
+    </g>
+
+    <text x="440" y="330" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      同样一块硅，栅压不同，表面状态完全不同
+    </text>
+    <text x="440" y="356" text-anchor="middle" font-size="12" fill="#7a8797">
+      BJT 的沟道是"长"出来的（外延/扩散），MOS 的沟道是"变"出来的（电场感应）
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 3</b>　从耗尽到强反型的三个阶段。反型层是电场感应出来的，不是一个固定的材料层——这是 MOS 最本质的特点。</figcaption>
+</figure>
+
+<h3>为什么这个过程可逆</h3>
+
+<p>因为反型层<b>不是掺杂形成的</b>，是靠电场"临时聚集"的载流子。</p>
+
+<p>把栅压撤掉，电场消失，电子就回到衬底里去，反型层消失，沟道断开——管子关断。</p>
+
+<p>所以 MOS 是<b>常闭型</b>（normally off）器件：不加电压就不通。这一点和 JFET（常开）不同。</p>
+
+<div class="card good">
+  <span class="t">一句话对比</span>
+  <p style="margin:0"><b>BJT 的沟道是"造"出来的</b>——靠外延、扩散，做在材料里，永远存在。<br>
+  <b>MOS 的沟道是"变"出来的</b>——靠电场感应，加了电压才有，撤了就没了。</p>
+</div>
+
+<h3>反型层的厚度</h3>
+
+<p>反型层非常薄，只有 <b>1–3 nm</b>，约几个原子层。但它足以承载很大的电流，因为电子浓度很高（10¹⁹ cm⁻³ 量级）。</p>
+
+<p>计算一下：如果反型层厚 2 nm、电子浓度 10¹⁹ cm⁻³、迁移率 300 cm²/V·s、电场 10⁴ V/cm，电流密度约：</p>
+
+<div class="eq">
+  J = q · n · μ · E = 1.6×10⁻¹⁹ × 10¹⁹ × 300 × 10⁴ ≈ <b>4.8×10⁴ A/cm²</b>
+  <span class="cap">每平方厘米能过 4.8 万安培——这个电流密度相当可观</span>
+</div>
+
+<h3>阈值电压的物理图像</h3>
+
+<p>"强反型"的判据是：表面电子浓度 = 衬底空穴浓度。这个条件对应的栅压叫<b>阈值电压 V<sub>T</sub></b>。</p>
+
+<p>通常说 V<sub>T</sub> ≈ 0.4–0.7 V（现代工艺约 0.3–0.5 V）。它由四个部分构成，下一节细讲。</p>
+
+<!-- ============================================================ -->
+<h2 id="s4"><span class="num">04</span>阈值电压</h2>
+
+<p>V<sub>T</sub> 是 MOS 最重要的参数之一。它决定了"多少伏开始导通"。</p>
+
+<h3>四个组成部分</h3>
+
+<div class="eq">
+  V<sub>T</sub> = V<sub>FB</sub> + 2φ<sub>F</sub> + Q<sub>dep</sub>/C<sub>ox</sub>
+  <span class="cap">V<sub>FB</sub>：平带电压；φ<sub>F</sub>：费米势；Q<sub>dep</sub>：耗尽层电荷</span>
+</div>
+
+<table>
+  <tr><th>项</th><th>物理含义</th><th>典型值</th></tr>
+  <tr><td>V<sub>FB</sub> 平带电压</td><td>由栅极材料功函数差和氧化层电荷决定</td><td>−0.5 到 +0.3 V</td></tr>
+  <tr><td>2φ<sub>F</sub></td><td>达到强反型所需的表面势</td><td>约 0.6–0.9 V</td></tr>
+  <tr><td>Q<sub>dep</sub>/C<sub>ox</sub></td><td>耗尽层电荷产生的电压降</td><td>0.1–0.3 V</td></tr>
+  <tr><td><b>合计 V<sub>T</sub></b></td><td></td><td>约 0.3–0.7 V</td></tr>
+</table>
+
+<h3>怎么调 V<sub>T</sub></h3>
+
+<p>工艺上有三个手段：</p>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><b>改栅极材料</b>——用不同功函数的金属，V<sub>FB</sub> 就变了。先进工艺用"金属栅工程"精确调 V<sub>T</sub>。</div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><b>改衬底掺杂</b>——掺杂越浓，φ<sub>F</sub> 越大，V<sub>T</sub> 越高。这叫"沟道注入"。</div>
+</div>
+<div class="step">
+  <div class="n">3</div>
+  <div class="b"><b>改栅氧厚度</b>——C<sub>ox</sub> 变了，Q<sub>dep</sub>/C<sub>ox</sub> 也变。但厚度受漏电限制，不能随意调。</div>
+</div>
+
+<div class="card note">
+  <span class="t">为什么一个芯片上要有多种 V<sub>T</sub></span>
+  <p style="margin:0">低 V<sub>T</sub> 的管子开得快但漏电大，适合关键路径；高 V<sub>T</sub> 的管子慢但省电，适合非关键路径。<br>
+  现代工艺提供 <b>4–8 种 V<sub>T</sub></b> 供设计者选，通过不同的沟道注入和金属栅实现。</p>
+</div>
+
+<h3>体效应：衬底电压也会影响 V<sub>T</sub></h3>
+
+<p>如果源极和衬底之间有了电位差（V<sub>SB</sub> ≠ 0），V<sub>T</sub> 会升高：</p>
+
+<div class="eq">
+  V<sub>T</sub> = V<sub>T0</sub> + γ(√(2φ<sub>F</sub> + V<sub>SB</sub>) − √(2φ<sub>F</sub>))
+  <span class="cap">γ：体效应系数，典型 0.3–0.5 V<sup>1/2</sup></span>
+</div>
+
+<p>这个效应在电路里很重要——堆叠的管子（比如 NAND 门里串联的几个 NMOS），上面那些管子的源极电位被抬高，V<sub>T</sub> 变大，驱动能力下降。</p>
+
+<div class="eq">
+  V<sub>SB</sub> = 1 V 时，V<sub>T</sub> 大约升高 <b>0.15–0.25 V</b>
+  <span class="cap">相当于驱动能力下降 20–30%</span>
+</div>
+
+<h3>温度对 V<sub>T</sub> 的影响</h3>
+
+<div class="eq">
+  dV<sub>T</sub>/dT ≈ <b>−2 到 −3 mV/℃</b>
+  <span class="cap">温度升高，V<sub>T</sub> 下降——和 BJT 的 V<sub>BE</sub> 同方向</span>
+</div>
+
+<p>这个负温度系数带来了一个好处：<b>热点处 V<sub>T</sub> 低，但沟道电阻随温度升高而增大，两者部分抵消</b>，不容易热失控（第 12 节细说）。</p>
+
+<!-- ============================================================ -->
+<h2 id="s5"><span class="num">05</span>导通与单极输运</h2>
+
+<p>V<sub>GS</sub> 超过 V<sub>T</sub>，沟道形成。现在看电流怎么流。</p>
+
+<h3>沟道里的载流子</h3>
+
+<p>NMOS 的沟道是 n 型（电子），所以电流靠<b>电子</b>。注意方向：</p>
+
+<ul>
+  <li>电子从源极（低电位）流向漏极（高电位）</li>
+  <li>常规电流从漏极流向源极（和电子方向相反）</li>
+</ul>
+
+<p>PMOS 的沟道是 p 型（空穴），靠空穴导电。这就是"单极"的含义——<b>只有一种载流子</b>。</p>
+
+<table>
+  <tr><th>项</th><th>BJT</th><th>NMOS</th><th>PMOS</th></tr>
+  <tr><td>载流子</td><td>电子 + 空穴</td><td>只有电子</td><td>只有空穴</td></tr>
+  <tr><td>类型</td><td>双极</td><td>单极</td><td>单极</td></tr>
+  <tr><td>迁移率</td><td>—</td><td>1350 cm²/V·s</td><td>480 cm²/V·s</td></tr>
+</table>
+
+<h3>线性区的电流</h3>
+
+<p>V<sub>DS</sub> 很小时，沟道像一个电阻：</p>
+
+<div class="eq">
+  I<sub>D</sub> = μ<sub>n</sub>C<sub>ox</sub> (W/L) [(V<sub>GS</sub> − V<sub>T</sub>)V<sub>DS</sub> − V<sub>DS</sub>²/2]
+  <span class="cap">V<sub>DS</sub> ≪ V<sub>GS</sub>−V<sub>T</sub> 时，可近似为 I<sub>D</sub> ≈ μ<sub>n</sub>C<sub>ox</sub>(W/L)(V<sub>GS</sub>−V<sub>T</sub>)V<sub>DS</sub></span>
+</div>
+
+<p>这时管子就是一个<b>压控电阻</b>：</p>
+
+<div class="eq">
+  R<sub>on</sub> = 1 / [μ<sub>n</sub>C<sub>ox</sub>(W/L)(V<sub>GS</sub> − V<sub>T</sub>)]
+  <span class="cap">栅压越高，导通电阻越小</span>
+</div>
+
+<h3>迁移率怎么进来的</h3>
+
+<p>注意公式里的 μ<sub>n</sub>。它决定了"同样条件下能过多少电流"。</p>
+
+<p>硅中电子迁移率 1350 cm²/V·s，空穴只有 480——差 <b>2.8 倍</b>。这个差别直接导致：</p>
+
+<div class="eq">
+  同样 W/L 和 V<sub>GS</sub>，PMOS 电流只有 NMOS 的 <b>1/2.8 ≈ 35%</b>
+  <span class="cap">所以 PMOS 要做宽 2.8 倍才能和 NMOS 匹配</span>
+</div>
+
+<p>这就是第 6 讲"为什么 NOR 慢"的根源。</p>
+
+<div class="card amber">
+  <span class="t">迁移率还会被"打折"</span>
+  <p style="margin:0">上面的 1350 是体硅的低场值。实际沟道里，因为垂直电场把载流子压在界面附近，散射增强，有效迁移率只有 <b>200–400 cm²/V·s</b>——打三到五折。<br>
+  所以实际电流比"理论值"小得多。这也是为什么先进工艺要搞"应变硅"（用应力提高迁移率）。</p>
+</div>
+
+<h3>表面迁移率为什么低</h3>
+
+<p>三个原因：</p>
+
+<ul>
+  <li><b>库仑散射</b>——界面附近的电荷中心</li>
+  <li><b>声子散射</b>——晶格热振动，温度越高越严重</li>
+  <li><b>表面粗糙度散射</b>——SiO₂/Si 界面不是原子级平整的</li>
+</ul>
+
+<p>垂直电场越强（栅压越高），载流子被压得越贴近界面，散射越严重，迁移率越低。这叫<b>迁移率退化</b>。</p>
+
+<!-- ============================================================ -->
+<h2 id="s6"><span class="num">06</span>夹断与饱和</h2>
+
+<p>现在把 V<sub>DS</sub> 调大。怪事出现了：电流不再随 V<sub>DS</sub> 线性增长，而是趋于饱和。</p>
+
+<h3>沟道不是均匀的</h3>
+
+<p>关键：沟道各点的电位不同。源极一端是 0，漏极一端是 V<sub>DS</sub>。所以沟道上的"有效栅压"（V<sub>GS</sub> − 沟道电位）从源到漏递减。</p>
+
+<div class="eq">
+  源端：V<sub>GS</sub> − 0 = V<sub>GS</sub>（最强）
+</div>
+<div class="eq">
+  漏端：V<sub>GS</sub> − V<sub>DS</sub>（最弱）
+</div>
+
+<p>所以沟道是<b>楔形</b>的：源端厚、漏端薄。</p>
+
+<figure>
+<svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="chan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5ac8e8"/>
+      <stop offset="100%" stop-color="#a8dce8"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 上面一：线性区 -->
+    <g transform="translate(30,30)">
+      <text x="180" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">
+        V_DS 小：沟道均匀
+      </text>
+      <rect x="0" y="70" width="360" height="60" fill="#8a8a9e"/>
+      <rect x="0" y="70" width="70" height="34" fill="#2f8fb5"/>
+      <rect x="290" y="70" width="70" height="34" fill="#2f8fb5"/>
+      <!-- 均匀沟道 -->
+      <rect x="70" y="70" width="220" height="12" fill="url(#chan)"/>
+      <text x="180" y="64" text-anchor="middle" font-size="11" fill="#1a4a5c">厚度均匀</text>
+      <text x="180" y="156" text-anchor="middle" font-size="11" fill="#7a8797">像电阻，电流 ∝ 电压</text>
+    </g>
+
+    <!-- 下面一：饱和区 -->
+    <g transform="translate(460,30)">
+      <text x="180" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">
+        V_DS 大：漏端夹断
+      </text>
+      <rect x="0" y="70" width="360" height="60" fill="#8a8a9e"/>
+      <rect x="0" y="70" width="70" height="34" fill="#2f8fb5"/>
+      <rect x="290" y="70" width="70" height="34" fill="#2f8fb5"/>
+      <!-- 楔形沟道，到漏端消失 -->
+      <path d="M70,70 L250,76 L250,77 L70,82 Z" fill="url(#chan)"/>
+      <text x="150" y="64" text-anchor="middle" font-size="11" fill="#1a4a5c">楔形，越来越薄</text>
+      <!-- 夹断点 -->
+      <circle cx="250" cy="76" r="5" fill="#b3261e"/>
+      <line x1="250" y1="60" x2="250" y2="90" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="250" y="50" text-anchor="middle" font-size="11" fill="#b3261e">夹断点</text>
+      <!-- 耗尽区 -->
+      <path d="M250,70 L290,70 L290,104 L250,94 Z" fill="#b3261e" opacity="0.25"/>
+      <text x="180" y="156" text-anchor="middle" font-size="11" fill="#b3261e">夹断后电流几乎不变</text>
+    </g>
+
+    <!-- 说明 -->
+    <text x="430" y="240" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      漏端电位升高 → 漏端有效栅压降低 → 沟道在漏端被"掐细"
+    </text>
+    <text x="430" y="266" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      掐断的那一点叫夹断点，它随 V_DS 增大而向源极移动
+    </text>
+    <text x="430" y="296" text-anchor="middle" font-size="12" fill="#7a8797">
+      注意：夹断不等于断开。夹断点之后是耗尽区，载流子被强电场"接力"拉到漏极
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 4</b>　线性区沟道均匀，饱和区在漏端夹断。夹断不是"断开"——夹断点后面有一段强电场区，把载流子扫过去，所以电流还在流，只是不再增大。</figcaption>
+</figure>
+
+<h3>夹断时 V<sub>DS</sub> 等于多少</h3>
+
+<div class="eq">
+  V<sub>DS,sat</sub> = V<sub>GS</sub> − V<sub>T</sub>
+  <span class="cap">这叫"过驱动电压"或 V_ov</span>
+</div>
+
+<p>当 V<sub>DS</sub> 达到这个值，漏端有效栅压刚好等于 V<sub>T</sub>，沟道在漏端消失——夹断。</p>
+
+<h3>饱和区的电流</h3>
+
+<div class="eq">
+  I<sub>D,sat</sub> = ½ μ<sub>n</sub>C<sub>ox</sub> (W/L) (V<sub>GS</sub> − V<sub>T</sub>)²
+  <span class="cap">平方律：电流正比于过驱动电压的平方</span>
+</div>
+
+<p>注意这个式子里<b>没有 V<sub>DS</sub></b>——因为 V<sub>DS</sub> 再增大，夹断点只是往源极移动一点，夹断点处的电位始终是 V<sub>GS</sub>−V<sub>T</sub>，所以电流不变。</p>
+
+<div class="card note">
+  <span class="t">为什么叫"饱和"</span>
+  <p style="margin:0">不是"管子饱和了"（像 BJT 的饱和区那样），而是<b>电流饱和了</b>——不再随电压增长。这是完全不同的含义。BJT 的饱和是"管子被推到头"，MOS 的饱和是"电流被钳住"。</p>
+</div>
+
+<h3>沟道长度调制</h3>
+
+<p>严格说，饱和区电流并非完全不变。V<sub>DS</sub> 增大 → 夹断点往源极移动 → 有效沟道长变短 → 电流略升。</p>
+
+<div class="eq">
+  I<sub>D</sub> = ½ μ<sub>n</sub>C<sub>ox</sub> (W/L) (V<sub>GS</sub>−V<sub>T</sub>)² (1 + λV<sub>DS</sub>)
+  <span class="cap">λ：沟道长度调制系数，典型 0.01–0.1 V⁻¹</span>
+</div>
+
+<p>表现出来就是输出特性曲线在饱和区微微上翘（和第 4 讲 BJT 的厄利效应是同一类现象，成因不同）。</p>
+
+
+<!-- ============================================================ -->
+<h2 id="s7"><span class="num">07</span>三个工作区</h2>
+
+<p>前面两节讲了线性区和饱和区，加上截止，一共三个工作区。这是 MOS 的"地图"。</p>
+
+<table>
+  <tr><th>区</th><th>条件</th><th>特征</th><th>用途</th></tr>
+  <tr><td><b>截止区</b></td><td>V<sub>GS</sub> &lt; V<sub>T</sub></td><td>没有沟道，I<sub>D</sub> ≈ 0</td><td>开关的"关"</td></tr>
+  <tr><td><b>线性区</b></td><td>V<sub>GS</sub> &gt; V<sub>T</sub> 且 V<sub>DS</sub> &lt; V<sub>ov</sub></td><td>像压控电阻，I<sub>D</sub> ∝ V<sub>DS</sub></td><td>开关的"开"、模拟开关</td></tr>
+  <tr><td><b>饱和区</b></td><td>V<sub>GS</sub> &gt; V<sub>T</sub> 且 V<sub>DS</sub> &gt; V<sub>ov</sub></td><td>电流被钳住，近似恒流源</td><td>放大器、电流源</td></tr>
+</table>
+
+<p>注意"线性区"在某些书里叫"三极管区"（triode region），意思是它像真空三极管那样当可变电阻用。</p>
+
+<figure>
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 坐标轴 -->
+    <line x1="80" y1="330" x2="660" y2="330" stroke="#7a8797" stroke-width="2"/>
+    <line x1="80" y1="330" x2="80" y2="50" stroke="#7a8797" stroke-width="2"/>
+    <text x="670" y="336" font-size="13" fill="#4a5563">V_DS</text>
+    <text x="70" y="44" text-anchor="end" font-size="13" fill="#4a5563">I_D</text>
+
+    <!-- 饱和区/线性区分界线（抛物线） -->
+    <path d="M80,330 Q200,120 520,80 L640,70" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="540" y="98" font-size="11" fill="#b3261e">V_DS = V_GS − V_T</text>
+
+    <!-- 线性区阴影 -->
+    <path d="M80,330 Q200,120 520,80 L80,330 Z" fill="#0f766e" opacity="0.07"/>
+    <text x="220" y="240" font-size="13" fill="#0f766e" font-weight="700" transform="rotate(-38,220,240)">线性区</text>
+
+    <!-- 饱和区 -->
+    <text x="480" y="180" font-size="13" fill="#b3261e" font-weight="700">饱和区</text>
+
+    <!-- 截止区 -->
+    <text x="600" y="316" font-size="12" fill="#7a8797">截止区（V_GS &lt; V_T）</text>
+
+    <!-- 说明 -->
+    <text x="360" y="374" text-anchor="middle" font-size="12" fill="#7a8797">
+      分界线是一条抛物线：V_DS = V_GS − V_T。线上是"刚好夹断"
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 5</b>　三个工作区的分界。注意分界不是一条直线，而是抛物线——因为过驱动电压本身随 V<sub>GS</sub> 变。</figcaption>
+</figure>
+
+<h3>为什么数字电路只用两端</h3>
+
+<p>数字电路里的管子只在<b>截止</b>和<b>线性区</b>之间切换：</p>
+
+<ul>
+  <li>关：V<sub>GS</sub> = 0，截止，I<sub>D</sub> ≈ 0</li>
+  <li>开：V<sub>GS</sub> = V<sub>DD</sub>，V<sub>DS</sub> 很小（接近 0），处在线性区深处</li>
+</ul>
+
+<p>中间那些区域只是切换时的"路过"，越短越好（短暂经过会让两个管子同时导通，产生短路功耗）。</p>
+
+<h3>模拟电路反而要用饱和区</h3>
+
+<p>因为饱和区的 I<sub>D</sub> 几乎不随 V<sub>DS</sub> 变——这正好是"恒流源"的特性。</p>
+
+<p>放大器的增益来自 g<sub>m</sub> × r<sub>o</sub>，而 r<sub>o</sub> 就是饱和区曲线的斜率倒数。曲线越平（λ 越小），r<sub>o</sub> 越大，增益越高。</p>
+
+<div class="card note">
+  <span class="t">一个设计上的矛盾</span>
+  <p style="margin:0">数字电路希望管子"开关快"——要 V<sub>T</sub> 低、W/L 大、迁移率高。<br>
+  模拟电路希望管子"电流稳"——要 λ 小、r<sub>o</sub> 大。<br>
+  这两组要求经常冲突，所以模拟和数字工艺会分开优化（Analog/RF 工艺会加厚栅氧、提高 V<sub>T</sub>）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8"><span class="num">08</span>转移特性：平方律</h2>
+
+<p>固定 V<sub>DS</sub>，扫 V<sub>GS</sub>，看 I<sub>D</sub> 怎么变。这条曲线叫转移特性。</p>
+
+<h3>平方律</h3>
+
+<div class="eq">
+  I<sub>D</sub> = ½ μ<sub>n</sub>C<sub>ox</sub> (W/L) (V<sub>GS</sub> − V<sub>T</sub>)²
+  <span class="cap">饱和区（V_DS &gt; V_GS − V_T）</span>
+</div>
+
+<p>关键在"平方"。这意味着：</p>
+
+<ul>
+  <li>V<sub>GS</sub> 从 V<sub>T</sub> 涨到 V<sub>T</sub>+0.1 V，电流涨 1 单位</li>
+  <li>从 V<sub>T</sub>+0.1 涨到 V<sub>T</sub>+0.2，电流涨 4 单位（不是 2）</li>
+  <li>再涨到 +0.3，电流涨 9 单位</li>
+</ul>
+
+<p>所以电流增长越来越快——是抛物线，不是直线。</p>
+
+<figure>
+<svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <line x1="90" y1="300" x2="640" y2="300" stroke="#7a8797" stroke-width="2"/>
+    <line x1="90" y1="300" x2="90" y2="50" stroke="#7a8797" stroke-width="2"/>
+    <text x="650" y="306" font-size="13" fill="#4a5563">V_GS</text>
+    <text x="80" y="44" text-anchor="end" font-size="13" fill="#4a5563">I_D</text>
+
+    <!-- V_T 标记 -->
+    <line x1="160" y1="300" x2="160" y2="60" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <text x="160" y="322" text-anchor="middle" font-size="12" fill="#b3261e">V_T</text>
+
+    <!-- 抛物线 -->
+    <path d="M160,300 Q300,296 380,250 Q470,198 540,130 Q580,88 610,56"
+      fill="none" stroke="#1f4e8c" stroke-width="3.4"/>
+
+    <!-- 几个点标注 -->
+    <circle cx="380" cy="250" r="5" fill="#1f8fb5"/>
+    <line x1="380" y1="250" x2="380" y2="300" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="380" y="322" text-anchor="middle" font-size="11" fill="#7a8797">V_T+0.1</text>
+
+    <circle cx="470" cy="198" r="5" fill="#1f8fb5"/>
+    <line x1="470" y1="198" x2="470" y2="300" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="470" y="322" text-anchor="middle" font-size="11" fill="#7a8797">V_T+0.2</text>
+
+    <circle cx="540" cy="130" r="5" fill="#1f8fb5"/>
+    <line x1="540" y1="130" x2="540" y2="300" stroke="#7a8797" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="540" y="322" text-anchor="middle" font-size="11" fill="#7a8797">V_T+0.3</text>
+
+    <text x="520" y="80" font-size="12" fill="#1f4e8c">电流涨得越来越快</text>
+    <text x="520" y="102" font-size="11" fill="#7a8797">1 : 4 : 9</text>
+  </g>
+</svg>
+<figcaption><b>图 6</b>　转移特性是抛物线。过驱动电压每增 0.1 V，电流按 1:4:9 增长——这是"平方律"的直接体现。</figcaption>
+</figure>
+
+<h3>W/L 是缩放因子</h3>
+
+<p>看平方律公式：μ、C<sub>ox</sub>、W/L 是同一个位置上的系数。所以：</p>
+
+<div class="eq">
+  W 加倍 → 电流加倍（线性）
+</div>
+<div class="eq">
+  V<sub>GS</sub> 增 10% → 电流增 21%（平方）
+</div>
+
+<p>所以调驱动能力有两个办法：改宽度（线性）、改栅压（平方）。实际电路里两者都用——数字电路靠调宽度（因为栅压固定），模拟电路靠调栅压（因为要连续控制）。</p>
+
+<div class="card amber">
+  <span class="t">平方律什么时候失效</span>
+  <p style="margin:0">先进工艺（沟道小于 100 nm）里，平方律明显偏离实际：<br>
+  · <b>速度饱和</b>——V<sub>DS</sub> 高时载流子速度达到上限，电流变成线性关系（不是平方）<br>
+  · <b>迁移率退化</b>——栅压高时迁移率下降<br>
+  · <b>短沟道效应</b>——V<sub>T</sub> 不再是常数<br>
+  所以实际设计要用 BSIM 模型（几十个参数的数值模型），不能只靠手算。</p>
+</div>
+
+<h3>一个实用近似：α 幂律</h3>
+
+<p>有些教材用这个近似短沟道：</p>
+
+<div class="eq">
+  I<sub>D</sub> ∝ (V<sub>GS</sub> − V<sub>T</sub>)<sup>α</sup>
+  <span class="cap">α = 2 是长沟道（平方律）；α = 1 是速度饱和；实际介于 1–1.5</span>
+</div>
+
+<p>α 越接近 1，说明越接近速度饱和区——这是先进工艺的常态。</p>
+
+<!-- ============================================================ -->
+<h2 id="s9"><span class="num">09</span>跨导 g<sub>m</sub></h2>
+
+<p>跨导衡量"栅压能多有效地控制电流"，是模拟设计里最重要的参数。</p>
+
+<div class="eq">
+  g<sub>m</sub> = ∂I<sub>D</sub> / ∂V<sub>GS</sub>
+  <span class="cap">单位是 A/V（或西门子）</span>
+</div>
+
+<p>对平方律求导：</p>
+
+<div class="eq">
+  g<sub>m</sub> = μ<sub>n</sub>C<sub>ox</sub> (W/L) (V<sub>GS</sub> − V<sub>T</sub>) = 2I<sub>D</sub>/V<sub>ov</sub>
+  <span class="cap">两个等价形式，第二个更好用</span>
+</div>
+
+<p>第二种形式说明：<b>同样电流下，过驱动电压越小，g<sub>m</sub> 越大</b>。这带来一个设计原则：</p>
+
+<div class="card good">
+  <span class="t">模拟设计的黄金规则</span>
+  <p style="margin:0">要获得高 g<sub>m</sub>，就让管子工作在<b>小过驱动</b>（V<sub>ov</sub> = 50–200 mV）。<br>
+  代价是 W/L 要做得很大（因为 I<sub>D</sub> = ½μC<sub>ox</sub>(W/L)V<sub>ov</sub>²，V<sub>ov</sub> 小了 W 要变大）。<br>
+  这也是为什么模拟电路里的管子经常"又宽又短"。</p>
+</div>
+
+<h3>g<sub>m</sub>/I<sub>D</sub>：效率指标</h3>
+
+<div class="eq">
+  g<sub>m</sub>/I<sub>D</sub> = 2/V<sub>ov</sub>
+  <span class="cap">弱反型时理论极限约 38 S/A（1/26mV）</span>
+</div>
+
+<p>这个比值在电路设计里叫"跨导效率"。它有一个上限：</p>
+
+<div class="eq">
+  g<sub>m</sub>/I<sub>D</sub> ≤ 1/V<sub>T</sub> ≈ <b>38 S/A</b>
+  <span class="cap">这是热力学决定的上限，任何 MOS 都超不过</span>
+</div>
+
+<p>达到这个上限的条件是工作在<b>亚阈值区</b>（弱反型）。所以低功耗模拟电路（比如生物医学、IoT）会让管子工作在亚阈值——用极小的电流换取最大的 g<sub>m</sub>/I<sub>D</sub>。</p>
+
+<h3>和 BJT 比</h3>
+
+<div class="eq">
+  BJT：g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> = 38 I<sub>C</sub>
+  <span class="cap">任何电流下都达到理论上限</span>
+</div>
+<div class="eq">
+  MOS：g<sub>m</sub> = 2I<sub>D</sub>/V<sub>ov</sub> &lt; 38 I<sub>D</sub>
+  <span class="cap">除非工作在亚阈值，否则低于 BJT</span>
+</div>
+
+<p>这就是<b>BJT 在模拟电路里还有一席之地的原因</b>：同样电流下，BJT 的 g<sub>m</sub> 天生比 MOS 大（可以达到 3–10 倍）。所以精密模拟、射频前端大量用 BJT 或 BiCMOS。</p>
+
+<div class="card note">
+  <span class="t">为什么 MOS 达不到</span>
+  <p style="margin:0">BJT 的电流是<b>指数</b>关系（exp(V<sub>BE</sub>/V<sub>T</sub>)），求导后还是它自己——所以 g<sub>m</sub>/I<sub>C</sub> 恒等于 1/V<sub>T</sub>。<br>
+  MOS 的电流是<b>平方</b>关系，求导后是线性的，比值随 V<sub>ov</sub> 变化。<br>
+  指数 > 平方，这是 BJT 在跨导效率上赢的根本原因。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10"><span class="num">10</span>输出特性</h2>
+
+<p>固定 V<sub>GS</sub>，扫 V<sub>DS</sub>，看 I<sub>D</sub>。画出来是一族曲线。</p>
+
+<h3>两个区</h3>
+
+<p>每条曲线分两段：</p>
+
+<ul>
+  <li><b>左边（线性区）</b>：I<sub>D</sub> 随 V<sub>DS</sub> 线性上升，像电阻</li>
+  <li><b>右边（饱和区）</b>：I<sub>D</sub> 几乎水平，像恒流源</li>
+</ul>
+
+<p>分界点在 V<sub>DS</sub> = V<sub>GS</sub> − V<sub>T</sub>。V<sub>GS</sub> 越大，分界点越靠右。</p>
+
+<figure>
+<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <line x1="90" y1="320" x2="650" y2="320" stroke="#7a8797" stroke-width="2"/>
+    <line x1="90" y1="320" x2="90" y2="48" stroke="#7a8797" stroke-width="2"/>
+    <text x="660" y="326" font-size="13" fill="#4a5563">V_DS</text>
+    <text x="80" y="42" text-anchor="end" font-size="13" fill="#4a5563">I_D</text>
+
+    <!-- 四条曲线 -->
+    <g fill="none" stroke="#1f4e8c" stroke-width="2.6">
+      <path d="M90,320 L160,290 Q200,272 240,266 L620,258"/>
+      <path d="M90,320 L200,260 Q250,228 300,218 L620,204"/>
+      <path d="M90,320 L240,228 Q300,182 360,168 L620,148"/>
+      <path d="M90,320 L280,196 Q350,138 420,118 L620,92"/>
+      <path d="M90,320 L320,164 Q400,92 480,68 L620,40"/>
+    </g>
+
+    <!-- 饱和区分界（虚线） -->
+    <path d="M90,320 Q200,240 320,150 Q420,86 560,42"
+      fill="none" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="430" y="46" font-size="11" fill="#b3261e" transform="rotate(-18,430,46)">线性区 / 饱和区</text>
+
+    <!-- V_GS 标注 -->
+    <text x="628" y="262" font-size="11" fill="#1f4e8c">V_GS1</text>
+    <text x="628" y="208" font-size="11" fill="#1f4e8c">V_GS2</text>
+    <text x="628" y="152" font-size="11" fill="#1f4e8c">V_GS3</text>
+    <text x="628" y="96" font-size="11" fill="#1f4e8c">V_GS4</text>
+
+    <text x="360" y="356" text-anchor="middle" font-size="12" fill="#7a8797">
+      同一族曲线，只是 V_GS 不同
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 7</b>　输出特性。左边线性区陡升，右边饱和区几乎水平。V<sub>GS</sub> 越大，整条曲线越高，分界点也越靠右。</figcaption>
+</figure>
+
+<h3>输出电阻 r<sub>o</sub></h3>
+
+<div class="eq">
+  r<sub>o</sub> = 1 / (λ I<sub>D</sub>) = (1/λ) / I<sub>D</sub>
+  <span class="cap">λ：沟道长度调制系数。λ 越小，曲线越平，r<sub>o</sub> 越大</span>
+</div>
+
+<p>单级放大器的最大增益：</p>
+
+<div class="eq">
+  A<sub>v,max</sub> = g<sub>m</sub> · r<sub>o</sub> = (2I<sub>D</sub>/V<sub>ov</sub>) / (λI<sub>D</sub>) = 2 / (λ V<sub>ov</sub>)
+  <span class="cap">与电流无关，只和 λ、V_ov 有关</span>
+</div>
+
+<p>代入 λ = 0.05 V⁻¹、V<sub>ov</sub> = 0.1 V：</p>
+
+<div class="eq">
+  A<sub>v,max</sub> = 2 / (0.05 × 0.1) = <b>400</b>
+  <span class="cap">约 52 dB</span>
+</div>
+
+<p>这个数不算高。所以高性能模拟电路要用<b>共源共栅</b>（cascode）结构，把 r<sub>o</sub> 提高 (g<sub>m</sub>r<sub>o</sub>) 倍（几十到几百倍）。</p>
+
+<div class="card warn">
+  <span class="t">先进工艺下 λ 变大</span>
+  <p style="margin:0">沟道越短，λ 越大——因为夹断点的相对移动比例更大。<br>
+  长沟道（10 μm）：λ ≈ 0.01；短沟道（20 nm）：λ ≈ 0.2 甚至更大。<br>
+  这意味着<b>先进工艺的管子增益更低</b>，模拟设计越来越难（这是"摩尔定律对模拟不友好"的原因之一）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11"><span class="num">11</span>亚阈值导电</h2>
+
+<p>V<sub>GS</sub> &lt; V<sub>T</sub> 时，理论上没有沟道，I<sub>D</sub> = 0。但实际上<b>还有电流</b>。</p>
+
+<h3>为什么还有电流</h3>
+
+<p>因为载流子的分布遵循玻尔兹曼统计，是"指数尾巴"，不是硬截止。即使表面还没达到强反型，也有一小部分电子存在——它们足够形成微小电流。</p>
+
+<div class="eq">
+  I<sub>D</sub> = I<sub>0</sub> · exp((V<sub>GS</sub> − V<sub>T</sub>) / (n V<sub>T</sub>))
+  <span class="cap">指数关系；n = 1–1.5（亚阈值摆幅系数）</span>
+</div>
+
+<p>注意这是<b>指数</b>关系，和 BJT 的 exp(V<sub>BE</sub>/V<sub>T</sub>) 形式一样。</p>
+
+<h3>亚阈值摆幅 SS</h3>
+
+<div class="eq">
+  SS = dV<sub>GS</sub> / d(log<sub>10</sub>I<sub>D</sub>)
+  <span class="cap">单位 mV/decade：要让电流降十倍，需要降多少 mV</span>
+</div>
+
+<p>理论上：</p>
+
+<div class="eq">
+  SS = (kT/q) · ln10 · (1 + C<sub>dep</sub>/C<sub>ox</sub>) ≥ 60 mV/dec
+  <span class="cap">室温下 kT/q = 25.9 mV，ln10 = 2.303，乘积 = 59.5 mV</span>
+</div>
+
+<div class="card warn">
+  <span class="t">60 mV/dec 是热力学下限</span>
+  <p style="margin:0">这个下限来自玻尔兹曼分布——只要器件靠"热激发"工作，就突破不了。<br>
+  <b>这是 MOS 无法继续降压的根本原因</b>：要让关断电流足够小，V<sub>T</sub> 不能太低；V<sub>T</sub> 不能太低，V<sub>DD</sub> 就降不下去；V<sub>DD</sub> 降不下去，功耗密度就下不来。<br>
+  第 6 讲和第 7 讲会反复回到这个 60。</p>
+</div>
+
+<h3>亚阈值的两个用处</h3>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><b>低功耗模拟</b>——工作在亚阈值时 g<sub>m</sub>/I<sub>D</sub> 达到理论上限 38 S/A（第 9 节）。所以超低功耗电路（植入式医疗、传感器节点）故意让管子工作在亚阈值。</div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><b>亚阈值存储</b>——有些存储器利用亚阈值电流做超低功耗读写。</div>
+</div>
+
+<h3>但也是漏电的来源</h3>
+
+<p>数字电路里，关断的管子还漏着电。SS = 80 mV/dec 意味着：</p>
+
+<div class="eq">
+  V<sub>GS</sub> 从 V<sub>T</sub> 降到 0（假设 V<sub>T</sub> = 0.4 V），电流只降 10^(0.4/0.08) = <b>10⁵ 倍</b>
+</div>
+
+<p>看起来降了很多。但如果 V<sub>T</sub> = 0.3 V、SS = 90 mV/dec，只降 10^(0.3/0.09) ≈ 2000 倍。而"开"状态的电流是 mA 级，关断还有 μA 级——乘以几百亿个管子，就是可观的静态功耗。</p>
+
+<div class="card note">
+  <span class="t">一个具体的数</span>
+  <p style="margin:0">7 nm 工艺、V<sub>DD</sub> = 0.75 V、V<sub>T</sub> = 0.3 V、SS = 90 mV/dec：<br>
+  关断电流约为开态电流的 1/2000。一个芯片有 100 亿个管子，即使只有 1% 在漏，总漏电也能到 <b>几瓦</b>——这就是"静态功耗已经占总功耗一半"的来源。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12"><span class="num">12</span>短沟道效应</h2>
+
+<p>沟道做短之后，一系列理想模型失效的现象统称"短沟道效应"。</p>
+
+<h3>① 阈值滚降（V<sub>T</sub> roll-off）</h3>
+
+<p>沟道短了，源漏的耗尽区会"侵入"沟道下方，帮栅极分担了一部分电荷。结果：<b>V<sub>T</sub> 下降</b>。</p>
+
+<div class="eq">
+  ΔV<sub>T</sub> ∝ −exp(−L / l)
+  <span class="cap">l：特征长度，与结深、氧化层厚度有关。L 越小，V<sub>T</sub> 掉得越多</span>
+</div>
+
+<p>这意味着同样栅压下，短管子的电流比长管子大——设计时必须考虑。</p>
+
+<h3>② 漏致势垒降低（DIBL）</h3>
+
+<p>漏极电压升高，会通过耗尽区"拉低"源端的势垒，导致 V<sub>T</sub> 进一步下降。</p>
+
+<div class="eq">
+  DIBL = ΔV<sub>T</sub> / ΔV<sub>DS</sub>
+  <span class="cap">典型 30–100 mV/V。DIBL 越大，关断越难</span>
+</div>
+
+<p>后果：关断时如果 V<sub>DS</sub> 很高（比如输出为高），漏电会明显增加。这是数字电路"待机漏电"的主要来源之一。</p>
+
+<h3>③ 速度饱和</h3>
+
+<p>载流子速度不是无限增长的。硅中电子的饱和速度约 <b>10⁷ cm/s</b>。</p>
+
+<div class="eq">
+  v = μE / (1 + μE/v<sub>sat</sub>)
+  <span class="cap">低场时 v ≈ μE（线性）；高场时 v → v_sat（饱和）</span>
+</div>
+
+<p>在短沟道器件里，即使 V<sub>DS</sub> 只有 1 V，沟道里的电场也能达到 10⁵ V/cm——已经接近速度饱和。所以：</p>
+
+<div class="eq">
+  I<sub>D</sub> ≈ W · C<sub>ox</sub> · v<sub>sat</sub> · (V<sub>GS</sub> − V<sub>T</sub>)
+  <span class="cap">不再是平方律，变成线性——电流"涨不动"了</span>
+</div>
+
+<p>这个效应对数字电路是好事（电流对电压不敏感，速度快），但对模拟电路是坏事（g<sub>m</sub> 降低，增益下降）。</p>
+
+<h3>④ 栅致漏极漏电（GIDL）</h3>
+
+<p>V<sub>GS</sub> 很负（关得很死）时，栅极和漏极的交叠区会产生强电场，通过隧穿产生额外漏电。</p>
+
+<p>这在低功耗待机时是个麻烦——越是想"关死"，反而漏得越多。</p>
+
+<figure>
+<svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 长沟道 -->
+    <g transform="translate(40,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">长沟道：栅极管得住</text>
+      <rect x="20" y="40" width="260" height="100" fill="#8a8a9e"/>
+      <rect x="20" y="40" width="60" height="30" fill="#2f8fb5"/>
+      <rect x="220" y="40" width="60" height="30" fill="#2f8fb5"/>
+      <rect x="140" y="26" width="70" height="14" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 沟道 -->
+      <rect x="80" y="40" width="140" height="10" fill="#5ac8e8"/>
+      <!-- 栅控范围 -->
+      <line x1="80" y1="70" x2="220" y2="70" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="150" y="86" text-anchor="middle" font-size="11" fill="#0f766e">栅极控制的沟道很长</text>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#7a8797">源漏距离远，几乎不影响</text>
+    </g>
+
+    <!-- 短沟道 -->
+    <g transform="translate(450,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">短沟道：源漏来抢权</text>
+      <rect x="20" y="40" width="260" height="100" fill="#8a8a9e"/>
+      <rect x="20" y="40" width="80" height="30" fill="#2f8fb5"/>
+      <rect x="200" y="40" width="80" height="30" fill="#2f8fb5"/>
+      <rect x="135" y="26" width="50" height="14" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 沟道（很短） -->
+      <rect x="100" y="40" width="100" height="10" fill="#5ac8e8"/>
+      <!-- 耗尽区侵入 -->
+      <path d="M100,50 Q120,70 130,50 Z" fill="#b3261e" opacity="0.35"/>
+      <path d="M200,50 Q180,70 170,50 Z" fill="#b3261e" opacity="0.35"/>
+      <text x="150" y="86" text-anchor="middle" font-size="11" fill="#b3261e">耗尽区侵入，抢走电荷</text>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#b3261e">V_T 下降、关断失效</text>
+    </g>
+
+    <text x="410" y="278" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      沟道越短，源漏的"影响力"越大，栅极越难独占控制权
+    </text>
+    <text x="410" y="302" text-anchor="middle" font-size="12" fill="#7a8797">
+      这就是为什么要从平面 → 鳍式 → 环绕（第 6 讲）
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 8</b>　短沟道效应的本质：沟道短了，源漏的电场能"穿透"到沟道里，和栅极争夺控制权。栅极要赢，就得把它包得更紧。</figcaption>
+</figure>
+
+<h3>四个效应汇总</h3>
+
+<table>
+  <tr><th>效应</th><th>表现</th><th>后果</th></tr>
+  <tr><td>阈值滚降</td><td>L 小 → V<sub>T</sub> 降</td><td>关不干净、参数漂移</td></tr>
+  <tr><td>DIBL</td><td>V<sub>DS</sub> 升 → V<sub>T</sub> 降</td><td>待机漏电</td></tr>
+  <tr><td>速度饱和</td><td>高场下 v 封顶</td><td>电流线性化，g<sub>m</sub> 降</td></tr>
+  <tr><td>GIDL</td><td>V<sub>GS</sub> 很负时漏电</td><td>待机功耗</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s13"><span class="num">13</span>CMOS 互补结构</h2>
+
+<p>NMOS 和 PMOS 配成一对，就是 CMOS。这是现代芯片的基本单元。</p>
+
+<h3>为什么"互补"</h3>
+
+<p>因为两者的导通条件相反：</p>
+
+<ul>
+  <li>NMOS：V<sub>GS</sub> &gt; V<sub>T</sub>（栅极高）导通</li>
+  <li>PMOS：V<sub>GS</sub> &lt; −V<sub>T</sub>（栅极低）导通</li>
+</ul>
+
+<p>所以同一个输入，一个通一个断——天然互补。</p>
+
+<figure>
+<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 电源轨 -->
+    <line x1="140" y1="60" x2="500" y2="60" stroke="#ffd166" stroke-width="4"/>
+    <text x="512" y="66" font-size="13" fill="#9a6a00" font-weight="700">VDD</text>
+
+    <!-- PMOS -->
+    <rect x="280" y="120" width="120" height="70" fill="#4a6a80"/>
+    <rect x="280" y="120" width="40" height="28" fill="#c85868"/>
+    <rect x="360" y="120" width="40" height="28" fill="#c85868"/>
+    <rect x="305" y="190" width="70" height="12" fill="#a8d8e8"/>
+    <rect x="315" y="210" width="50" height="34" rx="4" fill="#ffd98a" stroke="#c47a18"/>
+    <text x="340" y="232" text-anchor="middle" font-size="11" fill="#3d2000">P</text>
+
+    <!-- 引线：源漏到 VDD -->
+    <line x1="300" y1="120" x2="300" y2="60" stroke="#ffd166" stroke-width="2.4"/>
+    <line x1="380" y1="120" x2="380" y2="60" stroke="#ffd166" stroke-width="2.4"/>
+
+    <!-- 输出点 -->
+    <line x1="380" y1="244" x2="380" y2="300" stroke="#0f766e" stroke-width="2.4"/>
+    <circle cx="380" cy="272" r="5" fill="#0f766e"/>
+    <line x1="380" y1="272" x2="520" y2="272" stroke="#0f766e" stroke-width="2.4"/>
+    <text x="532" y="278" font-size="13" fill="#0f766e" font-weight="700">OUT</text>
+
+    <!-- NMOS -->
+    <rect x="280" y="300" width="120" height="70" fill="#5c5c72"/>
+    <rect x="280" y="300" width="40" height="28" fill="#2f8fb5"/>
+    <rect x="360" y="300" width="40" height="28" fill="#2f8fb5"/>
+    <rect x="305" y="290" width="70" height="12" fill="#a8d8e8"/>
+    <rect x="315" y="256" width="50" height="34" rx="4" fill="#ffd98a" stroke="#c47a18"/>
+    <text x="340" y="278" text-anchor="middle" font-size="11" fill="#3d2000">N</text>
+
+    <!-- NMOS 引线 -->
+    <line x1="300" y1="370" x2="300" y2="410" stroke="#8b95a8" stroke-width="2.4"/>
+    <line x1="380" y1="370" x2="380" y2="410" stroke="#8b95a8" stroke-width="2.4"/>
+    <line x1="140" y1="410" x2="500" y2="410" stroke="#8b95a8" stroke-width="4"/>
+    <text x="512" y="416" font-size="13" fill="#7a8797" font-weight="700">GND</text>
+
+    <!-- 共用栅 -->
+    <line x1="300" y1="227" x2="200" y2="227" stroke="#1a1f26" stroke-width="2.4"/>
+    <line x1="200" y1="227" x2="200" y2="273" stroke="#1a1f26" stroke-width="2.4"/>
+    <line x1="200" y1="273" x2="300" y2="273" stroke="#1a1f26" stroke-width="2.4"/>
+    <text x="188" y="254" text-anchor="end" font-size="13" fill="#1a1f26" font-weight="700">IN</text>
+
+    <!-- 说明 -->
+    <text x="200" y="120" font-size="12" fill="#c85868">V_GS 低时导通</text>
+    <text x="200" y="316" font-size="12" fill="#2f8fb5">V_GS 高时导通</text>
+
+    <text x="320" y="440" text-anchor="middle" font-size="12" fill="#7a8797">
+      输入高 → 下通上断 → OUT 接地；输入低 → 上通下断 → OUT 接电源
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 9</b>　CMOS 反相器。两只管子共用一道栅，永远一开一关。稳态下电源到地没有直通路径——这是 CMOS 低功耗的根本。</figcaption>
+</figure>
+
+<h3>为什么 CMOS 这么重要</h3>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><b>稳态不耗电</b>——两只里总有一只关着，电源到地没有直通路径。静态电流只有漏电（nA 级）。</div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><b>输出轨到轨</b>——输出要么是 V<sub>DD</sub>，要么是 0，摆幅完整。噪声容限大。</div>
+</div>
+<div class="step">
+  <div class="n">3</div>
+  <div class="b"><b>输入阻抗极高</b>——栅极绝缘，前级几乎不用驱动电流。</div>
+</div>
+<div class="step">
+  <div class="n">4</div>
+  <div class="b"><b>可等比例缩小</b>——整个结构按比例缩，性能同步提升（Dennard 缩放）。</div>
+</div>
+
+<h3>代价：PMOS 弱</h3>
+
+<p>空穴迁移率只有电子的 1/2.8。所以同样驱动能力，PMOS 的 W 要做 2.8 倍——版图面积大，而且拖慢 NOR 门（上拉串两只 PMOS）。这是第 6 讲的重点内容。</p>
+
+<!-- ============================================================ -->
+<h2 id="s14"><span class="num">14</span>和 BJT 的分岔</h2>
+
+<p>把两种管子放在一起，能看清各自的本质。</p>
+
+<h3>逐项对比</h3>
+
+<table>
+  <tr><th>项</th><th>BJT</th><th>MOS</th></tr>
+  <tr><td>控制量</td><td><b>电流</b> I<sub>B</sub></td><td><b>电压</b> V<sub>GS</sub></td></tr>
+  <tr><td>输入结构</td><td>正偏 PN 结</td><td>绝缘栅电容</td></tr>
+  <tr><td>输入电流</td><td>mA 级</td><td>pA 级（几乎为零）</td></tr>
+  <tr><td>载流子</td><td>电子 + 空穴</td><td>只有一种</td></tr>
+  <tr><td>跨导效率 g<sub>m</sub>/I</td><td><b>1/V<sub>T</sub> = 38 S/A（天生最优）</b></td><td>≤ 38 S/A（只有亚阈值才能达到）</td></tr>
+  <tr><td>静态功耗</td><td>持续消耗</td><td>几乎为零</td></tr>
+  <tr><td>温度系数</td><td>负（易热失控）</td><td>正（自动均衡）</td></tr>
+  <tr><td>可缩小性</td><td>差</td><td><b>好</b></td></tr>
+  <tr><td>工艺复杂度</td><td>高</td><td>低（自对准）</td></tr>
+  <tr><td>主要用途</td><td>模拟、射频、功率、基准</td><td>数字、开关、通用模拟</td></tr>
+</table>
+
+<h3>为什么数字选了 MOS</h3>
+
+<p>一句话：<b>只有 MOS 能让几百亿个管子同时工作还不烧掉。</b></p>
+
+<p>算一下：假设 100 亿个管子，每个的基极电流 1 μA（很小的值）。</p>
+
+<div class="eq">
+  I<sub>总</sub> = 10¹⁰ × 10⁻⁶ A = <b>10000 A</b>
+</div>
+
+<p>一万安培。这是不可能的。所以数字电路只能用"不吃电流"的 MOS。</p>
+
+<h3>但 BJT 没死</h3>
+
+<table>
+  <tr><th>领域</th><th>为什么还用 BJT</th></tr>
+  <tr><td>精密模拟</td><td>同样电流下 g<sub>m</sub> 大 3–10 倍，增益高、噪声低</td></tr>
+  <tr><td>射频前端</td><td>SiGe HBT 的 f<sub>T</sub> 能到 300 GHz 以上，比硅 MOS 快</td></tr>
+  <tr><td>带隙基准</td><td>利用 V<sub>BE</sub> 的 −2 mV/℃ 特性，做出极稳定的参考电压</td></tr>
+  <tr><td>大电流驱动</td><td>电流密度高，同样面积能过大电流</td></tr>
+  <tr><td>功率开关</td><td>IGBT = BJT + MOS 混合，兼顾两者优点</td></tr>
+</table>
+
+<div class="card good">
+  <span class="t">这一讲的核心</span>
+  <p style="margin:0">MOS 靠<b>电场</b>而不是电流控制，靠<b>感应</b>而不是掺杂造沟道。<br>
+  这两点带来：不吃电流（低功耗）、可缩小（摩尔定律）、工艺简单（成本低）。<br>
+  代价是：跨导效率天生不如 BJT、PMOS 弱、短沟道效应、60 mV/dec 的物理下限。</p>
+</div>
+
+<h3>速记</h3>
+
+<div class="card">
+  <table style="margin:0">
+    <tr><th style="width:130px">主题</th><th>记住这一句</th></tr>
+    <tr><td>四端</td><td>源、漏、栅、衬底；源漏对称但角色固定</td></tr>
+    <tr><td>绝缘栅</td><td>栅极是电容不是电阻，I<sub>G</sub> ≈ 0 → 静态不耗电</td></tr>
+    <tr><td>反型层</td><td>BJT 的沟道是"造"的，MOS 的沟道是"变"的</td></tr>
+    <tr><td>V<sub>T</sub></td><td>形成强反型所需的栅压，0.3–0.7 V；受体效应影响</td></tr>
+    <tr><td>夹断</td><td>V<sub>DS</sub> = V<sub>GS</sub>−V<sub>T</sub> 时漏端沟道消失；夹断 ≠ 断开</td></tr>
+    <tr><td>平方律</td><td>I<sub>D</sub> ∝ (V<sub>GS</sub>−V<sub>T</sub>)²；先进工艺下失效（速度饱和）</td></tr>
+    <tr><td>g<sub>m</sub></td><td>2I<sub>D</sub>/V<sub>ov</sub>；g<sub>m</sub>/I<sub>D</sub> ≤ 38 S/A</td></tr>
+    <tr><td>亚阈值</td><td>SS ≥ 60 mV/dec，热力学下限，决定了 V<sub>DD</sub> 降不下去</td></tr>
+    <tr><td>短沟道</td><td>滚降、DIBL、速度饱和、GIDL——栅极管不住沟道了</td></tr>
+    <tr><td>CMOS</td><td>一开一关，稳态无直通路径 → 低功耗</td></tr>
+  </table>
+</div>
+
+<h3>自测 8 题</h3>
+
+<ol>
+  <li>栅氧厚 1.5 nm、面积 W×L = 100 nm × 20 nm，栅电容是多少？</li>
+  <li>为什么 MOS 的输入电流几乎为零？这个特性带来什么好处？</li>
+  <li>反型层是怎么形成的？撤掉栅压后它会怎样？</li>
+  <li>V<sub>GS</sub> = 0.8 V、V<sub>T</sub> = 0.4 V，V<sub>DS</sub> 多大时进入饱和？</li>
+  <li>过驱动电压 0.1 V 和 0.2 V，电流比是多少？</li>
+  <li>g<sub>m</sub>/I<sub>D</sub> 的理论上限是多少？什么条件下能达到？</li>
+  <li>SS = 80 mV/dec，V<sub>T</sub> = 0.4 V 时，从 V<sub>GS</sub>=V<sub>T</sub> 降到 0，电流降多少倍？</li>
+  <li>为什么 MOS 不会热失控，BJT 会？</li>
+</ol>
+
+<details style="margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 24px">
+  <summary style="cursor:pointer;font-weight:700;color:var(--blue)">参考答案</summary>
+  <div style="margin-top:14px">
+    <p><b>1.</b> C = ε<sub>ox</sub>A/t<sub>ox</sub> = 3.9×8.85×10⁻¹² × (2×10⁻¹⁵) / (1.5×10⁻⁹) ≈ <b>4.6 fF</b>。</p>
+    <p><b>2.</b> 栅极和硅之间有绝缘的 SiO₂，栅极只是电容的一个极板，没有直流通路。好处：静态不耗电，几百亿个管子才能同时工作。</p>
+    <p><b>3.</b> 栅极正电压把 p 型衬底里的电子吸到表面，浓度超过空穴时形成 n 型薄层。撤掉栅压后电场消失，电子回到衬底，反型层消失，沟道断开。</p>
+    <p><b>4.</b> V<sub>DS,sat</sub> = V<sub>GS</sub> − V<sub>T</sub> = 0.8 − 0.4 = <b>0.4 V</b>。超过 0.4 V 进入饱和区。</p>
+    <p><b>5.</b> 平方律：I ∝ V<sub>ov</sub>²，所以 (0.2/0.1)² = <b>4 倍</b>。</p>
+    <p><b>6.</b> 理论上限 <b>1/V<sub>T</sub> ≈ 38 S/A</b>。只有工作在亚阈值区（弱反型）才能接近这个值。</p>
+    <p><b>7.</b> 10^(0.4/0.08) = 10⁵ = <b>10 万倍</b>。</p>
+    <p><b>8.</b> MOS 沟道电阻是<b>正温度系数</b>（热了迁移率降、电阻大、电流小，自动均衡）；BJT 的 V<sub>BE</sub> 是<b>负温度系数</b>（热了更容易导通、电流更集中，正反馈失控）。</p>
+  </div>
+</details>
+
+<h3>和前后讲的关系</h3>
+
+<ul>
+  <li><b>第 3 讲 PN 结</b>——源漏是 PN 结，反偏时的漏电在这里</li>
+  <li><b>第 4 讲 BJT</b>——换一种控制方式：电压而不是电流</li>
+  <li><b>第 6 讲 CMOS</b>——怎么把 NMOS 和 PMOS 配成一个反相器，怎么组成逻辑门</li>
+  <li><b>第 7 讲 工艺流程</b>——栅氧、源漏、沟道注入怎么做出来</li>
+</ul>
+
+</div>
+</body>
+</html>
+

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="620" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f10si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f10ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f10pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f10pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f10sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="46" font-size="24" fill="#1f2937" text-anchor="start" font-weight="800" >工艺窗口：一边是化学（F/C 比），一边是离子（能量）</text>
+<text x="40" y="74" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >窗口不是「参数范围」，是两条相反的线夹出来的一块地：F/C 太低聚合物堆死，太高侧蚀；能量太低清不掉底，太高吃掩模。</text>
+<rect x="48" y="96" width="620" height="486" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<rect x="126" y="140" width="500" height="330" fill="#fbfcfe" stroke="none" stroke-width="0" />
+<path d="M126,140 L269.75,140 L126,324.8 Z" fill="#e8f1fb" stroke="none" stroke-width="0" />
+<path d="M126,397.40000000000003 L126,470 L282.25,470 Z" fill="#fdf3e3" stroke="none" stroke-width="0" />
+<path d="M626,140 L476.0,140 L626,278.6 Z" fill="#f3f0fb" stroke="none" stroke-width="0" />
+<path d="M626,404.0 L626,470 L457.25,470 Z" fill="#fdf0ef" stroke="none" stroke-width="0" />
+<line x1="126.0" y1="140" x2="126.0" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="126.0" y="488" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >0</text>
+<line x1="251.0" y1="140" x2="251.0" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="251.0" y="488" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >200</text>
+<line x1="376.0" y1="140" x2="376.0" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="376.0" y="488" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >400</text>
+<line x1="501.0" y1="140" x2="501.0" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="501.0" y="488" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >600</text>
+<line x1="626.0" y1="140" x2="626.0" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="626.0" y="488" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >800</text>
+<line x1="126" y1="470" x2="626" y2="470" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="474" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.0</text>
+<line x1="126" y1="404.0" x2="626" y2="404.0" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="408.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.2</text>
+<line x1="126" y1="338.0" x2="626" y2="338.0" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="342.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.4</text>
+<line x1="126" y1="272.0" x2="626" y2="272.0" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="276.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.6</text>
+<line x1="126" y1="206.0" x2="626" y2="206.0" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="210.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >0.8</text>
+<line x1="126" y1="140.0" x2="626" y2="140.0" stroke="#e2e8f2" stroke-width="1" />
+<text x="118" y="144.0" font-size="10.5" fill="#94a3b8" text-anchor="end" font-weight="normal" >1.0</text>
+<rect x="126" y="140" width="500" height="330" fill="none" stroke="#94a3b8" stroke-width="1.2" />
+<text x="376.0" y="508" font-size="12" fill="#475569" text-anchor="middle" font-weight="700" >离子能量 →（由偏压功率 / 偏压电压决定）  eV</text>
+<text x="70" y="305.0" font-size="12" fill="#475569" font-weight="700" text-anchor="middle" transform="rotate(-90 70 305.0)">F/C 比（自由基 / 钝化前驱体）→</text>
+<text x="138" y="164" font-size="12" fill="#2b5c8f" text-anchor="start" font-weight="800" >F/C 高 · 离子弱</text>
+<text x="138" y="182" font-size="10.5" fill="#2b5c8f" text-anchor="start" font-weight="600" >化学太强，各向同性侧蚀</text>
+<text x="138" y="436" font-size="12" fill="#8a5a1e" text-anchor="start" font-weight="800" >F/C 低 · 离子弱</text>
+<text x="138" y="454" font-size="10.5" fill="#8a5a1e" text-anchor="start" font-weight="600" >聚合物堆积：刻不动 / 残膜</text>
+<text x="614" y="164" font-size="12" fill="#5b4a93" text-anchor="end" font-weight="800" >F/C 高 · 离子强</text>
+<text x="614" y="182" font-size="10.5" fill="#5b4a93" text-anchor="end" font-weight="600" >刻得快，但侧蚀 + 掩模消耗</text>
+<text x="614" y="436" font-size="12" fill="#a85c55" text-anchor="end" font-weight="800" >F/C 低 · 离子强</text>
+<text x="614" y="454" font-size="10.5" fill="#a85c55" text-anchor="end" font-weight="600" >高能溅射：选择比低、损伤</text>
+<rect x="219.75" y="298.4" width="156.25" height="92.40000000000003" fill="#e8f6ee" stroke="#3f8f63" stroke-width="2.2" rx="12" />
+<text x="297.875" y="340.6" font-size="14" fill="#2f6b4b" text-anchor="middle" font-weight="800" >工艺窗口</text>
+<text x="297.875" y="358.6" font-size="10" fill="#3f7a55" text-anchor="middle" font-weight="600" >各向异性 + 选择比 + 无残留</text>
+<text x="297.875" y="374.6" font-size="9.5" fill="#3f7a55" text-anchor="middle" font-weight="normal" >E 150–400 eV · F/C 0.24–0.52</text>
+<path d="M160.375,443.6 C 179.125,430.4 207.25,413.9 227.25,377.6" fill="none" stroke="#334155" stroke-width="2.0" stroke-dasharray="5,4"/>
+<circle cx="160.375" cy="443.6" r="4" fill="#334155" stroke="none" stroke-width="1" />
+<text x="258.5" y="265.4" font-size="10.3" fill="#2f6b4b" text-anchor="start" font-weight="700" >调 F/C → 调偏压</text>
+<text x="68" y="564" font-size="11.2" fill="#475569" text-anchor="start" font-weight="600" >调参顺序：先定气体配比（F/C），再调偏压把能量压进窗口，最后用压力 / 温度修均匀性与形状。</text>
+<rect x="686" y="96" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="96" width="4.5" height="68" fill="#5b6ea8" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="117" font-size="13.5" fill="#5b6ea8" text-anchor="start" font-weight="800" >源功率</text>
+<text x="778" y="117" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >线圈 / HF：管等离子体密度 n 与自由基通量</text>
+<text x="702" y="138" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >↑ 速率↑、均匀性稳 ｜ ↓ 速率不够、片内偏  ｜ 典型 </text>
+<text x="702" y="154" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >ICP 1–3 kW / CCP HF 0.5–2 kW</text>
+<rect x="686" y="170" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="170" width="4.5" height="68" fill="#6b5b95" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="191" font-size="13.5" fill="#6b5b95" text-anchor="start" font-weight="800" >偏压功率</text>
+<text x="778" y="191" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >LF / 独立 bias：管离子能量（100–500 eV）</text>
+<text x="702" y="212" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >↑ 方向性↑、清底强 ｜ ↓ 残留、锥形；过大吃掩模  ｜ </text>
+<text x="702" y="228" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >典型 50–500 W</text>
+<rect x="686" y="244" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="244" width="4.5" height="68" fill="#0f766e" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="265" font-size="13.5" fill="#0f766e" text-anchor="start" font-weight="800" >压力</text>
+<text x="778" y="265" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >管平均自由程与聚合物前驱体浓度</text>
+<text x="702" y="286" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >↑ 碰撞多、方向性↓、聚合↑ ｜ ↓ 方向性好、速率↓  ｜</text>
+<text x="702" y="302" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" > 典型 1–20 mTorr（ICP）/ 10–100（CCP）</text>
+<rect x="686" y="318" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="318" width="4.5" height="68" fill="#b8752c" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="339" font-size="13.5" fill="#b8752c" text-anchor="start" font-weight="800" >气体配比 F/C</text>
+<text x="822" y="339" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >SF₆ / CF₄ / O₂ ↔ C₄F₈ / CHF₃ / CH₂F₂</text>
+<text x="702" y="360" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >F/C↑ 侧蚀、选择比↓ ｜ F/C↓ 聚合物堆积、刻不动 </text>
+<text x="702" y="376" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" > ｜ 每次只动一个组分</text>
+<rect x="686" y="392" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="392" width="4.5" height="68" fill="#a85c55" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="413" font-size="13.5" fill="#a85c55" text-anchor="start" font-weight="800" >温度</text>
+<text x="778" y="413" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >ESC 控温：管聚合物挥发性与反应速率</text>
+<text x="702" y="434" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >↑ 聚合物难沉积（偏各向同性）｜ ↓ 聚合物堆积、锥形  ｜</text>
+<text x="702" y="450" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" > 典型 20–80 ℃ ± 0.2 ℃</text>
+<rect x="686" y="466" width="466" height="68" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="686" y="466" width="4.5" height="68" fill="#3f7a55" stroke="none" stroke-width="0" rx="2" />
+<text x="702" y="487" font-size="13.5" fill="#3f7a55" text-anchor="start" font-weight="800" >时间 / 终点</text>
+<text x="807" y="487" font-size="10.3" fill="#475569" text-anchor="start" font-weight="normal" >定时刻到哪：固定时间 vs OES 终点 + 过刻</text>
+<text x="702" y="508" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >只计时 → 欠刻 / 过刻随膜厚漂 ｜ OES 抓终点，再换</text>
+<text x="702" y="524" font-size="10.2" fill="#64748b" text-anchor="start" font-weight="normal" >高选择比条件过刻 10–30%</text>
+<text x="600.0" y="606" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="600" >窗口外不是「参数偏一点」，是另一个失败模式：刻不动、侧蚀、打穿、吃掩模——所以每次只动一个旋钮。</text>
+
+</svg>

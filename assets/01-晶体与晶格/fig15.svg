@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 366" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <defs>
+        <clipPath id="waferclip"><circle cx="130" cy="130" r="117"/></clipPath>
+      </defs>
+      <!-- 晶圆 -->
+      <g transform="translate(60,36)">
+        <circle cx="130" cy="130" r="120" fill="#eef2f7" stroke="#b9c3d0" stroke-width="2"/>
+        <circle cx="130" cy="130" r="104" fill="none" stroke="#dfe4ea"/>
+        <!-- 解理网格 -->
+        <g clip-path="url(#waferclip)" stroke="#8fa0b5" stroke-width="0.9" stroke-dasharray="5 4">
+          <line x1="-40" y1="-40" x2="300" y2="300"/>
+          <line x1="-40" y1="20" x2="300" y2="360"/>
+          <line x1="-40" y1="80" x2="300" y2="420"/>
+          <line x1="-40" y1="140" x2="300" y2="480"/>
+          <line x1="-40" y1="100" x2="300" y2="-180"/>
+          <line x1="-40" y1="160" x2="300" y2="-120"/>
+          <line x1="-40" y1="220" x2="300" y2="-60"/>
+          <line x1="-40" y1="280" x2="300" y2="0"/>
+        </g>
+        <!-- notch -->
+        <path d="M121,11 L130,31 L139,11 Z" fill="#fbfcfd" stroke="#b3261e" stroke-width="1.4"/>
+        <line x1="130" y1="31" x2="130" y2="130" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="130" y="152" font-size="11.5" fill="#b3261e" text-anchor="middle">notch → &lt;110&gt;</text>
+      </g>
+      <g transform="translate(370,60)" font-size="12.5" fill="#4a5563">
+        <text x="0" y="0" font-size="13.5" font-weight="bold" fill="#1f4e8c">SEMI 标准的读法</text>
+        <text x="0" y="30">· 200 mm 及以下：用<tspan font-weight="bold">参考面（flat）</tspan></text>
+        <text x="0" y="54">· 300 mm：统一用<tspan font-weight="bold">notch</tspan>（省边缘面积）</text>
+        <text x="0" y="78">· 主参考面 / notch 位置 = 面内晶向</text>
+        <text x="0" y="102">· 副参考面 = 导电类型与晶向的组合标识</text>
+        <text x="0" y="126">· 老标准：副面与主面成 90° → p 型；180° → n 型</text>
+        <text x="0" y="150">· (111) 片的副面则成 45°</text>
+        <text x="0" y="184" font-size="13.5" font-weight="bold" fill="#1f4e8c">为什么要标出来</text>
+        <text x="0" y="212">① 光刻对准：掩模版必须与晶向对齐</text>
+        <text x="0" y="236">② 划片：沿 {110} 解理面切，崩边最小</text>
+        <text x="0" y="260">③ 刻蚀：V 槽侧壁角度由晶向决定</text>
+        <text x="0" y="284">④ 外延：偏角（off-cut）方向必须可追溯</text>
+      </g>
+    </svg>

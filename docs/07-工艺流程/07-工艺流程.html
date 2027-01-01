@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工艺流程：前道与后道</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1a1f26; --ink2:#4a5563; --ink3:#7a8797;
+  --line:#dfe4ea; --blue:#1f4e8c; --blue-soft:#eaf1fa;
+  --red:#b3261e; --red-soft:#fdecea;
+  --teal:#0f766e; --teal-soft:#e6f4f1;
+  --amber:#9a6a00; --amber-soft:#fdf6e3;
+  --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.85}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px 120px}
+header.hero{max-width:1180px;margin:0 auto;padding:64px 32px 32px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;letter-spacing:.5px}
+.hero .sub{font-size:18px;color:var(--ink2);margin:0}
+.hero .meta{margin-top:24px;font-size:14px;color:var(--ink3)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:26px 30px;margin:28px 0 48px}
+.toc h2{margin:0 0 16px;font-size:17px;color:var(--ink3);font-weight:600;
+  letter-spacing:1px;border:none;padding:0}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+.toc li{margin:6px 0;font-size:15px}
+.toc a{color:var(--blue);text-decoration:none}
+h2{font-size:27px;margin:72px 0 8px;padding-top:18px;
+  border-top:2px solid var(--line);letter-spacing:.3px}
+h2 .num{color:var(--blue);font-family:var(--mono);font-size:19px;
+  margin-right:12px;opacity:.75}
+h3{font-size:20px;margin:38px 0 10px;color:var(--ink)}
+h4{font-size:17px;margin:26px 0 8px;color:var(--ink2)}
+p{margin:12px 0}
+ul,ol{margin:12px 0;padding-left:26px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 26px;margin:22px 0}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft)}
+.warn{border-left:4px solid var(--red);background:var(--red-soft)}
+.good{border-left:4px solid var(--teal);background:var(--teal-soft)}
+.amber{border-left:4px solid var(--amber);background:var(--amber-soft)}
+.note .t,.warn .t,.good .t,.amber .t{font-weight:700;font-size:15px;
+  letter-spacing:.5px;margin-bottom:6px;display:block}
+.note .t{color:var(--blue)} .warn .t{color:var(--red)}
+.good .t{color:var(--teal)} .amber .t{color:var(--amber)}
+figure{margin:28px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:20px 20px 12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px;font-size:14px;color:var(--ink3);
+  text-align:center;line-height:1.7}
+figcaption b{color:var(--ink2)}
+table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px;
+  background:var(--card)}
+th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+th{background:#eef2f7;font-weight:600;color:var(--ink)}
+td code,p code,li code{background:#eef2f7;padding:2px 7px;border-radius:4px;
+  font-family:var(--mono);font-size:14px}
+tr:nth-child(even) td{background:#fafbfc}
+.eq{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:18px 24px;margin:20px 0;font-family:var(--mono);font-size:17px;
+  text-align:center;color:var(--ink);letter-spacing:.5px}
+.eq .cap{display:block;font-family:"Microsoft YaHei",sans-serif;
+  font-size:13.5px;color:var(--ink3);margin-top:10px;letter-spacing:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;
+  margin:18px 0;font-size:15px}
+.kv dt{color:var(--ink3);white-space:nowrap}
+.kv dd{margin:0}
+.stage{display:flex;gap:16px;margin:18px 0;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 22px}
+.stage .n{flex:0 0 44px;height:44px;border-radius:10px;background:var(--blue);
+  color:#fff;font-size:17px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-weight:700}
+.stage .b{flex:1}
+.stage .b b{display:block;margin-bottom:4px;font-size:17px}
+.stage .b .k{color:var(--ink3);font-size:14px}
+.proc{border-left:3px solid var(--teal);padding:2px 0 2px 18px;margin:26px 0}
+.proc h4{margin-top:0;color:var(--teal)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;
+  background:#eef2f7;color:#4a5563;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>工艺流程：前道与后道</h1>
+  <p class="sub">器件怎么做进硅里，又怎么被连成电路</p>
+  <p class="meta">半导体基础系列 · 第 7 讲 · 约 1.5 万字 · 12 节 · 重心在前道与后道的主要工艺</p>
+</header>
+
+<div class="wrap">
+
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">全景：四个阶段</a></li>
+    <li><a href="#s2">前道总览：五件事的顺序</a></li>
+    <li><a href="#s3">前道一：阱与隔离</a></li>
+    <li><a href="#s4">前道二：栅极——全流程最关键的一步</a></li>
+    <li><a href="#s5">前道三：源漏与侧墙</a></li>
+    <li><a href="#s6">前道四：激活退火与硅化物</a></li>
+    <li><a href="#s7">后道总览：从器件到电路</a></li>
+    <li><a href="#s8">后道一：接触孔——第一根"竖线"</a></li>
+    <li><a href="#s9">后道二：铜与多层互连</a></li>
+    <li><a href="#s10">后道三：CMP 与层间对齐</a></li>
+    <li><a href="#s11">测试与封装</a></li>
+    <li><a href="#s12">速记与后续分章</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s1"><span class="num">01</span>全景：四个阶段</h2>
+
+<p>一颗芯片从零到出货，分四段。这一节只给轮廓，后面重点讲中间两段。</p>
+
+<figure>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="si" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9aa5b8"/><stop offset="100%" stop-color="#5a6478"/>
+    </linearGradient>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,1 L7,4.5 L0,8" fill="none" stroke="#7a8797" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+
+    <!-- ① 硅片 -->
+    <g transform="translate(120,120)">
+      <ellipse cx="0" cy="0" rx="76" ry="26" fill="url(#si)" stroke="#4a5468" stroke-width="1.2"/>
+      <path d="M-76,0 L-76,9 A76,26 0 0 0 76,9 L76,0" fill="#5a6478" opacity="0.9"/>
+      <text x="0" y="62" text-anchor="middle" font-size="13" fill="#4a5563" font-weight="700">① 硅片</text>
+      <text x="0" y="80" text-anchor="middle" font-size="11" fill="#7a8797">1–2 周</text>
+    </g>
+
+    <path d="M210,130 L272,130" stroke="#7a8797" stroke-width="1.8" marker-end="url(#ar)"/>
+
+    <!-- ② 前道 -->
+    <g transform="translate(360,100)">
+      <path d="M-66,0 L0,-18 L66,0 L66,48 L0,66 L-66,48 Z" fill="#8a8a9e" opacity="0.35"/>
+      <path d="M-66,0 L0,-18 L66,0 L0,18 Z" fill="#b4b2a9"/>
+      <path d="M-46,4 L-26,-2 L-26,14 L-46,20 Z" fill="#ffd98a" stroke="#c47a18" stroke-width="0.8"/>
+      <path d="M-6,10 L14,4 L14,20 L-6,26 Z" fill="#ffd98a" stroke="#c47a18" stroke-width="0.8"/>
+      <path d="M34,16 L54,10 L54,26 L34,32 Z" fill="#ffd98a" stroke="#c47a18" stroke-width="0.8"/>
+      <text x="0" y="86" text-anchor="middle" font-size="14" fill="#1f4e8c" font-weight="700">② 前道 FEOL</text>
+      <text x="0" y="106" text-anchor="middle" font-size="11" fill="#7a8797">做器件 · 6–10 周</text>
+      <text x="0" y="124" text-anchor="middle" font-size="11" fill="#1f4e8c">600–1200 ℃</text>
+    </g>
+
+    <path d="M442,130 L504,130" stroke="#7a8797" stroke-width="1.8" marker-end="url(#ar)"/>
+
+    <!-- ③ 后道 -->
+    <g transform="translate(600,100)">
+      <path d="M-66,40 L0,20 L66,40 L66,58 L0,78 L-66,58 Z" fill="#8a8a9e"/>
+      <path d="M-66,20 L0,0 L66,20 L66,40 L0,60 L-66,40 Z" fill="#b8c4d4"/>
+      <path d="M-66,0 L0,-20 L66,0 L66,20 L0,40 L-66,20 Z" fill="#d8c4e4"/>
+      <path d="M-66,-20 L0,-40 L66,-20 L66,0 L0,20 L-66,0 Z" fill="#c8d8e8"/>
+      <line x1="-46" y1="8" x2="46" y2="8" stroke="#b8752c" stroke-width="2.4"/>
+      <line x1="-46" y1="-12" x2="28" y2="-12" stroke="#b8752c" stroke-width="2.4"/>
+      <text x="0" y="98" text-anchor="middle" font-size="14" fill="#0f766e" font-weight="700">③ 后道 BEOL</text>
+      <text x="0" y="118" text-anchor="middle" font-size="11" fill="#7a8797">做互连 · 6–12 周</text>
+      <text x="0" y="136" text-anchor="middle" font-size="11" fill="#0f766e">&lt; 450 ℃</text>
+    </g>
+
+    <path d="M682,130 L744,130" stroke="#7a8797" stroke-width="1.8" marker-end="url(#ar)"/>
+
+    <!-- ④ 封装 -->
+    <g transform="translate(815,118)">
+      <path d="M-44,-12 L0,-34 L44,-12 L44,26 L0,48 L-44,26 Z" fill="#2c3a4c"/>
+      <path d="M-44,-12 L0,-34 L44,-12 L0,10 Z" fill="#3d4f66"/>
+      <path d="M-28,24 L-28,34 M-14,31 L-14,41 M0,34 L0,44 M14,31 M28,24 L28,34"
+        stroke="#c8d4e4" stroke-width="2"/>
+      <path d="M14,31 L14,41" stroke="#c8d4e4" stroke-width="2"/>
+      <text x="0" y="72" text-anchor="middle" font-size="13" fill="#4a5563" font-weight="700">④ 封装</text>
+      <text x="0" y="90" text-anchor="middle" font-size="11" fill="#7a8797">2–4 周</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 1</b>　四个阶段。器件层只有 1 μm 厚，互连层却有 10 μm——芯片的"高度"几乎全是电线堆出来的。</figcaption>
+</figure>
+
+<table>
+  <tr><th>阶段</th><th>做什么</th><th>温度</th><th>耗时</th><th>工序数</th></tr>
+  <tr><td>硅片</td><td>拉单晶、切片、抛光</td><td>1420 ℃</td><td>1–2 周</td><td>—</td></tr>
+  <tr><td><b>前道</b></td><td><b>把晶体管做进硅里</b></td><td><b>600–1200 ℃</b></td><td>6–10 周</td><td>约 300–400</td></tr>
+  <tr><td><b>后道</b></td><td><b>用金属把晶体管连起来</b></td><td><b>&lt; 450 ℃</b></td><td>6–12 周</td><td>约 400–600</td></tr>
+  <tr><td>封装</td><td>测试、划片、封装</td><td>&lt; 300 ℃</td><td>2–4 周</td><td>—</td></tr>
+</table>
+
+<div class="card warn">
+  <span class="t">先记住这条硬线：450 ℃</span>
+  <p style="margin:0">前道要 1000 ℃ 以上（氧化、退火、激活），后道不能超过 450 ℃（铝 660 ℃ 就熔化，铜会扩散）。<br>
+  所以<b>顺序是物理强制的</b>：必须先把所有高温工序做完，再铺金属。<br>
+  这不是"设计得好"，是"只能这样"。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2"><span class="num">02</span>前道总览：五件事的顺序</h2>
+
+<p>前道就干一件事：<b>在硅片最上面 1 μm 内造出晶体管</b>。但这一件事要拆成五步，顺序不能换。</p>
+
+<figure>
+<svg viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 五个阶段，纵向排列，每个一个小剖面 -->
+
+    <!-- ① 阱 -->
+    <g transform="translate(60,30)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#1f4e8c">① 做阱</text>
+      <text x="0" y="18" font-size="11" fill="#7a8797">分出 n 阱 / p 阱</text>
+      <g transform="translate(0,32)">
+        <rect x="0" y="0" width="140" height="46" fill="#8a8a9e"/>
+        <rect x="6" y="0" width="58" height="46" fill="#a85a6a" opacity="0.6"/>
+        <rect x="76" y="0" width="58" height="46" fill="#2c7aa8" opacity="0.5"/>
+        <text x="35" y="26" text-anchor="middle" font-size="10" fill="#fff">p 阱</text>
+        <text x="105" y="26" text-anchor="middle" font-size="10" fill="#fff">n 阱</text>
+      </g>
+    </g>
+
+    <!-- ② 隔离 -->
+    <g transform="translate(60,140)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#1f4e8c">② 做隔离</text>
+      <text x="0" y="18" font-size="11" fill="#7a8797">浅槽隔离 STI</text>
+      <g transform="translate(0,32)">
+        <rect x="0" y="0" width="140" height="46" fill="#8a8a9e"/>
+        <rect x="58" y="0" width="24" height="46" fill="#a8d8e8" stroke="#4a9ab8"/>
+        <text x="70" y="26" text-anchor="middle" font-size="9" fill="#1a4a5c">SiO₂</text>
+      </g>
+    </g>
+
+    <!-- ③ 栅极 -->
+    <g transform="translate(60,250)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#b3261e">③ 做栅极</text>
+      <text x="0" y="18" font-size="11" fill="#b3261e">最关键的一步</text>
+      <g transform="translate(0,32)">
+        <rect x="0" y="0" width="140" height="46" fill="#8a8a9e"/>
+        <rect x="58" y="0" width="24" height="46" fill="#a8d8e8"/>
+        <rect x="52" y="-6" width="4" height="6" fill="#a8d8e8"/>
+        <rect x="84" y="-6" width="4" height="6" fill="#a8d8e8"/>
+        <rect x="48" y="-22" width="44" height="16" fill="#ffd98a" stroke="#c47a18"/>
+        <text x="70" y="-10" text-anchor="middle" font-size="9" fill="#3d2000">栅极</text>
+      </g>
+    </g>
+
+    <!-- ④ 源漏 -->
+    <g transform="translate(60,360)">
+      <text x="0" y="0" font-size="13" font-weight="700" fill="#1f4e8c">④ 做源漏</text>
+      <text x="0" y="18" font-size="11" fill="#7a8797">侧墙自对准注入</text>
+      <g transform="translate(0,32)">
+        <rect x="0" y="0" width="140" height="46" fill="#8a8a9e"/>
+        <rect x="10" y="0" width="36" height="20" fill="#2f8fb5"/>
+        <rect x="94" y="0" width="36" height="20" fill="#2f8fb5"/>
+        <rect x="48" y="-22" width="44" height="16" fill="#ffd98a" stroke="#c47a18"/>
+        <rect x="42" y="-22" width="5" height="22" fill="#9fe1cb"/>
+        <rect x="93" y="-22" width="5" height="22" fill="#9fe1cb"/>
+      </g>
+    </g>
+
+    <!-- 右侧说明 -->
+    <g transform="translate(300,50)" font-size="12" fill="#4a5563">
+      <text x="0" y="0" fill="#1f4e8c" font-weight="700">为什么是这个顺序</text>
+      <text x="0" y="26">· 阱要先做，因为后面所有器件都建在阱上</text>
+      <text x="0" y="50">· 隔离要在栅极前，否则器件会连在一起</text>
+      <text x="0" y="74">· 栅极要在源漏前，因为源漏要"对准"栅极</text>
+      <text x="0" y="98">· 源漏注入会损伤硅，所以要最后退火修复</text>
+
+      <text x="0" y="140" fill="#b3261e" font-weight="700">一个关键概念：自对准</text>
+      <text x="0" y="166">栅极同时充当"挡板"——</text>
+      <text x="0" y="190">源漏注入时，栅极和侧墙挡住中间，</text>
+      <text x="0" y="214">所以源漏边缘自动对齐栅极边缘。</text>
+      <text x="0" y="238">省掉一次光刻对准，误差从 ±10 nm</text>
+      <text x="0" y="262">压到由侧墙厚度决定（±1 nm）。</text>
+    </g>
+
+    <!-- 箭头 -->
+    <g stroke="#7a8797" stroke-width="1.6">
+      <line x1="130" y1="112" x2="130" y2="136" marker-end="url(#ar2)"/>
+      <line x1="130" y1="222" x2="130" y2="246" marker-end="url(#ar2)"/>
+      <line x1="130" y1="332" x2="130" y2="356" marker-end="url(#ar2)"/>
+    </g>
+    <defs>
+      <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,1 L6,4 L0,7" fill="none" stroke="#7a8797" stroke-width="1.4"/>
+      </marker>
+    </defs>
+  </g>
+</svg>
+<figcaption><b>图 2</b>　前道五步（第五步退火+硅化物没画）。顺序不能换，因为每一步都在为下一步"打地基"。</figcaption>
+</figure>
+
+<div class="card good">
+  <span class="t">前道的核心思想：自对准</span>
+  <p style="margin:0">整个前道工艺最漂亮的设计是<b>用结构本身当掩模</b>。<br>
+  栅极立在那里，源漏注入时它自然挡住中间——不需要再用一次光刻去"对准"。<br>
+  侧墙（spacer）进一步把注入边缘往外推，让 LDD 和主结自动分层。<br>
+  <b>一次光刻定栅极位置，后面全部自动对齐。</b>这是 MOS 能缩到纳米级的工艺基础。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3"><span class="num">03</span>前道一：阱与隔离</h2>
+
+<p>硅片是轻掺杂的 p 型（10¹⁵ cm⁻³）。但 CMOS 需要两种衬底：NMOS 要 p 型，PMOS 要 n 型。所以要"挖"出两块不同区域。</p>
+
+<div class="proc">
+<h4>做阱（Well）</h4>
+
+<p>在 p 型硅片上局部注入磷（n 型），形成 n 阱，用来放 PMOS。原来的 p 型区就叫 p 阱，放 NMOS。</p>
+
+<div class="kv">
+  <dt>注入能量</dt><dd>300–500 keV（要打深，因为阱有 1–2 μm 深）</dd>
+  <dt>注入剂量</dt><dd>10¹³ cm⁻²</dd>
+  <dt>退火</dt><dd>1000–1100 ℃，几小时（让杂质扩散均匀）</dd>
+  <dt>最终浓度</dt><dd>10¹⁷ cm⁻³</dd>
+</div>
+
+<p>为什么阱这么深（1–2 μm）？因为要容纳源漏的耗尽区，还要防止源漏和衬底之间穿通。</p>
+
+<div class="card note">
+  <span class="t">先进工艺的"逆向"做法</span>
+  <p style="margin:0">28 nm 之后不再用"深阱 + 长时间扩散"，改用<b>高能注入 + 快速退火</b>——阱很浅（几百 nm），但浓度分布更陡。好处是减少漏电和闩锁，坏处是注入机要能打到 MeV 级。</p>
+</div>
+</div>
+
+<div class="proc">
+<h4>做隔离（Isolation）</h4>
+
+<p>相邻两个器件必须隔开，否则：</p>
+
+<ul>
+  <li>载流子会互相串扰（寄生沟道）</li>
+  <li>形成寄生 thyristor → 闩锁（第 6 讲讲过的 pnpn）</li>
+</ul>
+
+<p>历史上有两代技术：</p>
+
+<table>
+  <tr><th>技术</th><th>做法</th><th>问题</th><th>用在哪</th></tr>
+  <tr><td><b>LOCOS</b>（局部氧化）</td><td>用氮化硅做掩模，局部长厚场氧</td><td>氧化时氧会横向钻进边缘，形成"鸟嘴"，占面积</td><td>≥ 0.5 μm</td></tr>
+  <tr><td><b>STI</b>（浅槽隔离）</td><td>刻一个浅槽，填 SiO₂，CMP 磨平</td><td>刻蚀和填充难度高</td><td><b>≤ 0.35 μm 至今</b></td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- LOCOS -->
+    <g transform="translate(60,50)">
+      <text x="130" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6a00">LOCOS：鸟嘴问题</text>
+      <rect x="0" y="60" width="260" height="80" fill="#8a8a9e"/>
+      <!-- 场氧（半埋+隆起） -->
+      <path d="M80,60 Q60,60 58,44 Q56,34 70,32 L190,32 Q204,34 202,44 Q200,60 180,60 Z"
+        fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1"/>
+      <!-- 鸟嘴 -->
+      <path d="M58,44 Q80,56 96,58" fill="none" stroke="#b3261e" stroke-width="2"/>
+      <path d="M202,44 Q180,56 164,58" fill="none" stroke="#b3261e" stroke-width="2"/>
+      <text x="74" y="76" font-size="10" fill="#b3261e">鸟嘴</text>
+      <text x="130" y="170" text-anchor="middle" font-size="11" fill="#7a8797">氧横向钻入，吃掉有效面积</text>
+    </g>
+
+    <!-- STI -->
+    <g transform="translate(450,50)">
+      <text x="130" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">STI：垂直挖槽</text>
+      <rect x="0" y="60" width="260" height="80" fill="#8a8a9e"/>
+      <!-- 槽 -->
+      <rect x="100" y="60" width="60" height="70" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="1"/>
+      <!-- 侧壁垂直 -->
+      <line x1="100" y1="60" x2="100" y2="130" stroke="#0f766e" stroke-width="2.4"/>
+      <line x1="160" y1="60" x2="160" y2="130" stroke="#0f766e" stroke-width="2.4"/>
+      <text x="130" y="170" text-anchor="middle" font-size="11" fill="#0f766e">侧壁垂直，几乎不占额外面积</text>
+    </g>
+
+    <text x="410" y="270" text-anchor="middle" font-size="12" fill="#5f5e5a">
+      STI 的深度约 200–400 nm，宽 30–100 nm，深宽比 3–5
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 3</b>　LOCOS 的"鸟嘴"会横向吃掉器件面积，所以 0.35 μm 之后全部改用 STI（浅槽隔离）。STI 是垂直刻槽再填氧化层，几乎不占额外面积。</figcaption>
+</figure>
+
+<p>STI 的工艺步骤：</p>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>刻槽</b>——光刻定出隔离区，RIE 刻 200–400 nm 深的槽</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>长衬氧</b>——槽壁长一层薄氧化层，修复刻蚀损伤、圆角（防止尖角漏电）</div>
+</div>
+<div class="stage">
+  <div class="n">3</div>
+  <div class="b"><b>填氧化层</b>——HDP-CVD 或高深宽比填充，把槽填满</div>
+</div>
+<div class="stage">
+  <div class="n">4</div>
+  <div class="b"><b>CMP 磨平</b>——把槽外的氧化层磨掉，只留槽里的</div>
+</div>
+
+<div class="card warn">
+  <span class="t">STI 的三个难点</span>
+  <p style="margin:0"><b>① 填充</b>：槽深宽比 3–5，PVD 填不了，要用 HDP-CVD 或旋涂。<br>
+  <b>② 圆角</b>：槽的顶角如果是尖的，电场集中，漏电大、击穿早。所以要"圆角氧化"。<br>
+  <b>③ 应力</b>：氧化层和硅的热膨胀系数不同，冷却时会挤压沟道——这既可能是坏事（迁移率降），也可能是好事（可以被利用来"应变硅"提高性能）。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s4"><span class="num">04</span>前道二：栅极——全流程最关键的一步</h2>
+
+<p>栅极的尺寸就是"工艺节点"指的尺寸。它决定芯片能做多快、多小、多省电。所以这一步的工艺窗口最窄、要求最高。</p>
+
+<h3>四步：长氧 → 沉积 → 光刻 → 刻蚀</h3>
+
+<div class="proc">
+<h4>① 长栅氧（1–2 nm）</h4>
+
+<p>这是全流程<b>最薄</b>的一层，也是最难长的一层。</p>
+
+<div class="kv">
+  <dt>厚度</dt><dd>1.2–2 nm（约 5–8 个原子层）</dd>
+  <dt>方法</dt><dd>干氧，800 ℃ 左右，几分钟</dd>
+  <dt>要求</dt><dd>厚度均匀性 ±0.1 nm（5%），缺陷密度 &lt; 10¹⁰ cm⁻²</dd>
+  <dt>击穿强度</dt><dd>&gt; 10 MV/cm</dd>
+</div>
+
+<p>为什么这么薄？因为栅极的控制能力（跨导）反比于氧化层厚度。厚一倍，控制力减半。</p>
+
+<div class="eq">
+  C<sub>ox</sub> ∝ 1/t<sub>ox</sub>，g<sub>m</sub> ∝ C<sub>ox</sub>
+  <span class="cap">所以栅氧越薄，栅极控制力越强</span>
+</div>
+
+<div class="card warn">
+  <span class="t">薄到 1.5 nm 的物理极限</span>
+  <p style="margin:0">电子会通过<b>量子隧穿</b>直接穿过去（势垒只有 5 个原子层厚）。<br>
+  45 nm 工艺时栅漏电已达 <b>100 A/cm²</b>——几百亿个管子一起漏，功耗受不了。<br>
+  解决办法：换 <b>High-k</b> 材料（HfO₂，介电常数 25）。用 3 nm 的 HfO₂ 达到 1.5 nm SiO₂ 的等效电容，但物理厚度大，隧穿小。<br>
+  这就是 45 nm 之后的"High-k / Metal Gate"革命。</p>
+</div>
+</div>
+
+<div class="proc">
+<h4>② 沉积栅极材料</h4>
+
+<p>栅氧上面要盖一层导体当栅极。历史上用多晶硅，先进工艺用金属。</p>
+
+<table>
+  <tr><th>时代</th><th>材料</th><th>为什么</th></tr>
+  <tr><td>≥ 65 nm</td><td><b>多晶硅</b>（poly-Si）</td><td>好刻蚀、耐高温、可以自对准</td></tr>
+  <tr><td>45–28 nm</td><td>多晶硅 + 金属硅化物</td><td>纯多晶硅电阻太高</td></tr>
+  <tr><td>≤ 22 nm</td><td><b>金属栅</b>（TiN/TaN + Al）</td><td>多晶硅在 High-k 上会有"费米钉扎"，V<sub>T</sub> 调不动</td></tr>
+</table>
+
+<div class="card note">
+  <span class="t">金属栅的两种做法</span>
+  <p style="margin:0"><b>Gate-first</b>：先做金属栅，再做源漏（高温会损坏金属，所以不行）<br>
+  <b>Gate-last / Replacement Metal Gate</b>：先用多晶硅做"假栅"，做完源漏高温工序后，把假栅挖掉，再填金属栅。<br>
+  <b>先进工艺全部用 gate-last</b>——因为高温和金属不能共存。这是"450 ℃ 硬墙"的又一次体现。</p>
+</div>
+</div>
+
+<div class="proc">
+<h4>③ 光刻栅极</h4>
+
+<p>这是全流程<b>线宽最细</b>的一次光刻。7 nm 工艺的栅长 20–54 nm，要靠多重曝光或 EUV 才能做出来。</p>
+
+<div class="kv">
+  <dt>先进工艺</dt><dd>EUV 单次曝光，或 ArF 浸没 + SADP/SAQP（自对准双/四重成形）</dd>
+  <dt>关键指标</dt><dd>CD 均匀性 ±1 nm（5%），线边缘粗糙度 LER &lt; 2 nm</dd>
+  <dt>对准精度</dt><dd>和阱的套刻误差 &lt; 3 nm</dd>
+</div>
+
+<p>为什么栅长这么关键？因为它直接决定：</p>
+
+<ul>
+  <li><b>速度</b>——沟道越短，载流子跑得越快</li>
+  <li><b>漏电</b>——沟道越短，短沟道效应越严重</li>
+  <li><b>功耗</b>——两者折中的结果</li>
+</ul>
+</div>
+
+<div class="proc">
+<h4>④ 刻蚀栅极</h4>
+
+<p>这一步的难点是<b>选择比</b>：要把多晶硅（或金属）刻干净，但不能把下面 1.5 nm 的栅氧也刻穿。</p>
+
+<div class="eq">
+  选择比 = 多晶硅刻蚀速率 / 栅氧刻蚀速率 &gt; <b>50:1</b>
+  <span class="cap">栅氧只有 1.5 nm，多刻 5 nm 就穿了</span>
+</div>
+
+<p>而且侧壁必须垂直（各向异性 &gt; 20:1），否则栅长会失控。所以用 RIE + 侧壁钝化，边刻边在侧壁积聚合物保护。</p>
+
+<div class="card warn">
+  <span class="t">刻蚀过头的两种后果</span>
+  <p style="margin:0"><b>刻不够</b>：栅极之间有多晶硅残留，两个器件短路。<br>
+  <b>刻过头</b>：栅氧被刻穿，栅极和衬底短路，整片报废。<br>
+  所以要用"终点检测"（监测等离子体光谱变化）精确判断何时停。</p>
+</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 四步 -->
+    <g transform="translate(40,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 长栅氧</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8" stroke="#4a9ab8" stroke-width="0.8"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#1a4a5c">1.5 nm</text>
+    </g>
+
+    <g transform="translate(250,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">② 沉积栅极</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8"/>
+      <rect x="10" y="10" width="160" height="20" fill="#ffd98a" stroke="#c47a18"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#9a6a00">多晶硅 50–100 nm</text>
+    </g>
+
+    <g transform="translate(460,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6a00">③ 光刻</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <rect x="10" y="30" width="160" height="10" fill="#a8d8e8"/>
+      <rect x="10" y="10" width="160" height="20" fill="#ffd98a"/>
+      <!-- 光刻胶（已显影） -->
+      <rect x="60" y="-4" width="60" height="14" fill="#e8b04a" opacity="0.9"/>
+      <text x="90" y="120" text-anchor="middle" font-size="10" fill="#7a8797">胶留中间一段</text>
+    </g>
+
+    <g transform="translate(670,50)">
+      <text x="90" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">④ 刻蚀</text>
+      <rect x="10" y="40" width="160" height="60" fill="#8a8a9e"/>
+      <!-- 只剩中间栅氧 -->
+      <rect x="60" y="30" width="60" height="10" fill="#a8d8e8"/>
+      <rect x="60" y="10" width="60" height="20" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 两侧已清空 -->
+      <text x="30" y="120" text-anchor="middle" font-size="10" fill="#b3261e">刻穿就废</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 4</b>　栅极四步。注意最后一步的"细"——栅氧只剩 1.5 nm，刻蚀必须精确停在它上面，多刻 5 nm 就穿。</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="s5"><span class="num">05</span>前道三：源漏与侧墙</h2>
+
+<p>栅极立起来之后，两边的硅露出来了。现在要往里注入杂质，做出源漏。但直接注入不行，要分两步。</p>
+
+<h3>为什么分两步：LDD 与主结</h3>
+
+<div class="proc">
+<h4>第一步：LDD（轻掺杂漏）</h4>
+
+<p>紧贴栅极边缘，注入一层<b>浅而淡</b>的掺杂（10¹⁸–10¹⁹ cm⁻³，深度 20–40 nm）。</p>
+
+<p>为什么？因为如果直接用重掺杂贴着栅极，栅极边缘的电场会特别强（"尖峰"），引发热载流子效应——电子被加速到足够能量，撞出新的电子空穴对，产生衬底电流、损伤氧化层。</p>
+
+<div class="card note">
+  <span class="t">LDD 的作用</span>
+  <p style="margin:0">用浅而淡的掺杂"摊平"了栅极边缘的电场梯度。代价是串联电阻增大（驱动电流下降），但换来了可靠性。<br>
+  <b>这是典型的"性能 vs 可靠性"折中。</b></p>
+</div>
+</div>
+
+<div class="proc">
+<h4>第二步：侧墙（spacer）</h4>
+
+<p>LDD 做完，要在栅极两侧立一圈"墙"，把后面主结注入的位置往外推。</p>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>整面沉积 SiN</b>——用 CVD 铺一层 20–40 nm 的氮化硅，栅极顶部、侧壁、两侧硅面全都盖上</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>各向异性回刻</b>——RIE 竖直方向刻，水平几乎不刻。结果：水平面的 SiN 被刻掉，只有贴在栅极侧壁的留下来</div>
+</div>
+
+<p>这一步是<b>前道最漂亮的设计</b>——不用光刻，只靠"刻蚀的方向性"就能做出纳米级的侧墙。</p>
+
+<div class="eq">
+  侧墙宽度 = 沉积厚度
+  <span class="cap">沉积多厚，侧墙就多宽。所以侧墙宽度精确可控（±1 nm）</span>
+</div>
+</div>
+
+<div class="proc">
+<h4>第三步：主结（源漏重掺杂）</h4>
+
+<p>侧墙立好后，再注入一次<b>重掺杂</b>（10²⁰ cm⁻³）。这次注入位置被侧墙往外推了 20–40 nm。</p>
+
+<p>结果：</p>
+
+<ul>
+  <li>侧墙<b>下面</b>：只有 LDD 的轻掺杂（没被这次注入到）</li>
+  <li>侧墙<b>外面</b>：重掺杂 n⁺（或 p⁺）</li>
+</ul>
+
+<p>这就是"LDD + 主结"的分层结构——靠侧墙自动分开，不需要额外光刻。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+
+    <!-- 步骤1：沉积 -->
+    <g transform="translate(40,40)">
+      <text x="100" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 整面沉积 SiN</text>
+      <rect x="10" y="60" width="180" height="60" fill="#8a8a9e"/>
+      <!-- 栅极 -->
+      <rect x="80" y="36" width="40" height="24" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- SiN 全覆盖 -->
+      <path d="M10,50 L80,50 L80,30 L120,30 L120,50 L190,50 L190,60 L120,60 L120,60 L80,60 L80,60 L10,60 Z"
+        fill="#9fe1cb" opacity="0.85"/>
+      <rect x="10" y="50" width="180" height="10" fill="#9fe1cb" opacity="0.85"/>
+      <rect x="76" y="30" width="48" height="30" fill="#9fe1cb" opacity="0.7"/>
+      <text x="100" y="146" text-anchor="middle" font-size="10" fill="#0f766e">厚度 = 侧墙宽度</text>
+    </g>
+
+    <!-- 步骤2：回刻 -->
+    <g transform="translate(250,40)">
+      <text x="100" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">② 各向异性回刻</text>
+      <rect x="10" y="60" width="180" height="60" fill="#8a8a9e"/>
+      <rect x="80" y="36" width="40" height="24" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 只剩侧壁 -->
+      <rect x="74" y="30" width="6" height="30" fill="#9fe1cb" stroke="#0f766e" stroke-width="0.8"/>
+      <rect x="120" y="30" width="6" height="30" fill="#9fe1cb" stroke="#0f766e" stroke-width="0.8"/>
+      <!-- 刻蚀离子 -->
+      <g stroke="#b3261e" stroke-width="1.4">
+        <line x1="30" y1="6" x2="30" y2="48"/>
+        <line x1="60" y1="6" x2="60" y2="48"/>
+        <line x1="100" y1="0" x2="100" y2="26"/>
+        <line x1="140" y1="6" x2="140" y2="48"/>
+        <line x1="170" y1="6" x2="170" y2="48"/>
+      </g>
+      <text x="100" y="146" text-anchor="middle" font-size="10" fill="#b3261e">竖直刻，水平不刻</text>
+    </g>
+
+    <!-- 步骤3：注入 -->
+    <g transform="translate(460,40)">
+      <text x="100" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">③ 主结注入</text>
+      <rect x="10" y="60" width="180" height="60" fill="#8a8a9e"/>
+      <rect x="80" y="36" width="40" height="24" fill="#ffd98a" stroke="#c47a18"/>
+      <rect x="74" y="30" width="6" height="30" fill="#9fe1cb"/>
+      <rect x="120" y="30" width="6" height="30" fill="#9fe1cb"/>
+      <!-- LDD（浅淡） -->
+      <rect x="16" y="60" width="58" height="10" fill="#5cc8e8" opacity="0.5"/>
+      <rect x="126" y="60" width="58" height="10" fill="#5cc8e8" opacity="0.5"/>
+      <!-- 主结（深重） -->
+      <rect x="16" y="60" width="42" height="30" fill="#2f8fb5"/>
+      <rect x="142" y="60" width="42" height="30" fill="#2f8fb5"/>
+      <text x="60" y="146" text-anchor="middle" font-size="10" fill="#2c7aa8">LDD</text>
+      <text x="160" y="146" text-anchor="middle" font-size="10" fill="#2c7aa8">LDD</text>
+    </g>
+
+    <!-- 说明 -->
+    <g transform="translate(60,220)" font-size="12" fill="#4a5563">
+      <text x="0" y="0" fill="#1a1f26" font-weight="700">结果：侧墙自动把"浅淡"和"深重"分开</text>
+      <text x="0" y="26">· 侧墙下面 → 只有 LDD（浅、淡）→ 电场缓和，可靠性好</text>
+      <text x="0" y="50">· 侧墙外面 → 主结（深、重）→ 电阻低，驱动强</text>
+      <text x="0" y="74">· 分界由侧墙厚度决定，不需要光刻对准</text>
+
+      <text x="0" y="118" fill="#0f766e" font-weight="700">为什么这是"自对准"</text>
+      <text x="0" y="144">如果要做 LDD，传统办法是：光刻一次 → 注入 LDD → 再做侧墙 → 光刻一次 → 注入主结。</text>
+      <text x="0" y="168">两次光刻，每次对准误差 ±5 nm，可能错位。</text>
+      <text x="0" y="192">侧墙方案：一次光刻定栅极，后面全靠结构自挡——误差从 ±5 nm 降到 ±1 nm。</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 5</b>　LDD + 侧墙 + 主结。侧墙是靠"沉积后各向异性回刻"做出来的——水平面的膜被刻掉，只有侧壁的留下。</figcaption>
+</figure>
+
+<div class="card good">
+  <span class="t">这一步的物理</span>
+  <p style="margin:0">为什么侧墙能"只留侧壁"？因为 RIE 里离子是<b>垂直加速</b>的：<br>
+  · 打在水平面的离子 → 正面轰击 → 把 SiN 打掉<br>
+  · 打在侧壁的离子 → 掠射 → 几乎不产生刻蚀<br>
+  所以竖直方向刻蚀速率远大于水平方向，比值可以做到 20:1 以上。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6"><span class="num">06</span>前道四：激活退火与硅化物</h2>
+
+<p>注入完了，但杂质还没"起作用"——它们只是物理地待在硅里，没占据晶格位置，不提供载流子。而且注入过程把硅晶格撞得一团糟。所以必须退火。</p>
+
+<h3>退火要同时做三件事</h3>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>修复晶格</b>——把被撞飞的硅原子放回格点。600 ℃ 以上开始明显。</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>激活杂质</b>——让杂质原子从"间隙位置"挪到"替位"，才能提供载流子。需要 900–1000 ℃。</div>
+</div>
+<div class="stage">
+  <div class="n">3</div>
+  <div class="b"><b>别扩散太多</b>——但温度一高，杂质就扩散，之前设计的浅结会被"抹开"。</div>
+</div>
+
+<div class="card warn">
+  <span class="t">这是整个前道最尖锐的矛盾</span>
+  <p style="margin:0">要激活就得高温，高温就会扩散。而先进工艺要求结深 &lt; 10 nm——传统炉管退火（1000 ℃ 半小时）会让结深扩散到 100 nm，完全不可用。<br>
+  <b>解决办法：把时间压到毫秒。</b></p>
+</div>
+
+<h3>激光退火：毫秒级</h3>
+
+<p>用激光扫描表面，把表层瞬间加热到 1200–1300 ℃，维持 <b>毫秒</b>，然后迅速冷却。</p>
+
+<div class="eq">
+  热预算 = ∫T dt：炉管 1.8×10⁶ · RTA 1.1×10⁴ · 激光 <b>1.3 ℃·s</b>
+  <span class="cap">差两个数量级</span>
+</div>
+
+<p>为什么毫秒能"只激活不扩散"？因为扩散需要时间——杂质原子要等周围原子热振动腾出空位才能挪动，这个过程有特征时间。加热时间短于这个时间，原子来不及动。</p>
+
+<div class="card note">
+  <span class="t">一个类比</span>
+  <p style="margin:0">像焊东西：用烙铁慢慢烤（炉管），周围全热了，塑料外壳都变形；用激光点焊（激光退火），只在焊点瞬间烧红，旁边摸上去还是凉的。</p>
+</div>
+
+<h3>硅化物：降低接触电阻</h3>
+
+<p>退火之后还有一个问题：金属要接到源漏上，但金属和硅直接接触会形成"肖特基势垒"，接触电阻很大。</p>
+
+<div class="eq">
+  接触电阻 R<sub>c</sub> ∝ exp(Φ<sub>B</sub>/√N<sub>D</sub>)
+  <span class="cap">Φ_B：势垒高度；N_D：掺杂浓度。掺杂越重，接触电阻越小</span>
+</div>
+
+<p>所以要在接触区做一层<b>硅化物</b>（NiSi、TiSi₂、CoSi₂）：</p>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>沉积金属</b>——溅射 10–20 nm 的镍（或钛、钴）</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>第一次退火</b>——400–500 ℃，金属和硅反应生成硅化物（Ni₂Si）</div>
+</div>
+<div class="stage">
+  <div class="n">3</div>
+  <div class="b"><b>选择性腐蚀</b>——把没反应的金属洗掉（用王水或 APM），只留硅化物</div>
+</div>
+<div class="stage">
+  <div class="n">4</div>
+  <div class="b"><b>第二次退火</b>——700–800 ℃，相变成低电阻的 NiSi</div>
+</div>
+
+<div class="kv">
+  <dt>NiSi 电阻率</dt><dd>约 15 μΩ·cm（比纯硅低三个数量级）</dd>
+  <dt>厚度</dt><dd>10–20 nm</dd>
+  <dt>要求</dt><dd>不能穿透结——否则源漏短路到衬底</dd>
+</div>
+
+<figure>
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 退火前后对比 -->
+    <g transform="translate(60,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">注入后（未退火）</text>
+      <rect x="20" y="60" width="260" height="80" fill="#8a8a9e"/>
+      <!-- 非晶层（乱） -->
+      <rect x="20" y="60" width="260" height="34" fill="#b3261e" opacity="0.28"/>
+      <text x="150" y="82" text-anchor="middle" font-size="11" fill="#b3261e">晶格被打乱（非晶）</text>
+      <!-- 杂质散乱 -->
+      <g fill="#ffd166">
+        <circle cx="50" cy="70" r="2.5"/><circle cx="90" cy="78" r="2.5"/>
+        <circle cx="130" cy="68" r="2.5"/><circle cx="170" cy="80" r="2.5"/>
+        <circle cx="210" cy="72" r="2.5"/><circle cx="250" cy="78" r="2.5"/>
+      </g>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#7a8797">杂质在间隙位置，不提供载流子</text>
+    </g>
+
+    <!-- 箭头 -->
+    <path d="M370,120 L410,120" stroke="#7a8797" stroke-width="1.8" marker-end="url(#ar4)"/>
+    <defs>
+      <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,1 L7,4.5 L0,8" fill="none" stroke="#7a8797" stroke-width="1.5"/>
+      </marker>
+    </defs>
+    <text x="390" y="108" text-anchor="middle" font-size="11" fill="#b3261e">激光 1300℃</text>
+    <text x="390" y="142" text-anchor="middle" font-size="11" fill="#b3261e">毫秒</text>
+
+    <!-- 退火后 -->
+    <g transform="translate(450,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">退火后</text>
+      <rect x="20" y="60" width="260" height="80" fill="#8a8a9e"/>
+      <!-- 晶格恢复（规则排列） -->
+      <g stroke="#c8d4e4" stroke-width="0.8" opacity="0.6">
+        <line x1="20" y1="64" x2="280" y2="64"/>
+        <line x1="20" y1="76" x2="280" y2="76"/>
+        <line x1="20" y1="88" x2="280" y2="88"/>
+      </g>
+      <!-- 杂质在格点 -->
+      <g fill="#0f766e">
+        <circle cx="50" cy="64" r="3"/><circle cx="90" cy="64" r="3"/>
+        <circle cx="130" cy="64" r="3"/><circle cx="170" cy="64" r="3"/>
+        <circle cx="210" cy="64" r="3"/><circle cx="250" cy="64" r="3"/>
+      </g>
+      <text x="150" y="110" text-anchor="middle" font-size="11" fill="#0f766e">晶格恢复，杂质入替位</text>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#0f766e">结深几乎不变（&lt; 10 nm）</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 6</b>　激光退火的效果：晶格恢复、杂质入位、但结深几乎没变。这是"高温度 + 短时间"的功劳。</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="s7"><span class="num">07</span>后道总览：从器件到电路</h2>
+
+<p>前道做完了，硅片上有几百亿个晶体管。但它们还是"孤岛"——每个器件只有三个小电极，互相不连。</p>
+
+<p>后道就是<b>用金属把它们连起来</b>，连成设计好的电路。</p>
+
+<h3>后道的三层结构</h3>
+
+<div class="kv">
+  <dt>接触层（Contact / M0）</dt><dd>直接打到源漏和栅极上的"钉子"</dd>
+  <dt>金属层（M1–M15）</dt><dd>水平走线，一层比一层粗</dd>
+  <dt>通孔（Via）</dt><dd>层与层之间的"电梯"</dd>
+</div>
+
+<p>注意一个基本规律：<b>水平走线在金属层，竖直连接靠通孔</b>。就像城市：地面道路是金属层，立交桥和隧道是通孔。</p>
+
+<figure>
+<svg viewBox="0 0 820 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="m1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d8a060"/><stop offset="50%" stop-color="#f0c080"/><stop offset="100%" stop-color="#b8752c"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+    <text x="410" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1f26">
+      后道的立体结构：水平走线 + 竖直通孔
+    </text>
+
+    <!-- 器件层 -->
+    <rect x="100" y="350" width="580" height="44" fill="#6a7488"/>
+    <g fill="#ffd98a" stroke="#c47a18" stroke-width="0.6">
+      <rect x="120" y="358" width="26" height="16"/>
+      <rect x="170" y="358" width="26" height="16"/>
+      <rect x="220" y="358" width="26" height="16"/>
+      <rect x="270" y="358" width="26" height="16"/>
+      <rect x="320" y="358" width="26" height="16"/>
+      <rect x="370" y="358" width="26" height="16"/>
+      <rect x="420" y="358" width="26" height="16"/>
+      <rect x="470" y="358" width="26" height="16"/>
+      <rect x="520" y="358" width="26" height="16"/>
+      <rect x="570" y="358" width="26" height="16"/>
+      <rect x="620" y="358" width="26" height="16"/>
+    </g>
+    <text x="700" y="378" font-size="11" fill="#4a5563">器件</text>
+
+    <!-- 介质 -->
+    <rect x="100" y="110" width="580" height="240" fill="#c8d4e4" opacity="0.3"/>
+
+    <!-- 接触（钨塞） -->
+    <g fill="#9aa5b8">
+      <rect x="130" y="330" width="6" height="20"/>
+      <rect x="180" y="330" width="6" height="20"/>
+      <rect x="230" y="330" width="6" height="20"/>
+      <rect x="280" y="330" width="6" height="20"/>
+      <rect x="330" y="330" width="6" height="20"/>
+      <rect x="380" y="330" width="6" height="20"/>
+      <rect x="430" y="330" width="6" height="20"/>
+      <rect x="480" y="330" width="6" height="20"/>
+      <rect x="530" y="330" width="6" height="20"/>
+      <rect x="580" y="330" width="6" height="20"/>
+      <rect x="630" y="330" width="6" height="20"/>
+    </g>
+    <text x="700" y="340" font-size="11" fill="#4a5563">接触（钨）</text>
+
+    <!-- M1 -->
+    <g fill="url(#m1)">
+      <rect x="120" y="320" width="40" height="6"/>
+      <rect x="220" y="320" width="40" height="6"/>
+      <rect x="320" y="320" width="40" height="6"/>
+      <rect x="420" y="320" width="40" height="6"/>
+      <rect x="520" y="320" width="40" height="6"/>
+      <rect x="620" y="320" width="40" height="6"/>
+    </g>
+    <text x="700" y="326" font-size="11" fill="#b8752c">M1</text>
+
+    <!-- V1 -->
+    <g fill="#d8a060">
+      <rect x="137" y="300" width="7" height="20"/>
+      <rect x="237" y="300" width="7" height="20"/>
+      <rect x="337" y="300" width="7" height="20"/>
+      <rect x="437" y="300" width="7" height="20"/>
+      <rect x="537" y="300" width="7" height="20"/>
+      <rect x="637" y="300" width="7" height="20"/>
+    </g>
+    <text x="700" y="312" font-size="11" fill="#d8a060">通孔 V1</text>
+
+    <!-- M2 -->
+    <g fill="url(#m1)">
+      <rect x="120" y="290" width="140" height="8"/>
+      <rect x="320" y="290" width="180" height="8"/>
+      <rect x="540" y="290" width="120" height="8"/>
+    </g>
+    <text x="700" y="297" font-size="11" fill="#b8752c">M2</text>
+
+    <!-- V2 -->
+    <g fill="#d8a060">
+      <rect x="190" y="268" width="8" height="22"/>
+      <rect x="410" y="268" width="8" height="22"/>
+      <rect x="600" y="268" width="8" height="22"/>
+    </g>
+
+    <!-- M3 -->
+    <g fill="url(#m1)">
+      <rect x="120" y="256" width="320" height="10"/>
+      <rect x="500" y="256" width="160" height="10"/>
+    </g>
+    <text x="700" y="264" font-size="11" fill="#b8752c">M3</text>
+
+    <!-- 上两层 -->
+    <g fill="#d8a060">
+      <rect x="280" y="228" width="10" height="28"/>
+      <rect x="560" y="228" width="10" height="28"/>
+    </g>
+
+    <g fill="url(#m1)">
+      <rect x="120" y="212" width="480" height="14"/>
+    </g>
+    <text x="700" y="223" font-size="11" fill="#b8752c">M4</text>
+
+    <g fill="#d8a060">
+      <rect x="400" y="176" width="14" height="36"/>
+    </g>
+
+    <g fill="url(#m1)">
+      <rect x="120" y="140" width="560" height="34"/>
+    </g>
+    <text x="700" y="160" font-size="11" fill="#b8752c">顶层（电源）</text>
+
+    <!-- 钝化 -->
+    <rect x="100" y="110" width="580" height="14" fill="#9fe1cb" stroke="#0f766e" stroke-width="0.8"/>
+    <text x="700" y="120" font-size="11" fill="#0f766e">钝化</text>
+
+    <text x="410" y="420" text-anchor="middle" font-size="12" fill="#5f5e5a">
+      从下往上：器件 → 接触 → M1 → 通孔 → M2 → … → 顶层
+    </text>
+  </g>
+</svg>
+<figcaption><b>图 7</b>　后道的立体结构。每一层的"横线"是金属，"竖线"是通孔。层数越多，越往上线越粗——因为要走长距离。</figcaption>
+</figure>
+
+<h3>为什么越往上越粗</h3>
+
+<div class="eq">
+  R = ρ L / (W · t)
+  <span class="cap">电阻正比于长度，反比于截面积</span>
+</div>
+
+<p>下层的线只走几十纳米（连接邻接的管子），电阻小；上层的线要走几毫米（跨整个芯片、供全局电源），如果还是细线，电阻会大到不可接受。</p>
+
+<div class="kv">
+  <dt>M1</dt><dd>线宽 20–30 nm，只走局部</dd>
+  <dt>M5 左右</dt><dd>50–100 nm，模块内</dd>
+  <dt>M10</dt><dd>200–500 nm，模块间</dd>
+  <dt>顶层</dt><dd>1–3 μm，电源和时钟</dd>
+</div>
+
+<div class="card note">
+  <span class="t">一个数字感受</span>
+  <p style="margin:0">一颗 7 nm 芯片的 M1 层，线宽 20 nm、间距 40 nm。如果把这些线按比例放大到人行道宽度（2 m），一颗芯片上大约有 <b>3000 万条</b> 这样的"人行道"并排——这就是为什么后道要几百道工序。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8"><span class="num">08</span>后道一：接触孔——第一根"竖线"</h2>
+
+<p>后道的第一步，是把"钉子"打到源漏和栅极上。这一步叫接触（contact）。</p>
+
+<h3>四步</h3>
+
+<div class="proc">
+<h4>① 刻接触孔</h4>
+
+<p>在介质层上光刻、刻蚀，挖出通到源漏和栅极的小孔。</p>
+
+<div class="kv">
+  <dt>孔径</dt><dd>20–30 nm</dd>
+  <dt>深度</dt><dd>100–200 nm</dd>
+  <dt>深宽比</dt><dd>5–10:1</dd>
+  <dt>难点</dt><dd>必须<b>刚好</b>停在硅化物上——刻浅了接触不上，刻深了穿透结</dd>
+</div>
+
+<p>"刚好停住"靠<b>刻蚀选择比</b>：SiN（介质）对 NiSi（硅化物）的选择比要做到 30:1 以上。</p>
+</div>
+
+<div class="proc">
+<h4>② 铺阻挡层与黏附层</h4>
+
+<p>孔壁要铺两层薄金属：</p>
+
+<ul>
+  <li><b>Ti/TiN</b>——阻挡层，防止钨扩散进硅；也是黏附层</li>
+  <li>厚度 5–10 nm，用 ALD 或 CVD 铺（PVD 铺不了这么深的孔）</li>
+</ul>
+</div>
+
+<div class="proc">
+<h4>③ 填钨</h4>
+
+<p>用 CVD 填钨（WF₆ + H₂ → W）。为什么不用铜？因为铜在这么小的孔里扩散严重、填充困难；钨的填充工艺成熟、接触电阻可接受。</p>
+
+<div class="eq">
+  WF₆ + 3H₂ → W + 6HF
+  <span class="cap">约 400–450 ℃，钨从孔底往上长，填满整孔</span>
+</div>
+
+<p>注意：这一步温度刚好在 450 ℃ 附近——<b>这是后道温度上限的由来之一</b>。</p>
+</div>
+
+<div class="proc">
+<h4>④ CMP 磨平</h4>
+
+<p>钨会溢出孔口，用 CMP 磨掉，只留孔里的。这一步叫"钨 CMP"，是后道第一次 CMP。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 四个小图 -->
+    <g transform="translate(40,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 刻孔</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#f4f6f9"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#7a8797">停在硅化物上</text>
+    </g>
+
+    <g transform="translate(240,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">② 铺阻挡层</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#f4f6f9"/>
+      <path d="M60,30 L60,100 M84,30 L84,100 M60,100 L84,100"
+        stroke="#7a4a00" stroke-width="2.4" fill="none"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#7a4a00">Ti/TiN 5nm</text>
+    </g>
+
+    <g transform="translate(440,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6a00">③ 填钨</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#9aa5b8"/>
+      <!-- 溢出 -->
+      <rect x="10" y="24" width="150" height="8" fill="#9aa5b8" opacity="0.9"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#4a5563">CVD 钨，溢出孔口</text>
+    </g>
+
+    <g transform="translate(640,40)">
+      <text x="85" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b3261e">④ CMP</text>
+      <rect x="10" y="30" width="150" height="70" fill="#c8d4e4"/>
+      <rect x="10" y="100" width="150" height="30" fill="#6a7488"/>
+      <rect x="60" y="30" width="24" height="70" fill="#9aa5b8"/>
+      <line x1="6" y1="30" x2="164" y2="30" stroke="#0f766e" stroke-width="2.4"/>
+      <text x="85" y="150" text-anchor="middle" font-size="10" fill="#0f766e">磨平，只留孔里</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 8</b>　接触孔的四个步骤。注意③里钨会溢出——所以必须做④ CMP。这四步每做一层金属都要重复一遍。</figcaption>
+</figure>
+
+<div class="card warn">
+  <span class="t">接触孔最怕什么</span>
+  <p style="margin:0"><b>刻偏</b>：孔没打在源漏上，打到隔离区 → 接触不上，那颗器件废。<br>
+  先进工艺的接触孔只有 20 nm，而套刻精度要求 &lt; 3 nm——相当于在足球场上把一根头发丝对准。<br>
+  所以先进工艺用"自对准接触"（SAC）：接触孔做在栅极和源漏之间，靠侧墙限制边界，不需要精确对准栅极。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9"><span class="num">09</span>后道二：铜与多层互连</h2>
+
+<p>接触孔之后就是真正的"走线层"。第一层金属 M1，然后 M2、M3……一直到 M15。</p>
+
+<h3>为什么从铝换成铜</h3>
+
+<p>铝从 1960 年代用到 1990 年代末。但尺寸缩到 0.25 μm 以下时，两个问题致命了。</p>
+
+<table>
+  <tr><th>项</th><th>铝</th><th>铜</th><th>为什么换</th></tr>
+  <tr><td>电阻率</td><td>2.65 μΩ·cm</td><td><b>1.68 μΩ·cm</b></td><td>线细了电阻涨，RC 延迟受不了</td></tr>
+  <tr><td>电迁移激活能</td><td>0.5 eV</td><td><b>0.9 eV</b></td><td>铜原子扩散慢两个数量级，不容易断线</td></tr>
+  <tr><td>能不能刻蚀</td><td>能（AlCl₃ 挥发）</td><td><b>不能</b>（CuCl₂ 不挥发）</td><td>铜只能"先挖沟再填"</td></tr>
+  <tr><td>会不会污染硅</td><td>轻微</td><td><b>严重</b>（深能级）</td><td>必须用 Ta/TaN 完全包裹</td></tr>
+</table>
+
+<div class="card amber">
+  <span class="t">电迁移是什么</span>
+  <p style="margin:0">大电流密度下，电子流会把金属原子"推着走"。原子在晶界处堆积成小丘（hillock）或空洞（void）。空洞长到断线，芯片就废了。<br>
+  铜的激活能高（0.9 eV vs 0.5 eV），同样温度下原子扩散慢两个数量级——这是换铜最核心的理由。</p>
+</div>
+
+<h3>大马士革：反过来做</h3>
+
+<p>铜不能"沉积 + 刻蚀"（刻不掉）。所以换个思路：<b>先挖沟，再填铜，最后磨平。</b></p>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>刻沟槽</b>——在低 k 介质上光刻、刻蚀，挖出走线的沟和通孔的洞</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>铺阻挡层</b>——ALD/PVD 铺 3–5 nm 的 Ta/TaN，防止铜扩散</div>
+</div>
+<div class="stage">
+  <div class="n">3</div>
+  <div class="b"><b>电镀填铜</b>——电镀（不是 PVD！）能"从底往上"填满深沟，不留缝</div>
+</div>
+<div class="stage">
+  <div class="n">4</div>
+  <div class="b"><b>退火</b>——200–400 ℃，铜晶粒长大，电阻降低</div>
+</div>
+<div class="stage">
+  <div class="n">5</div>
+  <div class="b"><b>CMP 磨平</b>——把沟外多余的铜磨掉，只留沟里</div>
+</div>
+
+<p>这个流程得名于古代的<b>大马士革镶金</b>：先刻花纹，再填金，最后打磨。</p>
+
+<figure>
+<svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <g transform="translate(30,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1f4e8c">① 刻沟</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <rect x="85" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">介质层开槽</text>
+    </g>
+
+    <g transform="translate(190,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#7a4a00">② 阻挡层</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <rect x="85" y="30" width="26" height="50" fill="#f4f6f9"/>
+      <path d="M35,30 L35,80 M61,30 L61,80 M85,30 L85,80 M111,30 L111,80"
+        stroke="#7a4a00" stroke-width="2.2"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a4a00">Ta/TaN 3nm</text>
+    </g>
+
+    <g transform="translate(350,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#b8752c">③ 电镀铜</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="10" y="24" width="130" height="8" fill="#d4823a" opacity="0.85"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">溢出表面</text>
+    </g>
+
+    <g transform="translate(510,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">④ CMP</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <line x1="6" y1="30" x2="144" y2="30" stroke="#0f766e" stroke-width="2.4"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#0f766e">只剩沟里</text>
+    </g>
+
+    <g transform="translate(670,40)">
+      <text x="75" y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1f26">⑤ 下一层</text>
+      <rect x="10" y="30" width="130" height="70" fill="#c8c8d4"/>
+      <rect x="35" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="85" y="30" width="26" height="50" fill="#d4823a"/>
+      <rect x="10" y="12" width="130" height="18" fill="#b8c4d4" stroke="#8a94a8"/>
+      <text x="75" y="130" text-anchor="middle" font-size="10" fill="#7a8797">叠 M2</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 9</b>　大马士革五步。关键是③用<b>电镀</b>而不是沉积——电镀能"自底向上"填满深沟，PVD 只会把孔口封住留空洞。</figcaption>
+</figure>
+
+<div class="card note">
+  <span class="t">为什么必须是电镀</span>
+  <p style="margin:0">PVD 是"原子直线飞过去沉积"，深孔会出现"孔口先封、里面空洞"（keyhole）。<br>
+  CVD 好一些，但气体在孔里消耗，底部薄。<br>
+  <b>电镀</b>靠电场驱动离子，加上添加剂（抑制剂、加速剂）的配合，能做到"底部快、孔口慢"——从底往上长，不留缝。这是铜互连的关键工艺。</p>
+</div>
+
+<h3>先进工艺的新麻烦：铜也不够用了</h3>
+
+<p>线宽缩到 10 nm 以下，铜的有效电阻率会<b>急剧上升</b>——因为晶粒变小、表面散射增强。这时铜的有效电阻率可能到 5–8 μΩ·cm，比体材料高三倍。</p>
+
+<p>所以 5 nm 之后，最底层（M1、M2）开始换<b>钴（Co）</b>或<b>钌（Ru）</b>，铜只留给较粗的层。</p>
+
+<!-- ============================================================ -->
+<h2 id="s10"><span class="num">10</span>后道三：CMP 与层间对齐</h2>
+
+<p>CMP 在后道出现得比前道频繁得多——<b>每一层金属都要磨一次</b>。</p>
+
+<h3>为什么每层都要磨</h3>
+
+<p>因为光刻的焦深只有 50 nm：</p>
+
+<div class="eq">
+  DOF = k₂ λ / NA² = 0.5 × 193 / 1.35² ≈ <b>53 nm</b>
+  <span class="cap">ArF 浸没式</span>
+</div>
+
+<p>而大马士革填完铜后，表面起伏有 100–300 nm（铜溢出 + 介质不平）。如果不磨平，下一层光刻就失焦。</p>
+
+<figure>
+<svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 磨前 -->
+    <g transform="translate(60,40)">
+      <text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">CMP 前</text>
+      <text x="140" y="20" text-anchor="middle" font-size="11" fill="#b3261e">起伏 200 nm，超出焦深</text>
+      <rect x="20" y="150" width="240" height="60" fill="#8a8a9e"/>
+      <!-- 起伏的铜 -->
+      <path d="M20,150 L50,150 L50,120 L110,120 L110,150 L150,150 L150,130 L210,130 L210,150 L260,150 L260,150 L20,150 Z"
+        fill="#d4823a"/>
+      <!-- 焦平面 -->
+      <line x1="10" y1="130" x2="270" y2="130" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="140" y="112" text-anchor="middle" font-size="10" fill="#b3261e">焦平面</text>
+      <text x="140" y="234" text-anchor="middle" font-size="11" fill="#b3261e">有的清楚有的糊</text>
+    </g>
+
+    <!-- 磨头 -->
+    <g transform="translate(390,40)">
+      <ellipse cx="50" cy="70" rx="38" ry="14" fill="#4a5563"/>
+      <rect x="12" y="70" width="76" height="30" fill="#4a5563"/>
+      <text x="50" y="90" text-anchor="middle" font-size="11" fill="#fff">磨头</text>
+      <path d="M50,34 L50,56" stroke="#1f4e8c" stroke-width="2.6"/>
+      <path d="M50,56 L44,46 L56,46 Z" fill="#1f4e8c"/>
+      <text x="50" y="130" text-anchor="middle" font-size="10" fill="#4a5563">浆料：</text>
+      <text x="50" y="148" text-anchor="middle" font-size="10" fill="#7a8797">纳米磨粒</text>
+      <text x="50" y="166" text-anchor="middle" font-size="10" fill="#7a8797">+ 化学腐蚀</text>
+    </g>
+
+    <!-- 磨后 -->
+    <g transform="translate(560,40)">
+      <text x="140" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">CMP 后</text>
+      <text x="140" y="20" text-anchor="middle" font-size="11" fill="#0f766e">起伏 &lt; 30 nm，重新对焦</text>
+      <rect x="20" y="150" width="240" height="60" fill="#8a8a9e"/>
+      <rect x="20" y="120" width="240" height="30" fill="#d4823a"/>
+      <line x1="10" y1="120" x2="270" y2="120" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="140" y="112" text-anchor="middle" font-size="10" fill="#0f766e">新焦平面</text>
+      <text x="140" y="234" text-anchor="middle" font-size="11" fill="#0f766e">全片清晰</text>
+    </g>
+  </g>
+</svg>
+<figcaption><b>图 10</b>　CMP 不是为了"好看"，是为了让下一层能对焦。起伏压不到焦深以内，后面所有图形都印不准。</figcaption>
+</figure>
+
+<h3>CMP 是化学和机械同时作用</h3>
+
+<ul>
+  <li><b>化学</b>：浆料里的氧化剂把表面软化一层（比如把铜氧化成易磨的氧化物）</li>
+  <li><b>机械</b>：纳米磨粒（SiO₂ 或 CeO₂，20–200 nm）把这层软化的材料蹭掉</li>
+</ul>
+
+<p>只有化学没有机械 → 磨不动；只有机械没有化学 → 会刮伤。两者配合才能又平又快。</p>
+
+<h3>两个典型缺陷</h3>
+
+<table>
+  <tr><th>缺陷</th><th>表现</th><th>原因</th></tr>
+  <tr><td><b>碟形凹陷</b>（dishing）</td><td>宽的金属线中间被磨得比周围低</td><td>铜比介质软，磨得更快</td></tr>
+  <tr><td><b>侵蚀</b>（erosion）</td><td>密集图形区整体被磨低</td><td>图形密度大，受力集中</td></tr>
+</table>
+
+<p>两者都会让后续层厚度不均。缓解办法是"图形密度均衡"——在空白处加 dummy 填充，让整片密度一致。</p>
+
+<div class="card warn">
+  <span class="t">CMP 是"看不见的工序"</span>
+  <p style="margin:0">CMP 不产生任何结构，只是"抹平"。但先进工艺的 CMP 工序占总工序数 <b>20%</b>，是仅次于光刻和刻蚀的第三大工序类别。<br>
+  没有它，多层互连根本做不出来。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11"><span class="num">11</span>测试与封装</h2>
+
+<p>晶圆做完了，但还不能卖。要过四道关。</p>
+
+<div class="stage">
+  <div class="n">1</div>
+  <div class="b"><b>晶圆测试（CP）</b>——探针卡逐颗接触焊盘，测功能、测参数，标记坏颗</div>
+</div>
+<div class="stage">
+  <div class="n">2</div>
+  <div class="b"><b>减薄与划片</b>——背面磨薄到 100–300 μm（散热需要）→ 沿切割道分成单颗 die</div>
+</div>
+<div class="stage">
+  <div class="n">3</div>
+  <div class="b"><b>封装</b>——贴片 → 引线键合或倒装焊 → 塑封 → 打标</div>
+</div>
+<div class="stage">
+  <div class="n">4</div>
+  <div class="b"><b>成品测试（FT）</b>——高低温、高压、老化，筛掉早期失效</div>
+</div>
+
+<h3>良率决定成本</h3>
+
+<div class="eq">
+  Y = exp(−A · D₀)
+  <span class="cap">A：芯片面积；D₀：缺陷密度</span>
+</div>
+
+<p>D₀ = 1.0 时：</p>
+
+<table>
+  <tr><th>面积</th><th>良率</th><th>为什么</th></tr>
+  <tr><td>100 mm²</td><td>36.8%</td><td>小芯片，容错空间大</td></tr>
+  <tr><td>400 mm²</td><td>1.8%</td><td>GPU 大小，一颗缺陷就废</td></tr>
+  <tr><td>800 mm²</td><td>0.03%</td><td>基本做不出来</td></tr>
+</table>
+
+<p>这就是大芯片贵的根本原因——不是"技术难"，是<b>良率按指数掉</b>。</p>
+
+<!-- ============================================================ -->
+<h2 id="s12"><span class="num">12</span>速记与后续分章</h2>
+
+<h3>一页速记</h3>
+
+<div class="card">
+  <table style="margin:0">
+    <tr><th style="width:110px">主题</th><th>记住这一句</th></tr>
+    <tr><td>450 ℃ 硬线</td><td>前道 1000 ℃ 做器件，后道 &lt; 450 ℃ 做互连，顺序物理强制</td></tr>
+    <tr><td>前道顺序</td><td>阱 → 隔离 → 栅极 → 源漏 → 退火/硅化物，不能换</td></tr>
+    <tr><td>自对准</td><td>栅极当挡板，源漏注入自动对齐；侧墙再往外推 20–40 nm</td></tr>
+    <tr><td>栅氧</td><td>1.5 nm，厚度均匀性 ±0.1 nm；薄到隧穿 → 换 High-k</td></tr>
+    <tr><td>栅极</td><td>先进工艺用 gate-last（假栅挖掉再填金属），因为高温和金属不共存</td></tr>
+    <tr><td>LDD</td><td>浅而淡，摊平栅极边缘电场，换来可靠性</td></tr>
+    <tr><td>侧墙</td><td>沉积后各向异性回刻做出来，宽度 = 沉积厚度</td></tr>
+    <tr><td>激光退火</td><td>1300 ℃ 只维持毫秒，激活但不扩散</td></tr>
+    <tr><td>硅化物</td><td>NiSi 把接触电阻降三个数量级</td></tr>
+    <tr><td>大马士革</td><td>刻沟 → 铺阻挡 → 电镀铜 → CMP，因为铜不能刻蚀</td></tr>
+    <tr><td>后道分层</td><td>下层细（走局部），上层粗（走全局、供电源）</td></tr>
+    <tr><td>CMP</td><td>焦深只有 50 nm，每层都要磨平</td></tr>
+  </table>
+</div>
+
+<h3>后续分章</h3>
+
+<table>
+  <tr><th>章</th><th>主题</th><th>这一章要展开的</th></tr>
+  <tr><td>7.1</td><td><b>氧化</b></td><td>Deal-Grove 模型、0.44 推导、干氧 vs 湿氧、五种用途</td></tr>
+  <tr><td>7.2</td><td><b>光刻</b></td><td>五步循环、正胶负胶、瑞利判据、多重曝光、EUV</td></tr>
+  <tr><td>7.3</td><td><b>刻蚀</b></td><td>湿法 vs 干法、RIE 三件事、选择比/各向异性/均匀性</td></tr>
+  <tr><td>7.4</td><td><b>掺杂</b></td><td>扩散 vs 注入、三参数、沟道效应、固溶度</td></tr>
+  <tr><td>7.5</td><td><b>退火</b></td><td>三个矛盾、热预算、炉管/RTA/激光三代</td></tr>
+  <tr><td>7.6</td><td><b>沉积</b></td><td>CVD/PVD/ALD、台阶覆盖、深宽比、应力</td></tr>
+  <tr><td>7.7</td><td><b>平坦化</b></td><td>CMP 的化学与机械、碟形凹陷、图形密度</td></tr>
+  <tr><td>7.8</td><td><b>金属化</b></td><td>铝换铜、电镀、阻挡层、新金属（Co/Ru）</td></tr>
+</table>
+
+<div class="card good">
+  <span class="t">本章要带走的三件事</span>
+  <p style="margin:0"><b>① 前道的精髓是自对准</b>——用结构本身当掩模，一次光刻定栅极，后面全靠侧墙自动分层。<br>
+  <b>② 后道的精髓是"反过来做"</b>——铜不能刻蚀，所以先挖沟再填铜，最后 CMP 磨平。<br>
+  <b>③ 450 ℃ 是硬墙</b>——高温做器件、低温做互连，顺序不是设计选择，是物理强制。</p>
+</div>
+
+<div class="card note">
+  <span class="t">参考口径</span>
+  <p style="margin:0">数值取自公开教材与厂商公开资料：ITRS/IRDS 路线图、Intel/Samsung/TSMC 工艺公开数据。不同工艺节点的具体参数有差异，文中给的是量级参考。</p>
+</div>
+
+</div>
+</div>
+</body>
+</html>

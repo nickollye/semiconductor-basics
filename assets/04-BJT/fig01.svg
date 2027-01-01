@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nPlus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5aa8d8"/><stop offset="100%" stop-color="#2c7aa8"/>
+    </linearGradient>
+    <linearGradient id="pBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d88a9a"/><stop offset="100%" stop-color="#a85a6a"/>
+    </linearGradient>
+    <linearGradient id="nColl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ab4d8"/><stop offset="100%" stop-color="#4a8ab0"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 主体 -->
+    <rect x="120" y="80" width="300" height="80" fill="url(#nPlus)"/>
+    <text x="270" y="126" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">n⁺ 发射区</text>
+    <text x="270" y="148" text-anchor="middle" font-size="12" fill="#dceeft">重掺杂，10²⁰</text>
+
+    <rect x="120" y="160" width="300" height="52" fill="url(#pBase)"/>
+    <text x="270" y="188" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">p 基区</text>
+    <text x="270" y="206" text-anchor="middle" font-size="12" fill="#fce8ec">很薄，10¹⁷</text>
+
+    <rect x="120" y="212" width="300" height="108" fill="url(#nColl)"/>
+    <text x="270" y="262" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">n 集电区</text>
+    <text x="270" y="284" text-anchor="middle" font-size="12" fill="#dceeft">中等掺杂，10¹⁵</text>
+
+    <!-- 两个结的位置 -->
+    <line x1="100" y1="160" x2="440" y2="160" stroke="#b3261e" stroke-width="2" stroke-dasharray="7 5"/>
+    <line x1="100" y1="212" x2="440" y2="212" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="450" y="164" font-size="13" fill="#b3261e">发射结（正偏）</text>
+    <text x="450" y="216" font-size="13" fill="#0f766e">集电结（反偏）</text>
+
+    <!-- 三个电极 -->
+    <line x1="270" y1="80" x2="270" y2="40" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="270" y="32" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">E</text>
+
+    <line x1="420" y1="186" x2="480" y2="186" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="492" y="191" font-size="14" fill="#1a1f26" font-weight="700">B</text>
+
+    <line x1="270" y1="320" x2="270" y2="360" stroke="#1a1f26" stroke-width="2.6"/>
+    <text x="270" y="378" text-anchor="middle" font-size="14" fill="#1a1f26" font-weight="700">C</text>
+
+    <!-- 左侧说明 -->
+    <g transform="translate(40,90)" font-size="12" fill="#7a8797">
+      <text x="0" y="0">三层交替掺杂</text>
+      <text x="0" y="20">= 两个 PN 结</text>
+      <text x="0" y="52">两个结的偏置</text>
+      <text x="0" y="72">决定了工作状态</text>
+    </g>
+  </g>
+</svg>

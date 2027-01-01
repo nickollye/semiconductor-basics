@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半导体基础 02 · 能带与载流子</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1a1f26; --ink2:#4a5563; --ink3:#7a8797;
+  --line:#dfe4ea; --blue:#1f4e8c; --blue-soft:#eaf1fa; --red:#b3261e; --red-soft:#fdecea;
+  --teal:#0f766e; --teal-soft:#e6f4f1; --amber:#9a6a00; --amber-soft:#fdf6e3;
+  --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:224px 1fr;gap:36px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0 16px 60px}.toc{display:none}}
+
+.hero{grid-column:1/-1;padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .tag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--blue);
+  background:var(--blue-soft);padding:4px 10px;border-radius:3px;margin-bottom:18px}
+.hero h1{font-size:38px;line-height:1.3;margin:0 0 12px;letter-spacing:-.5px}
+.hero .sub{font-size:17px;color:var(--ink2);margin:0 0 18px}
+.hero .meta{font-size:13px;color:var(--ink3)}
+.hero .meta span{margin-right:18px}
+
+.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;padding-top:28px}
+.toc h4{font-size:11px;letter-spacing:.14em;color:var(--ink3);margin:0 0 12px;font-weight:600}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:5px 10px;border-left:2px solid transparent;
+  border-radius:0 4px 4px 0;transition:.15s}
+.toc a:hover{background:#fff;color:var(--blue);border-left-color:var(--blue)}
+.toc a.on{background:#fff;color:var(--blue);border-left-color:var(--blue);font-weight:600}
+.toc .num{display:inline-block;width:22px;color:var(--ink3);font-family:var(--mono);font-size:12px}
+
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px 38px;margin-bottom:22px}
+@media(max-width:600px){section{padding:22px 18px}}
+h2{font-size:25px;margin:0 0 6px;letter-spacing:-.3px;line-height:1.4}
+h2 .idx{color:var(--blue);font-family:var(--mono);font-size:19px;margin-right:10px;opacity:.75}
+h2+.lead{color:var(--ink2);font-size:15.5px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px dashed var(--line)}
+h3{font-size:18.5px;margin:34px 0 12px;padding-left:11px;border-left:4px solid var(--blue);line-height:1.5}
+h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+strong{color:#0d2c54}
+em{font-style:normal;background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 2px}
+code{font-family:var(--mono);font-size:13.5px;background:#f1f3f6;padding:2px 6px;border-radius:3px;color:#8a2f2a}
+
+.fig{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:18px 16px 10px;margin:22px 0}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--ink3);text-align:center;margin-top:10px;line-height:1.6}
+.cap b{color:var(--ink2)}
+
+.formula{background:var(--blue-soft);border-left:3px solid var(--blue);padding:12px 16px;margin:16px 0;
+  font-family:var(--mono);font-size:14.5px;line-height:2;color:#12355f;overflow-x:auto}
+.formula .fr{color:var(--ink2);font-size:13px;font-family:inherit}
+
+.note{background:var(--teal-soft);border-left:3px solid var(--teal);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#0b4f49}
+.note b{color:#06403b}
+.warn{background:var(--red-soft);border-left:3px solid var(--red);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#7a1a15}
+.warn b{color:#6b120e}
+.eng{background:var(--amber-soft);border-left:3px solid var(--amber);padding:13px 16px;margin:16px 0;font-size:14.5px;color:#6b4a00}
+.eng b{color:#573b00}
+.eng::before{content:"⚙ 与工艺 / 面试的接口";display:block;font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--amber);margin-bottom:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;overflow:hidden;border-radius:6px}
+th{background:#eef2f7;color:#22364f;text-align:left;padding:9px 11px;font-weight:600;border-bottom:2px solid #d3dbe5;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #edf0f4;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafbfc}
+td.num,th.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.kcard{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.kcard .t{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.06em;margin-bottom:5px}
+.kcard .v{font-size:15px;color:var(--ink);line-height:1.65}
+.kcard .v b{font-family:var(--mono);font-size:16px;color:#8a2f2a}
+
+.script{background:#f7f8fa;border:1px dashed #c3ccd8;border-radius:8px;padding:16px 18px;margin:18px 0;font-size:14px}
+.script .row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0;border-bottom:1px dotted #dde3ea}
+.script .row:last-child{border-bottom:none}
+.script .sh{color:var(--blue);font-weight:600;font-size:13px}
+.script .sd{color:var(--ink2)}
+
+.qa{counter-reset:q}
+.qa .item{padding:12px 0;border-bottom:1px solid #eef1f5}
+.qa .item:last-child{border-bottom:none}
+.qa .q{font-weight:600;margin-bottom:5px}
+.qa .q::before{counter-increment:q;content:"Q" counter(q) "　";color:var(--blue);font-family:var(--mono);font-size:13px}
+.qa .a{color:var(--ink2);font-size:14.5px;padding-left:30px}
+.qa .a::before{content:"答　";color:var(--ink3);font-size:13px}
+
+.footer{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);padding:24px 0 0;border-top:1px solid var(--line);margin-top:10px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;background:var(--blue-soft);color:var(--blue);margin-right:6px}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.pill.g{background:var(--teal-soft);color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">半导体基础 · 第二讲</div>
+  <h1>能带与载流子</h1>
+  <p class="sub">从"电子为什么只能在某些能量上存在"讲到"我手上这片硅到底有几个载流子、跑得多快"——把第一讲的晶格地基，换成可计算的电学模型。</p>
+  <div class="meta"><span>文档版本 v1.0</span><span>2026-10-24</span><span>配套：视频脚本 / 自测考卷</span></div>
+</header>
+
+<nav class="toc">
+  <h4>本讲目录</h4>
+  <a href="#s1"><span class="num">01</span>原子能级如何变成能带</a>
+  <a href="#s2"><span class="num">02</span>布洛赫定理与 E-k 图</a>
+  <a href="#s3"><span class="num">03</span>有效质量</a>
+  <a href="#s4"><span class="num">04</span>态密度与费米分布</a>
+  <a href="#s5"><span class="num">05</span>本征载流子浓度</a>
+  <a href="#s6"><span class="num">06</span>掺杂与电离</a>
+  <a href="#s7"><span class="num">07</span>费米能级的位置</a>
+  <a href="#s8"><span class="num">08</span>迁移率与散射</a>
+  <a href="#s9"><span class="num">09</span>非平衡载流子</a>
+  <a href="#s10"><span class="num">10</span>工程接口：五种测量</a>
+  <a href="#s11"><span class="num">11</span>常见误区与口径</a>
+  <a href="#s12"><span class="num">12</span>速记与自测</a>
+  <a href="#s13"><span class="num">13</span>参考资料与版本</a>
+</nav>
+
+<main>
+
+<section id="s1">
+  <h2><span class="idx">01</span>原子能级如何变成能带</h2>
+  <p class="lead">孤立原子只有几条能级，固体里却变成"带"。这一步跨过去，后面所有公式才有立足点。</p>
+
+  <h3>1.1 两个原子：能级分裂成两条</h3>
+  <p>把两个相同的原子靠近，它们的电子云开始重叠。原来各自简并的同一能级，会分裂成<strong>两条</strong>：一条能量略低（成键），一条略高（反键）。原子数越多，分裂出的能级越多、越密。</p>
+  <p>一块硅里有 5×10²² 个原子（每立方厘米），分裂出的能级密到<strong>准连续</strong>——这就是能带。所以能带不是"电子能级被拉宽了"，而是<strong>海量能级挤在一起，看起来像连续的带</strong>。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 1 atom -->
+      <g>
+        <line x1="90" y1="70" x2="180" y2="70" stroke="#2e5aac" stroke-width="3"/>
+        <text x="135" y="56" font-size="12" fill="#4a5563" text-anchor="middle">单原子：一条能级</text>
+        <text x="135" y="250" font-size="13" fill="#1f4e8c" text-anchor="middle">1 个原子</text>
+      </g>
+      <!-- 2 atoms -->
+      <g>
+        <line x1="250" y1="62" x2="340" y2="62" stroke="#2e5aac" stroke-width="3"/>
+        <line x1="250" y1="82" x2="340" y2="82" stroke="#2e5aac" stroke-width="3"/>
+        <text x="295" y="46" font-size="12" fill="#4a5563" text-anchor="middle">分裂成 2 条</text>
+        <text x="295" y="250" font-size="13" fill="#1f4e8c" text-anchor="middle">2 个原子</text>
+      </g>
+      <!-- 8 atoms -->
+      <g>
+        <line x1="410" y1="52" x2="500" y2="52" stroke="#2e5aac" stroke-width="3"/>
+        <line x1="410" y1="66" x2="500" y2="66" stroke="#2e5aac" stroke-width="3"/>
+        <line x1="410" y1="80" x2="500" y2="80" stroke="#2e5aac" stroke-width="3"/>
+        <line x1="410" y1="94" x2="500" y2="94" stroke="#2e5aac" stroke-width="3"/>
+        <line x1="410" y1="108" x2="500" y2="108" stroke="#2e5aac" stroke-width="3"/>
+        <text x="455" y="38" font-size="12" fill="#4a5563" text-anchor="middle">8 条，挨得更近</text>
+        <text x="455" y="250" font-size="13" fill="#1f4e8c" text-anchor="middle">8 个原子</text>
+      </g>
+      <!-- band -->
+      <g>
+        <rect x="570" y="40" width="90" height="86" fill="#dbe8f8" stroke="#2e5aac" stroke-width="1"/>
+        <rect x="570" y="150" width="90" height="86" fill="#f6e4e2" stroke="#b3261e" stroke-width="1"/>
+        <text x="615" y="30" font-size="12.5" fill="#1f4e8c" text-anchor="middle">导带（空）</text>
+        <text x="615" y="252" font-size="12.5" fill="#b3261e" text-anchor="middle">价带（满）</text>
+        <line x1="600" y1="126" x2="600" y2="150" stroke="#4a5563" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="668" y="143" font-size="12" fill="#4a5563">带隙 Eg</text>
+        <text x="615" y="278" font-size="13" fill="#1f4e8c" text-anchor="middle">≈10²² 个原子</text>
+      </g>
+      <text x="716" y="80" font-size="12.5" fill="#4a5563">能级密度高到</text>
+      <text x="716" y="100" font-size="12.5" fill="#4a5563">看成"连续"</text>
+      <text x="716" y="180" font-size="12.5" fill="#4a5563">满带不导电：</text>
+      <text x="716" y="200" font-size="12.5" fill="#4a5563">没有空位让电子动</text>
+    </svg>
+    <div class="cap"><b>图 1</b>　从孤立原子到能带：能级随原子数增加而分裂、加密，最终形成准连续的导带与价带；中间留出的能量禁区就是带隙。</div>
+  </div>
+
+  <h3>1.2 满带为什么不导电</h3>
+  <p>价带被电子填满，看起来"电子很多"，但电流需要电子<strong>改变动量</strong>。满带里所有状态都被占，泡利不相容原理不允许某个电子挪到已被占的座位上——整体净流动为零。</p>
+  <p>所以导电的前提是<strong>有空的座位</strong>：要么把电子激发到导带（留下空穴），要么掺入杂质提供额外电子。半导体的整个故事，就是"如何可控地在满带里开洞、在空带里放人"。</p>
+
+  <div class="note">
+    <b>一句话记住：</b>满带 + 空带 = 绝缘体；满带 + 少量激发 = 半导体；半满 = 金属。硅的带隙 1.12 eV，室温热能量 kT ≈ 0.0259 eV，激发概率 ~e<sup>−21</sup>，极小但非零——这正是半导体"可控"的根源：掺杂能把载流子提高 5 个数量级，而热激发只能提供微不足道的本底。
+  </div>
+
+  <h3>1.3 带隙的物理来源</h3>
+  <p>带隙大小由<strong>原子种类与键合强度</strong>决定：共价键越强，把电子从键里"拽出来"需要的能量越大，带隙越宽。</p>
+  <table>
+    <thead><tr><th>材料</th><th class="num">Eg (eV, 300 K)</th><th class="num">ni (cm⁻³)</th><th>键合特征</th></tr></thead>
+    <tbody>
+      <tr><td>Ge</td><td class="num">0.66</td><td class="num">2.4×10¹³</td><td>键弱，易激发</td></tr>
+      <tr><td>Si</td><td class="num">1.12</td><td class="num">1.0×10¹⁰</td><td>工业主力</td></tr>
+      <tr><td>GaAs</td><td class="num">1.42</td><td class="num">2×10⁶</td><td>直接带隙，光电器件</td></tr>
+      <tr><td>4H-SiC</td><td class="num">3.26</td><td class="num">~10⁻⁹</td><td>宽禁带，功率</td></tr>
+      <tr><td>GaN</td><td class="num">3.40</td><td class="num">~10⁻¹⁰</td><td>宽禁带，射频 / 光</td></tr>
+    </tbody>
+  </table>
+  <p>注意 ni 的跨度：从 Ge 的 10¹³ 到 GaN 的 10⁻¹⁰，相差 <strong>23 个数量级</strong>。这就是为什么宽禁带器件能在高温下工作——热生载流子少到可以忽略。</p>
+
+  <div class="eng">
+    选材料时，"带隙"几乎是第一位的硬约束：<b>Si</b> 负责逻辑与成熟工艺（1.12 eV，ni 适中，pn 结行为好控）；<b>SiC/GaN</b> 负责高压高温（3.2–3.4 eV，本征漏电低三个数量级以上）；<b>GaAs/InP</b> 负责发光与射频（直接带隙，发光效率高）。面试问"为什么功率器件用 SiC 不用 Si"，标准答案的第一层就是带隙与本征载流子浓度。
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="idx">02</span>布洛赫定理与 E-k 图</h2>
+  <p class="lead">能带图（E-k 图）是半导体行业的"地图"。会读它，等于会读器件。</p>
+
+  <h3>2.1 周期性给的通行证</h3>
+  <p>晶体里电子面对的是<strong>周期性势场</strong> V(r) = V(r + R)。布洛赫定理说：这种势场里的电子波函数必然长成</p>
+  <div class="formula">ψ<sub>k</sub>(r) = u<sub>k</sub>(r) · e<sup>i k·r</sup>　　<span class="fr">u<sub>k</sub>(r) 与晶格同周期，k 是波矢</span></div>
+  <p>直白地说：电子不再是"被原子拴住的电子"，而是<strong>在整个晶体里传播的波</strong>，只是振幅被晶格周期性地调制。这就是第一讲"平移之后自己和自己重合"的量子版本——周期性让波可以无损耗地穿过整块晶体。</p>
+  <p>反过来，一旦周期性被破坏（缺陷、界面、杂质），这套描述就局部失效，波被散射——这就是后面迁移率下降的物理根源。</p>
+
+  <h3>2.2 E-k 图怎么读</h3>
+  <p>把能量 E 对波矢 k 画出来，得到能带结构。k 与动量成正比（p = ħk），所以 E-k 图的斜率就是<strong>群速度</strong>，曲率决定<strong>有效质量</strong>。</p>
+  <p><strong>读图先定方向：</strong>纵轴是能量，<em>向上增大</em>。所以导带在 k=0 处"下凹"（那是最低能量），价带在 k=0 处"上凸"（那是最高能量）。画反了就会得出"导带底在带顶"的荒唐结论。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 直接带隙 -->
+      <g>
+        <line x1="70" y1="300" x2="380" y2="300" stroke="#9aa7b6" stroke-width="1.2"/>
+        <line x1="70" y1="40" x2="70" y2="300" stroke="#9aa7b6" stroke-width="1.2"/>
+        <text x="225" y="326" font-size="12" fill="#4a5563" text-anchor="middle">波矢 k</text>
+        <text x="34" y="176" font-size="12" fill="#4a5563">E</text>
+
+        <!-- 导带：∪ 形，最低点在 k=0 -->
+        <path d="M110,110 Q225,190 340,110" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+        <!-- 价带：∩ 形，最高点在 k=0 -->
+        <path d="M110,290 Q225,210 340,290" fill="none" stroke="#b3261e" stroke-width="3"/>
+
+        <circle cx="225" cy="150" r="5" fill="#1f4e8c"/>
+        <circle cx="225" cy="250" r="5" fill="#b3261e"/>
+
+        <!-- Eg 双箭头 -->
+        <line x1="225" y1="156" x2="225" y2="244" stroke="#9a6a00" stroke-width="1.6"/>
+        <path d="M225,156 l-4,8 l8,0 z" fill="#9a6a00"/>
+        <path d="M225,244 l-4,-8 l8,0 z" fill="#9a6a00"/>
+        <text x="236" y="208" font-size="12" fill="#9a6a00">Eg</text>
+
+        <text x="128" y="146" font-size="11.5" fill="#1f4e8c">导带（下凹，最低点即 E_C）</text>
+        <text x="128" y="272" font-size="11.5" fill="#b3261e">价带（上凸，最高点即 E_V）</text>
+        <text x="225" y="332" font-size="13" fill="#1f4e8c" text-anchor="middle">直接带隙：导带底与价带顶在同一个 k</text>
+      </g>
+
+      <!-- 间接带隙 -->
+      <g>
+        <line x1="520" y1="300" x2="860" y2="300" stroke="#9aa7b6" stroke-width="1.2"/>
+        <line x1="520" y1="40" x2="520" y2="300" stroke="#9aa7b6" stroke-width="1.2"/>
+        <text x="690" y="326" font-size="12" fill="#4a5563" text-anchor="middle">波矢 k</text>
+
+        <!-- 价带最高点在 k=0（x=710） -->
+        <path d="M560,290 Q710,210 850,290" fill="none" stroke="#b3261e" stroke-width="3"/>
+        <!-- 导带最低点在右侧（x≈790） -->
+        <path d="M560,110 C660,192 730,172 790,150 C820,142 838,140 850,142" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+
+        <circle cx="710" cy="250" r="5" fill="#b3261e"/>
+        <circle cx="790" cy="150" r="5" fill="#1f4e8c"/>
+
+        <!-- 能量差 Eg（垂直）与动量差 Δk（水平） -->
+        <line x1="710" y1="250" x2="790" y2="250" stroke="#9a6a00" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="790" y1="250" x2="790" y2="156" stroke="#9a6a00" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="748" y="244" font-size="11" fill="#9a6a00" text-anchor="middle">Δk</text>
+        <text x="797" y="206" font-size="11.5" fill="#9a6a00">Eg</text>
+
+        <text x="600" y="118" font-size="11.5" fill="#4a5563">导带底不在 k=0</text>
+        <text x="600" y="278" font-size="11.5" fill="#b3261e">价带顶在 k=0</text>
+        <text x="690" y="332" font-size="13" fill="#b3261e" text-anchor="middle">间接带隙：两者错开，差一个 Δk</text>
+      </g>
+    </svg>
+    <div class="cap"><b>图 2</b>　直接带隙与间接带隙。左：GaAs 类，导带底与价带顶在同一个 k 处，电子可直接跃迁发光。右：Si/Ge，导带底相对价带顶偏了 Δk，跃迁必须靠<b>声子</b>补足这部分动量，属二阶过程，概率低几个数量级——这就是硅不发光的原因。<br>注意纵轴方向：导带"下凹"处才是最低能量，别把图形看成"导带底在上面"。</div>
+  </div>
+
+  <h3>2.3 为什么硅不能做激光器</h3>
+  <p>发光要求电子从导带落到价带时<strong>能量和动量同时守恒</strong>。光子动量极小（≈0），所以只有"导带底与价带顶在同一个 k"（直接带隙）才能直接辐射复合。</p>
+  <p>硅是间接带隙，跃迁必须借助<strong>声子</strong>补足动量，属于二阶过程，概率低几个数量级，复合主要走非辐射通道（SRH、俄歇）——能量变成热。这就是为什么硅基光源研究了几十年仍未大规模商用，而 GaAs、InP、GaN 天生适合做 LED 与激光器。</p>
+
+  <div class="note">
+    <b>延伸：</b>应变可以"改造"能带。对硅施加双轴张应变，能带结构改变、载流子有效质量降低、迁移率提升——这就是 90 nm 之后<b>应变硅</b>工艺的物理基础。同理，Ge 在 0.8% 张应变下会从间接带隙转为直接带隙，是硅光子的研究热点。
+  </div>
+
+  <div class="eng">
+    工程上一个常被问的点：<b>为什么光刻/刻蚀里说"硅对红外透明"</b>？因为光子能量低于 1.12 eV（波长 &gt; 1.1 μm）时无法激发带间跃迁，硅在近红外是透明的。这也是硅光波导、红外窗口、以及某些背面检测（如 IR 观察对准）能用硅的原因。
+  </div>
+
+  <h3>2.4 那硅基太阳能电池怎么工作？间接带隙不是"跃不过去"吗</h3>
+  <p>这是最容易被图 2 误导的地方：<strong>"间接"不等于"不能吸收"，只是吸收得慢</strong>。</p>
+
+  <h4>吸收与发光是两件不同的事</h4>
+  <p>发光要求电子在导带底"掉"回价带顶，两个态必须<strong>能量、动量同时对上</strong>，所以只有直接带隙能高效发光。而<strong>吸收</strong>是反过程：光子进来，把电子从价带提到导带。硅里这一步同样需要声子帮忙，属于二阶过程——<em>概率低，但不是零</em>。</p>
+  <p>概率低体现在一个参数上：<strong>吸收系数 α</strong>。</p>
+
+  <table>
+    <thead><tr><th>材料</th><th class="num">α（近带边）</th><th>吸收 90% 所需厚度</th><th>实际器件厚度</th></tr></thead>
+    <tbody>
+      <tr><td>GaAs（直接）</td><td class="num">~10⁴ cm⁻¹</td><td class="num">~1 μm</td><td>2–5 μm（薄膜电池）</td></tr>
+      <tr><td>c-Si（间接）</td><td class="num">~10³ cm⁻¹</td><td class="num">~100 μm</td><td>130–180 μm</td></tr>
+    </tbody>
+  </table>
+
+  <p>差了约 10 倍，但硅片本来就做得厚（180 μm），再加上三个"光程放大"手段，吸收率可以做到 90% 以上：</p>
+  <ul>
+    <li><strong>表面织构</strong>：碱液腐蚀出金字塔绒面，光斜着进去，光程变成 2–3 倍；</li>
+    <li><strong>背面反射</strong>：没吸收完的光被反射回来再走一遍；</li>
+    <li><strong>减反膜</strong>（SiNₓ）：减少表面反射损失。</li>
+  </ul>
+  <p>所以"间接"的代价是<strong>片子必须厚</strong>，而不是"不能发电"。</p>
+
+  <h4>太阳能电池要的不是发光，是"吸收 → 分离 → 收集"</h4>
+  <table>
+    <thead><tr><th>环节</th><th>硅怎么做到</th></tr></thead>
+    <tbody>
+      <tr><td>吸收</td><td>厚片 + 织构，α 低但光程长</td></tr>
+      <tr><td>分离</td><td>pn 结内建电场把电子空穴拉开（第三讲）</td></tr>
+      <tr><td>收集</td><td>少子扩散长度 L ≈ 几百 μm &gt; 片厚，来得及走到结区</td></tr>
+    </tbody>
+  </table>
+  <p>硅的少子寿命长（μs–ms 级），扩散长度天然够用；这恰好是它"间接带隙 + 高纯度"带来的隐性好处的反面——纯度不够、寿命短，厚片就收集不到。</p>
+
+  <h4>为什么不用 GaAs 这些"高效"材料</h4>
+  <p>效率确实高，但光伏竞争的是<strong>每度电的成本</strong>，不是单块电池的效率：</p>
+
+  <table>
+    <thead><tr><th></th><th>晶体硅</th><th>GaAs 薄膜</th><th>GaAs 多结（聚光）</th></tr></thead>
+    <tbody>
+      <tr><td>量产效率</td><td>22–26%（PERC / TOPCon）</td><td>28–30%</td><td>40–47%（实验室）</td></tr>
+      <tr><td>衬底成本</td><td>低（砂→硅，产业链成熟）</td><td>高（GaAs 衬底贵 ~100 倍）</td><td>极高</td></tr>
+      <tr><td>原料丰度</td><td>地壳第二丰富</td><td>Ga、As 稀缺且有毒性</td><td>同左</td></tr>
+      <tr><td>尺寸 / 机械强度</td><td>12 英寸、韧性好</td><td>6 英寸、脆</td><td>小面积</td></tr>
+      <tr><td>组件成本</td><td>≈0.15–0.2 美元/W</td><td>高 1–2 个数量级</td><td>仅限卫星 / 聚光电站</td></tr>
+    </tbody>
+  </table>
+
+  <p>关键约束是<strong>规模</strong>：全球光伏装机已经到 TW 级，需要的是"地球上够用、每瓦几分钱"的材料。GaAs 的效率优势（+5 个百分点）完全被成本劣势（×10~100）淹没。这就是为什么高效材料只出现在卫星、无人机、聚光电站这些"不计成本"的场景。</p>
+
+  <div class="note">
+    <b>一句话总结：</b>间接带隙让硅"吸收慢"，但工程上用<b>厚度 + 织构</b>补偿了；而它"便宜、够用、能大规模"的优势，是任何高效材料都换不来的。<b>光伏选材料，选的是度电成本，不是实验室效率。</b>（单结理论极限由 Shockley–Queisser 给出，约 33%，硅的 26–27% 已相当接近。）
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="idx">03</span>有效质量：把复杂装进一个 m*</h2>
+  <p class="lead">真实能带不是抛物线，但我们偏要用抛物线去算。有效质量就是这个"偷懒"的合法性来源。</p>
+
+  <h3>3.1 定义与物理含义</h3>
+  <p>把能带极值附近展开成抛物线，曲率对应一个等效质量：</p>
+  <div class="formula">m* = ħ² / (d²E/dk²)　　<span class="fr">曲率越大 → m* 越小 → 越"轻" → 迁移率越高</span></div>
+  <p>它不是电子的真实质量，而是<strong>晶格势场对电子运动的"惯性"修正</strong>。同样的外力下，m* 小的电子加速度大。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="80" y1="230" x2="820" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="80" y1="40" x2="80" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="450" y="262" font-size="12" fill="#4a5563" text-anchor="middle">波矢 k</text>
+      <text x="36" y="140" font-size="12" fill="#4a5563">E</text>
+      <!-- 陡峭：小质量 -->
+      <path d="M120,60 Q220,120 320,60" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="220" y="48" font-size="12.5" fill="#1f4e8c" text-anchor="middle">陡：m* 小（GaAs 电子 0.067 m₀）</text>
+      <!-- 平缓：大质量 -->
+      <path d="M420,90 Q560,220 700,90" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <text x="560" y="80" font-size="12.5" fill="#b3261e" text-anchor="middle">平：m* 大（Si 空穴 ~0.5 m₀）</text>
+      <text x="760" y="150" font-size="12" fill="#4a5563">同样 Δk</text>
+      <text x="760" y="170" font-size="12" fill="#4a5563">能量变化不同</text>
+    </svg>
+    <div class="cap"><b>图 3</b>　能带越"陡"，有效质量越小，载流子越容易加速。GaAs 电子有效质量只有 0.067 m₀，所以电子迁移率高达 8500 cm²/(V·s)；硅电子 0.26 m₀，迁移率约 1400。</div>
+  </div>
+
+  <h3>3.2 硅的两个特殊之处</h3>
+  <p><strong>① 电子有六个等价的"谷"。</strong>硅的导带极小值不在 k=0，而在六个 &lt;100&gt; 方向的 X 点附近。所以硅的电子要用"纵向/横向有效质量"加"谷数"来描述，这也是为什么理论算出的 ni（6.95×10⁹）与实测（1.0×10¹⁰）差一个因子——有效质量本身随温度变化，低温回旋共振测的值不能直接搬到 300 K。</p>
+  <p><strong>② 空穴有"重空穴/轻空穴"两套。</strong>价带顶是简并的，曲率不同给出 m<sub>lh</sub> 与 m<sub>hh</sub>，导电主要靠重空穴（态密度大），但轻空穴迁移率高。工程上说的"空穴迁移率 450"是两者综合后的宏观值。</p>
+
+  <table>
+    <thead><tr><th>材料</th><th class="num">m*<sub>e</sub>/m₀</th><th class="num">m*<sub>h</sub>/m₀</th><th class="num">μ<sub>n</sub> (cm²/V·s)</th><th class="num">μ<sub>p</sub> (cm²/V·s)</th></tr></thead>
+    <tbody>
+      <tr><td>Si</td><td class="num">0.26（导电）</td><td class="num">0.39（重空穴）</td><td class="num">1400</td><td class="num">450</td></tr>
+      <tr><td>Ge</td><td class="num">0.12</td><td class="num">0.28</td><td class="num">3900</td><td class="num">1900</td></tr>
+      <tr><td>GaAs</td><td class="num">0.067</td><td class="num">0.45</td><td class="num">8500</td><td class="num">400</td></tr>
+      <tr><td>4H-SiC</td><td class="num">0.29</td><td class="num">—</td><td class="num">900</td><td class="num">120</td></tr>
+      <tr><td>GaN</td><td class="num">0.20</td><td class="num">—</td><td class="num">1000–2000</td><td class="num">~30</td></tr>
+    </tbody>
+  </table>
+  <p>注意 GaN 的空穴迁移率只有约 30——这直接导致 p 型 GaN 的电阻率很难做低，是 GaN 器件（尤其是 p-GaN 栅的 HEMT）的核心难点之一。</p>
+
+  <div class="eng">
+    面试常问"<b>为什么 PMOS 比 NMOS 弱</b>"：硅的空穴迁移率只有电子的 1/3 左右（450 vs 1400），同样尺寸下 PMOS 驱动电流小。工艺上的对策是<b>把 PMOS 做宽</b>（W/L 加大），或者在 (110) 面上做（第一讲提过空穴迁移率约翻倍），或者用<b>SiGe 源漏</b>施加压应变提升空穴迁移率。
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="idx">04</span>态密度与费米分布</h2>
+  <p class="lead">有两个问题要分开问：<strong>有多少座位</strong>（态密度），以及<strong>座位被占的概率</strong>（费米分布）。两者相乘才是载流子浓度。</p>
+
+  <h3>4.1 态密度：座位表</h3>
+  <p>三维自由电子气（抛物线能带）的态密度随能量按平方根增长：</p>
+  <div class="formula">g(E) = (1/2π²) · (2m*/ħ²)<sup>3/2</sup> · √(E − E<sub>C</sub>)　　<span class="fr">导带底以上</span></div>
+  <p>价带同理，从 E<sub>V</sub> 往下按 √(E<sub>V</sub> − E) 增长。工程上更常用的是把 g(E) 积分打包成的<strong>有效态密度</strong> N<sub>C</sub>、N<sub>V</sub>：</p>
+  <div class="formula">N<sub>C</sub> = 2 (2π m*<sub>e</sub> kT / h²)<sup>3/2</sup>　≈　2.8×10¹⁹ cm⁻³（Si, 300 K）
+N<sub>V</sub> = 2 (2π m*<sub>h</sub> kT / h²)<sup>3/2</sup>　≈　1.04×10¹⁹ cm⁻³（Si, 300 K）</div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="90" y1="250" x2="820" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="90" y1="40" x2="90" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="282" font-size="12" fill="#4a5563" text-anchor="middle">能量 E</text>
+      <text x="46" y="150" font-size="12" fill="#4a5563">g(E)</text>
+      <!-- 价带：E_V 处为 0，向左（能量更低）增大 -->
+      <path d="M330,250 Q215,205 120,118" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <!-- 导带：E_C 处为 0，向右增大 -->
+      <path d="M430,250 Q545,205 690,118" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <!-- 带隙 -->
+      <line x1="330" y1="40" x2="330" y2="250" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="430" y1="40" x2="430" y2="250" stroke="#dfe4ea" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="380" y="44" font-size="12" fill="#9a6a00" text-anchor="middle">Eg</text>
+      <text x="330" y="270" font-size="11" fill="#7a8797" text-anchor="middle">E_V</text>
+      <text x="430" y="270" font-size="11" fill="#7a8797" text-anchor="middle">E_C</text>
+      <!-- 标签（带描边，避免压线） -->
+      <text x="140" y="104" font-size="12.5" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">价带：∝ √(E_V − E)</text>
+      <text x="540" y="104" font-size="12.5" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">导带：∝ √(E − E_C)</text>
+      <text x="380" y="180" font-size="11.5" fill="#7a8797" text-anchor="middle">无允许态</text>
+    </svg>
+    <div class="cap"><b>图 4</b>　理想三维半导体的态密度：带内按 √E 增长，带隙内没有允许态。态密度只描述"座位数"，与温度无关；占据概率才随温度变。</div>
+  </div>
+
+  <h3>4.2 费米分布：占座概率</h3>
+  <div class="formula">f(E) = 1 / (1 + exp[(E − E<sub>F</sub>)/kT])</div>
+  <p>E<sub>F</sub> 是化学势（费米能级）。E = E<sub>F</sub> 时占据概率恰好 1/2；高于 E<sub>F</sub> 越多越空，低于越多越满。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="100" y1="240" x2="800" y2="240" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="100" y1="40" x2="100" y2="240" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="450" y="272" font-size="12" fill="#4a5563" text-anchor="middle">E（相对 E_F）</text>
+      <text x="56" y="140" font-size="12" fill="#4a5563">f(E)</text>
+      <!-- T=0 -->
+      <path d="M180,60 L450,60 L450,240 L720,240" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="560" y="82" font-size="12.5" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">T = 0 K（阶跃）</text>
+      <!-- 300K -->
+      <path d="M180,62 Q400,66 450,150 Q500,234 720,238" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <text x="560" y="176" font-size="12.5" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">T = 300 K</text>
+      <!-- 500K -->
+      <path d="M180,80 Q360,100 450,150 Q540,200 720,222" fill="none" stroke="#9a6a00" stroke-width="2.4" stroke-dasharray="6 4"/>
+      <text x="560" y="206" font-size="12.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">T = 500 K（更缓）</text>
+      <line x1="450" y1="40" x2="450" y2="240" stroke="#9aa7b6" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="450" y="30" font-size="12" fill="#4a5563" text-anchor="middle">E = E_F</text>
+      <text x="110" y="60" font-size="11.5" fill="#7a8797">1.0</text>
+      <text x="116" y="152" font-size="11.5" fill="#7a8797">0.5</text>
+    </svg>
+    <div class="cap"><b>图 5</b>　费米-狄拉克分布。0 K 时是理想阶跃；温度升高，"台阶"变缓，E_F 附近约 ±3kT 的范围内逐渐模糊。室温 kT = 0.0259 eV，所以这一模糊区只有约 0.16 eV 宽。</div>
+  </div>
+
+  <h3>4.3 非简并近似：指数尾巴</h3>
+  <p>当 E − E<sub>F</sub> ≫ kT（通常 &gt; 3kT）时，分母的 1 可以忽略：</p>
+  <div class="formula">f(E) ≈ exp[−(E − E<sub>F</sub>)/kT]　　<span class="fr">玻尔兹曼近似，非简并条件</span></div>
+  <p>这样积分才好看，才有教科书里那一串漂亮公式。一旦掺杂浓度高到 E<sub>F</sub> 逼近带边（&gt;~10¹⁸ cm⁻³），近似失效，必须用<strong>费米-狄拉克积分</strong>——这就是"简并"。</p>
+
+  <div class="warn">
+    <b>口径提醒：</b>所有"n = N<sub>C</sub>·exp[−(E<sub>C</sub>−E<sub>F</sub>)/kT]"形式的公式都建立在非简并假设上。重掺杂（&gt;10¹⁹）的源漏区，用这个式子算出的载流子浓度会<b>高估</b>，同时实际带隙因重掺杂而收缩（BGN），两者叠加使计算结果偏差可达一个数量级。做 TCAD 或算接触电阻时不能用教科书公式硬套。
+  </div>
+</section>
+
+<section id="s5">
+  <h2><span class="idx">05</span>本征载流子浓度</h2>
+  <p class="lead">ni 是半导体的"背景噪声"。它决定了漏电的下限，也决定了器件能在多高温度下工作。</p>
+
+  <h3>5.1 公式与推导</h3>
+  <p>本征时 n = p = n<sub>i</sub>。把 n、p 的表达式相乘，E<sub>F</sub> 会被消掉：</p>
+  <div class="formula">n·p = N<sub>C</sub>N<sub>V</sub> · exp(−E<sub>g</sub>/kT) = n<sub>i</sub>²
+n<sub>i</sub> = √(N<sub>C</sub>N<sub>V</sub>) · exp(−E<sub>g</sub>/2kT)</div>
+  <p>这个乘积只与材料、温度有关，<strong>与掺杂无关</strong>——掺杂只能改变 n 与 p 的分配，不能改变乘积。这是后面所有器件分析的基石（"质量作用定律"）。</p>
+
+  <h3>5.2 为什么算出来和书上不一样</h3>
+  <p>把 N<sub>C</sub>=2.8×10¹⁹、N<sub>V</sub>=1.04×10¹⁹、E<sub>g</sub>=1.12 eV、T=300 K 代进去：</p>
+  <div class="formula">√(N<sub>C</sub>N<sub>V</sub>) = 1.71×10¹⁹
+exp(−1.12 / 0.0517) = 3.86×10⁻¹⁰
+n<sub>i</sub> = 6.6×10⁹ cm⁻³</div>
+  <p>但工程手册和大多数教材用的是 <strong>1.0×10¹⁰</strong>（也有沿用 <strong>1.5×10¹⁰</strong> 的老教材）。差了 1.5–2.3 倍。原因不是谁算错了，而是：</p>
+  <ul>
+    <li><strong>有效质量是低温测量的</strong>（回旋共振），而它随温度变化；</li>
+    <li><strong>带隙随温度变化</strong>（Varshni 关系），300 K 的 1.12 eV 本身是拟合值；</li>
+    <li>重掺杂时还有<strong>带隙收缩</strong>（BGN），进一步抬高有效 ni。</li>
+  </ul>
+
+  <div class="warn">
+    <b>口径纠正：</b>本讲统一用 <b>n<sub>i</sub>(Si, 300 K) = 1.0×10¹⁰ cm⁻³</b>。若引用老教材的 1.5×10¹⁰，凡是用到 n<sub>i</sub>² 的地方（如 p = n<sub>i</sub>²/n）结果会差 2.25 倍。<b>同一个计算里不要混用两套值</b>——这是面试和工程计算里最常见的隐性错误。
+  </div>
+
+  <h3>5.3 温度依赖：每升 10 ℃，ni 翻一倍</h3>
+  <p>对 ln n<sub>i</sub> 求导，主导项来自指数：</p>
+  <div class="formula">d(ln n<sub>i</sub>)/dT ≈ E<sub>g</sub> / (2kT²)　　<span class="fr">300 K 附近，每升高 10 K，n<sub>i</sub> 约 ×2</span></div>
+  <p>验算：300 K → 310 K，指数因子变化 exp[6499×(1/300−1/310)] = e<sup>0.699</sup> = 2.01。所以"温度每升 10 ℃，本征载流子翻倍"在室温附近是定量成立的。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="110" y1="250" x2="800" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="110" y1="40" x2="110" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="282" font-size="12" fill="#4a5563" text-anchor="middle">1000 / T（K⁻¹）</text>
+      <text x="46" y="150" font-size="12" fill="#4a5563">log₁₀ nᵢ</text>
+      <!-- 网格 -->
+      <g stroke="#eef1f5" stroke-width="1">
+        <line x1="248" y1="40" x2="248" y2="250"/><line x1="386" y1="40" x2="386" y2="250"/>
+        <line x1="524" y1="40" x2="524" y2="250"/><line x1="662" y1="40" x2="662" y2="250"/>
+      </g>
+      <g font-size="11" fill="#7a8797" text-anchor="middle">
+        <text x="248" y="268">3.5</text><text x="386" y="268">3.0</text>
+        <text x="524" y="268">2.5</text><text x="662" y="268">2.0</text>
+      </g>
+      <g font-size="11" fill="#7a8797" text-anchor="end">
+        <text x="102" y="230">0</text><text x="102" y="172">5</text>
+        <text x="102" y="114">10</text><text x="102" y="56">15</text>
+      </g>
+      <!-- Ge：斜率最缓，ni 最高 -->
+      <path d="M110,85 L294,71 L524,52 L662,41 L754,40" fill="none" stroke="#9a6a00" stroke-width="3"/>
+      <!-- Si -->
+      <path d="M110,133 L294,110 L524,80 L662,62 L754,50" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <!-- GaAs：斜率最陡 -->
+      <path d="M110,182 L294,153 L524,116 L662,94 L754,78" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <!-- 标签 -->
+      <text x="400" y="66" font-size="12.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">Ge（0.66 eV）</text>
+      <text x="400" y="140" font-size="12.5" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">Si（1.12 eV）</text>
+      <text x="400" y="192" font-size="12.5" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">GaAs（1.42 eV）</text>
+      <!-- 300 K 参考线 -->
+      <line x1="294" y1="40" x2="294" y2="250" stroke="#c3ccd8" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="300" y="48" font-size="11.5" fill="#7a8797">300 K</text>
+      <text x="620" y="150" font-size="12" fill="#4a5563">斜率 ∝ Eg</text>
+      <text x="620" y="170" font-size="11.5" fill="#7a8797">带隙越大，温度敏感性越强</text>
+    </svg>
+    <div class="cap"><b>图 6</b>　本征载流子浓度随温度的变化（对数纵轴、横轴为 1000/T）。在对数-倒数坐标下近似为直线，斜率正比于带隙。Si 在 300 K 约为 10¹⁰，到 400 K 已升到 3.5×10¹²。</div>
+  </div>
+
+  <h3>5.4 工程含义</h3>
+  <table>
+    <thead><tr><th>温度</th><th class="num">ni (cm⁻³)</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>300 K</td><td class="num">1.0×10¹⁰</td><td>本征漏电的下限</td></tr>
+      <tr><td>350 K（77 ℃）</td><td class="num">2.8×10¹¹</td><td>pn 结反向电流上升约 30 倍</td></tr>
+      <tr><td>400 K（127 ℃）</td><td class="num">3.5×10¹²</td><td>轻掺杂器件开始"失控"</td></tr>
+      <tr><td>500 K（227 ℃）</td><td class="num">1.2×10¹⁴</td><td>本征载流子已超过部分轻掺杂浓度</td></tr>
+      <tr><td>600 K（327 ℃）</td><td class="num">1.4×10¹⁵</td><td>硅器件基本失效（禁带宽度极限）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eng">
+    这就是<b>为什么 SiC 能上 200 ℃ 而硅不行</b>：SiC 带隙 3.26 eV，在 500 K 时 ni 仍只有约 10⁻² cm⁻³，比掺杂低十几个数量级，器件行为完全由掺杂决定；硅在同样温度下 ni 已达 10¹⁴，接近漂移区的掺杂水平，pn 结"关不断"。<br>
+    也是<b>为什么 DRAM 要做刷新</b>、<b>为什么高温漏电是可靠性测试（HTRB、HTOL）的核心项</b>——根都在 n<sub>i</sub> 的指数增长上。
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="idx">06</span>掺杂：给满带开洞，给空带放人</h2>
+  <p class="lead">掺杂是半导体工业的"定义性操作"。浓度差一个数量级，器件行为完全不同。</p>
+
+  <h3>6.1 施主与受主</h3>
+  <p>硅是四价，替位掺入<strong>五价</strong>元素（P、As、Sb），多出的一个电子束缚很松，室温下几乎全部电离进入导带——这是<strong>施主</strong>，形成 N 型。掺入<strong>三价</strong>元素（B、Al、Ga、In），缺一个电子，形成空穴——这是<strong>受主</strong>，形成 P 型。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 能带条 -->
+      <rect x="120" y="50" width="660" height="60" fill="#dbe8f8" stroke="#2e5aac" stroke-width="1"/>
+      <rect x="120" y="190" width="660" height="60" fill="#f6e4e2" stroke="#b3261e" stroke-width="1"/>
+      <text x="450" y="40" font-size="13" fill="#1f4e8c" text-anchor="middle">导带 E_C</text>
+      <text x="450" y="270" font-size="13" fill="#b3261e" text-anchor="middle">价带 E_V</text>
+      <!-- 带隙 -->
+      <rect x="120" y="110" width="660" height="80" fill="#f7f8fa"/>
+      <text x="140" y="132" font-size="11.5" fill="#7a8797">带隙 Eg = 1.12 eV</text>
+      <!-- 施主能级 -->
+      <line x1="200" y1="134" x2="330" y2="134" stroke="#0f766e" stroke-width="3" stroke-dasharray="8 4"/>
+      <text x="265" y="126" font-size="12.5" fill="#0f766e" text-anchor="middle">E_D（+45 meV）</text>
+      <text x="342" y="140" font-size="11.5" fill="#0f766e">P、As、Sb</text>
+      <!-- 受主能级 -->
+      <line x1="560" y1="170" x2="690" y2="170" stroke="#9a6a00" stroke-width="3" stroke-dasharray="8 4"/>
+      <text x="625" y="162" font-size="12.5" fill="#9a6a00" text-anchor="middle">E_A（−45 meV）</text>
+      <text x="700" y="176" font-size="11.5" fill="#9a6a00">B、Al、Ga</text>
+      <!-- 箭头 -->
+      <path d="M265,130 L265,112" stroke="#0f766e" stroke-width="1.5" marker-end="url(#a1)"/>
+      <path d="M625,174 L625,190" stroke="#9a6a00" stroke-width="1.5" marker-end="url(#a1)"/>
+      <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#4a5563"/></marker></defs>
+      <text x="126" y="132" font-size="11" fill="#7a8797">Eg = 1.12 eV</text>
+      <text x="720" y="128" font-size="11.5" fill="#4a5563">电离能远小于 Eg</text>
+      <text x="720" y="146" font-size="11.5" fill="#4a5563">室温几乎全电离</text>
+    </svg>
+    <div class="cap"><b>图 7</b>　硅中的掺杂能级。施主能级在导带下约 45 meV，受主能级在价带上约 45 meV。对比 300 K 的 kT = 25.9 meV，这个深度只有约 1.7 kT，所以室温下电离率极高（P 约 99%）。</div>
+  </div>
+
+  <h3>6.2 电离能与"全电离"的边界</h3>
+  <table>
+    <thead><tr><th>掺杂元素</th><th>类型</th><th class="num">电离能 (meV)</th><th class="num">300 K 电离率</th></tr></thead>
+    <tbody>
+      <tr><td>P（磷）</td><td>施主</td><td class="num">45</td><td class="num">≈99%</td></tr>
+      <tr><td>As（砷）</td><td>施主</td><td class="num">54</td><td class="num">≈97%</td></tr>
+      <tr><td>B（硼）</td><td>受主</td><td class="num">45</td><td class="num">≈99%</td></tr>
+      <tr><td>In（铟）</td><td>受主</td><td class="num">160</td><td class="num">≈40%（不能当全电离用）</td></tr>
+    </tbody>
+  </table>
+  <p>电离率近似为 1/(1 + g·exp[(E<sub>D</sub>−E<sub>F</sub>)/kT])。浅能级（45 meV）室温基本全电离；深能级（如 In 160 meV）在室温只有一半左右电离，<strong>算载流子时要打折</strong>——这是做器件仿真时容易忽略的一点。</p>
+
+  <h3>6.3 电中性方程：所有计算的起点</h3>
+  <div class="formula">n + N<sub>A</sub>⁻ = p + N<sub>D</sub>⁺
+（全电离、N 型为主时）n ≈ N<sub>D</sub> − N<sub>A</sub>，p = n<sub>i</sub>²/n</div>
+  <p>这个式子看起来简单，但它是"补偿掺杂"的全部数学：N 型区里掺一点受主，净载流子就减少；反型、衬底偏置、沟道注入，都是在这个式子上做加减。</p>
+
+  <h3>6.4 掺杂的上下限</h3>
+  <ul>
+    <li><strong>下限</strong>：不能低于 n<sub>i</sub>，否则"掺杂"没有意义（本征载流子已经淹没它）。室温下这要求 N &gt; 10¹⁰。</li>
+    <li><strong>上限</strong>：受<strong>固溶度</strong>限制。磷在硅里约 2×10²⁰ cm⁻³，砷约 1.5×10²¹，硼约 10²⁰。超过固溶度会析出（形成 SiP 沉淀），不仅不贡献载流子，还会成为复合中心。</li>
+    <li><strong>简并边界</strong>：N &gt; ~10¹⁸（约 0.1 N<sub>C</sub>）后，E<sub>F</sub> 进入带内 4kT 以内，玻尔兹曼近似失效，必须用费米-狄拉克积分。</li>
+  </ul>
+
+  <div class="eng">
+    源漏区的掺杂通常在 <b>1×10²⁰ ~ 3×10²⁰</b>，已经进入简并区。这时：<br>
+    ① 载流子浓度不能再用 n = N<sub>D</sub>（实际只有 50–80% 电离，且带隙收缩会补偿一部分）；<br>
+    ② 迁移率退化到 50–100 cm²/(V·s)；<br>
+    ③ 接触电阻主要由"隧穿"而非"热发射"决定——这就是为什么接触要做<b>重掺杂</b>、为什么要研究<b>肖特基势垒高度调制</b>（金属-半导体界面、硅化物、TiSi₂/CoSi₂）。
+  </div>
+
+  <h3>6.5 澄清一个常见误解：掺杂并没有"造出一条新能带"</h3>
+  <p>有人把掺杂理解成"在带隙里生成一条能带，让载流子在里头导电"。这个图像是错的，错在两处。</p>
+
+  <h4>① 杂质浓度太低，形不成带</h4>
+  <p>掺杂 10¹⁵–10¹⁹ cm⁻³，而硅原子 5×10²² cm⁻³——杂质占比只有 10⁻⁷ 到 10⁻³，平均间距几十到几百个晶格常数。而"能带"要求相邻原子的电子波函数充分重叠（间距接近原子尺度）。</p>
+  <p>所以掺入的杂质在带隙里提供的是<strong>孤立的、分立的局域能级</strong>（施主能级 E<sub>D</sub>、受主能级 E<sub>A</sub>），不是一条连续的带。</p>
+  <p>只有当掺杂极高（&gt;10²⁰，简并）时，杂质波函数才互相重叠，形成"杂质带"，并与带边连成<strong>带尾（band tail）</strong>——这是例外，不是常态。</p>
+
+  <h4>② 导电靠的是多数载流子，不是少数载流子</h4>
+  <p>这是更关键的一点。掺杂的作用是<strong>把载流子"送进"导带或价带</strong>：</p>
+  <ul>
+    <li>掺磷（施主）：电子被"送"到导带 → 导带里有了可动的电子 → <strong>电子是多数载流子</strong>；</li>
+    <li>掺硼（受主）：从价带"拿走"电子 → 价带里留下空穴 → <strong>空穴是多数载流子</strong>。</li>
+  </ul>
+  <p>导电靠的是这些<strong>多数载流子</strong>在原来那条能带里运动，而不是在什么"新带"里运动。</p>
+  <p>少数载流子（N 型里的空穴、P 型里的电子）是<strong>副产品</strong>：它们的数量由 n·p = n<sub>i</sub>² 自动配平，浓度比多数载流子低好几个数量级。<strong>少子不负责导电，它负责的是漏电、扩散电流和复合</strong>——这是第三讲 pn 结的核心。</p>
+
+  <table>
+    <thead><tr><th></th><th>错误图像</th><th>正确图像</th></tr></thead>
+    <tbody>
+      <tr><td>杂质能级</td><td>一条贯穿带隙的新能带</td><td>分立的浅能级（45 meV），室温电离后基本"空着"</td></tr>
+      <tr><td>导电机制</td><td>少子在带隙能带里跳</td><td>多子在导带/价带里漂移</td></tr>
+      <tr><td>少子的角色</td><td>导电主力</td><td>数量由 n·p=n<sub>i</sub>² 决定，主导漏电与复合</td></tr>
+      <tr><td>什么时候才有"杂质带"</td><td>一掺就有</td><td>只在 &gt;10²⁰ 简并时出现带尾</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>一句话记住：</b>掺杂<b>不改变能带结构，只改变载流子的来源和数量</b>。施主/受主能级像"码头"，把船（载流子）送上主航道（导带/价带），之后航行靠的是主航道，不是码头。
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="idx">07</span>费米能级的位置</h2>
+  <p class="lead">E<sub>F</sub> 是能带图上最会"说话"的一条线：它的位置直接告诉你材料是 N 型还是 P 型、掺杂多重、离简并还有多远。</p>
+
+  <h3>7.1 从本征到重掺杂</h3>
+  <p>以本征费米能级 E<sub>i</sub>（约在带隙中央）为基准：</p>
+  <div class="formula">E<sub>F</sub> − E<sub>i</sub> = kT · ln(N<sub>D</sub>/n<sub>i</sub>)　（N 型）
+E<sub>i</sub> − E<sub>F</sub> = kT · ln(N<sub>A</sub>/n<sub>i</sub>)　（P 型）</div>
+  <p>代入 T = 300 K，kT = 25.9 meV，n<sub>i</sub> = 1.0×10¹⁰：</p>
+
+  <table>
+    <thead><tr><th class="num">掺杂 (cm⁻³)</th><th class="num">ln(N/n<sub>i</sub>)</th><th class="num">E<sub>F</sub> − E<sub>i</sub> (eV)</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1×10¹⁰</td><td class="num">0</td><td class="num">0</td><td>本征</td></tr>
+      <tr><td class="num">1×10¹⁴</td><td class="num">9.21</td><td class="num">0.239</td><td>轻掺杂</td></tr>
+      <tr><td class="num">1×10¹⁵</td><td class="num">11.51</td><td class="num">0.298</td><td>典型衬底</td></tr>
+      <tr><td class="num">1×10¹⁶</td><td class="num">13.82</td><td class="num">0.358</td><td>典型阱/沟道</td></tr>
+      <tr><td class="num">1×10¹⁷</td><td class="num">16.12</td><td class="num">0.417</td><td>中等掺杂</td></tr>
+      <tr><td class="num">1×10¹⁸</td><td class="num">18.42</td><td class="num">0.477</td><td>接近简并</td></tr>
+      <tr><td class="num">1×10¹⁹</td><td class="num">20.72</td><td class="num">0.537</td><td>简并（已进带内）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>注意：</b>上表用非简并公式算，最后一两行已经越界（E<sub>F</sub>−E<sub>i</sub> 接近 E<sub>g</sub>/2 = 0.56 eV，意味着 E<sub>F</sub> 贴近导带）。真实情况下 E<sub>F</sub> 会在 0.55 eV 附近"饱和"，掺杂继续增加只是让它缓慢进入导带——这正是简并的标志。
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 能带柱 -->
+      <rect x="90" y="60" width="720" height="70" fill="#dbe8f8" stroke="#2e5aac"/>
+      <rect x="90" y="210" width="720" height="70" fill="#f6e4e2" stroke="#b3261e"/>
+      <text x="102" y="52" font-size="12.5" fill="#1f4e8c">E_C</text>
+      <text x="102" y="300" font-size="12.5" fill="#b3261e">E_V</text>
+      <!-- 本征线 -->
+      <line x1="90" y1="170" x2="810" y2="170" stroke="#7a8797" stroke-width="1.4" stroke-dasharray="6 5"/>
+      <text x="816" y="174" font-size="11.5" fill="#7a8797">E_i</text>
+      <!-- EF 上升：对数坐标下近似直线，接近简并时变平 -->
+      <path d="M140,170 L600,112 Q700,101 780,97" fill="none" stroke="#9a6a00" stroke-width="3"/>
+      <!-- 标注 -->
+      <g fill="#9a6a00">
+        <circle cx="140" cy="170" r="4"/>
+        <circle cx="300" cy="153" r="4"/>
+        <circle cx="480" cy="130" r="4"/>
+        <circle cx="760" cy="98" r="4"/>
+      </g>
+      <text x="150" y="192" font-size="11.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">本征 10¹⁰</text>
+      <text x="262" y="182" font-size="11.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">10¹⁵ → +0.30 eV</text>
+      <text x="404" y="164" font-size="11.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">10¹⁷ → +0.42 eV</text>
+      <text x="596" y="140" font-size="11.5" fill="#9a6a00" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">10¹⁹ → 进入简并</text>
+      <text x="450" y="30" font-size="13" fill="#4a5563" text-anchor="middle">N 型：掺杂越重，E_F 越靠近导带</text>
+    </svg>
+    <div class="cap"><b>图 8</b>　N 型硅中费米能级随掺杂浓度的移动。对数坐标下，掺杂每增加 10 倍，E<sub>F</sub> 上升约 0.06 eV（= kT·ln10）。到 10¹⁹ 附近进入简并，曲线开始变平。</div>
+  </div>
+
+  <h3>7.2 为什么 E<sub>F</sub> 在图上的位置很重要</h3>
+  <ul>
+    <li><strong>pn 结的内建电势</strong>：V<sub>bi</sub> = (E<sub>Fn</sub> − E<sub>Fp</sub>)/q，两侧 E<sub>F</sub> 的差就是内建电势的来源。掺杂越重，V<sub>bi</sub> 越大（但有上限，约 Eg/q）。</li>
+    <li><strong>MOS 的阈值电压</strong>：V<sub>th</sub> 里的平带电压、体电势项，本质都是 E<sub>F</sub> 相对 E<sub>i</sub> 的距离（φ<sub>F</sub> = (E<sub>F</sub>−E<sub>i</sub>)/q）。</li>
+    <li><strong>欧姆接触</strong>：金属与半导体的功函数差决定肖特基势垒高度，重掺杂把势垒"变薄"到可以隧穿。</li>
+    <li><strong>费米能级钉扎</strong>：界面态密度高时，E<sub>F</sub> 被钉在某个位置，接触电阻与金属功函数关系变弱——这是 Ge、GaAs 接触难做的原因。</li>
+  </ul>
+
+  <div class="eng">
+    实测 E<sub>F</sub> 位置的经典方法是<b>开尔文探针（KPFM）</b>或<b>光电子能谱（UPS/XPS 价带谱）</b>；工艺线上更常用<b>C-V 法</b>反推掺杂，间接得到 E<sub>F</sub>。<br>
+    面试题："为什么 pn 结内建电势一般不超过带隙？"答：因为 E<sub>Fn</sub> 最多到导带、E<sub>Fp</sub> 最多到价带，差值上限就是 E<sub>g</sub>/q。硅的实际 V<sub>bi</sub> 在 0.6–0.9 V。
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="idx">08</span>迁移率与散射</h2>
+  <p class="lead">浓度告诉你"有多少人"，迁移率告诉你"他们跑得多快"。两者相乘才是电导。</p>
+
+  <h3>8.1 定义与微观图像</h3>
+  <div class="formula">v<sub>d</sub> = μ·E　　σ = q(nμ<sub>n</sub> + pμ<sub>p</sub>)　　ρ = 1/σ
+μ = q·τ / m*　　<span class="fr">τ 是两次散射之间的平均自由时间</span></div>
+  <p>没有电场时，载流子做无规则热运动，净位移为零。加电场后获得漂移速度，但不断被<strong>散射</strong>打断，最终达到稳态 v<sub>d</sub>。所以迁移率本质上是"能加速多久"（τ）与"加速起来多费劲"（m*）的比值。</p>
+
+  <h3>8.2 谁在散射</h3>
+  <table>
+    <thead><tr><th>机制</th><th>物理来源</th><th>温度依赖</th><th>掺杂依赖</th></tr></thead>
+    <tbody>
+      <tr><td>声子散射（晶格）</td><td>原子热振动</td><td class="num">∝ T<sup>−3/2</sup></td><td>无关</td></tr>
+      <tr><td>电离杂质散射</td><td>库仑场偏折</td><td class="num">∝ T<sup>+3/2</sup></td><td class="num">∝ 1/N<sub>I</sub></td></tr>
+      <tr><td>中性杂质</td><td>短程势</td><td>弱</td><td>高掺杂时显现</td></tr>
+      <tr><td>表面粗糙度</td><td>界面起伏</td><td>弱</td><td>沟道器件主导</td></tr>
+      <tr><td>合金散射</td><td>组分无序（SiGe）</td><td>弱</td><td>与组分相关</td></tr>
+    </tbody>
+  </table>
+  <p>多种机制并存时，用 Matthiessen 规则合成：</p>
+  <div class="formula">1/μ = 1/μ<sub>声子</sub> + 1/μ<sub>杂质</sub> + 1/μ<sub>其他</sub></div>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="110" y1="250" x2="800" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="110" y1="40" x2="110" y2="250" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="282" font-size="12" fill="#4a5563" text-anchor="middle">掺杂浓度 N（cm⁻³，对数）</text>
+      <text x="52" y="150" font-size="12" fill="#4a5563">μ (cm²/V·s)</text>
+      <!-- 网格 -->
+      <g stroke="#eef1f5"><line x1="225" y1="40" x2="225" y2="250"/><line x1="340" y1="40" x2="340" y2="250"/>
+        <line x1="455" y1="40" x2="455" y2="250"/><line x1="570" y1="40" x2="570" y2="250"/><line x1="685" y1="40" x2="685" y2="250"/></g>
+      <g font-size="11" fill="#7a8797" text-anchor="middle">
+        <text x="225" y="268">10¹⁵</text><text x="340" y="268">10¹⁶</text><text x="455" y="268">10¹⁷</text>
+        <text x="570" y="268">10¹⁸</text><text x="685" y="268">10¹⁹</text><text x="800" y="268">10²⁰</text>
+      </g>
+      <g font-size="11" fill="#7a8797" text-anchor="end">
+        <text x="102" y="212">100</text><text x="102" y="162">300</text>
+        <text x="102" y="107">1000</text><text x="102" y="57">3000</text>
+      </g>
+      <!-- 电子 -->
+      <path d="M110,89 L225,92 L340,95 L455,113 L570,151 L685,200 L800,218" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="690" y="186" font-size="12.5" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">μₙ（电子）</text>
+      <!-- 空穴 -->
+      <path d="M110,139 L225,140 L340,143 L455,158 L570,189 L685,231 L800,245" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <text x="690" y="252" font-size="12.5" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">μₚ（空穴）</text>
+      <!-- 区域说明 -->
+      <line x1="340" y1="40" x2="340" y2="250" stroke="#c3ccd8" stroke-dasharray="4 4"/>
+      <text x="160" y="44" font-size="11.5" fill="#4a5563">声子散射主导</text>
+      <text x="470" y="44" font-size="11.5" fill="#4a5563">电离杂质散射主导</text>
+    </svg>
+    <div class="cap"><b>图 9</b>　硅中迁移率随掺杂浓度的退化（300 K）。轻掺杂时由声子散射限制，电子约 1350、空穴约 460；超过 10¹⁷ 后电离杂质散射迅速主导，到 10²⁰ 时电子迁移率只剩 80 左右，下降了 15 倍。</div>
+  </div>
+
+  <h3>8.3 温度的两个反向效应</h3>
+  <p>这是最容易被问倒的一点：<strong>升温时迁移率到底升还是降？</strong>取决于哪个机制主导。</p>
+  <ul>
+    <li><strong>轻掺杂</strong>（&lt;10¹⁶）：声子散射主导，温度升高→晶格振动加剧→μ 下降（∝T<sup>−3/2</sup>）。</li>
+    <li><strong>重掺杂</strong>（&gt;10¹⁸）：电离杂质散射主导，温度升高→载流子速度快、库仑偏折减弱→μ 反而上升（∝T<sup>+3/2</sup>）。</li>
+  </ul>
+  <p>所以迁移率-温度曲线上会有一个"拐点"，拐点位置随掺杂浓度移动。做温度传感器或高温器件建模时，这个拐点不能忽略。</p>
+
+  <h3>8.4 高场：速度饱和</h3>
+  <p>电场不太强时 v<sub>d</sub> = μE 线性；但载流子能量高到能发射光学声子时，速度就"封顶"了：</p>
+  <div class="formula">v<sub>sat</sub> ≈ 1×10⁷ cm/s（Si，电子与空穴接近）</div>
+  <p>短沟道器件（沟道长度 &lt; 0.1 μm）在正常工作电压下电场就超过 10⁴ V/cm，载流子全程速度饱和，<strong>驱动电流不再与沟道长度成反比</strong>——这是"短沟道效应"里最基础的一条，也是器件缩放到 28 nm 以下后性能提升变慢的原因之一。</p>
+
+  <div class="eng">
+    提高迁移率的四条工程路线：<br>
+    ① <b>应变硅</b>——张应变提升电子迁移率，压应变提升空穴迁移率（SiGe 源漏、双轴应变衬底）；<br>
+    ② <b>晶向选择</b>——(100) 电子迁移率最高，(110) 空穴最高（第一讲）；<br>
+    ③ <b>降低库仑散射</b>——高 k 介质屏蔽、界面钝化、远离掺杂（SOI、FinFET 的全耗尽沟道）；<br>
+    ④ <b>新材料</b>——Ge 的电子迁移率是硅的 2.8 倍、GaAs 是 6 倍，但代价是工艺兼容性与漏电。
+  </div>
+
+  <div class="note">
+    <b>数字直觉：</b>1 Ω·cm 的 N 型硅，N<sub>D</sub> ≈ 5×10¹⁵，μ<sub>n</sub> ≈ 1250，代回 ρ = 1/(qNμ) = 1/(1.6×10⁻¹⁹×5×10¹⁵×1250) ≈ 1.0 Ω·cm。反过来，看到"8 Ω·cm"就该知道掺杂在 5×10¹⁴ 量级，看到"0.01 Ω·cm"就是 10¹⁹ 的重掺杂。
+  </div>
+</section>
+
+<section id="s9">
+  <h2><span class="idx">09</span>非平衡载流子：产生、复合、扩散</h2>
+  <p class="lead">前面的 n、p 都是热平衡值。器件工作的全部内容，就是<strong>打破平衡再让它恢复</strong>。</p>
+
+  <h3>9.1 三种复合机制</h3>
+  <table>
+    <thead><tr><th>机制</th><th>物理过程</th><th>谁主导</th><th class="num">典型寿命</th></tr></thead>
+    <tbody>
+      <tr><td>SRH（缺陷复合）</td><td>通过深能级陷阱分两步复合</td><td>间接带隙材料（Si、Ge）</td><td class="num">10 μs – 10 ms</td></tr>
+      <tr><td>辐射复合</td><td>电子空穴直接发光</td><td>直接带隙（GaAs、GaN）</td><td class="num">ns – μs</td></tr>
+      <tr><td>俄歇复合</td><td>能量交给第三个载流子</td><td>重掺杂、大注入</td><td class="num">&lt; 1 μs（10¹⁹ 以上）</td></tr>
+    </tbody>
+  </table>
+  <p>SRH 的复合速率与陷阱浓度、能级位置、俘获截面都有关。工程上不去算这些微观量，而是直接测<strong>寿命 τ</strong>——它把所有缺陷打包成一个数。</p>
+
+  <h3>9.2 寿命：一个数概括材料质量</h3>
+  <div class="formula">Δn(t) = Δn(0) · exp(−t/τ)</div>
+  <table>
+    <thead><tr><th>材料 / 状态</th><th class="num">体寿命 τ</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>FZ 硅（区熔，高纯）</td><td class="num">1–10 ms（最好可达 40 ms）</td><td>探测器、高压器件</td></tr>
+      <tr><td>CZ 硅（直拉，晶圆主力）</td><td class="num">10–100 μs</td><td>氧相关缺陷限制</td></tr>
+      <tr><td>太阳能级 CZ 硅</td><td class="num">~10 μs（裸片）</td><td>钝化后可升到数百 μs</td></tr>
+      <tr><td>重掺杂区（&gt;10¹⁸）</td><td class="num">&lt; 1 μs</td><td>俄歇极限</td></tr>
+      <tr><td>功率器件（故意杀寿命）</td><td class="num">100 ns – 1 μs</td><td>金/铂掺杂、电子辐照</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <b>实测的永远是"有效寿命"</b>，它同时包含体复合与表面复合：1/τ<sub>eff</sub> = 1/τ<sub>bulk</sub> + 2S/d（S 是表面复合速度，d 是厚度）。裸硅片的表面复合速度可达 10⁴–10⁷ cm/s，会把真实体寿命完全淹没。<b>所以测寿命前必须做表面钝化</b>（碘酒、HF、氮化硅），否则测到的是"表面有多脏"，不是"体有多好"。
+  </div>
+
+  <h3>9.3 扩散长度：载流子能走多远</h3>
+  <div class="formula">D = μ·kT/q　（爱因斯坦关系）
+L = √(D·τ)　　<span class="fr">少子扩散长度</span></div>
+  <p>代入硅的典型值：μ<sub>n</sub> = 1400 → D<sub>n</sub> = 36 cm²/s。于是：</p>
+  <table>
+    <thead><tr><th class="num">τ</th><th class="num">L<sub>n</sub></th><th>够用场景</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1 μs</td><td class="num">60 μm</td><td>先进逻辑的源漏结（结深几十 nm，绰绰有余）</td></tr>
+      <tr><td class="num">10 μs</td><td class="num">190 μm</td><td>普通二极管</td></tr>
+      <tr><td class="num">100 μs</td><td class="num">600 μm</td><td>晶圆级太阳能电池（吸收深度 100–300 μm）</td></tr>
+      <tr><td class="num">1 ms</td><td class="num">1.9 mm</td><td>高效电池、探测器</td></tr>
+    </tbody>
+  </table>
+  <p>判据很简单：<strong>L 必须大于器件需要收集电荷的尺度</strong>。太阳能电池要 L &gt; 300 μm，所以 τ 至少 25 μs；双极型器件的基区宽度必须远小于 L<sub>b</sub>，否则载流子在基区就复合掉了，电流增益 β 上不去。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 坐标 -->
+      <line x1="90" y1="200" x2="800" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="90" y1="40" x2="90" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="445" y="232" font-size="12" fill="#4a5563" text-anchor="middle">时间 t（以 τ 为单位）</text>
+      <text x="52" y="120" font-size="12" fill="#4a5563">Δn</text>
+      <!-- 曲线 -->
+      <path d="M110,50 Q200,110 300,150 Q420,180 600,194 L780,198" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <line x1="110" y1="50" x2="110" y2="200" stroke="#c3ccd8" stroke-dasharray="4 4"/>
+      <text x="116" y="44" font-size="11.5" fill="#7a8797">Δn(0)</text>
+      <!-- 1/e -->
+      <line x1="90" y1="105" x2="180" y2="105" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="180" y1="105" x2="180" y2="200" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <text x="186" y="100" font-size="11.5" fill="#b3261e">Δn(0)/e</text>
+      <text x="160" y="216" font-size="11.5" fill="#b3261e" text-anchor="middle">τ</text>
+      <!-- 注释 -->
+      <text x="470" y="120" font-size="12.5" fill="#4a5563">斜率的倒数就是寿命</text>
+      <text x="470" y="146" font-size="12" fill="#7a8797">（半对数坐标下是直线）</text>
+    </svg>
+    <div class="cap"><b>图 10</b>　少子寿命的物理含义：撤去激发后，过剩载流子按指数衰减，衰减到初始值 1/e 所需的时间就是 τ。半对数坐标下这条曲线是直线，斜率给出 1/τ。</div>
+  </div>
+
+  <div class="eng">
+    工艺上"杀寿命"和"保寿命"都是主动设计：<b>功率二极管/IGBT</b> 要快关断，故意掺金、铂或电子辐照，把寿命压到 100 ns–1 μs，减少拖尾电流；<b>图像传感器/太阳能电池</b> 相反，要极致干净的工艺、吸杂、氢钝化，把寿命做到 ms 级。<br>
+    所以看到"某工艺步骤导致漏电增加"，第一反应应该是：<b>是不是引入了深能级（金属污染）→ 寿命下降 → 产生电流上升</b>。这是良率分析的标准推理链。
+  </div>
+</section>
+
+<section id="s10">
+  <h2><span class="idx">10</span>工程接口：五种测量</h2>
+  <p class="lead">这一章不推导公式，只回答"书上说的这些量，产线上怎么测出来"。</p>
+
+  <h3>10.1 四探针：测电阻率</h3>
+  <p>四根等距探针排在一条线上，外侧两根通电流 I，内侧两根测电压 V：</p>
+  <div class="formula">ρ = 2πs · V/I　（s 为探针间距）　　<span class="fr">厚片；薄膜则用 ρ<sub>s</sub> = 4.532·V/I</span></div>
+  <p>为什么用四根而不是两根？因为电压测量回路几乎不取电流，<strong>探针接触电阻被消掉了</strong>。这是所有精密电学测量的通用思路。</p>
+
+  <h3>10.2 霍尔：同时测浓度和迁移率</h3>
+  <p>磁场 B 垂直样品，电流 I 沿长度方向，洛伦兹力把载流子推向一侧，产生横向电压 V<sub>H</sub>：</p>
+  <div class="formula">V<sub>H</sub> = I·B / (n·q·t)
+n = I·B / (q·V<sub>H</sub>·t)　　μ = 1/(q·n·ρ)</div>
+  <p>一次霍尔测量能同时给出<strong>载流子浓度、类型（看 V<sub>H</sub> 极性）、迁移率</strong>，是材料表征里信息量最大的一项。</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 样品 -->
+      <rect x="260" y="70" width="380" height="120" fill="#eef4fb" stroke="#2e5aac" stroke-width="1.6"/>
+      <!-- 电流 -->
+      <line x1="180" y1="130" x2="258" y2="130" stroke="#1f4e8c" stroke-width="3" marker-end="url(#a2)"/>
+      <line x1="642" y1="130" x2="720" y2="130" stroke="#1f4e8c" stroke-width="3" marker-end="url(#a2)"/>
+      <text x="150" y="124" font-size="12.5" fill="#1f4e8c">I</text>
+      <text x="736" y="124" font-size="12.5" fill="#1f4e8c">I</text>
+      <!-- 磁场 -->
+      <g stroke="#9a6a00" stroke-width="1.6">
+        <circle cx="450" cy="130" r="14" fill="none"/><circle cx="450" cy="130" r="3" fill="#9a6a00"/>
+        <circle cx="350" cy="110" r="10" fill="none"/><circle cx="550" cy="150" r="10" fill="none"/>
+      </g>
+      <text x="450" y="52" font-size="12.5" fill="#9a6a00" text-anchor="middle">磁场 B（垂直纸面向外）</text>
+      <!-- 霍尔电压 -->
+      <line x1="380" y1="70" x2="380" y2="42" stroke="#b3261e" stroke-width="1.6"/>
+      <line x1="520" y1="70" x2="520" y2="42" stroke="#b3261e" stroke-width="1.6"/>
+      <text x="450" y="34" font-size="12.5" fill="#b3261e" text-anchor="middle">V_H</text>
+      <!-- 电荷偏转 -->
+      <path d="M420,130 Q450,100 480,88" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#a3)"/>
+      <text x="486" y="82" font-size="11.5" fill="#b3261e">电子被推向一侧</text>
+      <defs>
+        <marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1f4e8c"/></marker>
+        <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b3261e"/></marker>
+      </defs>
+      <text x="450" y="228" font-size="12" fill="#4a5563" text-anchor="middle">V_H 的极性直接告诉你载流子是电子还是空穴</text>
+    </svg>
+    <div class="cap"><b>图 11</b>　霍尔效应测载流子浓度与类型。磁场使运动载流子偏转，在样品两侧积累电荷形成横向电压；极性判断类型，大小反推浓度。</div>
+  </div>
+
+  <h3>10.3 C-V 法：测掺杂剖面</h3>
+  <p>反偏 pn 结或肖特基结的电容随偏压变化，本质是耗尽层宽度在变：</p>
+  <div class="formula">1/C² = 2(V<sub>bi</sub> − V) / (q·ε·A²·N)
+d(1/C²)/dV = −2/(q·ε·A²·N)　→ 斜率给 N</div>
+  <p>逐点改变偏压，就得到<strong>掺杂浓度随深度的剖面</strong>（因为耗尽层宽度随偏压变化，探测深度也在变）。这是工艺监控里最常用的掺杂测量手段。</p>
+
+  <h3>10.4 SRP：扩展电阻探针</h3>
+  <p>用金刚石探针在斜切面上逐点测电阻，反推载流子浓度剖面。分辨率可达纳米级，能测超浅结（&lt; 20 nm），但属于破坏性测量、速度慢，多用于工艺研发而非量产监控。</p>
+
+  <h3>10.5 μ-PCD：少子寿命</h3>
+  <p>用微秒级激光脉冲激发载流子，再用微波探测电导衰减，从衰减曲线拟合 τ。非接触、无损伤、速度快，是硅片来料检验和工艺监控的标配。</p>
+
+  <table>
+    <thead><tr><th>方法</th><th>测什么</th><th>破坏性</th><th>典型用途</th></tr></thead>
+    <tbody>
+      <tr><td>四探针</td><td>电阻率 / 方块电阻</td><td>轻微</td><td>来料、薄膜监控</td></tr>
+      <tr><td>霍尔</td><td>浓度、类型、迁移率</td><td>需制电极</td><td>材料表征、研发</td></tr>
+      <tr><td>C-V</td><td>掺杂剖面</td><td>需做结</td><td>工艺监控</td></tr>
+      <tr><td>SRP</td><td>超浅结剖面</td><td>破坏</td><td>先进节点研发</td></tr>
+      <tr><td>μ-PCD</td><td>少子寿命</td><td>无</td><td>来料、污染排查</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eng">
+    面试常考"<b>给你一片硅，怎么判断它是 N 型还是 P 型、掺杂多少</b>"：<br>
+    最快的是<b>热探针法</b>（温差电动势判类型）；定量要<b>四探针 + 霍尔</b>；要知道剖面就做<b>C-V 或 SRP</b>。这题考的不是仪器名字，而是"你先测什么、为什么"——先判类型（决定后续符号与模型），再测电阻率（快速估浓度），最后测霍尔（拿真实 n 与 μ）。
+  </div>
+</section>
+
+<section id="s11">
+  <h2><span class="idx">11</span>常见误区与口径</h2>
+  <p class="lead">这一章是"防翻车清单"。以下九条，每一条都在真实计算或面试里坑过人。</p>
+
+  <h3>11.1 数值口径</h3>
+  <table>
+    <thead><tr><th style="width:32%">误区</th><th>正确说法</th></tr></thead>
+    <tbody>
+      <tr><td>ni 随手用 1.5×10¹⁰</td><td>现代拟合值约 1.0×10¹⁰，老教材用 1.5×10¹⁰。两者平方差 2.25 倍，<strong>同一个计算里只能用一套</strong>。</td></tr>
+      <tr><td>带隙固定 1.12 eV</td><td>E<sub>g</sub>(T) 随温度下降（Varshni 关系），0 K 约 1.17 eV，300 K 1.12 eV，400 K 约 1.10 eV。算高温 ni 必须用对应温度的值。</td></tr>
+      <tr><td>n·p = ni² 到处用</td><td>只在<strong>热平衡</strong>成立。有光照、有偏压、有注入时要用 n·p = ni²·exp(ΔE<sub>F</sub>/kT)。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 概念混淆</h3>
+  <table>
+    <thead><tr><th style="width:32%">误区</th><th>正确说法</th></tr></thead>
+    <tbody>
+      <tr><td>"本征"就是"纯净"</td><td>本征指 n = p（电中性下的平衡态）。掺入<strong>等量</strong>的施主和受主，材料仍然是本征的，但已经不"纯净"了。</td></tr>
+      <tr><td>迁移率是材料常数</td><td>μ 随掺杂、温度、电场、晶向、应变都变。手册里的 1400/450 是<strong>轻掺杂、低场、300 K</strong> 的参考值。</td></tr>
+      <tr><td>少子寿命就是体寿命</td><td>实测永远是有效寿命，含表面复合贡献。不钝化直接测，测到的是表面状态。</td></tr>
+      <tr><td>重掺杂总是更好</td><td>重掺杂会带来：迁移率退化、带隙收缩、结电容增大、隧穿漏电、固溶度析出。<strong>够用就好</strong>。</td></tr>
+      <tr><td>电子快，所以都该用 N 型</td><td>CMOS 的价值在<strong>互补</strong>：PMOS 与 NMOS 配对才能做到静态零功耗。空穴慢，所以 PMOS 要做宽，但这不否定它的必要性。</td></tr>
+      <tr><td>简并区还能用教科书公式</td><td>N &gt; 10¹⁸ 后玻尔兹曼近似失效，必须用费米-狄拉克积分，还要考虑带隙收缩。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.3 一个典型算错的例子</h3>
+  <p>题目：N 型硅，N<sub>D</sub> = 10¹⁶ cm⁻³，求 300 K 下的空穴浓度。</p>
+  <p>错误解法：p = n<sub>i</sub>²/N<sub>D</sub> = (1.5×10¹⁰)²/10¹⁶ = 2.25×10⁴。</p>
+  <p>正确解法：p = (1.0×10¹⁰)²/10¹⁶ = 1.0×10⁴。</p>
+  <p>差了 2.25 倍。如果这个 p 被用来算少子电流或漏电，误差会直接体现在结果里。所以<b>第一件事是把 ni 的值写在草稿纸角上</b>。</p>
+
+  <div class="note">
+    <b>延伸（超出教材的部分）：</b>先进节点还有几个"教材没有"的效应——<b>量子限制</b>（FinFET/GAA 沟道只有几纳米，能带被离散化，有效带隙变大）、<b>库仑阻塞</b>、<b>界面偶极</b>（高 k 金属栅的功函数调谐）、<b>自热效应</b>（Fin 的散热面积小，局部温升几十 K，反过来改变迁移率与寿命）。做器件仿真时，这些不在教科书模型里，但在实际数据里。
+  </div>
+</section>
+
+<section id="s12">
+  <h2><span class="idx">12</span>一页速记与自测</h2>
+  <p class="lead">合上文档前，把这些数字和关系过一遍。</p>
+
+  <h3>12.1 数字速记（硅，300 K）</h3>
+  <div class="kgrid">
+    <div class="kcard"><div class="t">带隙</div><div class="v">E<sub>g</sub> = <b>1.12 eV</b></div></div>
+    <div class="kcard"><div class="t">本征浓度</div><div class="v">n<sub>i</sub> = <b>1.0×10¹⁰</b> cm⁻³</div></div>
+    <div class="kcard"><div class="t">有效态密度</div><div class="v">N<sub>C</sub>=<b>2.8×10¹⁹</b>　N<sub>V</sub>=<b>1.04×10¹⁹</b></div></div>
+    <div class="kcard"><div class="t">热能量</div><div class="v">kT = <b>0.0259 eV</b></div></div>
+    <div class="kcard"><div class="t">迁移率</div><div class="v">μ<sub>n</sub>=<b>1400</b>　μ<sub>p</sub>=<b>450</b> cm²/V·s</div></div>
+    <div class="kcard"><div class="t">扩散系数</div><div class="v">D<sub>n</sub>=<b>36</b>　D<sub>p</sub>=<b>12</b> cm²/s</div></div>
+    <div class="kcard"><div class="t">饱和速度</div><div class="v">v<sub>sat</sub> ≈ <b>1×10⁷</b> cm/s</div></div>
+    <div class="kcard"><div class="t">掺杂电离能</div><div class="v">P/B ≈ <b>45 meV</b></div></div>
+    <div class="kcard"><div class="t">电阻率换算</div><div class="v">1 Ω·cm ↔ N≈<b>5×10¹⁵</b></div></div>
+    <div class="kcard"><div class="t">扩散长度</div><div class="v">L = √(Dτ)，τ=10 μs → <b>190 μm</b></div></div>
+  </div>
+
+  <h3>12.2 六个必背关系</h3>
+  <div class="formula">n·p = n<sub>i</sub>²　（仅热平衡）
+n<sub>i</sub> = √(N<sub>C</sub>N<sub>V</sub>)·exp(−E<sub>g</sub>/2kT)
+E<sub>F</sub> − E<sub>i</sub> = kT·ln(N<sub>D</sub>/n<sub>i</sub>)
+σ = q(nμ<sub>n</sub> + pμ<sub>p</sub>)
+D = μkT/q　（爱因斯坦关系）
+L = √(Dτ)</div>
+
+  <h3>12.3 自测（10 题，先作答再看）</h3>
+  <div class="qa">
+    <div class="item"><div class="q">为什么满带不导电，而价带顶少一个电子就能导电？</div>
+      <div class="a">满带所有 k 态都被占，泡利原理禁止电子改变状态，整体无净电流；缺一个电子后，剩余电子有了可迁移的空位，等效为一个带正电、有质量的"空穴"参与导电。</div></div>
+    <div class="item"><div class="q">硅的带隙 1.12 eV，室温 kT 只有 0.026 eV，为什么还有载流子？</div>
+      <div class="a">热激发是统计分布，高能尾部的电子仍有非零概率跃过带隙。概率 ∝ exp(−Eg/2kT) ≈ e⁻²¹·⁶ ≈ 4×10⁻¹⁰，乘以 10²² 量级的态密度后仍有 10¹⁰ cm⁻³。</div></div>
+    <div class="item"><div class="q">为什么 GaAs 能做激光器，硅不能？</div>
+      <div class="a">GaAs 是直接带隙，导带底与价带顶在同一 k，电子空穴可直接辐射复合发光；硅是间接带隙，跃迁需声子补动量，属二阶过程，复合主要走非辐射通道发热。</div></div>
+    <div class="item"><div class="q">掺杂浓度从 10¹⁵ 加到 10¹⁷，E<sub>F</sub> 移动多少？</div>
+      <div class="a">ΔE<sub>F</sub> = kT·ln(100) = 0.0259×4.605 ≈ 0.119 eV，向导带靠近约 0.12 eV。</div></div>
+    <div class="item"><div class="q">温度升高，硅的迁移率一定下降吗？</div>
+      <div class="a">不一定。轻掺杂时声子散射主导，μ∝T<sup>−3/2</sup> 下降；重掺杂（&gt;10¹⁸）时电离杂质散射主导，μ∝T<sup>+3/2</sup> 反而上升。曲线上有拐点。</div></div>
+    <div class="item"><div class="q">一片硅测出寿命只有 5 μs，能直接判定材料差吗？</div>
+      <div class="a">不能。未钝化的裸片表面复合速度可达 10⁴–10⁷ cm/s，测到的是有效寿命。必须先做表面钝化（碘酒/HF/氮化硅）再判断体寿命。</div></div>
+    <div class="item"><div class="q">为什么源漏要做 10²⁰ 的重掺杂？</div>
+      <div class="a">降低接触电阻：重掺杂使势垒变薄，载流子以隧穿方式通过，比热发射高效得多。代价是迁移率退化、带隙收缩、结电容增大。</div></div>
+    <div class="item"><div class="q">同样掺杂，为什么 PMOS 的驱动电流比 NMOS 小？</div>
+      <div class="a">空穴迁移率只有电子的约 1/3（450 vs 1400），同尺寸下电流小。对策是加大 W/L、用 (110) 面、SiGe 源漏压应变。</div></div>
+    <div class="item"><div class="q">短沟道器件里，为什么驱动电流不再随沟道变短而线性增加？</div>
+      <div class="a">高场下载流子速度饱和（v<sub>sat</sub>≈10⁷ cm/s），I<sub>D</sub> ≈ W·C<sub>ox</sub>·v<sub>sat</sub>·(V<sub>GS</sub>−V<sub>th</sub>)，与 L 无关。</div></div>
+    <div class="item"><div class="q">为什么 SiC 器件能在 200 ℃ 工作，硅不行？</div>
+      <div class="a">SiC 带隙 3.26 eV，500 K 时 ni 仍极低（约 10⁻² cm⁻³），器件行为由掺杂决定；硅在 500 K 时 ni 已达 10¹⁴，接近轻掺杂浓度，pn 结关不断。</div></div>
+  </div>
+</section>
+
+
+
+<section id="s13">
+  <h2><span class="idx">13</span>参考资料与版本记录</h2>
+  <p class="lead">数据来源以公认手册值为准，冲突处以"口径说明"标注。</p>
+  <ul>
+    <li>S. M. Sze, <em>Physics of Semiconductor Devices</em>（第 3 版）—— 迁移率、寿命、击穿的经典数据来源。</li>
+    <li>D. A. Neamen, <em>Semiconductor Physics and Devices</em> —— ni 的理论值与实测值差异（第 1 章表 1.2），本讲第 5 章的口径讨论依据。</li>
+    <li>Fiore, <em>Semiconductor Devices: Theory and Application</em>（CC BY-NC-SA）—— 项目已下载，器件视角的入门。</li>
+    <li>Wikipedia: <em>CMOS</em>、<em>Intrinsic semiconductor</em>、<em>Carrier lifetime</em> —— 交叉核对 ni 口径与寿命分级。</li>
+    <li>SEMI / 各代工厂公开的工艺设计手册（PDK 摘要）—— 掺杂范围、方块电阻、接触电阻的量级参考。</li>
+  </ul>
+  <table>
+    <thead><tr><th>版本</th><th>日期</th><th>变更</th></tr></thead>
+    <tbody>
+      <tr><td>v1.0</td><td>2026-10-24</td><td>初稿：14 章、11 张原创图，含工程接口与口径说明</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>半导体基础 · 第二讲《能带与载流子》　文档 v1.0　2026-10-24</p>
+</footer>
+</div>
+
+<script>
+const links = [...document.querySelectorAll('.toc a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const i = secs.indexOf(e.target);
+      links.forEach((l, k) => l.classList.toggle('on', k === i));
+    }
+  });
+}, {rootMargin: '-20% 0px -70% 0px'});
+secs.forEach(s => s && io.observe(s));
+</script>
+</body>
+</html>

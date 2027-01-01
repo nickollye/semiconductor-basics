@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <text x="118" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">① 基元（一个"花样"）</text>
+      <g transform="translate(70,60)">
+        <circle cx="24" cy="24" r="9" fill="#2e5aac"/><circle cx="66" cy="34" r="7" fill="#b3261e"/>
+        <line x1="24" y1="24" x2="66" y2="34" stroke="#7a8797" stroke-width="1.4"/>
+        <rect x="0" y="0" width="92" height="58" fill="none" stroke="#c9d3e0" stroke-dasharray="4 3"/>
+      </g>
+      <text x="118" y="196" font-size="12" fill="#4a5563" text-anchor="middle">两个原子 + 相对位置</text>
+
+      <text x="290" y="130" font-size="30" fill="#7a8797">+</text>
+
+      <text x="450" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">② 点阵（无限网格）</text>
+      <g transform="translate(340,52)">
+        <g fill="#9aa8b8">
+          <circle cx="0" cy="0" r="3.2"/><circle cx="55" cy="0" r="3.2"/><circle cx="110" cy="0" r="3.2"/><circle cx="165" cy="0" r="3.2"/><circle cx="220" cy="0" r="3.2"/>
+          <circle cx="0" cy="55" r="3.2"/><circle cx="55" cy="55" r="3.2"/><circle cx="110" cy="55" r="3.2"/><circle cx="165" cy="55" r="3.2"/><circle cx="220" cy="55" r="3.2"/>
+          <circle cx="0" cy="110" r="3.2"/><circle cx="55" cy="110" r="3.2"/><circle cx="110" cy="110" r="3.2"/><circle cx="165" cy="110" r="3.2"/><circle cx="220" cy="110" r="3.2"/>
+        </g>
+        <g stroke="#c9d3e0" stroke-width=".8">
+          <line x1="0" y1="0" x2="220" y2="0"/><line x1="0" y1="55" x2="220" y2="55"/><line x1="0" y1="110" x2="220" y2="110"/>
+          <line x1="0" y1="0" x2="0" y2="110"/><line x1="55" y1="0" x2="55" y2="110"/><line x1="110" y1="0" x2="110" y2="110"/><line x1="165" y1="0" x2="165" y2="110"/><line x1="220" y1="0" x2="220" y2="110"/>
+        </g>
+      </g>
+      <text x="290" y="130" font-size="30" fill="#7a8797">=</text>
+
+      <text x="690" y="26" font-size="13.5" font-weight="bold" fill="#1f4e8c" text-anchor="middle">③ 晶体（点阵 + 基元）</text>
+      <g transform="translate(590,50)">
+        <g>
+          <g transform="translate(0,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,0)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(0,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,72)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(0,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(78,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+          <g transform="translate(156,144)"><circle cx="0" cy="0" r="7" fill="#2e5aac"/><circle cx="42" cy="10" r="5.6" fill="#b3261e"/><line x1="0" y1="0" x2="42" y2="10" stroke="#b9c3d0"/></g>
+        </g>
+      </g>
+      <text x="690" y="228" font-size="12" fill="#4a5563" text-anchor="middle">每个格点复制一份基元</text>
+    </svg>

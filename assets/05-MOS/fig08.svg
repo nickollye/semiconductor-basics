@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Microsoft YaHei,sans-serif">
+    <!-- 长沟道 -->
+    <g transform="translate(40,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">长沟道：栅极管得住</text>
+      <rect x="20" y="40" width="260" height="100" fill="#8a8a9e"/>
+      <rect x="20" y="40" width="60" height="30" fill="#2f8fb5"/>
+      <rect x="220" y="40" width="60" height="30" fill="#2f8fb5"/>
+      <rect x="140" y="26" width="70" height="14" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 沟道 -->
+      <rect x="80" y="40" width="140" height="10" fill="#5ac8e8"/>
+      <!-- 栅控范围 -->
+      <line x1="80" y1="70" x2="220" y2="70" stroke="#0f766e" stroke-width="1.5"/>
+      <text x="150" y="86" text-anchor="middle" font-size="11" fill="#0f766e">栅极控制的沟道很长</text>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#7a8797">源漏距离远，几乎不影响</text>
+    </g>
+
+    <!-- 短沟道 -->
+    <g transform="translate(450,40)">
+      <text x="150" y="0" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">短沟道：源漏来抢权</text>
+      <rect x="20" y="40" width="260" height="100" fill="#8a8a9e"/>
+      <rect x="20" y="40" width="80" height="30" fill="#2f8fb5"/>
+      <rect x="200" y="40" width="80" height="30" fill="#2f8fb5"/>
+      <rect x="135" y="26" width="50" height="14" fill="#ffd98a" stroke="#c47a18"/>
+      <!-- 沟道（很短） -->
+      <rect x="100" y="40" width="100" height="10" fill="#5ac8e8"/>
+      <!-- 耗尽区侵入 -->
+      <path d="M100,50 Q120,70 130,50 Z" fill="#b3261e" opacity="0.35"/>
+      <path d="M200,50 Q180,70 170,50 Z" fill="#b3261e" opacity="0.35"/>
+      <text x="150" y="86" text-anchor="middle" font-size="11" fill="#b3261e">耗尽区侵入，抢走电荷</text>
+      <text x="150" y="160" text-anchor="middle" font-size="11" fill="#b3261e">V_T 下降、关断失效</text>
+    </g>
+
+    <text x="410" y="278" text-anchor="middle" font-size="13" fill="#5f5e5a">
+      沟道越短，源漏的"影响力"越大，栅极越难独占控制权
+    </text>
+    <text x="410" y="302" text-anchor="middle" font-size="12" fill="#7a8797">
+      这就是为什么要从平面 → 鳍式 → 环绕（第 6 讲）
+    </text>
+  </g>
+</svg>

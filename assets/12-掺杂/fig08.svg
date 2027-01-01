@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="640" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f8si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f8ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f8pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f8pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f8sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<marker id="ar-g" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#94a3b8"/></marker>
+<text x="40" y="44" font-size="23" fill="#1f2937" text-anchor="start" font-weight="800" >剂量是「数」出来的：Q = 束流 × 时间 ÷ 面积；机台按能量 × 束流分三类</text>
+<text x="40" y="70" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="normal" >Q（cm⁻²）= (1/A)·∫ I/q dt ≈ I·t/(q·A)。法拉第杯量束流 I，计时 t 由设备积分到设定剂量自动停。</text>
+<rect x="40" y="100" width="560" height="250" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="60" y="130" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="800" >算一遍：300 mm 晶圆、Q = 1×10¹⁵ cm⁻²、束流 I = 10 mA</text>
+<text x="60" y="158" font-size="12.5" fill="#334155" text-anchor="start" font-weight="normal" >A = π·(15 cm)² = 706.9 cm²</text>
+<text x="60" y="182" font-size="12.5" fill="#334155" text-anchor="start" font-weight="normal" >N总 = Q·A = 1×10¹⁵ × 706.9 = 7.07×10¹⁷ 个离子</text>
+<text x="60" y="206" font-size="12.5" fill="#334155" text-anchor="start" font-weight="normal" >电荷 = N总·q = 7.07×10¹⁷ × 1.602×10⁻¹⁹ = 0.113 C</text>
+<text x="60" y="230" font-size="13" fill="#0f766e" text-anchor="start" font-weight="800" >t = 0.113 C ÷ 0.010 A = 11.3 s　（这是物理下限，不含换片/稳定）</text>
+<text x="60" y="264" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="700" >同一剂量（1×10¹⁵）、不同束流：</text>
+<rect x="60" y="274" width="118" height="56" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1" rx="8" />
+<text x="119" y="296" font-size="13" fill="#3b6ea5" text-anchor="middle" font-weight="800" >2 mA</text>
+<text x="119" y="318" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" >56.6 s</text>
+<rect x="188" y="274" width="118" height="56" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1" rx="8" />
+<text x="247" y="296" font-size="13" fill="#3b6ea5" text-anchor="middle" font-weight="800" >5 mA</text>
+<text x="247" y="318" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" >22.6 s</text>
+<rect x="316" y="274" width="118" height="56" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1" rx="8" />
+<text x="375" y="296" font-size="13" fill="#3b6ea5" text-anchor="middle" font-weight="800" >10 mA</text>
+<text x="375" y="318" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" >11.3 s</text>
+<rect x="444" y="274" width="118" height="56" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1" rx="8" />
+<text x="503" y="296" font-size="13" fill="#3b6ea5" text-anchor="middle" font-weight="800" >20 mA</text>
+<text x="503" y="318" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" >5.7 s</text>
+<text x="60" y="344" font-size="11" fill="#a85c52" text-anchor="start" font-weight="normal" >束流功率 P = I×E：10 mA × 60 keV = 600 W 砸在整片晶圆上 → 必须背面冷却/机械扫描散热。</text>
+<rect x="40" y="366" width="560" height="250" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="60" y="394" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >三类注入机：能量 × 束流（剂量）各守一段（对数坐标，示意）</text>
+<line x1="126.97386131701768" y1="414" x2="126.97386131701768" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="126.97386131701768" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >0.2</text>
+<line x1="189.60522773659648" y1="414" x2="189.60522773659648" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="189.60522773659648" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >1</text>
+<line x1="279.21045547319295" y1="414" x2="279.21045547319295" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="279.21045547319295" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10</text>
+<line x1="368.81568320978937" y1="414" x2="368.81568320978937" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="368.81568320978937" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >100</text>
+<line x1="458.4209109463859" y1="414" x2="458.4209109463859" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="458.4209109463859" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >1k</text>
+<line x1="548.0261386829823" y1="414" x2="548.0261386829823" y2="552" stroke="#eef2f7" stroke-width="1" />
+<text x="548.0261386829823" y="566" font-size="10" fill="#94a3b8" text-anchor="middle" font-weight="normal" >10k</text>
+<line x1="100" y1="532.2857142857143" x2="575" y2="532.2857142857143" stroke="#eef2f7" stroke-width="1" />
+<text x="94" y="536.2857142857143" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10^11</text>
+<line x1="100" y1="492.8571428571429" x2="575" y2="492.8571428571429" stroke="#eef2f7" stroke-width="1" />
+<text x="94" y="496.8571428571429" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10^13</text>
+<line x1="100" y1="453.42857142857144" x2="575" y2="453.42857142857144" stroke="#eef2f7" stroke-width="1" />
+<text x="94" y="457.42857142857144" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10^15</text>
+<line x1="100" y1="433.7142857142857" x2="575" y2="433.7142857142857" stroke="#eef2f7" stroke-width="1" />
+<text x="94" y="437.7142857142857" font-size="10" fill="#94a3b8" text-anchor="end" font-weight="normal" >10^16</text>
+<text x="337.5" y="582" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="600" >能量（keV，对数）→ 越往右越深</text>
+<text x="54" y="483.0" font-size="10.5" fill="#64748b" text-anchor="middle" font-weight="600" transform="rotate(-90 54 483)">剂量（cm⁻²）</text>
+<rect x="126.97386131701768" y="433.7142857142857" width="241.8418218927717" height="59.14285714285717" fill="#3b6ea5" stroke="#3b6ea5" stroke-width="1.5" rx="8" fill-opacity="0.13" stroke-opacity="0.7"/>
+<text x="247.89477226340352" y="452.7142857142857" font-size="12.5" fill="#3b6ea5" text-anchor="middle" font-weight="800" >低能大束流</text>
+<text x="247.89477226340352" y="469.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >0.2–100 keV</text>
+<text x="247.89477226340352" y="483.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >mA–数十 mA</text>
+<text x="247.89477226340352" y="497.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >源漏 / 栅 / 超浅结</text>
+<rect x="368.81568320978937" y="433.7142857142857" width="89.60522773659653" height="98.57142857142861" fill="#b8752c" stroke="#b8752c" stroke-width="1.5" rx="8" fill-opacity="0.13" stroke-opacity="0.7"/>
+<text x="413.6182970780876" y="452.7142857142857" font-size="12.5" fill="#b8752c" text-anchor="middle" font-weight="800" >中束流</text>
+<text x="413.6182970780876" y="469.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >0.1–1 MeV</text>
+<text x="413.6182970780876" y="483.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >μA–mA</text>
+<text x="413.6182970780876" y="497.7142857142857" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >阱 / Vt / LDD</text>
+<rect x="395.78954452680705" y="492.8571428571429" width="168.0152915262836" height="39.428571428571445" fill="#6b5b95" stroke="#6b5b95" stroke-width="1.5" rx="8" fill-opacity="0.13" stroke-opacity="0.7"/>
+<text x="479.79719028994884" y="511.8571428571429" font-size="12.5" fill="#6b5b95" text-anchor="middle" font-weight="800" >高能</text>
+<text x="479.79719028994884" y="528.8571428571429" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >0.2–15 MeV</text>
+<text x="479.79719028994884" y="542.8571428571429" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >μA 级</text>
+<text x="479.79719028994884" y="556.8571428571429" font-size="9.6" fill="#334155" text-anchor="middle" font-weight="normal" >深阱 / CIS / 功率</text>
+<text x="40" y="634" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="normal" >框内为典型能量段与用途。新一代机台向两端延伸（如高能大束流 H200 覆盖 &lt;10 keV 到 &gt;400 keV 的功率器件注入）。</text>
+<rect x="620" y="100" width="540" height="516" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="642" y="130" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >一台机台的五个关口（每一步都在筛掉不该进晶圆的东西）</text>
+<circle cx="660" cy="174" r="15" fill="#b8752c" stroke="none" stroke-width="2.2" />
+<text x="660" y="178.5" font-size="12" fill="#b8752c" text-anchor="middle" font-weight="800" >1</text>
+<text x="686" y="166" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >① 离子源</text>
+<text x="686" y="186" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >BF₃ / PH₃ / AsH₃ 电离成等离子体；灯丝或 RF 加热</text>
+<line x1="660" y1="191" x2="660" y2="216" stroke="#b8752c" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.6"/>
+<circle cx="660" cy="240" r="15" fill="#0f766e" stroke="none" stroke-width="2.2" />
+<text x="660" y="244.5" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="800" >2</text>
+<text x="686" y="232" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >② 引出 + 质量分析</text>
+<text x="686" y="252" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >kV 级引出；90° 磁铁按 m/q 挑选；分辨狭缝挡掉杂质</text>
+<line x1="660" y1="257" x2="660" y2="282" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.6"/>
+<circle cx="660" cy="306" r="15" fill="#6b5b95" stroke="none" stroke-width="2.2" />
+<text x="660" y="310.5" font-size="12" fill="#6b5b95" text-anchor="middle" font-weight="800" >3</text>
+<text x="686" y="298" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >③ 加速（或减速）</text>
+<text x="686" y="318" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >多级电极环：keV → MeV；低能大束流靠「减速」保束流</text>
+<line x1="660" y1="323" x2="660" y2="348" stroke="#6b5b95" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.6"/>
+<circle cx="660" cy="372" r="15" fill="#3b6ea5" stroke="none" stroke-width="2.2" />
+<text x="660" y="376.5" font-size="12" fill="#3b6ea5" text-anchor="middle" font-weight="800" >4</text>
+<text x="686" y="364" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >④ 聚焦 + 扫描</text>
+<text x="686" y="384" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >四极透镜 → 静电板 / 机械扫描盘：束斑铺满 300 mm，均匀性 &lt;1% (1σ)</text>
+<line x1="660" y1="389" x2="660" y2="414" stroke="#3b6ea5" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.6"/>
+<circle cx="660" cy="438" r="15" fill="#a85c55" stroke="none" stroke-width="2.2" />
+<text x="660" y="442.5" font-size="12" fill="#a85c55" text-anchor="middle" font-weight="800" >5</text>
+<text x="686" y="430" font-size="13" fill="#1f2937" text-anchor="start" font-weight="800" >⑤ 端站</text>
+<text x="686" y="450" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >7° 倾斜 + 法拉第杯积分剂量 + 电子淋浴中和 + 背面冷却</text>
+<line x1="642" y1="488" x2="1138" y2="488" stroke="#e2e8f0" stroke-width="1" />
+<text x="642" y="512" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="800" >三个参数各管一件事：</text>
+<rect x="642" y="524" width="160" height="56" fill="#f8fafc" stroke="#3b6ea5" stroke-width="1.2" rx="8" />
+<text x="652" y="545" font-size="12.5" fill="#3b6ea5" text-anchor="start" font-weight="800" >剂量 Q</text>
+<text x="652" y="566" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal" >→ 浓度 / 面密度</text>
+<rect x="812" y="524" width="160" height="56" fill="#f8fafc" stroke="#6b5b95" stroke-width="1.2" rx="8" />
+<text x="822" y="545" font-size="12.5" fill="#6b5b95" text-anchor="start" font-weight="800" >能量 E</text>
+<text x="822" y="566" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal" >→ 深度 Rp</text>
+<rect x="982" y="524" width="160" height="56" fill="#f8fafc" stroke="#b8752c" stroke-width="1.2" rx="8" />
+<text x="992" y="545" font-size="12.5" fill="#b8752c" text-anchor="start" font-weight="800" >角度 tilt/twist</text>
+<text x="992" y="566" font-size="11.5" fill="#334155" text-anchor="start" font-weight="normal" >→ 形状（沟道、阴影）</text>
+<text x="642" y="602" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="normal" >行业侧写（公开口径量级）：AMAT（VIISta）≈63%、Axcelis（Purion）≈21%（2024 销量口径）。</text>
+
+</svg>

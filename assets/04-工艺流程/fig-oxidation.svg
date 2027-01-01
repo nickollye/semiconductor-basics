@@ -1,0 +1,97 @@
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="oxSi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b6b80"/>
+      <stop offset="40%" stop-color="#4e4e5e"/>
+      <stop offset="100%" stop-color="#33333f"/>
+    </linearGradient>
+    <linearGradient id="oxSio2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6f6fd"/>
+      <stop offset="35%" stop-color="#9ccfe2"/>
+      <stop offset="100%" stop-color="#6aa3b8"/>
+    </linearGradient>
+    <linearGradient id="oxLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4a017" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#d4a017" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#d4a017" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="oxLat" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="1.7" fill="#ffffff" opacity="0.10"/>
+      <circle cx="19.5" cy="19.5" r="1.7" fill="#ffffff" opacity="0.10"/>
+    </pattern>
+    <pattern id="oxLatO" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#ffffff" opacity="0.26"/>
+      <circle cx="11" cy="11" r="1.6" fill="#ffffff" opacity="0.26"/>
+    </pattern>
+    <filter id="oxDrop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="440" fill="#f4f6f9"/>
+
+  <!-- ===== 左：氧化前 ===== -->
+  <text x="215" y="52" fill="#4a5563" font-size="17" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">氧化前</text>
+
+  <g filter="url(#oxDrop)">
+    <rect x="60" y="180" width="310" height="170" rx="3" fill="url(#oxSi)"/>
+    <rect x="60" y="180" width="310" height="170" fill="url(#oxLat)"/>
+  </g>
+  <line x1="60" y1="180" x2="370" y2="180" stroke="url(#oxLine)" stroke-width="3.4"/>
+  <text x="215" y="168" fill="#a8791a" font-size="14" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">硅表面</text>
+  <text x="215" y="376" fill="#7a8797" font-size="13.5" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">单晶硅</text>
+
+  <!-- ===== 中间箭头 ===== -->
+  <g transform="translate(452,265)">
+    <text x="0" y="-34" fill="#1f4e8c" font-size="13.5" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">900–1100 ℃</text>
+    <text x="0" y="-14" fill="#1f4e8c" font-size="13.5" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">O₂ / H₂O</text>
+    <path d="M-30,-2 L22,-2" stroke="#1f4e8c" stroke-width="2.8"/>
+    <path d="M30,-2 l-13,-7 l0,14 z" fill="#1f4e8c"/>
+  </g>
+
+  <!-- ===== 右：氧化后 ===== -->
+  <text x="690" y="52" fill="#4e4e5e" font-size="17" font-weight="700" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">氧化后（同尺度剖面）</text>
+
+  <!-- 硅：顶面下沉 24 -->
+  <g filter="url(#oxDrop)">
+    <rect x="535" y="204" width="310" height="146" rx="3" fill="url(#oxSi)"/>
+    <rect x="535" y="204" width="310" height="146" fill="url(#oxLat)"/>
+  </g>
+
+  <!-- SiO₂：上长 26，下吃 24 -->
+  <rect x="535" y="154" width="310" height="50" fill="url(#oxSio2)" opacity="0.95"/>
+  <rect x="535" y="154" width="310" height="50" fill="url(#oxLatO)"/>
+  <line x1="535" y1="155" x2="845" y2="155" stroke="#ffffff" stroke-width="2.2" opacity="0.8"/>
+
+  <!-- 原表面虚线 -->
+  <line x1="528" y1="180" x2="852" y2="180" stroke="#d4a017" stroke-width="2" stroke-dasharray="7 6"/>
+
+  <text x="690" y="144" fill="#0f766e" font-size="14" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">SiO₂</text>
+  <text x="690" y="376" fill="#7a8797" font-size="13.5" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">单晶硅（顶面已下沉）</text>
+
+  <!-- 右侧两个标注，纵向分开 -->
+  <g font-family="'Microsoft YaHei',sans-serif" font-size="13">
+    <!-- 46%：154→180，在右上方引出 -->
+    <path d="M845,167 L872,167 L872,120" stroke="#1f4e8c" stroke-width="1.4" fill="none"/>
+    <line x1="838" y1="154" x2="852" y2="154" stroke="#1f4e8c" stroke-width="1.4"/>
+    <line x1="838" y1="180" x2="852" y2="180" stroke="#1f4e8c" stroke-width="1.4"/>
+    <text x="862" y="122" fill="#1f4e8c" font-size="13.5" font-weight="700">46%</text>
+    <text x="862" y="140" fill="#1f4e8c" font-size="12">高出</text>
+
+    <!-- 54%：180→204，在右下方引出 -->
+    <path d="M845,192 L872,192 L872,246" stroke="#b3261e" stroke-width="1.4" fill="none"/>
+    <line x1="838" y1="180" x2="852" y2="180" stroke="#b3261e" stroke-width="1.4"/>
+    <line x1="838" y1="204" x2="852" y2="204" stroke="#b3261e" stroke-width="1.4"/>
+    <text x="862" y="248" fill="#b3261e" font-size="13.5" font-weight="700">54%</text>
+    <text x="862" y="266" fill="#b3261e" font-size="12">陷入</text>
+  </g>
+
+  <!-- 原表面文字：放左侧 -->
+  <text x="528" y="200" fill="#a8791a" font-size="12.5" text-anchor="end" font-family="'Microsoft YaHei',sans-serif">原表面</text>
+
+  <!-- 底部结论 -->
+  <rect x="150" y="398" width="660" height="36" rx="8" fill="#eaf1fa" stroke="#c5d8ef" stroke-width="1.2"/>
+  <text x="480" y="422" fill="#1f4e8c" font-size="14.5" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif">
+    每长 1 nm SiO₂，消耗 0.44 nm 硅 —— 界面下沉，不是简单叠上去
+  </text>
+</svg>

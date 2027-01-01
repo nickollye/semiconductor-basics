@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 730" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="730" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f13si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f13ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f13pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f13pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f13sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<text x="40" y="46" font-size="24" fill="#1f2937" text-anchor="start" font-weight="800" >刻蚀翻车图鉴：八种剖面，一眼看出是哪一步错了</text>
+<text x="40" y="74" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >光刻的缺陷是「图形不对」；刻蚀的缺陷是「剖面不对」——同一张图，量一下侧壁角、底部、下层，就知道查哪个旋钮。</text>
+<rect x="44" y="98" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="44" y="98" width="267" height="4" fill="#4a78ab" stroke="none" stroke-width="0" rx="2" />
+<text x="58" y="126" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >① 欠刻 / 残膜</text>
+<rect x="64" y="236" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="64" y="202" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="73.08" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="109.4" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="145.72" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="182.04000000000002" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="218.36" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="254.68" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="95.725" y="202" width="16" height="18" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<rect x="97.725" y="220" width="12" height="6" fill="#9fc0e2" stroke="#4a78ab" stroke-width="1" />
+<rect x="132.045" y="202" width="16" height="18" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<rect x="134.045" y="220" width="12" height="6" fill="#9fc0e2" stroke="#4a78ab" stroke-width="1" />
+<rect x="168.365" y="202" width="16" height="18" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<rect x="170.365" y="220" width="12" height="6" fill="#9fc0e2" stroke="#4a78ab" stroke-width="1" />
+<rect x="204.685" y="202" width="16" height="18" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<rect x="206.685" y="220" width="12" height="6" fill="#9fc0e2" stroke="#4a78ab" stroke-width="1" />
+<rect x="241.005" y="202" width="16" height="18" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<rect x="243.005" y="220" width="12" height="6" fill="#9fc0e2" stroke="#4a78ab" stroke-width="1" />
+<text x="66" y="178" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="66" y="217" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="58" y="302" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：时间短、速率慢、ARDE</text>
+<text x="58" y="322" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：加过刻、OES 终点、查深宽比</text>
+<text x="58" y="344" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 SEM + 剩余膜厚</text>
+<rect x="325" y="98" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="325" y="98" width="267" height="4" fill="#a85c55" stroke="none" stroke-width="0" rx="2" />
+<text x="339" y="126" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >② 过刻 / 打穿下层</text>
+<rect x="345" y="236" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="345" y="202" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="354.08" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="390.4" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="426.72" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="463.04" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="499.36" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="535.6800000000001" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="378.725" y="202" width="12" height="50" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="415.04499999999996" y="202" width="12" height="50" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="451.365" y="202" width="12" height="50" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="487.685" y="202" width="12" height="50" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="524.005" y="202" width="12" height="50" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<text x="458.5" y="262" font-size="9.5" fill="#ffdcd6" text-anchor="middle" font-weight="700" >打穿 16</text>
+<text x="347" y="178" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="347" y="217" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="339" y="302" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：过刻太多、选择比低</text>
+<text x="339" y="322" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：提选择比、抓终点、降能量</text>
+<text x="339" y="344" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 SEM + 下层损伤</text>
+<rect x="606" y="98" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="606" y="98" width="267" height="4" fill="#a85c55" stroke="none" stroke-width="0" rx="2" />
+<text x="620" y="126" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >③ 侧蚀（钻蚀）</text>
+<rect x="626" y="236" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="626" y="202" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="635.08" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="671.4" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="707.72" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="744.04" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="780.36" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="816.6800000000001" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<path d="M657.725,202 L673.725,202 L674.725,228 L683.725,232 L683.725,238 L647.725,238 L647.725,232 L656.725,228 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M694.045,202 L710.045,202 L711.045,228 L720.045,232 L720.045,238 L684.045,238 L684.045,232 L693.045,228 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M730.365,202 L746.365,202 L747.365,228 L756.365,232 L756.365,238 L720.365,238 L720.365,232 L729.365,228 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M766.685,202 L782.685,202 L783.685,228 L792.685,232 L792.685,238 L756.685,238 L756.685,232 L765.685,228 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M803.005,202 L819.005,202 L820.005,228 L829.005,232 L829.005,238 L793.005,238 L793.005,232 L802.005,228 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<text x="628" y="178" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="628" y="217" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="620" y="302" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：F/C 高、压力高、偏压低</text>
+<text x="620" y="322" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：加聚合物、降压、提偏压</text>
+<text x="620" y="344" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 SEM 看底切量</text>
+<rect x="887" y="98" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="887" y="98" width="267" height="4" fill="#a85c55" stroke="none" stroke-width="0" rx="2" />
+<text x="901" y="126" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >④ 弓形（bowing）</text>
+<rect x="907" y="236" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="907" y="202" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="916.08" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="952.4" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="988.72" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1025.04" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1061.3600000000001" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1097.68" y="186" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<path d="M938.725,202 Q932.725,220 937.725,240 L955.725,240 Q960.725,220 954.725,202 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M975.045,202 Q969.045,220 974.045,240 L992.045,240 Q997.045,220 991.045,202 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M1011.365,202 Q1005.365,220 1010.365,240 L1028.365,240 Q1033.365,220 1027.365,202 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M1047.685,202 Q1041.685,220 1046.685,240 L1064.685,240 Q1069.685,220 1063.685,202 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M1084.005,202 Q1078.005,220 1083.005,240 L1101.005,240 Q1106.005,220 1100.005,202 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<text x="909" y="178" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="909" y="217" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="901" y="302" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：侧壁钝化不足 + 离子角度散</text>
+<text x="901" y="322" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：提 C₄F₈、降压、脉冲</text>
+<text x="901" y="344" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 SEM 看中段轮廓</text>
+<rect x="44" y="380" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="44" y="380" width="267" height="4" fill="#8a5a1e" stroke="none" stroke-width="0" rx="2" />
+<text x="58" y="408" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >⑤ 缺口（notching）</text>
+<rect x="64" y="518" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="64" y="484" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="73.08" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="109.4" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="145.72" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="182.04000000000002" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="218.36" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="254.68" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="64" y="514" width="227" height="10" fill="#e8d9c0" stroke="#b09a78" stroke-width="0.9" />
+<rect x="95.725" y="484" width="16" height="30" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<path d="M95.725,514 L87.725,514 L87.725,521 L95.725,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M111.725,514 L119.725,514 L119.725,521 L111.725,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="132.045" y="484" width="16" height="30" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<path d="M132.045,514 L124.04499999999999,514 L124.04499999999999,521 L132.045,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M148.045,514 L156.045,514 L156.045,521 L148.045,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="168.365" y="484" width="16" height="30" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<path d="M168.365,514 L160.365,514 L160.365,521 L168.365,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M184.365,514 L192.365,514 L192.365,521 L184.365,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="204.685" y="484" width="16" height="30" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<path d="M204.685,514 L196.685,514 L196.685,521 L204.685,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M220.685,514 L228.685,514 L228.685,521 L220.685,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<rect x="241.005" y="484" width="16" height="30" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<path d="M241.005,514 L233.005,514 L233.005,521 L241.005,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<path d="M257.005,514 L265.005,514 L265.005,521 L257.005,521 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.1" />
+<text x="287" y="510" font-size="8.5" fill="#8a6a3a" text-anchor="end" font-weight="700" >SOI 埋氧</text>
+<text x="66" y="460" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="66" y="499" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="58" y="584" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：绝缘层充电 → 离子偏转</text>
+<text x="58" y="604" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：脉冲 / 低频偏压、降压</text>
+<text x="58" y="626" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >SOI 剖面底角 + 电学</text>
+<rect x="325" y="380" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="325" y="380" width="267" height="4" fill="#8a5a1e" stroke="none" stroke-width="0" rx="2" />
+<text x="339" y="408" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >⑥ 微沟槽（microtrench）</text>
+<rect x="345" y="518" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="345" y="484" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="354.08" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="390.4" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="426.72" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="463.04" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="499.36" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="535.6800000000001" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<path d="M376.725,484 L392.725,484 L392.725,520 L387.725,532 L386.725,520 L382.725,520 L381.725,532 L376.725,520 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.0" />
+<path d="M413.04499999999996,484 L429.04499999999996,484 L429.04499999999996,520 L424.04499999999996,532 L423.04499999999996,520 L419.04499999999996,520 L418.04499999999996,532 L413.04499999999996,520 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.0" />
+<path d="M449.365,484 L465.365,484 L465.365,520 L460.365,532 L459.365,520 L455.365,520 L454.365,532 L449.365,520 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.0" />
+<path d="M485.685,484 L501.685,484 L501.685,520 L496.685,532 L495.685,520 L491.685,520 L490.685,532 L485.685,520 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.0" />
+<path d="M522.005,484 L538.005,484 L538.005,520 L533.005,532 L532.005,520 L528.005,520 L527.005,532 L522.005,520 Z" fill="#eef3f9" stroke="#a85c55" stroke-width="1.0" />
+<text x="347" y="460" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="347" y="499" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="339" y="584" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：离子在侧壁反射聚焦到底角</text>
+<text x="339" y="604" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：降能量、调压力与聚合物</text>
+<text x="339" y="626" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 SEM 底角</text>
+<rect x="606" y="380" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="606" y="380" width="267" height="4" fill="#8a5a1e" stroke="none" stroke-width="0" rx="2" />
+<text x="620" y="408" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >⑦ 锥形 / 聚合物残留</text>
+<rect x="626" y="518" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="626" y="484" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="635.08" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="671.4" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="707.72" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="744.04" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="780.36" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="816.6800000000001" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<path d="M655.725,484 L675.725,484 L669.725,516 L661.725,516 Z" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.1" />
+<line x1="655.725" y1="484" x2="661.725" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="675.725" y1="484" x2="669.725" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="661.725" y1="516" x2="669.725" y2="516" stroke="#d98a3d" stroke-width="3" />
+<path d="M692.045,484 L712.045,484 L706.045,516 L698.045,516 Z" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.1" />
+<line x1="692.045" y1="484" x2="698.045" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="712.045" y1="484" x2="706.045" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="698.045" y1="516" x2="706.045" y2="516" stroke="#d98a3d" stroke-width="3" />
+<path d="M728.365,484 L748.365,484 L742.365,516 L734.365,516 Z" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.1" />
+<line x1="728.365" y1="484" x2="734.365" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="748.365" y1="484" x2="742.365" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="734.365" y1="516" x2="742.365" y2="516" stroke="#d98a3d" stroke-width="3" />
+<path d="M764.685,484 L784.685,484 L778.685,516 L770.685,516 Z" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.1" />
+<line x1="764.685" y1="484" x2="770.685" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="784.685" y1="484" x2="778.685" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="770.685" y1="516" x2="778.685" y2="516" stroke="#d98a3d" stroke-width="3" />
+<path d="M801.005,484 L821.005,484 L815.005,516 L807.005,516 Z" fill="#eef3f9" stroke="#4a78ab" stroke-width="1.1" />
+<line x1="801.005" y1="484" x2="807.005" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="821.005" y1="484" x2="815.005" y2="516" stroke="#d98a3d" stroke-width="2.6" />
+<line x1="807.005" y1="516" x2="815.005" y2="516" stroke="#d98a3d" stroke-width="3" />
+<text x="628" y="460" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="628" y="499" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="620" y="584" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：聚合物堆积、掩模先耗</text>
+<text x="620" y="604" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：调 F/C 与温度、清腔</text>
+<text x="620" y="626" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >剖面 + 掩模剩余</text>
+<rect x="887" y="380" width="267" height="268" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.1" rx="10" />
+<rect x="887" y="380" width="267" height="4" fill="#5b4a93" stroke="none" stroke-width="0" rx="2" />
+<text x="901" y="408" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700" >⑧ 扇贝 / 草状残渣</text>
+<rect x="907" y="518" width="227" height="40" fill="url(#f13si)" stroke="#55637a" stroke-width="1.1" rx="3" />
+<rect x="907" y="484" width="227" height="34" fill="url(#f13ox)" stroke="#5b85b5" stroke-width="1.1" rx="2" />
+<rect x="916.08" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="952.4" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="988.72" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1025.04" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1061.3600000000001" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<rect x="1097.68" y="468" width="24.969999999999995" height="16" fill="url(#f13pr)" stroke="#b97a2f" stroke-width="0.9" rx="2" />
+<path d="M938.725,484 L935.725,496 Q942.725,499 936.725,508 Q943.725,511 937.725,520 L955.725,520 Q949.725,511 956.725,508 Q950.725,499 957.725,496 L954.725,484 Z" fill="#eef3f9" stroke="#5b4a94" stroke-width="1.1" />
+<path d="M975.045,484 L972.045,496 Q979.045,499 973.045,508 Q980.045,511 974.045,520 L992.045,520 Q986.045,511 993.045,508 Q987.045,499 994.045,496 L991.045,484 Z" fill="#eef3f9" stroke="#5b4a94" stroke-width="1.1" />
+<rect x="1011.365" y="484" width="16" height="36" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<line x1="1013.365" y1="520" x2="1013.865" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1017.365" y1="520" x2="1017.865" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1021.365" y1="520" x2="1021.865" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1025.365" y1="520" x2="1025.865" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<rect x="1047.685" y="484" width="16" height="36" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<line x1="1049.685" y1="520" x2="1050.185" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1053.685" y1="520" x2="1054.185" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1057.685" y1="520" x2="1058.185" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1061.685" y1="520" x2="1062.185" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<rect x="1084.005" y="484" width="16" height="36" fill="#eef3f9" stroke="#4a78ab" stroke-width="1" />
+<line x1="1086.005" y1="520" x2="1086.505" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1090.005" y1="520" x2="1090.505" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1094.005" y1="520" x2="1094.505" y2="506" stroke="#5b4a94" stroke-width="1.4" />
+<line x1="1098.005" y1="520" x2="1098.505" y2="502" stroke="#5b4a94" stroke-width="1.4" />
+<text x="909" y="460" font-size="8.5" fill="#8a5a1e" text-anchor="start" font-weight="700" >胶</text>
+<text x="909" y="499" font-size="8.5" fill="#eef5fc" text-anchor="start" font-weight="700" >SiO₂</text>
+<text x="901" y="584" font-size="10.8" fill="#a85c55" text-anchor="start" font-weight="600" >成因：Bosch 循环太长；微掩模颗粒</text>
+<text x="901" y="604" font-size="10.8" fill="#2f6b4b" text-anchor="start" font-weight="normal" >排查/对策：缩短循环、快切阀、清洗</text>
+<text x="901" y="626" font-size="9.8" fill="#94a3b8" text-anchor="start" font-weight="normal" >SEM 侧壁 + 缺陷扫描</text>
+<rect x="44" y="648" width="1112" height="66" fill="#f8fafc" stroke="#dbe4ef" stroke-width="1.2" rx="10" />
+<text x="62" y="672" font-size="11" fill="#475569" text-anchor="start" font-weight="600" >还有两种「不是剖面」的翻车：负载效应（开口率大 → 全域速率掉）、颗粒 / 聚合物脱落（掉在片上就是微掩模或短路）</text>
+<text x="62" y="690" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >排查顺序：先看「位置是否固定」——固定 = 掩模/腔体；随机 = 颗粒/充电；片内成环 = 温度或气流；片内密疏差 = 微负载。</text>
+<text x="62" y="706" font-size="10.5" fill="#94a3b8" text-anchor="start" font-weight="normal" >对策优先级：先守住终点与选择比（不返工的那一刀），再谈形貌优化。</text>
+
+</svg>

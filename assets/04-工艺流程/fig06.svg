@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <!-- 坐标 -->
+      <line x1="90" y1="200" x2="820" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="90" y1="50" x2="90" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="455" y="228" font-size="12" fill="#4a5563" text-anchor="middle">深度</text>
+      <text x="52" y="130" font-size="12" fill="#4a5563">浓度</text>
+
+      <!-- 正常高斯 -->
+      <path d="M110,196 Q210,140 330,70 Q450,140 550,196" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <line x1="330" y1="70" x2="330" y2="200" stroke="#1f4e8c" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="330" y="60" font-size="11.5" fill="#1f4e8c" text-anchor="middle">R_p</text>
+      <text x="150" y="170" font-size="12" fill="#1f4e8c" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">正常注入</text>
+
+      <!-- 沟道效应：拖尾 -->
+      <path d="M110,196 Q210,140 330,70 Q430,150 560,184 Q680,194 800,196" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="8 5"/>
+      <text x="600" y="170" font-size="12" fill="#b3261e" stroke="#fbfcfd" stroke-width="5" paint-order="stroke">沟道效应：拖尾很深</text>
+      <text x="700" y="130" font-size="11.5" fill="#b3261e">倾斜 7° 可抑制</text>
+    </svg>

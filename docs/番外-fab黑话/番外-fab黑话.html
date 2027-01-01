@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fab 黑话：一间晶圆厂的语言系统</title>
+<style>
+  :root{
+    --ink:#1a1f26; --ink2:#4a5262; --ink3:#7a8797;
+    --bg:#fbfcfe; --card:#fff; --line:#e3e9f2;
+    --cu:#b8752c; --cu2:#d8a060; --cu3:#f0c080;
+    --teal:#0f766e; --teal2:#5f9aa5; --teal3:#8fc4cc;
+    --si:#5a6478; --bad:#a85c55; --ok:#5f8f6a; --warn:#c08a3a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,#f6f9fd 100%)}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--cu);
+    text-transform:uppercase;font-weight:700;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.22;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 em{font-style:normal;color:var(--cu)}
+  .lede{font-size:19px;color:var(--ink2);max-width:760px;margin:0}
+  .meta{margin-top:32px;display:flex;gap:28px;flex-wrap:wrap;
+    font-size:14px;color:var(--ink3)}
+  .meta b{color:var(--ink2);font-weight:600}
+
+  nav.toc{margin:56px 0;padding:28px 32px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px}
+  nav.toc h3{margin:0 0 16px;font-size:14px;letter-spacing:.14em;
+    color:var(--ink3);font-weight:700}
+  nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  nav.toc li{margin:7px 0;font-size:15px}
+  nav.toc a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--cu);border-bottom-color:var(--cu2)}
+
+  section{margin:76px 0}
+  h2{font-size:32px;margin:0 0 12px;letter-spacing:-.01em;font-weight:800;
+    display:flex;align-items:baseline;gap:14px}
+  h2 .no{font-size:15px;color:var(--cu);font-weight:700;
+    letter-spacing:.1em;padding:3px 10px;border:1.5px solid var(--cu2);
+    border-radius:999px;flex:none}
+  .sub{color:var(--ink2);font-size:17px;margin:0 0 30px;max-width:820px}
+
+  h3{font-size:21px;margin:40px 0 14px;font-weight:700}
+  h3 .en{font-size:14px;color:var(--ink3);font-weight:400;margin-left:8px;
+    font-family:Consolas,monospace}
+
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:980px){.g2,.g3{grid-template-columns:1fr}}
+
+  .term{background:var(--card);border:1px solid var(--line);
+    border-radius:11px;padding:18px 20px;transition:.18s}
+  .term:hover{border-color:var(--cu3);box-shadow:0 4px 18px rgba(184,117,44,.07)}
+  .term .abbr{font-family:Consolas,monospace;font-size:19px;font-weight:700;
+    color:var(--cu);letter-spacing:.02em}
+  .term .full{font-size:13px;color:var(--ink3);margin-top:1px;
+    font-family:Consolas,monospace;word-break:break-word}
+  .term .cn{font-size:15px;font-weight:700;margin:9px 0 5px}
+  .term p{margin:0;font-size:14px;color:var(--ink2);line-height:1.72}
+  .term .say{margin-top:9px;font-size:13px;color:var(--teal);
+    background:#f0f8f7;padding:6px 10px;border-radius:6px;
+    border-left:2.5px solid var(--teal3)}
+
+  .note{background:#f7fafd;border:1px solid #dde7f3;border-left:3px solid var(--teal2);
+    border-radius:0 10px 10px 0;padding:18px 22px;margin:26px 0;font-size:15px}
+  .note b{color:var(--teal)}
+  .warnbox{background:#fdf7f0;border:1px solid #f0e0cc;border-left:3px solid var(--warn);
+    border-radius:0 10px 10px 0;padding:18px 22px;margin:26px 0;font-size:15px}
+
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th{background:#f4f7fb;text-align:left;padding:12px 16px;font-size:13px;
+    letter-spacing:.06em;color:var(--ink2);font-weight:700;
+    border-bottom:1px solid var(--line)}
+  td{padding:11px 16px;border-bottom:1px solid #eef2f8;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td code{font-family:Consolas,monospace;color:var(--cu);
+    background:#fdf8f2;padding:1px 6px;border-radius:4px;font-size:14px}
+
+  .layer{display:flex;gap:18px;align-items:flex-start;margin:22px 0;
+    padding:20px 24px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px}
+  .layer .idx{font-family:Consolas,monospace;font-size:32px;font-weight:800;
+    color:var(--cu3);line-height:1;flex:none;width:46px}
+  .layer h4{margin:0 0 6px;font-size:17px}
+  .layer p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+  footer{margin:90px 0 60px;padding-top:28px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink3)}
+  footer p{margin:6px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Fab Jargon · 旁支系列</div>
+    <h1>Fab 黑话<br><em>一间晶圆厂的语言系统</em></h1>
+    <p class="lede">
+      第一次进 fab 开会，你会听到这样的话：<br>
+      <em style="color:var(--ink2)">“这批 Hot Lot 在 Litho 前面 Queue 太长了，先 Hold 掉，等 EE 复机再说，不然 Cycle Time 压不住。”</em><br>
+      一句话里有六个英文词。不是他们装，是这套语言被压缩到了极限。
+    </p>
+    <div class="meta">
+      <span><b>旁支系列</b>　不属于《半导体基础》正片</span>
+      <span><b>六类</b>　岗位 · 工艺 · 运行 · 品质 · 设备 · 延伸</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#why">为什么是英文</a></li>
+    <li><a href="#role">一、岗位：谁是谁</a></li>
+    <li><a href="#proc">二、工艺模块：做什么</a></li>
+    <li><a href="#run">三、生产运行：怎么管</a></li>
+    <li><a href="#qual">四、品质与异常：出事了怎么说</a></li>
+    <li><a href="#equip">五、设备与厂务：机台的话</a></li>
+    <li><a href="#ext">六、延伸：设计端与流片</a></li>
+    <li><a href="#cheat">速查表</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 为什么 ============ -->
+<section id="why">
+  <h2><span class="no">00</span>为什么是英文</h2>
+  <p class="sub">不是文化偏好，是三个现实约束共同逼出来的。</p>
+
+  <div class="layer">
+    <div class="idx">01</div>
+    <div>
+      <h4>缩写比全称快一个数量级</h4>
+      <p>“Process Integration Engineer” 念完要两秒，<code>PIE</code> 只要半秒。产线上一天要喊几百次，语言自然会压缩。</p>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="idx">02</div>
+    <div>
+      <h4>同一套词，跨厂通用</h4>
+      <p>设备是 ASML、Lam、AMAT 的，文件是英文的，系统（MES、SPC）的字段也是英文的。中文反而要二次翻译，容易走样。</p>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="idx">03</div>
+    <div>
+      <h4>它同时是一道筛子</h4>
+      <p>会说这套话，说明你在这个圈子里。这是任何行业黑话都有的社会学功能，fab 只是格外密集。</p>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <b>先划一条线。</b>本文把词分成两类：<b>正式术语</b>（有英文全称、写进文件、跨厂一致）和
+    <b>口头黑话</b>（只在厂内流通、各厂叫法不同）。混着用会闹笑话——比如把 <code>Hot Lot</code> 写进正式报告。
+  </div>
+</section>
+
+<!-- ============ 岗位 ============ -->
+<section id="role">
+  <h2><span class="no">01</span>岗位：谁是谁</h2>
+  <p class="sub">这是新人最容易被绕晕的一层。六个缩写，六种完全不同的活法。</p>
+
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">PIE</div>
+      <div class="full">Process Integration Engineer</div>
+      <div class="cn">工艺整合工程师</div>
+      <p>不直接管某一道工序，负责把扩散、光刻、刻蚀、薄膜这些环节“串”成一条能跑通的流程。出问题时从 WAT 电性反推是哪一道出了事。</p>
+      <div class="say">厂里的话：“这个 lot 的 Vt 偏了，PIE 去查一下是哪站。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">PE</div>
+      <div class="full">Process Engineer</div>
+      <div class="cn">工艺工程师</div>
+      <p>只管一段工艺，比如光刻 PE、刻蚀 PE。核心是把这道工序的稳定性、良率、成本做到最好。写 Recipe、做 DOE、盯 SPC。</p>
+      <div class="say">厂里的话：“你是哪个 module 的 PE？”——问的是你管哪段。</div>
+    </div>
+    <div class="term">
+      <div class="abbr">EE</div>
+      <div class="full">Equipment Engineer</div>
+      <div class="cn">设备工程师</div>
+      <p>管机台。PE 管“工艺”，EE 管“机器”。机台 Down 了、参数漂了、要 PM 了，都找 EE。</p>
+      <div class="say">厂里的话：“Etch 机 Down 了，已通知 EE。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">YE</div>
+      <div class="full">Yield Engineer</div>
+      <div class="cn">良率工程师</div>
+      <p>拿测试数据分析哪些 die 坏了、为什么坏、坏在哪个位置，然后推动 PIE 和 PE 去改。</p>
+      <div class="say">厂里的话：“YE 说这批的 defect map 有 pattern。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">TD</div>
+      <div class="full">Technology Development</div>
+      <div class="cn">技术开发</div>
+      <p>做“从 0 到 1”：新工艺、新器件结构先在 TD 跑通，再交给量产团队。</p>
+      <div class="say">厂里的话：“这个是 TD 的 pilot，还没转量产。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">QE</div>
+      <div class="full">Quality Engineer</div>
+      <div class="cn">质量工程师</div>
+      <p>管质量体系：来料、过程、出货、客诉。不直接碰产线，碰的是最终产品。</p>
+      <div class="say">厂里的话：“QE 要开 MRB，你准备一下数据。”</div>
+    </div>
+  </div>
+
+  <h3>还有几个常听到的<span class="en">adjacent roles</span></h3>
+  <div class="grid g3">
+    <div class="term">
+      <div class="abbr">MFG</div>
+      <div class="full">Manufacturing</div>
+      <div class="cn">制造部</div>
+      <p>现场执行：跑货、上下片、按 Recipe 操作。工程师的方案要靠他们落地。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">OP</div>
+      <div class="full">Operator</div>
+      <div class="cn">操作员</div>
+      <p>具体操作机台的人。很多厂的 OP 和 MFG 是同一批人。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">FAE</div>
+      <div class="full">Field Application Engineer</div>
+      <div class="cn">现场应用工程师</div>
+      <p>供应商派来的技术支持。设备或材料出问题，他们进场帮忙排查。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>一个被反复讲的比喻：</b>把 fab 当成一家超级后厨——
+    <b>PE</b> 是掌勺大厨（这道菜怎么做才好吃），
+    <b>EE</b> 是设备维修（灶台不能坏），
+    <b>PIE</b> 是行政总厨（整桌宴席怎么排、什么时候上菜）。
+    这个比喻之所以流行，是因为它准确：三个岗位的冲突点，就是“单点最优”和“全局最优”的冲突。
+  </div>
+
+  <div class="warnbox">
+    <b>PIE 和 PE 的关系，一句话说清：</b>
+    PIE 关心的是<b>产品电性参数</b>的 CPK 稳定（WAT 里的 Ion、Vt、Ioff、Rs），
+    PE 关心的是<b>自己那道工序参数</b>的 CPK 稳定（膜厚、CD、刻蚀深度）。
+    一个看结果，一个看过程。所以 PIE 必须求 PE 帮忙做实验，PE 也必须配合 PIE 回溯分析。
+  </div>
+</section>
+
+<!-- ============ 工艺 ============ -->
+<section id="proc">
+  <h2><span class="no">02</span>工艺模块：做什么</h2>
+  <p class="sub">一条产线几百道工序，但按物理本质只有五类动作：加、印、减、掺、磨。</p>
+
+  <table>
+    <tr><th style="width:100px">模块</th><th style="width:170px">英文</th><th>本质</th><th>常见叫法</th></tr>
+    <tr><td><b>光刻</b></td><td><code>Litho</code> / <code>Photo</code></td><td>把图形“印”到光刻胶上</td><td>litho、photo、黄光（因为黄区照明）</td></tr>
+    <tr><td><b>刻蚀</b></td><td><code>Etch</code></td><td>把不要的材料“减”掉</td><td>etch、dry etch、wet etch</td></tr>
+    <tr><td><b>薄膜</b></td><td><code>Thin Film</code> / <code>Dep</code></td><td>把材料“加”上去</td><td>CVD、PVD、ALD、dep</td></tr>
+    <tr><td><b>掺杂</b></td><td><code>Implant</code> / <code>Diffusion</code></td><td>把杂质“掺”进硅</td><td>implant、diff、炉管</td></tr>
+    <tr><td><b>平坦化</b></td><td><code>CMP</code></td><td>把高低差“磨”平</td><td>CMP、研磨</td></tr>
+  </table>
+
+  <h3>光刻<span class="en">Lithography</span></h3>
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Litho / Photo</div>
+      <div class="full">Lithography / Photolithography</div>
+      <div class="cn">光刻</div>
+      <p>同一个东西三种叫法。<code>Litho</code> 偏正式，<code>Photo</code> 偏口头，“黄光”是因为光刻区用黄光照明（白光会让光刻胶感光）。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">PR</div>
+      <div class="full">Photoresist</div>
+      <div class="cn">光刻胶</div>
+      <p>被曝光会变性的高分子。正胶被照的部分溶解，负胶相反。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">DUV / EUV</div>
+      <div class="full">Deep / Extreme Ultraviolet</div>
+      <div class="cn">深紫外 / 极紫外</div>
+      <p>DUV 用 248 nm（KrF）或 193 nm（ArF）；EUV 用 13.5 nm。波长越短，能印的线越细。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">CD</div>
+      <div class="full">Critical Dimension</div>
+      <div class="cn">关键尺寸</div>
+      <p>一条线或一个孔的实际宽度。光刻和刻蚀都要盯这个数。</p>
+      <div class="say">厂里的话：“这站 CD 偏了 3 nm，要 rework 吗？”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Overlay</div>
+      <div class="full">Overlay</div>
+      <div class="cn">套刻精度</div>
+      <p>这一层和上一层对得准不准。先进节点要求几纳米以内，偏了就短路或断路。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Reticle / Mask</div>
+      <div class="full">Reticle / Photomask</div>
+      <div class="cn">掩模版 / 光罩</div>
+      <p>承载图形的石英板。一个先进节点的一套掩模，价格能到千万美元级。</p>
+    </div>
+  </div>
+
+  <h3>刻蚀<span class="en">Etch</span></h3>
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Dry Etch</div>
+      <div class="full">Dry Etching / Plasma Etch</div>
+      <div class="cn">干法刻蚀</div>
+      <p>用等离子体刻，方向性好，能刻出垂直侧壁。先进节点基本都用这个。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Wet Etch</div>
+      <div class="full">Wet Etching</div>
+      <div class="cn">湿法刻蚀</div>
+      <p>用化学液腐蚀。便宜、选择比高，但各向同性，会往侧面钻。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">RIE</div>
+      <div class="full">Reactive Ion Etching</div>
+      <div class="cn">反应离子刻蚀</div>
+      <p>干法刻蚀的主力机型。离子垂直轰击 + 化学反应，两者协同。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Selectivity</div>
+      <div class="full">Etch Selectivity</div>
+      <div class="cn">选择比</div>
+      <p>要刻的材料和被保护材料的刻蚀速率之比。栅极刻蚀要停在氧化层上，靠的就是高选择比。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">End Point</div>
+      <div class="full">Endpoint Detection</div>
+      <div class="cn">终点检测</div>
+      <p>用光谱看等离子体成分变化，判断“已经刻到底了”，自动停。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">AEI / ADI</div>
+      <div class="full">After Etch / After Develop Inspection</div>
+      <div class="cn">刻蚀后 / 显影后检测</div>
+      <p>两个检查节点。<code>ADI</code> 看图形对不对，<code>AEI</code> 看刻出来的形貌对不对。</p>
+    </div>
+  </div>
+
+  <h3>薄膜<span class="en">Thin Film / Deposition</span></h3>
+  <div class="grid g3">
+    <div class="term">
+      <div class="abbr">CVD</div>
+      <div class="full">Chemical Vapor Deposition</div>
+      <div class="cn">化学气相沉积</div>
+      <p>气体在表面反应生成固体膜。PECVD 加等离子体降温，LPCVD 低压求均匀。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">PVD</div>
+      <div class="full">Physical Vapor Deposition</div>
+      <div class="cn">物理气相沉积</div>
+      <p>用离子轰靶材，把原子“打”到晶圆上。多用于金属层。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">ALD</div>
+      <div class="full">Atomic Layer Deposition</div>
+      <div class="cn">原子层沉积</div>
+      <p>一次只长一个原子层，精度到 0.1 nm。高 k 栅氧和 3D 结构非它不可。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Epi</div>
+      <div class="full">Epitaxy</div>
+      <div class="cn">外延</div>
+      <p>在晶圆表面长一层单晶。源漏的 SiGe 应变层就是这么来的。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">ILD / IMD</div>
+      <div class="full">Inter-Layer / Inter-Metal Dielectric</div>
+      <div class="cn">层间 / 金属间介质</div>
+      <p>夹在器件和金属之间、金属和金属之间的绝缘层。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Step Coverage</div>
+      <div class="full">Step Coverage / Conformality</div>
+      <div class="cn">台阶覆盖率 / 保形性</div>
+      <p>膜能不能均匀地盖住凹凸不平的表面。ALD 最好，PVD 最差。</p>
+    </div>
+  </div>
+
+  <h3>掺杂与热处理<span class="en">Doping & Thermal</span></h3>
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Implant</div>
+      <div class="full">Ion Implantation</div>
+      <div class="cn">离子注入</div>
+      <p>把硼、磷、砷等离子加速打进硅里。两个关键参数：<b>Dose</b>（打多少）、<b>Energy</b>（打多深）。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Anneal</div>
+      <div class="full">Annealing</div>
+      <div class="cn">退火</div>
+      <p>高温处理，把杂质推到晶格位置上（激活），同时修复被打坏的晶格。</p>
+      <div class="say">厂里的话：“RTA 温度再高，结就糊了。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">RTP / RTA</div>
+      <div class="full">Rapid Thermal Process / Anneal</div>
+      <div class="cn">快速热处理 / 退火</div>
+      <p>几秒到几十秒升到上千度。激光退火能压到毫秒级，专门对付“激活但不扩散”。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Diffusion</div>
+      <div class="full">Diffusion Furnace</div>
+      <div class="cn">扩散炉 / 炉管</div>
+      <p>老工艺用炉管做扩散和氧化。现在还在用于氧化层生长和部分退火。</p>
+    </div>
+  </div>
+
+  <h3>平坦化<span class="en">CMP</span></h3>
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">CMP</div>
+      <div class="full">Chemical Mechanical Planarization</div>
+      <div class="cn">化学机械平坦化</div>
+      <p>一边化学腐蚀、一边机械磨。每做几层金属就要磨一次，否则下一层光刻对不上焦。</p>
+      <div class="say">厂里的话：“这层 CMP 磨过头了，铜都凹下去了。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Slurry</div>
+      <div class="full">CMP Slurry</div>
+      <div class="cn">研磨液</div>
+      <p>含磨料颗粒和化学剂的浆料。配方决定了磨多快、磨得平不平。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Dishing / Erosion</div>
+      <div class="full">Dishing / Erosion</div>
+      <div class="cn">碟形凹陷 / 侵蚀</div>
+      <p>CMP 的两个典型缺陷。宽铜线中间被磨凹叫 dishing，密集区整体下陷叫 erosion。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">DOF</div>
+      <div class="full">Depth of Focus</div>
+      <div class="cn">焦深</div>
+      <p>光刻能容忍的表面高低差。先进节点只有几十纳米，所以必须磨平。</p>
+    </div>
+  </div>
+
+  <h3>量测与检测<span class="en">Metrology & Inspection</span></h3>
+  <div class="grid g3">
+    <div class="term">
+      <div class="abbr">CDSEM</div>
+      <div class="full">Critical Dimension SEM</div>
+      <div class="cn">关键尺寸扫描电镜</div>
+      <p>量线宽的主力工具。工程师的“眼睛”。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">OCD</div>
+      <div class="full">Optical CD</div>
+      <div class="cn">光学关键尺寸</div>
+      <p>用光谱反射量膜厚和形貌，不破坏晶圆，速度快。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Defect / Particle</div>
+      <div class="full">Defect Inspection</div>
+      <div class="cn">缺陷检测</div>
+      <p>找晶圆上不该有的东西：颗粒、划伤、图形缺失。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>一句话记住五个动作：</b>
+    <code>Dep</code> 加、<code>Litho</code> 印、<code>Etch</code> 减、<code>Implant</code> 掺、<code>CMP</code> 磨。
+    所有工序都是这五个的排列组合，重复几十次。
+  </div>
+</section>
+
+<!-- ============ 运行 ============ -->
+<section id="run">
+  <h2><span class="no">03</span>生产运行：怎么管</h2>
+  <p class="sub">这一层是“货在线上怎么流动”的语言。每天开会念的就是这些数。</p>
+
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Lot</div>
+      <div class="full">Lot</div>
+      <div class="cn">批次</div>
+      <p>生产的最小管理单位，通常 25 片。每批有唯一编号，全程可追溯。</p>
+      <div class="say">厂里的话：“这个 Lot 今天要出货。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">WIP</div>
+      <div class="full">Work In Process / Work In Progress</div>
+      <div class="cn">在制品</div>
+      <p>还在线上没做完的货。WIP 太多会堵，太少会闲置，要卡在“最佳区间”。</p>
+      <div class="say">厂里的话：“黄光前面的 WIP 堆太多了。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Hot Lot</div>
+      <div class="full">Hot Lot / Super Hot Lot</div>
+      <div class="cn">急件</div>
+      <p>要优先跑的批次，到站先跑，全程插队。工程实验、客户急单常用。</p>
+      <div class="say">厂里的话：“这批是 Hot Lot，别压。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Move</div>
+      <div class="full">Move</div>
+      <div class="cn">移动量</div>
+      <p>晶圆（或批次）完成一站算一个 move。是衡量产线吞吐的基本单位。</p>
+      <div class="say">厂里的话：“今天 move 数不够，晚上要追。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Cycle Time / CT</div>
+      <div class="full">Cycle Time</div>
+      <div class="cn">生产周期</div>
+      <p>从投片到出片的总时间。不看纯工艺时间，主要看排队和等待。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Queue Time / Q-Time</div>
+      <div class="full">Queue Time</div>
+      <div class="cn">等待时间</div>
+      <p>站在机台前排队的时间。<b>有些工序有 Q-Time 限制</b>——超时必须重做，因为表面会氧化或污染。</p>
+      <div class="say">厂里的话：“这批被 Hold 了，Q-Time 超过。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Recipe</div>
+      <div class="full">Recipe</div>
+      <div class="cn">工艺配方</div>
+      <p>一道工序的完整参数集：温度、压力、气体流量、时间。由 PE 制定，操作员不能改。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Run</div>
+      <div class="full">Run / Run Product</div>
+      <div class="cn">跑货</div>
+      <p>让产品晶圆上机生产。和“借机做实验”是两回事。</p>
+      <div class="say">厂里的话：“这台现在可以跑货了吗？”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Turn Ratio</div>
+      <div class="full">Turn Ratio = Move / WIP</div>
+      <div class="cn">周转率</div>
+      <p>衡量流通速度。分子是走了多少步，分母是积压多少货。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">OEE</div>
+      <div class="full">Overall Equipment Effectiveness</div>
+      <div class="cn">设备综合效率</div>
+      <p>= 时间利用率 × 性能效率 × 良品率。全厂都在为这个数努力。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">WPH</div>
+      <div class="full">Wafer Per Hour</div>
+      <div class="cn">每小时产出片数</div>
+      <p>机台产能的基本指标。<code>WPH = Batch / SPT</code>。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">TAT</div>
+      <div class="full">Turn Around Time</div>
+      <div class="cn">交付周期</div>
+      <p>从投片到出片的平均时间。客户最关心的数之一。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Little's Law（利特尔法则）——fab 里最有用的一条公式：</b><br>
+    <code>WIP = Throughput × Cycle Time</code><br>
+    意思是：在制品数量等于产出速率乘周期。想让周期短，要么降 WIP，要么提产出。
+    <b>不能既要 WIP 高、又要周期短</b>——这是产线管理者每天面对的死结。
+  </div>
+</section>
+
+<!-- ============ 品质 ============ -->
+<section id="qual">
+  <h2><span class="no">04</span>品质与异常：出事了怎么说</h2>
+  <p class="sub">这一层最考验人。同样一件事，会不会说，决定了你是“在处理”还是“在闯祸”。</p>
+
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Hold</div>
+      <div class="full">Hold Lot</div>
+      <div class="cn">扣货 / 暂停</div>
+      <p>把批次拦下来，不许往下走。任何工程师都能 Hold，但 Release 要有背书。</p>
+      <div class="say">厂里的话：“这批 Hold 掉，等分析完再说。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Release</div>
+      <div class="full">Release</div>
+      <div class="cn">放行</div>
+      <p>解除 Hold，允许继续生产。谁 Release 谁负责。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">OOC / OOS</div>
+      <div class="full">Out of Control / Out of Spec</div>
+      <div class="cn">超出管制 / 超出规格</div>
+      <p><b>两个不一样。</b>OOC 是统计上异常（趋势偏了），OOS 是超出规格（产品不合格）。OOC 要查原因，OOS 要判处置。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Disposition</div>
+      <div class="full">Disposition</div>
+      <div class="cn">判片 / 处置决定</div>
+      <p>决定这批货的去留：继续跑、重工、降级、还是报废。通常由 PIE 拍板。</p>
+      <div class="say">厂里的话：“这批的 disposition 出来了吗？”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Rework</div>
+      <div class="full">Rework</div>
+      <div class="cn">重工</div>
+      <p>把做坏的步骤退回去重做。比如洗掉光刻胶重新涂、重新曝光。有代价：多一次搬运、多一次化学接触。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Scrap</div>
+      <div class="full">Scrap</div>
+      <div class="cn">报废</div>
+      <p>救不回来，从批次里剔除。越靠后段报废损失越大——因为前面已经累了几百道工。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">MRB</div>
+      <div class="full">Material Review Board</div>
+      <div class="cn">材料评审会</div>
+      <p>跨部门会议，专门判定不合格品怎么处置。开 MRB 意味着事情不小。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">SPC / CPK</div>
+      <div class="full">Statistical Process Control / Process Capability Index</div>
+      <div class="cn">统计过程控制 / 过程能力指数</div>
+      <p>SPC 是控制图，看趋势有没有偏；CPK 是能力指数，看这道工序本身够不够稳。1.33 是常见的及格线。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">8D</div>
+      <div class="full">Eight Disciplines</div>
+      <div class="cn">八步问题解决法</div>
+      <p>异常报告的标准格式：描述问题 → 围堵 → 找根因 → 矫正 → 预防再发。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Containment</div>
+      <div class="full">Containment Action</div>
+      <div class="cn">围堵</div>
+      <p>先止血：把坏的拦下，再清查还有没有别的批也中了。<b>排在找根因之前</b>。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Root Cause</div>
+      <div class="full">Root Cause / 5 Why</div>
+      <div class="cn">根因 / 连问五个为什么</div>
+      <p>不停在第一个看到的原因，一直往下问，直到碰到能改的流程或设计。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Poka-yoke</div>
+      <div class="full">Poka-yoke（防呆）</div>
+      <div class="cn">防呆设计</div>
+      <p>让错的操作做不出来，或者一做错立刻被发现。和“提醒人要小心”是两回事。</p>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <b>一条铁律：</b>厂里说 <code>Hold</code> 一定有原因，<code>Release</code> 一定有工程师背书。
+    这是晶圆厂品质文化的最小单元——<b>每一次拦截都必须有人负责</b>。
+  </div>
+</section>
+
+<!-- ============ 设备 ============ -->
+<section id="equip">
+  <h2><span class="no">05</span>设备与厂务：机台的话</h2>
+  <p class="sub">EE 和 OP 每天说的就是这些。不懂这套，站在机台旁边就是个外人。</p>
+
+  <div class="grid g3">
+    <div class="term">
+      <div class="abbr">Tool</div>
+      <div class="full">Tool</div>
+      <div class="cn">机台</div>
+      <p>对一台设备的统称。“这台 tool”比“这台设备”在厂里更常用。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Chamber</div>
+      <div class="full">Process Chamber</div>
+      <div class="cn">工艺腔体</div>
+      <p>真正发生反应的地方。一台 tool 可能有多个 chamber，各自独立。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">PM</div>
+      <div class="full">Preventive Maintenance</div>
+      <div class="cn">预防性保养</div>
+      <p>按周期做的深度维护。一次 PM 疏忽可能导致后面几千片报废。</p>
+      <div class="say">厂里的话：“这台今天下午排 PM。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Down / Up</div>
+      <div class="full">Down / Bring Up</div>
+      <div class="cn">停机 / 复机</div>
+      <p>机台故障叫 Down，修好恢复叫 Up 或 bring up。</p>
+      <div class="say">厂里的话：“Etch 机 Down 了，EE 在抢。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">Qual</div>
+      <div class="full">Qualification</div>
+      <div class="cn">认证 / 验证</div>
+      <p>机台修完、换完零件、或者新机台进场，必须跑测试片证明性能没变，才允许跑货。</p>
+      <div class="say">厂里的话：“PM 完要做 qual，过了才能跑。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">FOUP</div>
+      <div class="full">Front Opening Unified Pod</div>
+      <div class="cn">前开式晶圆盒</div>
+      <p>12 吋晶圆的密封容器，装 25 片。自动搬运系统（AMHS）的基本单元。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Cassette</div>
+      <div class="full">Cassette / Carrier</div>
+      <div class="cn">装载盒</div>
+      <p>8 吋及以下的容器，多用于湿法工序。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">ESC</div>
+      <div class="full">Electrostatic Chuck</div>
+      <div class="cn">静电卡盘</div>
+      <p>用静电把晶圆吸住，不用机械夹。真空环境里必备。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">MFC</div>
+      <div class="full">Mass Flow Controller</div>
+      <div class="cn">质量流量计</div>
+      <p>精确控制气体流量。刻蚀和沉积的配方里，一半参数是它。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Robot / Arm</div>
+      <div class="full">Wafer Handling Robot</div>
+      <div class="cn">机械手</div>
+      <p>在 FOUP 和腔体之间搬晶圆。它的稳定性和洁净度直接决定良率。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Lifter Pin</div>
+      <div class="full">Lifter Pin</div>
+      <div class="cn">升降针</div>
+      <p>把晶圆从卡盘顶起来，好让机械手插进去。三个针，动作要同步。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">FDC</div>
+      <div class="full">Fault Detection and Classification</div>
+      <div class="cn">故障检测与分类</div>
+      <p>实时监控机台传感器数据，异常趋势提前预警，甚至自动停机。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>五大类机台，一家 fab 的骨架：</b>
+    沉积（Dep）、微影（Litho）、蚀刻（Etch）、掺杂（Implant）、平坦化（CMP）。
+    加上量测（Metrology）和清洗（Cleaning），就是完整的设备生态。
+    设备占建厂成本的 <b>70–80%</b>——所以“机台利用率”是全厂的头等大事。
+  </div>
+</section>
+
+<!-- ============ 延伸 ============ -->
+<section id="ext">
+  <h2><span class="no">06</span>延伸：设计端与流片</h2>
+  <p class="sub">fab 的人也要和设计公司打交道。这几个词不懂，开会接不上话。</p>
+
+  <div class="grid g2">
+    <div class="term">
+      <div class="abbr">Fabless / IDM / Foundry</div>
+      <div class="full">Fabless / Integrated Device Manufacturer / Foundry</div>
+      <div class="cn">无厂设计 / 集成制造 / 代工</div>
+      <p>三种商业模式。Fabless 只设计（海思），IDM 设计制造一体（Intel、三星），Foundry 只代工（台积电）。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Tape Out</div>
+      <div class="full">Tape Out</div>
+      <div class="cn">流片</div>
+      <p>版图数据定稿、交付、进入制造流程。这词来自早期用磁带存数据。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">MPW</div>
+      <div class="full">Multi-Project Wafer</div>
+      <div class="cn">多项目晶圆 / 共乘流片</div>
+      <p>多个设计共用一次试制，分摊成本。原型验证常用，但受面积和排期约束。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Bring Up</div>
+      <div class="full">Bring-up</div>
+      <div class="cn">点亮 / 初次上电调试</div>
+      <p>拿到样品后第一次上电、访问、跑基础功能。能亮不代表全部达标。</p>
+      <div class="say">厂里的话：“回片了，正在 bring-up。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">PDK</div>
+      <div class="full">Process Design Kit</div>
+      <div class="cn">工艺设计套件</div>
+      <p>晶圆厂给设计公司的“接口包”：器件模型、层定义、设计规则。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">DRC / LVS</div>
+      <div class="full">Design Rule Check / Layout vs Schematic</div>
+      <div class="cn">设计规则检查 / 版图电路一致性</div>
+      <p>签核前的两道关。DRC 看图形合不合规，LVS 看版图和电路对不对得上。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">WAT</div>
+      <div class="full">Wafer Acceptance Test</div>
+      <div class="cn">晶圆允收测试</div>
+      <p>晶圆做完、还没切割时，测片上的测试结构（电阻、电容、晶体管）。WAT 数据是判断工艺正常与否的关键。</p>
+      <div class="say">厂里的话：“WAT 结果出来了，Vt 偏高。”</div>
+    </div>
+    <div class="term">
+      <div class="abbr">CP / FT</div>
+      <div class="full">Circuit Probing / Final Test</div>
+      <div class="cn">晶圆测试 / 成品测试</div>
+      <p>CP 在划片前用探针测每颗 die；FT 在封装后测成品。两道关都过才算合格。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Bin</div>
+      <div class="full">Bin</div>
+      <div class="cn">分档</div>
+      <p>按测试结果分类。不只是好坏两档，还可能是不同性能等级。</p>
+    </div>
+    <div class="term">
+      <div class="abbr">Ramp</div>
+      <div class="full">Ramp-up / Yield Ramp</div>
+      <div class="cn">爬坡</div>
+      <p>产量或良率逐步升到目标。新节点导入时，两者要同步——只提产量不提良率，就是大量生产不良品。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 速查 ============ -->
+<section id="cheat">
+  <h2><span class="no">07</span>速查表</h2>
+  <p class="sub">开会前扫一眼。</p>
+
+  <table>
+    <tr><th style="width:110px">类别</th><th style="width:130px">缩写</th><th>全称</th><th style="width:150px">中文</th></tr>
+    <tr><td rowspan="6"><b>岗位</b></td><td><code>PIE</code></td><td>Process Integration Engineer</td><td>工艺整合</td></tr>
+    <tr><td><code>PE</code></td><td>Process Engineer</td><td>工艺工程</td></tr>
+    <tr><td><code>EE</code></td><td>Equipment Engineer</td><td>设备工程</td></tr>
+    <tr><td><code>YE</code></td><td>Yield Engineer</td><td>良率工程</td></tr>
+    <tr><td><code>TD</code></td><td>Technology Development</td><td>技术开发</td></tr>
+    <tr><td><code>QE</code></td><td>Quality Engineer</td><td>质量工程</td></tr>
+
+    <tr><td rowspan="6"><b>工艺</b></td><td><code>Litho</code></td><td>Lithography</td><td>光刻</td></tr>
+    <tr><td><code>Etch</code></td><td>Etching</td><td>刻蚀</td></tr>
+    <tr><td><code>CVD/PVD/ALD</code></td><td>Chemical/Physical Vapor Deposition, Atomic Layer Deposition</td><td>薄膜沉积</td></tr>
+    <tr><td><code>Implant</code></td><td>Ion Implantation</td><td>离子注入</td></tr>
+    <tr><td><code>CMP</code></td><td>Chemical Mechanical Planarization</td><td>化学机械平坦化</td></tr>
+    <tr><td><code>CD</code></td><td>Critical Dimension</td><td>关键尺寸</td></tr>
+
+    <tr><td rowspan="6"><b>运行</b></td><td><code>Lot</code></td><td>Lot</td><td>批次</td></tr>
+    <tr><td><code>WIP</code></td><td>Work In Process</td><td>在制品</td></tr>
+    <tr><td><code>CT</code></td><td>Cycle Time</td><td>生产周期</td></tr>
+    <tr><td><code>Q-Time</code></td><td>Queue Time</td><td>等待时间</td></tr>
+    <tr><td><code>OEE</code></td><td>Overall Equipment Effectiveness</td><td>设备综合效率</td></tr>
+    <tr><td><code>Recipe</code></td><td>Recipe</td><td>工艺配方</td></tr>
+
+    <tr><td rowspan="5"><b>品质</b></td><td><code>Hold</code></td><td>Hold Lot</td><td>扣货</td></tr>
+    <tr><td><code>OOC/OOS</code></td><td>Out of Control / Out of Spec</td><td>超管制 / 超规格</td></tr>
+    <tr><td><code>SPC/CPK</code></td><td>Statistical Process Control / Process Capability</td><td>统计控制 / 过程能力</td></tr>
+    <tr><td><code>MRB</code></td><td>Material Review Board</td><td>材料评审会</td></tr>
+    <tr><td><code>8D</code></td><td>Eight Disciplines</td><td>八步法</td></tr>
+
+    <tr><td rowspan="4"><b>设备</b></td><td><code>PM</code></td><td>Preventive Maintenance</td><td>预防保养</td></tr>
+    <tr><td><code>Qual</code></td><td>Qualification</td><td>认证</td></tr>
+    <tr><td><code>FOUP</code></td><td>Front Opening Unified Pod</td><td>晶圆盒</td></tr>
+    <tr><td><code>FDC</code></td><td>Fault Detection and Classification</td><td>故障检测</td></tr>
+
+    <tr><td rowspan="4"><b>延伸</b></td><td><code>WAT</code></td><td>Wafer Acceptance Test</td><td>晶圆允收</td></tr>
+    <tr><td><code>CP/FT</code></td><td>Circuit Probing / Final Test</td><td>晶圆/成品测试</td></tr>
+    <tr><td><code>PDK</code></td><td>Process Design Kit</td><td>工艺设计套件</td></tr>
+    <tr><td><code>MPW</code></td><td>Multi-Project Wafer</td><td>共乘流片</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>本页为《半导体基础》系列的旁支材料，不属于正片合集。</p>
+  <p>术语释义综合自公开行业资料与从业者经验；口头用法因厂而异，正式场合以公司文件为准。</p>
+</footer>
+
+</div>
+</body>
+</html>

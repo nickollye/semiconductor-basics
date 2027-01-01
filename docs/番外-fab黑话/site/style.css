@@ -1,0 +1,93 @@
+:root{
+  --bg:#080b10; --bg2:#0d1219; --card:#0f1822; --card2:#131c27;
+  --line:#1a2734; --line2:#22334a;
+  --ink:#e8f0f8; --ink2:#a3b7c9; --ink3:#6f8599; --ink4:#3a4c60;
+  --cu:#d8a060; --cu2:#b8752c; --cu3:#f0c080;
+  --teal:#8fc4cc; --teal2:#5f9aa5; --teal3:#5f9f6a;
+  --warn:#c08a3a; --bad:#a85c55; --ok:#5f8f6a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:Consolas,"JetBrains Mono",monospace}
+
+/* ===== 通用版式 ===== */
+.page{max-width:1220px;margin:0 auto;padding:34px 44px 90px}
+.crumb{font-size:11.5px;color:var(--ink4);letter-spacing:.1em;margin-bottom:18px}
+.crumb b{color:var(--teal)}
+.crumb a:hover{color:var(--cu)}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:18px}
+.head h1{font-size:36px;font-weight:800;letter-spacing:.01em}
+.head h1 span{color:var(--ink3);font-size:19px;font-weight:400;margin-left:12px}
+.head .meta{text-align:right;font-size:11.5px;color:#38506a;line-height:1.9;
+  font-family:Consolas,monospace}
+
+/* ===== 现场容器 ===== */
+.scene{position:relative;margin-top:26px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#141b24 0%,#0d1319 60%,#0a0f14 100%)}
+
+/* ===== 人物 ===== */
+.fig{position:absolute;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6));
+  transform-origin:50% 100%}
+.fig svg{display:block;width:100%}
+@keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.breath{animation:breath 4.4s ease-in-out infinite}
+@keyframes lean{0%,100%{transform:rotate(0)}50%{transform:rotate(1.4deg)}}
+.lean{transform-box:fill-box;transform-origin:50% 100%;animation:lean 6s ease-in-out infinite}
+@keyframes talkHead{
+  0%,100%{transform:rotate(-1deg) translateY(0)}
+  36%{transform:rotate(1.2deg) translateY(-1px)}
+  70%{transform:rotate(-.3deg) translateY(.5px)}
+}
+.talkHead{transform-box:fill-box;transform-origin:50% 92%;
+  animation:talkHead 2.8s ease-in-out infinite}
+@keyframes armSwing{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.armG{transform-box:fill-box;transform-origin:50% 8%;
+  animation:armSwing 3.9s ease-in-out infinite}
+@keyframes shiftW{0%,44%,100%{transform:translateX(0)}50%,94%{transform:translateX(2px)}}
+.shiftW{animation:shiftW 7.6s ease-in-out infinite}
+
+/* ===== 对话 ===== */
+.dlg{margin-top:20px;display:flex;gap:13px;align-items:flex-start}
+.dlg .who{flex:none;width:64px;text-align:right;font-size:11px;color:#4f6580;
+  padding-top:11px;font-family:Consolas,monospace;letter-spacing:.05em}
+.dlg .msg{flex:1;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:13px 19px;font-size:16.5px;line-height:1.78}
+.dlg.pe .msg{background:#111b26;border-color:var(--line2)}
+.dlg .msg em{font-style:normal;color:var(--cu3)}
+
+/* 术语高亮 */
+.term{font-family:Consolas,monospace;color:var(--cu);font-weight:700;
+  background:rgba(216,160,96,.1);padding:1px 7px;border-radius:4px;
+  border-bottom:1.5px dashed rgba(216,160,96,.45);cursor:help}
+.cn{color:var(--teal)}
+
+/* ===== 术语卡 ===== */
+.def{margin:-4px 0 20px 77px;background:rgba(216,160,96,.05);
+  border-left:2.5px solid var(--cu2);border-radius:0 9px 9px 0;padding:14px 20px}
+.def .en{font-family:Consolas,monospace;font-size:15px;color:var(--cu3);font-weight:700}
+.def .zh{font-size:13px;color:#8ba0b5;margin-top:1px}
+.def p{font-size:13.8px;color:var(--ink2);margin-top:7px;line-height:1.8}
+.def .sub{margin-top:8px;padding-top:7px;border-top:1px dashed #26333f;
+  font-size:13px;color:#7b90a4}
+.def .sub b{color:var(--bad)}
+.def .sub .good b{color:var(--ok)}
+
+/* ===== 尾部词条 ===== */
+.tail{margin-top:34px;padding-top:22px;border-top:1px solid #18222e}
+.tail h3{font-size:11.5px;color:#35495f;letter-spacing:.16em;margin-bottom:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:Consolas,monospace;font-size:12px;color:var(--ink3);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:5px 11px}
+
+/* ===== 翻页 ===== */
+.pager{display:flex;justify-content:space-between;margin-top:44px;
+  padding-top:22px;border-top:1px solid var(--line)}
+.pager a{font-size:13px;color:var(--ink3);padding:9px 16px;
+  border:1px solid var(--line);border-radius:8px;transition:.2s}
+.pager a:hover{border-color:var(--cu2);color:var(--cu)}

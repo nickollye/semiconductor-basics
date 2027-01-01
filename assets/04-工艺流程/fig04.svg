@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="90" y1="200" x2="820" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="90" y1="50" x2="90" y2="200" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="46" y="130" font-size="12" fill="#4a5563">CD</text>
+
+      <!-- 柱子 -->
+      <g>
+        <rect x="130" y="70" width="86" height="130" fill="#dbe8f8" stroke="#2e5aac"/>
+        <text x="173" y="62" font-size="11" fill="#2e5aac" text-anchor="middle">242 nm</text>
+        <text x="173" y="216" font-size="11" fill="#4a5563" text-anchor="middle">g 线</text>
+      </g>
+      <g>
+        <rect x="250" y="90" width="86" height="110" fill="#dbe8f8" stroke="#2e5aac"/>
+        <text x="293" y="82" font-size="11" fill="#2e5aac" text-anchor="middle">152</text>
+        <text x="293" y="216" font-size="11" fill="#4a5563" text-anchor="middle">i 线</text>
+      </g>
+      <g>
+        <rect x="370" y="112" width="86" height="88" fill="#dbe8f8" stroke="#2e5aac"/>
+        <text x="413" y="104" font-size="11" fill="#2e5aac" text-anchor="middle">78</text>
+        <text x="413" y="216" font-size="11" fill="#4a5563" text-anchor="middle">KrF</text>
+      </g>
+      <g>
+        <rect x="490" y="126" width="86" height="74" fill="#fdf6e3" stroke="#c9a227"/>
+        <text x="533" y="118" font-size="11" fill="#8a6d00" text-anchor="middle">52</text>
+        <text x="533" y="216" font-size="11" fill="#4a5563" text-anchor="middle">ArF</text>
+      </g>
+      <g>
+        <rect x="610" y="142" width="86" height="58" fill="#fdf6e3" stroke="#c9a227"/>
+        <text x="653" y="134" font-size="11" fill="#8a6d00" text-anchor="middle">36</text>
+        <text x="653" y="216" font-size="11" fill="#4a5563" text-anchor="middle">浸没式</text>
+      </g>
+      <g>
+        <rect x="730" y="168" width="86" height="32" fill="#e8f7f0" stroke="#0f766e"/>
+        <text x="773" y="160" font-size="11" fill="#0f766e" text-anchor="middle">10</text>
+        <text x="773" y="216" font-size="11" fill="#4a5563" text-anchor="middle">EUV</text>
+      </g>
+
+      <text x="455" y="40" font-size="13" fill="#4a5563" text-anchor="middle">波长越来越短，NA 越来越大，CD 一路往下压</text>
+    </svg>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <g stroke="#2e5aac" stroke-width="1.3" fill="none">
+        <!-- 简单立方 P -->
+        <g transform="translate(30,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">简单立方 P</text>
+        </g>
+        <!-- 体心 -->
+        <g transform="translate(130,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/><circle cx="33" cy="33" r="4" fill="#0f766e"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">体心立方 I</text>
+        </g>
+        <!-- 面心 -->
+        <g transform="translate(230,40)">
+          <path d="M0,18 L48,18 L48,66 L0,66 Z"/><path d="M0,18 L18,0 L66,0 L48,18"/><path d="M48,18 L66,0 L66,48 L48,66"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="18" r="3"/><circle cx="48" cy="18" r="3"/><circle cx="48" cy="66" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="18" cy="0" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="18" cy="48" r="3"/></g>
+          <g fill="#0f766e" stroke="none"><circle cx="24" cy="18" r="4"/><circle cx="24" cy="66" r="4"/><circle cx="0" cy="42" r="4"/><circle cx="48" cy="42" r="4"/><circle cx="33" cy="9" r="4"/><circle cx="33" cy="57" r="4"/></g>
+          <text x="33" y="92" font-size="11.5" fill="#1a1f26" text-anchor="middle">面心立方 F ★</text>
+        </g>
+        <!-- 六方 -->
+        <g transform="translate(340,40)">
+          <path d="M63,86 L48,101 L18,101 L3,86 L18,71 L48,71 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M63,30 L48,45 L18,45 L3,30 L18,15 L48,15 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M63,86 L3,86 L3,30 L63,30 L63,86"/>
+          <path d="M18,101 L18,45"/><path d="M48,101 L48,45"/>
+          <path d="M3,30 L18,15 L48,15 L63,30 L48,45 L18,45 Z"/>
+          <g fill="#b3261e">
+            <circle cx="63" cy="30" r="3.2"/><circle cx="48" cy="15" r="3.2"/><circle cx="18" cy="15" r="3.2"/><circle cx="3" cy="30" r="3.2"/><circle cx="18" cy="45" r="3.2"/><circle cx="48" cy="45" r="3.2"/>
+            <circle cx="63" cy="86" r="3.2"/><circle cx="48" cy="101" r="3.2"/><circle cx="18" cy="101" r="3.2"/><circle cx="3" cy="86" r="3.2"/>
+          </g>
+          <circle cx="33" cy="58" r="3.6" fill="#0f766e"/>
+          <text x="33" y="120" font-size="11.5" fill="#1a1f26" text-anchor="middle">六方 H</text>
+        </g>
+        <!-- 三方 -->
+        <g transform="translate(440,40)">
+          <path d="M10,84 L56,72 L66,84 L20,96 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M16,26 L62,14 L72,26 L26,38 Z" fill="rgba(46,90,172,.07)"/>
+          <path d="M10,84 L16,26"/><path d="M56,72 L62,14"/><path d="M66,84 L72,26"/><path d="M20,96 L26,38"/>
+          <path d="M16,26 L62,14 L72,26 L26,38 Z"/>
+          <path d="M10,84 L56,72 L66,84 L20,96 Z"/>
+          <g fill="#b3261e">
+            <circle cx="10" cy="84" r="3.2"/><circle cx="56" cy="72" r="3.2"/><circle cx="66" cy="84" r="3.2"/><circle cx="20" cy="96" r="3.2"/>
+            <circle cx="16" cy="26" r="3.2"/><circle cx="62" cy="14" r="3.2"/><circle cx="72" cy="26" r="3.2"/><circle cx="26" cy="38" r="3.2"/>
+          </g>
+          <circle cx="38" cy="61" r="3.6" fill="#0f766e"/>
+          <text x="38" y="116" font-size="11.5" fill="#1a1f26" text-anchor="middle">菱方 R</text>
+        </g>
+        <!-- 四方 -->
+        <g transform="translate(540,40)">
+          <path d="M0,14 L36,14 L36,76 L0,76 Z"/><path d="M0,14 L16,0 L52,0 L36,14"/><path d="M36,14 L52,0 L52,62 L36,76"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="36" cy="76" r="3"/><circle cx="0" cy="76" r="3"/><circle cx="16" cy="0" r="3"/><circle cx="52" cy="0" r="3"/><circle cx="52" cy="62" r="3"/><circle cx="16" cy="62" r="3"/><circle cx="26" cy="45" r="3.6" fill="#0f766e"/></g>
+          <text x="26" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">四方 I</text>
+        </g>
+        <!-- 正交 -->
+        <g transform="translate(640,40)">
+          <path d="M0,30 L34,30 L34,78 L0,78 Z"/><path d="M0,30 L18,4 L52,4 L34,30"/><path d="M34,30 L52,4 L52,52 L34,78"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="30" r="3"/><circle cx="34" cy="30" r="3"/><circle cx="34" cy="78" r="3"/><circle cx="0" cy="78" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="52" cy="4" r="3"/><circle cx="52" cy="52" r="3"/><circle cx="18" cy="52" r="3"/></g>
+          <text x="26" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">正交 P</text>
+        </g>
+        <!-- 单斜 -->
+        <g transform="translate(740,40)">
+          <path d="M0,26 L30,26 L30,80 L0,80 Z"/><path d="M0,26 L26,2 L56,2 L30,26"/><path d="M30,26 L56,2 L56,56 L30,80"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="26" r="3"/><circle cx="30" cy="26" r="3"/><circle cx="30" cy="80" r="3"/><circle cx="0" cy="80" r="3"/><circle cx="26" cy="2" r="3"/><circle cx="56" cy="2" r="3"/><circle cx="56" cy="56" r="3"/><circle cx="26" cy="56" r="3"/><circle cx="15" cy="53" r="3.6" fill="#0f766e"/></g>
+          <text x="28" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">单斜 P</text>
+        </g>
+        <!-- 三斜 -->
+        <g transform="translate(830,40)">
+          <path d="M0,30 L28,22 L28,74 L0,78 Z"/><path d="M0,30 L20,6 L48,0 L28,22"/><path d="M28,22 L48,0 L48,52 L28,74"/>
+          <g fill="#b3261e" stroke="none"><circle cx="0" cy="30" r="3"/><circle cx="28" cy="22" r="3"/><circle cx="28" cy="74" r="3"/><circle cx="0" cy="78" r="3"/><circle cx="20" cy="6" r="3"/><circle cx="48" cy="0" r="3"/><circle cx="48" cy="52" r="3"/><circle cx="20" cy="52" r="3"/></g>
+          <text x="24" y="100" font-size="11.5" fill="#1a1f26" text-anchor="middle">三斜 P</text>
+        </g>
+      </g>
+      <text x="450" y="196" font-size="13" font-weight="bold" fill="#1f4e8c" text-anchor="middle">以上 9 种是"原始格 + 主要带心格"的代表，14 种完整列表如下</text>
+      <text x="60" y="226" font-size="12.5" fill="#4a5563">三斜 P　│　单斜 P、C　│　正交 P、C、I、F　│　四方 P、I　│　三方 R　│　</text>
+      <text x="60" y="249" font-size="12.5" fill="#4a5563">六方 H　│　立方 P、I、F　（P 简单 / C 底心 / I 体心 / F 面心）</text>
+      <g transform="translate(60,270)">
+        <rect x="0" y="0" width="780" height="52" rx="6" fill="#eaf1fa" stroke="#c9d3e0"/>
+        <text x="14" y="22" font-size="12.5" fill="#12355f">数一数：1 + 2 + 4 + 2 + 1 + 1 + 3 = <tspan font-weight="bold" fill="#b3261e">14</tspan>　—— 这就是著名的"14 种布拉维格子"。</text>
+        <text x="14" y="42" font-size="12.5" fill="#12355f">半导体只用其中 3 种：立方 F（Si/Ge/GaAs 的点阵）、立方 P（部分化合物）、六方 H（GaN/SiC）。</text>
+      </g>
+    </svg>

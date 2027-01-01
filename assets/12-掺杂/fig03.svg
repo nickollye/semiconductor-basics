@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 620" xmlns="http://www.w3.org/2000/svg" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" >
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#eef3f9"/></linearGradient></defs>
+<rect x="0" y="0" width="1200" height="620" fill="url(#bg)"/>
+<defs>
+  <linearGradient id="f3si" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#8f9eb4"/><stop offset="100%" stop-color="#526078"/>
+  </linearGradient>
+  <linearGradient id="f3ox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#a9c8e8"/><stop offset="100%" stop-color="#7ea6d4"/>
+  </linearGradient>
+  <linearGradient id="f3pr" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f0c98a"/><stop offset="100%" stop-color="#d79a4e"/>
+  </linearGradient>
+  <linearGradient id="f3pl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#b7a8f0" stop-opacity=".55"/><stop offset="100%" stop-color="#8a7cd8" stop-opacity=".28"/>
+  </linearGradient>
+  <filter id="f3sh" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#22304a" flood-opacity=".14"/>
+  </filter>
+</defs>
+<marker id="ar-g" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#94a3b8"/></marker>
+<marker id="ar-o" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#b8752c"/></marker>
+<marker id="ar-v" markerWidth="8" markerHeight="8" refX="2" refY="4.0" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4.0 L0,8 L2,4.0 z" fill="#6b5b95"/></marker>
+<text x="40" y="44" font-size="23" fill="#1f2937" text-anchor="start" font-weight="800" >一个离子怎么停下来：一路被电子拖慢，最后被原子核一脚踹停</text>
+<text x="40" y="70" font-size="12.5" fill="#64748b" text-anchor="start" font-weight="normal" >总阻止本领 = 核阻止 + 电子阻止：−dE/dx = N·[Sₙ(E) + Sₑ(E)]，N = 5.00×10²² cm⁻³（Si）。</text>
+<rect x="40" y="100" width="690" height="400" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="62" y="130" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="700" >级联碰撞：一条折线轨迹（示意，非真实比例）</text>
+<rect x="60" y="178" width="650" height="16" fill="#dbe4ef" stroke="#9fb0c6" stroke-width="1" rx="2" />
+<text x="62" y="170" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal" >Si 表面</text>
+<text x="708" y="170" font-size="11" fill="#64748b" text-anchor="end" font-weight="normal" >深度 x →</text>
+<line x1="190.0" y1="194" x2="190.0" y2="200" stroke="#9fb0c6" stroke-width="1" />
+<line x1="320.0" y1="194" x2="320.0" y2="200" stroke="#9fb0c6" stroke-width="1" />
+<line x1="450.0" y1="194" x2="450.0" y2="200" stroke="#9fb0c6" stroke-width="1" />
+<line x1="580.0" y1="194" x2="580.0" y2="200" stroke="#9fb0c6" stroke-width="1" />
+<line x1="710.0" y1="194" x2="710.0" y2="200" stroke="#9fb0c6" stroke-width="1" />
+<line x1="100" y1="202" x2="102.79442610390997" y2="223.64938745085973" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="102.79442610390997" y1="223.64938745085973" x2="106.15619878456155" y2="240.62353893560302" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="106.15619878456155" y1="240.62353893560302" x2="113.2113276718148" y2="256.13877121370905" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="113.2113276718148" y1="256.13877121370905" x2="135.57367967834972" y2="264.3016669075226" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="135.57367967834972" y1="264.3016669075226" x2="157.7817144463981" y2="272.40823241204504" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="157.7817144463981" y1="272.40823241204504" x2="174.5933788020618" y2="283.27563003288515" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="174.5933788020618" y1="283.27563003288515" x2="192.74984523019216" y2="302.42403771493616" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="192.74984523019216" y1="302.42403771493616" x2="205.55471598632803" y2="313.35884322311733" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="205.55471598632803" y1="313.35884322311733" x2="223.0238465938051" y2="319.7355736747608" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="223.0238465938051" y1="319.7355736747608" x2="248.9910580394586" y2="336.09396223910994" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="248.9910580394586" y1="336.09396223910994" x2="271.90281537900887" y2="351.3033576921265" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="271.90281537900887" y1="351.3033576921265" x2="287.99445928020367" y2="357.1772662447268" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="287.99445928020367" y1="357.1772662447268" x2="314.52910772108476" y2="366.8631690259561" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="314.52910772108476" y1="366.8631690259561" x2="339.4601661793793" y2="375.9637157695167" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="339.4601661793793" y1="375.9637157695167" x2="367.92206093952274" y2="386.3531183738338" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="367.92206093952274" y1="386.3531183738338" x2="390.54664507699016" y2="399.84030235573414" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<line x1="390.54664507699016" y1="399.84030235573414" x2="384.325370439784" y2="428.29822793048055" stroke="#b8752c" stroke-width="2.6" stroke-linecap="round" opacity="0.95"/>
+<line x1="384.325370439784" y1="428.29822793048055" x2="378.21600928571416" y2="445.3627525835251" stroke="#6b5b95" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+<circle cx="102.79442610390997" cy="223.64938745085973" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="102.79442610390997" y1="223.64938745085973" x2="110.81052781419532" y2="234.9653609495911" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="102.79442610390997" y1="223.64938745085973" x2="118.329900515408" y2="227.5537784811421" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="102.79442610390997" y1="223.64938745085973" x2="104.11839030442364" y2="208.83210847682918" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="135.57367967834972" cy="264.3016669075226" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="135.57367967834972" y1="264.3016669075226" x2="143.8945459116963" y2="255.98435316717155" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="135.57367967834972" y1="264.3016669075226" x2="130.44263946725232" y2="250.06568706513445" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="135.57367967834972" y1="264.3016669075226" x2="123.7496892158181" y2="257.83990020079597" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="223.0238465938051" cy="319.7355736747608" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="223.0238465938051" y1="319.7355736747608" x2="233.33765705781428" y2="303.3797519142181" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="223.0238465938051" y1="319.7355736747608" x2="207.26896705967008" y2="322.3469197279182" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="223.0238465938051" y1="319.7355736747608" x2="238.26445185474526" y2="325.8406151511142" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="248.9910580394586" cy="336.09396223910994" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="248.9910580394586" y1="336.09396223910994" x2="236.96253951090202" y2="320.219213206019" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="248.9910580394586" y1="336.09396223910994" x2="253.94904337568877" y2="325.81174708868303" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="248.9910580394586" y1="336.09396223910994" x2="236.9318148302874" y2="346.6456381303588" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="287.99445928020367" cy="357.1772662447268" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="287.99445928020367" y1="357.1772662447268" x2="301.39910168788975" y2="359.08945406917906" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="287.99445928020367" y1="357.1772662447268" x2="292.63052658905065" y2="365.36040241985046" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="287.99445928020367" y1="357.1772662447268" x2="304.0465575970841" y2="363.4076009509106" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="384.325370439784" cy="428.29822793048055" r="4.5" fill="#f0c080" stroke="#b8752c" stroke-width="1.4" />
+<line x1="384.325370439784" y1="428.29822793048055" x2="391.8721672708753" y2="436.26170662417024" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="384.325370439784" y1="428.29822793048055" x2="370.0485645559964" y2="439.9959206002117" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<line x1="384.325370439784" y1="428.29822793048055" x2="396.0373620202661" y2="434.7888377977967" stroke="#d9a65a" stroke-width="1.2" opacity="0.8"/>
+<circle cx="378.21600928571416" cy="445.3627525835251" r="6" fill="#6b5b95" stroke="#ffffff" stroke-width="1.6" />
+<text x="388.21600928571416" y="449.3627525835251" font-size="11" fill="#4c3a86" text-anchor="start" font-weight="700" >停住（E ≈ 0）</text>
+<line x1="60" y1="351.68137629176255" x2="706" y2="351.68137629176255" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="704" y="343.68137629176255" font-size="11.5" fill="#0f766e" text-anchor="end" font-weight="700" >平均投影射程 Rp</text>
+<line x1="340" y1="122" x2="362" y2="122" stroke="#6b5b95" stroke-width="2" />
+<text x="368" y="126" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >电子阻止：每步只丢一点，方向不怎么变</text>
+<line x1="340" y1="142" x2="362" y2="142" stroke="#b8752c" stroke-width="3" />
+<text x="368" y="146" font-size="10.5" fill="#475569" text-anchor="start" font-weight="normal" >核阻止：撞上原子核，大角度拐弯 + 撞出级联</text>
+<text x="62" y="484" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" >轻离子（B）→ 电子阻止占比大、射程远；重离子（As）→ 核阻止占比大、停得浅、伤得重。</text>
+<rect x="750" y="100" width="410" height="190" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="768" y="126" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >两种阻止本领谁占上风（示意）</text>
+<line x1="796" y1="262" x2="1136" y2="262" stroke="#94a3b8" stroke-width="1.2" />
+<line x1="796" y1="148" x2="796" y2="262" stroke="#94a3b8" stroke-width="1.2" />
+<text x="1136" y="278" font-size="10.5" fill="#64748b" text-anchor="end" font-weight="normal" >离子能量 E →</text>
+<text x="790" y="154" font-size="10.5" fill="#64748b" text-anchor="end" font-weight="normal" >S</text>
+<path d="M796.0,251.2 L804.5,238.1 L813.0,232.6 L821.5,228.5 L830.0,225.0 L838.5,221.9 L847.0,219.1 L855.5,216.5 L864.0,214.1 L872.5,211.9 L881.0,209.7 L889.5,207.7 L898.0,205.8 L906.5,203.9 L915.0,202.2 L923.5,200.4 L932.0,198.8 L940.5,197.2 L949.0,195.6 L957.5,194.1 L966.0,192.6 L974.5,191.1 L983.0,189.7 L991.5,188.3 L1000.0,187.0 L1008.5,185.7 L1017.0,184.4 L1025.5,183.1 L1034.0,181.9 L1042.5,180.6 L1051.0,179.4 L1059.5,178.2 L1068.0,177.1 L1076.5,175.9 L1085.0,174.8 L1093.5,173.7 L1102.0,172.6 L1110.5,171.5 L1119.0,170.4 L1127.5,169.4 L1136.0,168.3" fill="none" stroke="#3b6ea5" stroke-width="2.6"/>
+<path d="M796.0,241.9 L804.5,203.5 L813.0,174.2 L821.5,160.9 L830.0,159.8 L838.5,165.8 L847.0,175.1 L855.5,185.6 L864.0,195.9 L872.5,205.4 L881.0,213.8 L889.5,221.1 L898.0,227.3 L906.5,232.6 L915.0,237.1 L923.5,240.9 L932.0,244.1 L940.5,246.8 L949.0,249.0 L957.5,250.9 L966.0,252.5 L974.5,253.9 L983.0,255.0 L991.5,256.0 L1000.0,256.8 L1008.5,257.5 L1017.0,258.1 L1025.5,258.6 L1034.0,259.1 L1042.5,259.4 L1051.0,259.8 L1059.5,260.0 L1068.0,260.3 L1076.5,260.5 L1085.0,260.7 L1093.5,260.8 L1102.0,261.0 L1110.5,261.1 L1119.0,261.2 L1127.5,261.3 L1136.0,261.4" fill="none" stroke="#b8752c" stroke-width="2.6"/>
+<text x="1132" y="176" font-size="11" fill="#3b6ea5" text-anchor="end" font-weight="700" >Sₑ</text>
+<text x="860" y="184" font-size="11" fill="#b8752c" text-anchor="start" font-weight="700" >Sₙ</text>
+<text x="796" y="278" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="normal" >低能：核阻止占优（注入能量段）</text>
+<rect x="750" y="302" width="410" height="198" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="12" />
+<text x="768" y="328" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="700" >记住这几个数（非晶 Si，正入射）</text>
+<text x="770" y="352" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="700" >能量（Rp / ΔRp，nm）</text>
+<text x="906" y="352" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="700" >B⁺</text>
+<text x="1002" y="352" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="700" >P⁺</text>
+<text x="1092" y="352" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="700" >As⁺</text>
+<text x="770" y="378" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="700" >30 keV</text>
+<text x="906" y="378" font-size="11.5" fill="#3b6ea5" text-anchor="start" font-weight="600" >114 / 48.3</text>
+<text x="1002" y="378" font-size="11.5" fill="#b8752c" text-anchor="start" font-weight="600" >47.3 / 17.9</text>
+<text x="1092" y="378" font-size="11.5" fill="#5b4a8c" text-anchor="start" font-weight="600" >22.6 / 10.2</text>
+<text x="770" y="404" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="700" >100 keV</text>
+<text x="906" y="404" font-size="11.5" fill="#3b6ea5" text-anchor="start" font-weight="600" >296 / 85.7</text>
+<text x="1002" y="404" font-size="11.5" fill="#b8752c" text-anchor="start" font-weight="600" >127 / 46.1</text>
+<text x="1092" y="404" font-size="11.5" fill="#5b4a8c" text-anchor="start" font-weight="600" >69.2 / 26.1</text>
+<text x="768" y="438" font-size="11.5" fill="#334155" text-anchor="start" font-weight="600" >同一能量：轻的 B 比重的 As 深 5 倍、散 5 倍。</text>
+<text x="768" y="462" font-size="10.5" fill="#94a3b8" text-anchor="start" font-weight="normal" >（不同教材表差 ±10–30%，本章统一用上表口径）</text>
+<text x="768" y="484" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="normal" >高能段电子阻止主导 → 高能注入深但损伤比例小</text>
+<rect x="40" y="516" width="1120" height="56" fill="#ffffff" stroke="#dbe4ef" stroke-width="1.2" rx="10" />
+<text x="60" y="540" font-size="16" fill="#1f2937" text-anchor="start" font-weight="700" >−dE/dx = N·[Sₙ(E) + Sₑ(E)]</text>
+<text x="330" y="540" font-size="12" fill="#475569" text-anchor="start" font-weight="normal" >Sₙ 由两体碰撞（Thomas–Fermi 屏蔽）决定，Sₑ ≈ kₑ·√E</text>
+<text x="60" y="560" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="normal" >把这条式子沿路径积分到 E=0 得到总射程 R；再对大量离子统计投影 → Rp（平均深度）与 ΔRp（深度标准差）。</text>
+
+</svg>

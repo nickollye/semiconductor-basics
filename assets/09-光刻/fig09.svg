@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1460 780" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="f9-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafd"/><stop offset="100%" stop-color="#e9eff7"/>
+    </linearGradient>
+    <linearGradient id="f9-granite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a7484"/><stop offset="30%" stop-color="#525c6c"/>
+      <stop offset="100%" stop-color="#2c3340"/>
+    </linearGradient>
+    <linearGradient id="f9-graniteTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a96a8"/><stop offset="45%" stop-color="#a9b5c6"/>
+      <stop offset="100%" stop-color="#7c8899"/>
+    </linearGradient>
+    <linearGradient id="f9-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="25%" stop-color="#e8eef6"/>
+      <stop offset="60%" stop-color="#c3d0df"/><stop offset="100%" stop-color="#8fa0b4"/>
+    </linearGradient>
+    <linearGradient id="f9-obj" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#56667b"/><stop offset="14%" stop-color="#c3d1e1"/>
+      <stop offset="32%" stop-color="#ffffff"/><stop offset="48%" stop-color="#e6eef7"/>
+      <stop offset="66%" stop-color="#b3c2d3"/><stop offset="86%" stop-color="#e8eff8"/>
+      <stop offset="100%" stop-color="#526276"/>
+    </linearGradient>
+    <radialGradient id="f9-wafer" cx="38%" cy="30%" r="76%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="38%" stop-color="#d3e0ee"/>
+      <stop offset="72%" stop-color="#9fb1c6"/><stop offset="100%" stop-color="#6b7e95"/>
+    </radialGradient>
+    <linearGradient id="f9-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3d1ff" stop-opacity=".92"/>
+      <stop offset="55%" stop-color="#a678e8" stop-opacity=".58"/>
+      <stop offset="100%" stop-color="#7b4fc4" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="f9-code" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe2a4"/><stop offset="100%" stop-color="#d9a94a"/>
+    </linearGradient>
+    <filter id="f9-sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b2434" flood-opacity=".24"/>
+    </filter>
+    <filter id="f9-sh2" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b2434" flood-opacity=".18"/>
+    </filter>
+    <filter id="f9-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="f9-blur2" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="780" fill="url(#f9-bg)"/>
+
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1f2937">双工件台：一台曝光，一台在测</text>
+  <text x="40" y="82" font-size="14" fill="#6b7a8d">两台交替，把「测量时间」藏进「曝光时间」里——这是 TWINSCAN 平台的核心设计</text>
+
+  <!-- 地面阴影 -->
+  <ellipse cx="730" cy="700" rx="620" ry="24" fill="#1b2434" opacity=".16" filter="url(#f9-blur)"/>
+
+  <!-- ============ 花岗岩基座（3D 长条，带顶面） ============ -->
+  <g filter="url(#f9-sh)">
+    <path d="M90,540 L1330,540 L1390,576 L130,576 Z" fill="url(#f9-graniteTop)" stroke="#2c3340" stroke-width="1.6"/>
+    <rect x="90" y="576" width="1300" height="66" fill="url(#f9-granite)" stroke="#20242d" stroke-width="1.8"/>
+    <rect x="90" y="576" width="1300" height="10" fill="#ffffff" opacity=".08"/>
+    <!-- 花岗岩斑纹 -->
+    <g fill="#8a96a8" opacity=".5">
+      <circle cx="150" cy="620" r="2.2"/><circle cx="230" cy="640" r="2"/><circle cx="310" cy="616" r="2.4"/>
+      <circle cx="420" cy="644" r="2"/><circle cx="520" cy="620" r="2.2"/><circle cx="640" cy="638" r="2"/>
+      <circle cx="760" cy="618" r="2.4"/><circle cx="880" cy="644" r="2"/><circle cx="980" cy="622" r="2.2"/>
+      <circle cx="1100" cy="640" r="2"/><circle cx="1210" cy="618" r="2.4"/><circle cx="1310" cy="642" r="2"/>
+    </g>
+  </g>
+  <text x="110" y="628" font-size="12" fill="#e6edf5">花岗岩基座：隔振 + 热稳定</text>
+
+  <!-- ============ 物镜（圆柱，在左上台正上方） ============ -->
+  <g filter="url(#f9-sh)">
+    <path d="M262,108 Q400,86 538,108 L530,206 Q400,186 270,206 Z" fill="url(#f9-obj)" stroke="#46566a" stroke-width="2"/>
+    <ellipse cx="400" cy="108" rx="138" ry="26" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.6"/>
+    <ellipse cx="400" cy="104" rx="112" ry="18" fill="#ffffff" opacity=".35"/>
+    <path d="M266,150 Q400,128 534,150" fill="none" stroke="#46566a" stroke-width="8" opacity=".45"/>
+    <path d="M266,150 Q400,128 534,150" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".55"/>
+  </g>
+  <text x="400" y="158" text-anchor="middle" font-size="15" font-weight="800" fill="#2f4359">投影物镜</text>
+  <text x="400" y="176" text-anchor="middle" font-size="10.5" fill="#4f6076">4× 缩小 · NA 1.35</text>
+
+  <!-- ============ 测量头（右，带光锥） ============ -->
+  <g filter="url(#f9-sh2)">
+    <path d="M1022,120 L1132,120 L1120,206 L1034,206 Z" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.8"/>
+    <rect x="1014" y="112" width="126" height="14" rx="4" fill="url(#f9-obj)" stroke="#46566a" stroke-width="1.4"/>
+  </g>
+  <text x="1074" y="170" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2f4359">对准 / 调平</text>
+  <!-- 测量光锥（中心 1074，对准测量台 B） -->
+  <path d="M1034,206 L1104,206 L1136,404 L1012,404 Z" fill="#5fb0c0" opacity=".18"/>
+  <path d="M1034,206 L1104,206 L1136,404 L1012,404 Z" fill="none" stroke="#3f9a86" stroke-width="1.4" stroke-dasharray="6 4" opacity=".7"/>
+
+  <!-- ============ 台 A（曝光台：底座 + 晶圆） ============ -->
+  <g filter="url(#f9-sh)">
+    <!-- 下平台 -->
+    <rect x="256" y="452" width="288" height="26" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <!-- 上平台 -->
+    <rect x="276" y="424" width="248" height="30" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <!-- 晶圆（圆盘，带厚度） -->
+    <ellipse cx="400" cy="436" rx="118" ry="30" fill="#7e8fa3" stroke="#5d7188"/>
+    <ellipse cx="400" cy="424" rx="118" ry="30" fill="url(#f9-wafer)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="400" cy="420" rx="92" ry="22" fill="#f2f7fc" opacity=".5"/>
+    <!-- 曝光区（紫） -->
+    <ellipse cx="400" cy="420" rx="52" ry="13" fill="#c9a0ff" opacity=".65"/>
+  </g>
+  <!-- 曝光光束（锥形，从物镜底到晶圆） -->
+  <path d="M286,212 L514,212 L470,414 L330,414 Z" fill="url(#f9-beam)"/>
+  <path d="M320,212 L480,212 L452,400 L348,400 Z" fill="#ffffff" opacity=".18"/>
+  <!-- 扫描狭缝 -->
+  <rect x="292" y="214" width="216" height="10" rx="5" fill="#6b3fb8" opacity=".55"/>
+  <g fill="#2f4359">
+    <path d="M400,214 l-9,14 l18,0 z" opacity=".6"/>
+  </g>
+
+  <!-- ============ 台 B（测量台） ============ -->
+  <g filter="url(#f9-sh)">
+    <rect x="930" y="452" width="288" height="26" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <rect x="950" y="424" width="248" height="30" rx="4" fill="url(#f9-steel)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="1074" cy="436" rx="118" ry="30" fill="#7e8fa3" stroke="#5d7188"/>
+    <ellipse cx="1074" cy="424" rx="118" ry="30" fill="url(#f9-wafer)" stroke="#5d7188" stroke-width="1.5"/>
+    <ellipse cx="1074" cy="420" rx="92" ry="22" fill="#f2f7fc" opacity=".5"/>
+    <!-- 对准标记 -->
+    <g fill="#3f9a86">
+      <circle cx="1010" cy="418" r="6"/><circle cx="1042" cy="404" r="6"/><circle cx="1074" cy="396" r="6"/>
+      <circle cx="1106" cy="404" r="6"/><circle cx="1138" cy="418" r="6"/>
+      <circle cx="1026" cy="428" r="6"/><circle cx="1058" cy="436" r="6"/><circle cx="1090" cy="436" r="6"/>
+      <circle cx="1122" cy="428" r="6"/>
+    </g>
+    <ellipse cx="1074" cy="420" rx="70" ry="18" fill="none" stroke="#3f9a86" stroke-width="2" stroke-dasharray="7 5" opacity=".75"/>
+  </g>
+
+  <!-- 台标签 -->
+  <text x="400" y="506" text-anchor="middle" font-size="15" font-weight="800" fill="#4f3a86">曝光台 A</text>
+  <text x="400" y="526" text-anchor="middle" font-size="11" fill="#7a6a9b">正在曝光</text>
+  <text x="1074" y="506" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6f63">测量台 B</text>
+  <text x="1074" y="526" text-anchor="middle" font-size="11" fill="#5b8f86">测下一片（对准 / 调平）</text>
+
+  <!-- ============ 交换箭头（两台之间，双向虚线弧） ============ -->
+  <g>
+    <path d="M640,392 Q730,340 820,392" fill="none" stroke="#b8752c" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#f9-ar)"/>
+    <path d="M820,412 Q730,464 640,412" fill="none" stroke="#b8752c" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#f9-ar2)"/>
+    <rect x="676" y="368" width="108" height="30" rx="15" fill="#fffdf8" stroke="#e6cfae"/>
+    <text x="730" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#b8752c">两台交换</text>
+  </g>
+  <defs>
+    <marker id="f9-ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#b8752c"/>
+    </marker>
+    <marker id="f9-ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#b8752c"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 底部数值条 ============ -->
+  <g filter="url(#f9-sh)">
+    <rect x="90" y="700" width="1300" height="56" rx="12" fill="#ffffff" stroke="#dbe6f0"/>
+  </g>
+  <g font-size="13" fill="#3d4b5e">
+    <text x="130" y="734">定位精度 <tspan font-weight="800" fill="#3b6ea5">0.25 nm</tspan></text>
+    <text x="420" y="734">每秒校正 <tspan font-weight="800" fill="#3b6ea5">20,000 次</tspan></text>
+    <text x="740" y="734">晶圆台加速度 <tspan font-weight="800" fill="#3b6ea5">7 g</tspan></text>
+    <text x="1040" y="734">传感器精度 <tspan font-weight="800" fill="#3b6ea5">60 pm</tspan></text>
+  </g>
+</svg>

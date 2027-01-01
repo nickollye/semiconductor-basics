@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <line x1="80" y1="230" x2="820" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <line x1="80" y1="40" x2="80" y2="230" stroke="#9aa7b6" stroke-width="1.2"/>
+      <text x="450" y="262" font-size="12" fill="#4a5563" text-anchor="middle">波矢 k</text>
+      <text x="36" y="140" font-size="12" fill="#4a5563">E</text>
+      <!-- 陡峭：小质量 -->
+      <path d="M120,60 Q220,120 320,60" fill="none" stroke="#1f4e8c" stroke-width="3"/>
+      <text x="220" y="48" font-size="12.5" fill="#1f4e8c" text-anchor="middle">陡：m* 小（GaAs 电子 0.067 m₀）</text>
+      <!-- 平缓：大质量 -->
+      <path d="M420,90 Q560,220 700,90" fill="none" stroke="#b3261e" stroke-width="3"/>
+      <text x="560" y="80" font-size="12.5" fill="#b3261e" text-anchor="middle">平：m* 大（Si 空穴 ~0.5 m₀）</text>
+      <text x="760" y="150" font-size="12" fill="#4a5563">同样 Δk</text>
+      <text x="760" y="170" font-size="12" fill="#4a5563">能量变化不同</text>
+    </svg>
